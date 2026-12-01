@@ -18,14 +18,32 @@
     <title>TTG — Toko Online Permanen</title>
     <script>
       /* Tangkap tawaran "Instal aplikasi" dari browser sedini mungkin —
-         tombol Instal di menu toko memakai tawaran ini bila tersedia. */
+         tombol Instal di menu toko memakai tawaran ini bila tersedia.
+         Status terpasang juga dilacak di sini: penanda localStorage
+         "ttg:app_installed" disimpan saat appinstalled terjadi supaya
+         item menu "Instal aplikasi" tetap tersembunyi saat toko dibuka
+         lagi di Chrome; tawaran pemasangan (beforeinstallprompt) berarti
+         belum terpasang, jadi penandanya dihapus dan item menu tampil lagi. */
       window.__ttgInstallPrompt = null;
+      window.__ttgInstalledKey = "ttg:app_installed";
+      window.__ttgIsInstalled = function () {
+        try {
+          if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+          if (window.navigator && window.navigator.standalone) return true;
+          return window.localStorage.getItem(window.__ttgInstalledKey) === "1";
+        } catch (e) { return false; }
+      };
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
         window.__ttgInstallPrompt = e;
+        try { window.localStorage.removeItem(window.__ttgInstalledKey); } catch (err) {}
         if (typeof window.__ttgOnInstallReady === "function") window.__ttgOnInstallReady();
       });
-      window.addEventListener("appinstalled", function () { window.__ttgInstallPrompt = null; });
+      window.addEventListener("appinstalled", function () {
+        window.__ttgInstallPrompt = null;
+        try { window.localStorage.setItem(window.__ttgInstalledKey, "1"); } catch (err) {}
+        if (typeof window.__ttgOnInstallReady === "function") window.__ttgOnInstallReady();
+      });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3457,14 +3475,25 @@
          menawarkan pemasangan (beforeinstallprompt tertangkap di <head>),
          dialog menampilkan tombol "Instal Sekarang" yang memanggil tawaran
          resmi browser; bila belum, dialog menampilkan langkah pasang manual
-         untuk Chrome Android & Safari iPhone. */
+         untuk Chrome Android & Safari iPhone.
+         Item menu "Instal aplikasi" disembunyikan bila aplikasi sudah
+         terpasang: halaman dibuka sebagai aplikasi terpasang
+         (display-mode standalone / navigator.standalone) atau penanda
+         appinstalled tersimpan di localStorage. Tampilannya diperbarui
+         setiap menu dibuka dan setiap beforeinstallprompt/appinstalled
+         terjadi (lewat window.__ttgOnInstallReady dari <head>). */
       var appMenuEl = $("appMenu"), appMenuBtnEl = $("appMenuBtn");
+      function syncInstallItem() {
+        var item = $("installAppItem");
+        if (item) item.classList.toggle("hidden", typeof window.__ttgIsInstalled === "function" ? window.__ttgIsInstalled() : false);
+      }
       function closeAppMenu() {
         appMenuEl.classList.add("hidden");
         appMenuBtnEl.setAttribute("aria-expanded", "false");
       }
       appMenuBtnEl.addEventListener("click", function (e) {
         e.stopPropagation();
+        syncInstallItem();
         var nowHidden = appMenuEl.classList.toggle("hidden");
         appMenuBtnEl.setAttribute("aria-expanded", nowHidden ? "false" : "true");
       });
@@ -3475,7 +3504,8 @@
         var b = $("installNowBtn");
         if (b) b.classList.toggle("hidden", !window.__ttgInstallPrompt);
       }
-      window.__ttgOnInstallReady = syncInstallBtn;
+      window.__ttgOnInstallReady = function () { syncInstallBtn(); syncInstallItem(); };
+      syncInstallItem();
       function openInstall() { syncInstallBtn(); $("installOverlay").classList.add("open"); }
       function closeInstall() { $("installOverlay").classList.remove("open"); }
       $("installAppItem").addEventListener("click", function () { closeAppMenu(); openInstall(); });
