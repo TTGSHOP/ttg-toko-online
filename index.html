@@ -3484,8 +3484,17 @@
          terjadi (lewat window.__ttgOnInstallReady dari <head>). */
       var appMenuEl = $("appMenu"), appMenuBtnEl = $("appMenuBtn");
       function syncInstallItem() {
+        var installed = typeof window.__ttgIsInstalled === "function" ? window.__ttgIsInstalled() : false;
         var item = $("installAppItem");
-        if (item) item.classList.toggle("hidden", typeof window.__ttgIsInstalled === "function" ? window.__ttgIsInstalled() : false);
+        if (item) item.classList.toggle("hidden", installed);
+        /* "Instal aplikasi" adalah satu-satunya isi menu ⋮, jadi bila item
+           itu disembunyikan (aplikasi sudah terpasang), tombol ⋮ beserta
+           wadah menunya ikut disembunyikan seluruhnya — supaya tidak muncul
+           kotak menu kosong yang cuma berisi garis. Bila belum terpasang,
+           tombol ⋮ dan item "Instal aplikasi" tampil seperti biasa. */
+        var wrap = appMenuBtnEl ? appMenuBtnEl.closest(".menu-wrap") : null;
+        if (wrap) wrap.classList.toggle("hidden", installed);
+        if (installed) closeAppMenu();
       }
       function closeAppMenu() {
         appMenuEl.classList.add("hidden");
