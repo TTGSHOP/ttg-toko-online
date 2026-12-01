@@ -694,6 +694,20 @@
         line-height: 1.5; color: #23402f;
       }
       .proof-attached-note.warn { background: var(--danger-soft); border-color: var(--danger); color: #6d1a10; }
+      /* Thumbnail foto bukti pembayaran di sisi pembeli (Riwayat & Detail
+         Pesanan): tampil di bawah catatan status bukti, ketuk untuk ukuran
+         penuh di #proofViewOverlay. */
+      .proof-thumb-row { display: flex; align-items: center; gap: 11px; margin-top: 10px; }
+      .proof-thumb-btn {
+        flex: none; padding: 0; border: 1px solid var(--line); border-radius: 10px;
+        overflow: hidden; background: var(--surface); cursor: pointer; line-height: 0;
+        font-family: inherit;
+      }
+      .proof-thumb-btn:active { transform: scale(.97); }
+      .proof-thumb-btn img { width: 62px; height: 82px; object-fit: cover; display: block; }
+      .proof-thumb-hint { font-size: .8rem; color: var(--ink-soft); line-height: 1.45; }
+      .proof-view-img { width: 100%; max-height: 74vh; object-fit: contain; border-radius: 12px; background: var(--surface-2); display: block; }
+      .proof-view-name { margin-top: 10px; font-weight: 700; font-size: .9rem; word-break: break-all; }
       .pay-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
       .pay-dikembalikan { background: var(--blue-soft); color: var(--blue); }
 
@@ -2195,6 +2209,16 @@
       </div>
     </div>
 
+    <!-- ============ LIHAT FOTO BUKTI PEMBAYARAN UKURAN PENUH ============ -->
+    <div class="overlay" id="proofViewOverlay" role="dialog" aria-modal="true" aria-label="Foto bukti pembayaran">
+      <div class="sheet" style="max-width:480px">
+        <button class="sheet-close" id="proofViewClose" type="button" aria-label="Tutup">✕</button>
+        <h2 style="margin-bottom:10px">Bukti Pembayaran</h2>
+        <img class="proof-view-img" id="proofViewImg" alt="Foto bukti pembayaran ukuran penuh" />
+        <div class="proof-view-name" id="proofViewName"></div>
+      </div>
+    </div>
+
     <!-- ============ MODAL TOKO CONTOH LIVE (bisa dipakai belanja) ============ -->
     <div class="overlay" id="demoOverlay" role="dialog" aria-modal="true">
       <div class="sheet ds-sheet" id="demoSheet">
@@ -3148,12 +3172,26 @@
         if (!f) return;
         var r = new FileReader();
         r.onload = function () {
-          o.proof = String(r.result || "");
-          o.proofName = f.name || "bukti-pembayaran";
-          o.payStatus = "Menunggu Verifikasi";
-          renderHistory(); refreshPayNotif();
-          if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
-          toast("Bukti pembayaran terkirim — pesanan " + (o.no || "") + " sekarang Menunggu Verifikasi.");
+          var data = String(r.result || ""), nm = f.name || "bukti-pembayaran";
+          /* Sama seperti tombol Kirim di Ringkasan Pesanan: bukti dikirim
+             ke server lewat RPC store_buyer_upload_proof dan status
+             "Menunggu Verifikasi" hanya tampil SETELAH server sukses
+             menyimpannya. Gagal kirim -> pesan error jelas, pesanan tidak
+             berubah sama sekali. */
+          if (typeof window.__sbUploadProof !== "function") {
+            toast("Koneksi ke server belum siap — bukti pembayaran BELUM terkirim. Tunggu sebentar lalu coba upload lagi.");
+            return;
+          }
+          toast("Mengirim bukti pembayaran…");
+          window.__sbUploadProof([o], data, nm, function (res) {
+            if (res && res.ok) {
+              renderHistory(); refreshPayNotif();
+              if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
+              toast("Bukti pembayaran terkirim — pesanan " + (o.no || "") + " sekarang Menunggu Verifikasi.");
+            } else {
+              toast("Gagal mengirim bukti pembayaran" + (res && res.message ? ": " + res.message : "") + " — bukti BELUM terkirim dan status pesanan belum berubah. Periksa koneksimu lalu coba upload lagi.");
+            }
+          });
         };
         r.readAsDataURL(f);
       }
@@ -3190,9 +3228,12 @@
           box.appendChild(dl);
         }
         if (o.proof) {
-          /* Sisi pembeli (Riwayat & Detail Pesanan): gambar/file bukti TIDAK
-             ditampilkan lagi — cukup catatan status bahwa bukti sudah
-             dilampirkan. Gambarnya hanya ada di Panel Penjual. */
+          /* Sisi pembeli (Riwayat & Detail Pesanan): catatan status bahwa
+             bukti sudah dilampirkan, PLUS thumbnail FOTO buktinya di bawah
+             catatan itu — pembeli bisa melihat kembali struk yang ia upload
+             dan mengetuknya untuk ukuran penuh (openProofView). Datanya
+             o.proof yang sama dengan yang dipakai penjual untuk verifikasi.
+             Berlaku untuk Menunggu Verifikasi maupun Sudah Bayar. */
           var pn = document.createElement("div");
           var rejected = ps !== "Sudah Bayar" && ps !== "Menunggu Verifikasi";
           pn.className = "proof-attached-note" + (rejected ? " warn" : "");
@@ -3202,6 +3243,19 @@
               ? "✓ Bukti pembayaran sudah dilampirkan — menunggu verifikasi penjual."
               : "Bukti pembayaran ditolak penjual — silakan upload ulang bukti yang benar pakai tombol di bawah.";
           box.appendChild(pn);
+          var prow = document.createElement("div"); prow.className = "proof-thumb-row";
+          var pbtn = document.createElement("button");
+          pbtn.type = "button"; pbtn.className = "proof-thumb-btn";
+          pbtn.setAttribute("aria-label", "Lihat foto bukti pembayaran ukuran penuh");
+          var pimg = document.createElement("img");
+          pimg.src = o.proof; pimg.alt = "Foto bukti pembayaran";
+          pimg.loading = "lazy";
+          pbtn.appendChild(pimg);
+          pbtn.addEventListener("click", function () { openProofView(o); });
+          var phint = document.createElement("span"); phint.className = "proof-thumb-hint";
+          phint.textContent = "Foto bukti pembayaranmu — ketuk untuk melihat ukuran penuh.";
+          prow.appendChild(pbtn); prow.appendChild(phint);
+          box.appendChild(prow);
         }
         var acts = document.createElement("div"); acts.className = "pay-actions";
         var hasActs = false;
@@ -5461,15 +5515,30 @@
       $("summaryProofSend").addEventListener("click", function () {
         if (!summaryStagedProof || !summaryOrders.length) return;
         var data = summaryStagedProof.data, nm = summaryStagedProof.name;
-        summaryOrders.forEach(function (o) {
-          o.proof = data;
-          o.proofName = nm;
-          if (payStatusOf(o) !== "Sudah Bayar") o.payStatus = "Menunggu Verifikasi";
+        var btn = $("summaryProofSend");
+        /* Bukti dikirim ke server DULU lewat RPC store_buyer_upload_proof
+           (window.__sbUploadProof) untuk SEMUA pesanan di ringkasan ini —
+           termasuk kedua pesanan hasil pecahan keranjang campuran
+           jasa + thrifting. Status "Menunggu Verifikasi" & foto bukti baru
+           ditempelkan ke pesanan SETELAH server mengembalikan sukses;
+           kalau gagal, pembeli melihat pesan error yang jelas dan foto
+           yang dipilih tetap tersimpan di sini untuk dicoba lagi. */
+        if (typeof window.__sbUploadProof !== "function") {
+          toast("Koneksi ke server belum siap — bukti pembayaran BELUM terkirim. Tunggu sebentar lalu ketuk Kirim lagi.");
+          return;
+        }
+        btn.disabled = true; btn.textContent = "Mengirim…";
+        window.__sbUploadProof(summaryOrders.slice(), data, nm, function (res) {
+          btn.disabled = false; btn.textContent = "Kirim";
+          if (res && res.ok) {
+            summaryStagedProof = null;
+            hidePayNotif();
+            renderSummary(); renderHistory();
+            toast("Bukti pembayaran terkirim — pesananmu sekarang Menunggu Verifikasi penjual.");
+          } else {
+            toast("Gagal mengirim bukti pembayaran" + (res && res.message ? ": " + res.message : "") + " — bukti BELUM terkirim dan status pesanan belum berubah. Periksa koneksimu lalu ketuk Kirim lagi.");
+          }
         });
-        summaryStagedProof = null;
-        hidePayNotif();
-        renderSummary(); renderHistory();
-        toast("Bukti pembayaran terkirim — pesananmu sekarang Menunggu Verifikasi penjual.");
       });
       $("summaryProofStagedRemove").addEventListener("click", function () {
         summaryStagedProof = null;
@@ -6435,6 +6504,17 @@
       function closeInvoice() { $("invoiceOverlay").classList.remove("open"); invoiceOrder = null; }
       $("invoiceClose").addEventListener("click", closeInvoice);
       $("invoiceOverlay").addEventListener("click", function (e) { if (e.target === this) closeInvoice(); });
+      /* Penampil foto bukti pembayaran ukuran penuh — dibuka dari thumbnail
+         bukti di kotak pembayaran (Riwayat & Detail Pesanan pembeli). */
+      function openProofView(o) {
+        if (!o || !o.proof) return;
+        $("proofViewImg").src = o.proof;
+        $("proofViewName").textContent = o.proofName || "bukti-pembayaran";
+        $("proofViewOverlay").classList.add("open");
+      }
+      function closeProofView() { $("proofViewOverlay").classList.remove("open"); }
+      $("proofViewClose").addEventListener("click", closeProofView);
+      $("proofViewOverlay").addEventListener("click", function (e) { if (e.target === this) closeProofView(); });
       $("invPrintBtn").addEventListener("click", function () {
         if (!invoiceOrder) return;
         var o = invoiceOrder;
@@ -6902,6 +6982,40 @@
           });
         }
         attempt();
+      };
+
+      /* Upload bukti pembayaran pembeli — dipanggil LANGSUNG oleh toko
+         (tombol "Kirim" di Ringkasan Pesanan & tombol upload di Riwayat /
+         Detail Pesanan), BUKAN menunggu diff-sync berkala. Untuk SETIAP
+         pesanan dalam daftar (termasuk kedua pesanan hasil pecahan
+         keranjang campuran jasa + thrifting) RPC store_buyer_upload_proof
+         dipanggil dengan token pembeli + nomor pesanan + data foto + nama
+         file. Data lokal & snapshot BARU diperbarui setelah server
+         mengembalikan sukses, supaya status "Menunggu Verifikasi" tidak
+         tampil sebelum bukti benar-benar tersimpan dan tidak tertimpa
+         lagi oleh muat-berkala dari server. */
+      window.__sbUploadProof = function (list, data, name, done) {
+        if (!sb) { done({ ok: false, unavailable: true }); return; }
+        var targets = (list || []).filter(function (o) { return o && o.no; });
+        if (!targets.length) { done({ ok: false, reason: "error", message: "Tidak ada pesanan yang dipilih." }); return; }
+        var jobs = targets.map(function (o) {
+          return sb.rpc("store_buyer_upload_proof", {
+            p_token: o._token || buyerToken,
+            p_order_no: o.no,
+            p_proof: data,
+            p_proof_name: name || ""
+          }).then(function (res) {
+            if (res.error) throw res.error;
+            o.proof = data;
+            o.proofName = name || "";
+            if (payStatusOf(o) !== "Sudah Bayar") o.payStatus = "Menunggu Verifikasi";
+            o._synced = true;
+            snap.orders[o.no] = JSON.stringify(orderToRow(o));
+            return true;
+          });
+        });
+        Promise.all(jobs).then(function () { done({ ok: true }); })
+          .catch(function (err) { done({ ok: false, reason: "error", message: (err && err.message) || "" }); });
       };
 
       /* ================= SINKRONISASI PERUBAHAN KE SUPABASE ================= */
