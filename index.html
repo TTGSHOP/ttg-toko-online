@@ -341,11 +341,6 @@
         white-space: pre-wrap; word-break: break-word;
       }
       .rev-req-item .rev-req-when { display: block; font-size: .76rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 2px; }
-      .rev-seller-alert {
-        margin: 10px 0 0; background: #fde8e4; border: 1.5px solid var(--danger);
-        border-radius: 10px; padding: 10px 12px; font-size: .9rem; line-height: 1.55; color: #6d1a10;
-      }
-      .rev-seller-alert b { color: var(--danger); }
       .searchbar { margin: 6px 0 8px; }
       .searchbar input {
         width: 100%; padding: 9px 16px; border-radius: 999px;
@@ -430,7 +425,7 @@
       textarea.in { resize: vertical; min-height: 76px; }
       /* Teks contoh (placeholder) dibuat gelap & tegas, tidak abu-abu samar */
       input.in::placeholder, textarea.in::placeholder,
-      .searchbar input::placeholder, #orderSearch::placeholder {
+      .searchbar input::placeholder {
         color: #43534a; opacity: 1; font-weight: 500;
       }
       .hint { font-size: .84rem; color: var(--ink-soft); font-weight: 500; margin-top: 4px; }
@@ -491,63 +486,7 @@
         --sc-orange-2: #ff7337;
         --sc-teal: #00bfa5;
       }
-      /* Banner penjual */
-      .seller-banner {
-        margin-top: 18px; border-radius: 18px; padding: 18px;
-        background: linear-gradient(120deg, #d63a1f 0%, var(--sc-orange) 55%, var(--sc-orange-2) 100%);
-        color: #fff; display: flex; align-items: center; gap: 14px;
-        box-shadow: 0 10px 24px rgba(238, 77, 45, .28);
-      }
-      .seller-avatar {
-        width: 56px; height: 56px; border-radius: 50%; flex: none;
-        background: rgba(255, 255, 255, .22); border: 2px solid rgba(255, 255, 255, .65);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.5rem; font-weight: 800;
-      }
-      .seller-banner .sb-name { font-size: 1.18rem; font-weight: 800; line-height: 1.25; }
-      .seller-banner .sb-sub { font-size: .85rem; opacity: .92; }
-      .seller-banner .sb-badge {
-        margin-left: auto; flex: none; background: #fff; color: var(--sc-orange);
-        font-weight: 800; font-size: .78rem; padding: 6px 12px; border-radius: 999px;
-        text-transform: uppercase; letter-spacing: .05em;
-      }
-      @media (max-width: 480px) { .seller-banner .sb-badge { display: none; } }
-      /* Kartu statistik berwarna */
-      .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 4px; }
-      @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-      .stat {
-        border-radius: 16px; padding: 14px; color: #fff; position: relative; overflow: hidden;
-        display: flex; flex-direction: column; gap: 2px; min-height: 104px;
-      }
-      .stat .ic {
-        width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, .22);
-        display: flex; align-items: center; justify-content: center; margin-bottom: 6px;
-      }
-      .stat .n { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
-      .stat .l { font-size: .8rem; opacity: .92; font-weight: 600; }
-      .stat-blue { background: linear-gradient(135deg, #1d6fe0, #4f9cf9); box-shadow: 0 8px 20px rgba(37, 99, 235, .25); }
-      .stat-orange { background: linear-gradient(135deg, #ee4d2d, #ff8a3d); box-shadow: 0 8px 20px rgba(238, 77, 45, .25); }
-      .stat-red { background: linear-gradient(135deg, #d92d20, #f97066); box-shadow: 0 8px 20px rgba(217, 45, 32, .25); }
-      .stat-green { background: linear-gradient(135deg, #0e9f6e, #34c98e); box-shadow: 0 8px 20px rgba(14, 159, 110, .25); }
-      /* Navigasi menu penjual */
-      .seller-tabs {
-        display: flex; gap: 4px; margin: 16px 0 18px; background: var(--surface);
-        border: 1px solid var(--line); border-radius: 14px; padding: 5px;
-      }
-      .seller-tabs button {
-        flex: 1; border: none; background: none; border-radius: 10px; position: relative;
-        padding: 9px 6px; font-weight: 700; font-size: .92rem; color: var(--ink-soft);
-        display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px;
-      }
-      .seller-tabs button.active { background: var(--sc-orange); color: #fff; box-shadow: 0 4px 12px rgba(238, 77, 45, .3); }
-      .seller-tabs button:active { transform: scale(.98); }
-      .seller-tabs .tab-badge {
-        background: #d92d20; color: #fff; font-size: .68rem; font-weight: 800;
-        min-width: 19px; height: 19px; border-radius: 999px; padding: 0 5px;
-        display: inline-flex; align-items: center; justify-content: center;
-      }
-      .seller-tabs button.active .tab-badge { background: #fff; color: #d92d20; }
-      /* Tab jenis pesanan di Panel Penjual: Jasa Online vs Thrifting */
+      /* Tab jenis pesanan: Jasa Online vs Thrifting */
       .order-kind-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
       .order-kind-tabs button {
         flex: 1; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px;
@@ -564,13 +503,6 @@
       }
       .order-kind-tabs button.active .ok-count { background: rgba(255, 255, 255, .25); color: #fff; }
       @media (max-width: 480px) { .order-kind-tabs button { font-size: .82rem; } }
-      /* Tarif kurir per zona di Pengaturan penjual */
-      .ship-rate { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; margin-top: 10px; }
-      .ship-rate .sr-name { font-weight: 800; font-size: .93rem; }
-      .ship-rate .sr-note { font-size: .78rem; color: var(--ink-soft); }
-      .ship-rate .sr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-      .ship-rate .sr-grid label { font-size: .74rem; font-weight: 700; color: var(--ink-soft); display: block; }
-      .ship-rate .sr-grid .in { margin-top: 3px; padding: 8px 10px; }
       /* Kotak peringatan alamat lengkap — khusus checkout barang fisik/thrifting */
       .addr-warn {
         margin-top: 10px; background: #fdf3dd; border: 1.5px solid #b97a12; border-radius: 12px;
@@ -617,31 +549,6 @@
       }
       .mixed-notice .mn-ic { flex: none; color: var(--blue); margin-top: 2px; }
       .mixed-notice b { color: #1d4ed8; }
-      .btn.sc { background: var(--sc-orange); width: 100%; font-size: 1rem; box-shadow: 0 6px 16px rgba(238, 77, 45, .3); }
-      .btn.sc:active { background: #d63a1f; }
-      /* Daftar produk penjual */
-      .prod-row {
-        display: flex; gap: 12px; align-items: center; background: var(--surface);
-        border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px;
-      }
-      .prod-row img { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; flex: none; background: var(--surface-2); }
-      .prod-row .info { flex: 1; min-width: 0; }
-      .prod-row .nm { font-weight: 700; line-height: 1.35; }
-      .prod-row .cat-chip {
-        display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-        background: var(--brand-soft); color: var(--brand-dark); margin-top: 3px;
-      }
-      @media (prefers-color-scheme: dark) { .prod-row .cat-chip { color: var(--brand); } }
-      .prod-row .pr { font-weight: 800; color: var(--sc-orange); font-size: 1rem; margin-top: 2px; }
-      .prod-row .meta { font-size: .83rem; color: var(--ink-soft); margin-top: 1px; }
-      .stock-badge { font-weight: 700; font-size: .78rem; padding: 2px 8px; border-radius: 999px; }
-      .stock-ok { background: var(--brand-soft); color: var(--brand-dark); }
-      @media (prefers-color-scheme: dark) { .stock-ok { color: var(--brand); } }
-      .stock-low { background: var(--amber-soft); color: var(--amber); }
-      .stock-out { background: var(--danger-soft); color: var(--danger); }
-      .row-actions { display: flex; flex-direction: column; gap: 6px; flex: none; }
-      @media (min-width: 560px) { .row-actions { flex-direction: row; } }
-      .row-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
       /* Kartu pesanan */
       .order-card {
         background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
@@ -650,11 +557,6 @@
       .order-top {
         display: flex; align-items: center; gap: 10px; padding: 12px 16px;
         background: var(--surface-2); border-bottom: 1px solid var(--line);
-      }
-      .buyer-avatar {
-        width: 38px; height: 38px; border-radius: 50%; flex: none;
-        background: var(--sc-orange); color: #fff; font-weight: 800; font-size: .95rem;
-        display: flex; align-items: center; justify-content: center;
       }
       .order-top .who { font-weight: 800; line-height: 1.3; }
       .order-top .when { font-size: .8rem; color: var(--ink-soft); }
@@ -686,12 +588,6 @@
       .order-foot .tot { font-weight: 800; font-size: 1.02rem; }
       .order-foot .tot span { color: var(--ink-soft); font-weight: 600; font-size: .85rem; display: block; }
       .order-foot .tot b { color: var(--sc-orange); }
-      .status-ctl { display: flex; align-items: center; gap: 8px; }
-      .status-ctl label { font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
-      .order-foot select {
-        min-height: 42px; border-radius: 10px; border: 1.5px solid var(--sc-orange);
-        background: var(--surface); color: var(--sc-orange); padding: 6px 10px; font-weight: 700;
-      }
       /* Nomor pesanan */
       .order-top .ono { font-size: .83rem; font-weight: 800; color: var(--sc-orange); letter-spacing: .02em; }
       .copy-btn {
@@ -704,15 +600,6 @@
         nav.tabs { padding: 0 8px; flex-wrap: wrap; }
         nav.tabs button { padding: 10px 8px; font-size: .9rem; }
       }
-      /* Panel pengaturan penjual */
-      .settings-head { display: flex; align-items: center; gap: 9px; font-size: 1.02rem; margin-bottom: 4px; }
-      .settings-head .sic {
-        width: 34px; height: 34px; border-radius: 9px; flex: none;
-        background: var(--brand-soft); color: var(--brand-dark);
-        display: flex; align-items: center; justify-content: center;
-      }
-      @media (prefers-color-scheme: dark) { .settings-head .sic { color: var(--brand); } }
-
       /* ---------- Metode pembayaran ---------- */
       .pay-opts { display: flex; flex-direction: column; gap: 8px; }
       .pay-opt {
@@ -736,15 +623,6 @@
       .pay-detail .pd-actions .copy-btn { background: var(--surface); color: var(--blue); border-color: var(--blue); }
       .pay-detail .pd-empty { color: var(--ink-soft); }
 
-      /* ---------- Peringatan stok menipis ---------- */
-      .lowstock-box {
-        background: var(--amber-soft); border: 1.5px solid var(--amber); border-radius: 16px;
-        padding: 14px 16px; margin-top: 14px;
-      }
-      .lowstock-head { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--amber); margin-bottom: 6px; }
-      .lowstock-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; font-size: .93rem; }
-      .lowstock-row .ls-name { font-weight: 600; min-width: 0; }
-
       /* ---------- Nomor resi ---------- */
       .resi-box {
         margin-top: 12px; background: var(--blue-soft); border: 1.5px dashed var(--blue);
@@ -766,11 +644,6 @@
       .received-box .rc-title { font-weight: 800; color: var(--brand-dark); display: flex; align-items: center; gap: 7px; }
       .received-box .rc-text { margin-top: 4px; color: var(--ink); }
       .received-box .btn { width: 100%; margin-top: 10px; min-height: 48px; font-size: 1rem; }
-      /* ---------- Status final di Panel Penjual ---------- */
-      .status-final-note { font-size: .82rem; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
-      .order-foot select:disabled { opacity: .65; cursor: not-allowed; border-color: var(--line); color: var(--ink-soft); background: var(--surface-2); }
-      .status-next-hint { flex-basis: 100%; font-size: .82rem; color: var(--ink-soft); line-height: 1.45; margin-top: 2px; }
-
       /* ---------- Bukti & status pembayaran ---------- */
       .pay-chip {
         display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 800;
@@ -797,11 +670,6 @@
         line-height: 1.5; color: #23402f;
       }
       .proof-attached-note.warn { background: var(--danger-soft); border-color: var(--danger); color: #6d1a10; }
-      .proof-row { display: flex; gap: 12px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
-      .proof-thumb {
-        width: 74px; height: 96px; object-fit: cover; border-radius: 10px;
-        border: 1px solid var(--line); cursor: pointer; background: var(--surface-2); flex: none;
-      }
       .pay-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
       .pay-dikembalikan { background: var(--blue-soft); color: var(--blue); }
 
@@ -834,12 +702,6 @@
       }
       .back-link:active { transform: scale(.97); }
       .order-top.tap { cursor: pointer; }
-      .cancel-warn {
-        margin-top: 10px; background: var(--danger-soft); border: 1.5px solid var(--danger);
-        border-radius: 12px; padding: 11px 13px; font-size: .9rem; line-height: 1.55; color: #6d1a10;
-      }
-      .cancel-warn.info { background: var(--amber-soft); border-color: var(--amber); color: #4a3520; }
-
       /* ---------- Upload bukti (layar Ringkasan Pesanan) ---------- */
       .proof-up {
         margin-top: 12px; border: 1.5px dashed var(--brand); border-radius: 12px;
@@ -1590,13 +1452,6 @@
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
       .hidden { display: none !important; }
       footer.note { text-align: center; color: var(--ink-soft); font-size: .82rem; margin-top: 34px; }
-      /* Jalan masuk pemilik: tautan kecil & samar di paling bawah halaman */
-      .owner-entry { text-align: center; margin-top: 10px; }
-      .owner-entry button {
-        background: none; border: none; color: var(--ink-soft); font-size: .8rem; font-weight: 600;
-        text-decoration: underline; text-underline-offset: 3px; min-height: 36px; padding: 6px 10px; cursor: pointer;
-      }
-
       /* ---------- Navigasi bawah (selalu terlihat) ---------- */
       nav.bottomnav {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
@@ -1646,7 +1501,6 @@
         <button type="button" id="tabCart">Keranjang</button>
         <button type="button" id="tabHistory">Riwayat</button>
         <button type="button" id="tabFaq">FAQ</button>
-        <button type="button" id="tabSeller" class="hidden">Panel Penjual</button>
       </nav>
     </header>
 
@@ -1657,12 +1511,6 @@
         <span class="pn-body"><b>Lanjutkan proses pembayaran</b><span id="payNotifText"></span><span class="pn-hint">Ketuk untuk kembali ke Ringkasan Pesanan dan mengirim bukti pembayaranmu. Notifikasi ini hilang sendiri dalam 5 menit kalau tidak dilanjutkan.</span></span>
         <span class="pn-arrow" aria-hidden="true">›</span>
       </button>
-      <!-- ============ PROMPT ATUR KATA SANDI PEMILIK ============ -->
-      <div id="ownerSetupPrompt" class="hidden" role="note" style="margin:14px 0;padding:16px 18px;border:2px solid #b8860b;border-radius:14px;background:#fdf6e0;color:#4a3805">
-        <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px">🔐 Atur kata sandi pemilik</div>
-        <p style="margin:0 0 12px;line-height:1.55">Toko <b>TTG</b> ini hanya milik kamu sebagai pemilik. Supaya tidak ada orang lain yang bisa membuka Panel Penjual dan mengelola tokomu, atur dulu kata sandi pemilikmu — loginnya memakai email kamu (<b>putragandara36@gmail.com</b>) dan kata sandi yang kamu buat sendiri.</p>
-        <button type="button" id="ownerSetupBtn" class="btn" style="min-height:44px;padding:10px 20px">Atur Kata Sandi</button>
-      </div>
       <!-- ============ BELANJA ============ -->
       <section id="viewShop">
         <div class="mode-strip" role="note">
@@ -2022,194 +1870,8 @@
         <div id="orderDetailBody"></div>
       </section>
 
-      <!-- ============ PANEL PENJUAL ============ -->
-      <section id="viewSeller" class="hidden">
-        <div class="seller-banner">
-          <div class="seller-avatar" id="sellerAvatar">T</div>
-          <div>
-            <div class="sb-name" id="sellerStoreName">TTG</div>
-            <div class="sb-sub">Seller Centre · Kelola toko &amp; pesananmu</div>
-          </div>
-          <span class="sb-badge">Penjual</span>
-        </div>
-        <div class="stats">
-          <div class="stat stat-blue">
-            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
-            <div class="n" id="statProducts">0</div><div class="l">Total Jasa</div>
-          </div>
-          <div class="stat stat-orange">
-            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-            <div class="n" id="statOrders">0</div><div class="l">Pesanan Masuk</div>
-          </div>
-          <div class="stat stat-red">
-            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></div>
-            <div class="n" id="statNew">0</div><div class="l">Pesanan Baru</div>
-          </div>
-          <div class="stat stat-green">
-            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></div>
-            <div class="n" id="statRevenue">Rp0</div><div class="l">Total Omzet</div>
-          </div>
-        </div>
-        <div id="lowStockBox"></div>
-        <div class="seller-tabs" role="group" aria-label="Menu penjual">
-          <button type="button" id="stabProducts" class="active">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
-            Produk
-          </button>
-          <button type="button" id="stabOrders">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            Pesanan <span class="tab-badge hidden" id="ordersBadge">0</span>
-          </button>
-          <button type="button" id="stabChat">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Chat <span class="tab-badge hidden" id="chatBadge">0</span>
-          </button>
-          <button type="button" id="stabSettings">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            Pengaturan
-          </button>
-        </div>
-
-        <!-- Produk -->
-        <div id="sellerProducts">
-          <div class="addr-warn" role="note" style="margin:0 0 12px">
-            <div class="aw-title">💰 Harga Contoh — Hanya Pemilik yang Bisa Mengubah/Menghapus</div>
-            <p>Semua produk saat ini terpasang <b>harga contoh</b> (CV Rp25.000–50.000, Undangan Rp75.000–150.000, Pamflet Rp30.000–75.000, Skripsi Rp150.000–300.000, Olah Data Rp200.000–500.000, Transkrip Rp50.000–100.000, PPT Rp75.000–150.000, Edit Foto Rp20.000–50.000, Toko Online Rp250.000–500.000, Topi Thrifting Rp35.000, Jaket Bomber Thrifting Rp120.000 — tampil langsung sebagai harga, bukan “Tanya Harga”, dan sama seperti harga contoh lain: bisa diubah/dihapus pemilik kapan saja).</p>
-            <p>Untuk <b>mengubah</b> harga: ketuk <b>Edit</b> pada produk di bawah, ganti angkanya, lalu Simpan. Untuk <b>menghapus</b> harga: kosongkan kolom Harga saat Edit lalu Simpan — produk langsung kembali tampil <b>“Tanya Harga”</b>. Total keranjang &amp; checkout pembeli otomatis menghitung ulang dari harga yang terpasang. <b>Pembeli tidak bisa mengubah atau menghapus harga</b> — ubah/hapus harga hanya bisa dari Panel Penjual ini.</p>
-          </div>
-          <button class="btn sc" id="addProductBtn" type="button">+ Tambah Jasa Baru</button>
-          <div style="height:14px"></div>
-          <div id="sellerProductList"></div>
-        </div>
-
-        <!-- Pesanan -->
-        <div id="sellerOrders" class="hidden">
-          <div class="order-kind-tabs" role="group" aria-label="Jenis pesanan">
-            <button type="button" id="oktabJasa" class="ok-jasa active">Pesanan Jasa Online <span class="ok-count" id="okCountJasa">0</span></button>
-            <button type="button" id="oktabThrift" class="ok-thrift">Pesanan Thrifting <span class="ok-count" id="okCountThrift">0</span></button>
-          </div>
-          <div class="hist-filter seller-filter" role="group" aria-label="Filter tahapan pesanan di Panel Penjual">
-            <button type="button" class="chip active" data-sfilter="semua">Semua <span class="hf-count" data-scount="semua">0</span></button>
-            <button type="button" class="chip" data-sfilter="belum">Belum Proses <span class="hf-count" data-scount="belum">0</span></button>
-            <button type="button" class="chip" data-sfilter="proses">Proses <span class="hf-count" data-scount="proses">0</span></button>
-            <button type="button" class="chip" data-sfilter="selesai">Selesai <span class="hf-count" data-scount="selesai">0</span></button>
-            <button type="button" class="chip" data-sfilter="dibatalkan">Dibatalkan <span class="hf-count" data-scount="dibatalkan">0</span></button>
-          </div>
-          <p class="hint" id="sellerFilterHint" style="margin:-4px 0 12px">Menampilkan semua pesanan — diurutkan dari yang terlama.</p>
-          <div class="searchbar" style="margin-top:0">
-            <input type="search" id="orderSearch" placeholder="Cari pesanan… nomor pesanan atau nama pembeli" aria-label="Cari pesanan" />
-          </div>
-          <div id="orderList"></div>
-          <div class="empty hidden" id="ordersEmpty">
-            <div class="big">📦</div>
-            Belum ada pesanan masuk.
-          </div>
-          <div class="empty hidden" id="ordersKindEmpty">
-            <div class="big">📦</div>
-            <span id="ordersKindEmptyText">Belum ada pesanan jenis ini masuk.</span>
-          </div>
-          <div class="empty hidden" id="ordersFilterEmpty">
-            <div class="big">📦</div>
-            <span id="ordersFilterEmptyText">Belum ada pesanan dengan tahapan ini.</span>
-          </div>
-          <div class="empty hidden" id="ordersNotFound">
-            <div class="big">🔍</div>
-            Pesanan tidak ditemukan. Coba nomor pesanan atau nama pembeli lain.
-          </div>
-        </div>
-
-        <!-- Chat Pembeli (Live Chat) -->
-        <div id="sellerChat" class="hidden">
-          <div class="panel" style="margin-top:0">
-            <div class="settings-head">
-              <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-              <strong>Live Chat Pembeli</strong>
-            </div>
-            <p class="hint">Pesan dari pembeli yang memilih <b>Live Chat</b> di toko masuk ke sini. Balas lewat kolom di bawah — balasanmu langsung tampil di jendela Live Chat pembeli, dan seluruh percakapan tersimpan di toko. Pembeli yang memilih WhatsApp chat-nya masuk ke WhatsApp kamu, bukan ke sini.</p>
-            <div class="chat-thread tall" id="sellerChatMsgs"></div>
-            <form class="chat-compose" id="sellerChatForm">
-              <input class="in" id="sellerChatInput" type="text" placeholder="Tulis balasan untuk pembeli…" aria-label="Tulis balasan untuk pembeli" autocomplete="off" />
-              <button class="btn" type="submit">Kirim</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Pengaturan -->
-        <div id="sellerSettings" class="hidden">
-          <div class="panel" style="margin-top:0">
-            <div class="settings-head">
-              <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21V13h6v8"/></svg></span>
-              <strong>Profil Toko</strong>
-            </div>
-            <form id="settingsForm">
-              <label class="f" for="setStoreName">Nama toko</label>
-              <input class="in" id="setStoreName" type="text" required />
-              <label class="f" for="setStoreDesc">Deskripsi toko</label>
-              <input class="in" id="setStoreDesc" type="text" placeholder="Contoh: Jasa Online &amp; Thrifting — katalog &amp; checkout langsung di toko" />
-              <p class="hint">Deskripsi singkat ini tampil di header toko, tepat di bawah nama toko.</p>
-              <label class="f">Logo toko</label>
-              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-                <img id="setLogoPreview" src="assets/img-9f6ae8327499.png" alt="Pratinjau logo toko" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--surface-2)" />
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button class="btn ghost small" type="button" id="setLogoBtn">Upload Logo Baru</button>
-                  <button class="btn ghost small" type="button" id="setLogoReset">Pakai Logo Bawaan</button>
-                </div>
-              </div>
-              <input id="setLogoFile" type="file" accept="image/*" class="hidden" />
-              <p class="hint">Logo tampil bulat di header toko, di samping nama toko. Pilih gambar logo barumu, lihat pratinjaunya di atas, lalu ketuk <b>Simpan Pengaturan</b> di bawah — nama, deskripsi &amp; logo langsung tampil di header dan tersimpan di perangkat.</p>
-              <label class="f" for="setWa">Nomor WhatsApp penjual</label>
-              <input class="in" id="setWa" type="tel" inputmode="numeric" placeholder="Contoh: 6281234567890" required />
-              <p class="hint">Pakai kode negara tanpa tanda + atau spasi, contoh: 62812xxxxxxx. Nomor ini dipakai untuk pilihan <b>WhatsApp</b> pada tombol "Chat Penjual" — pembeli juga bisa memilih <b>Live Chat</b> untuk chat langsung di dalam toko (pesannya masuk ke tab Chat di Panel Penjual ini).</p>
-              <hr class="divider" />
-              <div class="settings-head" style="margin-bottom:2px">
-                <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
-                <strong>Detail Pembayaran</strong>
-              </div>
-              <p class="hint">Detail ini yang dilihat pembeli di checkout: rekening Mandiri muncul saat pembeli pilih Transfer Bank, nomor DANA muncul saat pembeli pilih DANA.</p>
-              <label class="f" for="setMandiriNo">Nomor rekening Mandiri</label>
-              <input class="in" id="setMandiriNo" type="text" inputmode="numeric" placeholder="Contoh: 1370012345678" />
-              <label class="f" for="setMandiriName">Atas nama rekening Mandiri</label>
-              <input class="in" id="setMandiriName" type="text" placeholder="Contoh: Budi Santoso" />
-              <label class="f" for="setDanaNo">Nomor DANA</label>
-              <input class="in" id="setDanaNo" type="tel" inputmode="numeric" placeholder="Contoh: 081234567890" />
-              <p class="hint">Isi sesuai rekening dan akun DANA kamu. Kalau masih kosong, pembeli diberi tahu di checkout bahwa detailnya belum diisi — pembeli bisa menanyakannya lewat tombol Chat Penjual.</p>
-              <hr class="divider" />
-              <div class="settings-head" style="margin-bottom:2px">
-                <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
-                <strong>Paket Kiriman Barang Fisik</strong>
-              </div>
-              <p class="hint">Khusus barang fisik (Thrifting) di toko online — tidak berlaku untuk jasa. Tarif di bawah ini adalah tarif <b>per 1 kg</b> dari Bogor (layanan reguler). Ongkir yang dibayar pembeli = tarif per kg × berat total paket (berat tiap barang diatur di Tambah/Edit Produk, dibulatkan ke atas ke kg penuh, minimal 1 kg). Harga pengiriman juga tergantung lokasi tujuan penerima: zona tujuan (Jabodetabek / Jawa / Luar Jawa) terdeteksi otomatis dari provinsi &amp; kota/kabupaten yang dipilih pembeli di form alamat checkout, lalu pembeli memilih kurirnya sendiri — harga yang tampil ke pembeli adalah tarif kurir itu untuk zona tujuannya dikali berat paketnya. Ongkir ditanggung pembeli dan sudah termasuk dalam Total Keseluruhan. Atur tarif tiap kurir untuk tiap zona di bawah ini.</p>
-              <div id="shipRateFields"></div>
-              <p class="hint">Isi 0 pada tarif kurir/zona tertentu kalau tarifnya mau dikonfirmasi per pesanan (sesuai alamat &amp; berat) — penjual bisa mengisinya per pesanan di tab Pesanan Thrifting di Panel Penjual. Nomor resi diisi di kartu pesanan saat paket dikirim, dan pembeli melihat kurir, ongkir + resinya di Riwayat Pesanan.</p>
-              <button class="btn" type="submit" style="margin-top:16px">Simpan Pengaturan</button>
-            </form>
-          </div>
-          <div class="panel">
-            <div class="settings-head">
-              <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6.5c-.8-1-2.7-1.5-5-1.5-3 0-5 1.3-5 3.2 0 4.4 10 2.4 10 6.6 0 1.9-2 3.2-5 3.2-2.3 0-4.2-.5-5-1.5"/></svg></span>
-              <strong>Harga Contoh di Semua Produk</strong>
-            </div>
-            <p class="hint" style="margin-bottom:10px">Harga yang tampil di semua produk saat ini adalah <b>harga contoh</b> supaya keranjang &amp; checkout langsung bisa menghitung total otomatis: CV Rp25.000–50.000 · Undangan Online Rp75.000–150.000 · Pamflet Rp30.000–75.000 · Skripsi Rp150.000–300.000 · Olah Data Rp200.000–500.000 · Transkrip Rp50.000–100.000 · PPT Rp75.000–150.000 · Edit Foto Rp20.000–50.000 · Toko Online Rp250.000–500.000 · Topi Thrifting Rp35.000 · Jaket Bomber Thrifting Rp120.000.</p>
-            <p class="hint" style="margin-bottom:0">Harga contoh ini <b>bisa diubah atau dihapus kapan saja — hanya oleh kamu sebagai pemilik</b>, lewat tab <b>Produk → Edit</b> di Panel Penjual ini: ganti angkanya untuk mengubah, atau <b>kosongkan kolom Harga</b> lalu Simpan supaya produk kembali tampil <b>“Tanya Harga”</b>. Begitu disimpan, harga di katalog, keranjang, dan checkout pembeli langsung mengikuti. <b>Pembeli tidak punya cara apa pun untuk mengubah/menghapus harga</b> — di sisi Belanja, Keranjang, dan Riwayat mereka hanya melihat harga dan membeli.</p>
-          </div>
-          <div class="panel">
-            <div class="settings-head">
-              <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></span>
-              <strong>Cadangan Data</strong>
-            </div>
-            <p class="hint" style="margin-bottom:12px">Data toko (produk, pesanan, pengaturan, dan chat) sudah <b>tersimpan otomatis di database online toko (Supabase)</b> setiap ada perubahan, jadi tidak hilang saat halaman di-refresh atau ganti perangkat. File cadangan JSON ini pengaman tambahannya: unduh semua data toko sebagai satu file JSON dan simpan baik-baik — file ini yang dipakai untuk memulihkannya bila diperlukan. Untuk memulihkan, ketuk <b>Pulihkan Cadangan</b> lalu pilih file cadangan JSON toko ini: isinya diperiksa dulu, lalu kamu diminta konfirmasi — memulihkan akan <b>mengganti semua data toko yang ada sekarang</b>, dan sebelum diganti, data saat ini otomatis diunduh sebagai pengaman.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn ghost" id="backupBtn" type="button">⬇ Unduh Cadangan Data</button>
-              <button class="btn ghost" id="restoreBtn" type="button">↺ Pulihkan Cadangan</button>
-            </div>
-            <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" />
-          </div>
-        </div>
-      </section>
-
       <div style="text-align:center;margin-top:26px"><button type="button" class="btn ghost small" id="footerFaqBtn">Lihat FAQ — Cara Belanja &amp; Bantuan</button></div>
       <footer class="note">Toko jasa online &amp; thrifting — katalog, keranjang, dan checkout langsung dalam satu halaman. Jasa online dikerjakan &amp; dikirim secara online; barang bertanda "Thrifting" (pakaian &amp; aksesoris thrifting pilihan — bukan barang baru) dikirim ke mana saja di seluruh Indonesia.</footer>
-      <div class="owner-entry"><button type="button" id="ownerEntryLink">Masuk Pemilik</button></div>
     </div>
 
     <!-- ============ NAVIGASI BAWAH ============ -->
@@ -2226,10 +1888,6 @@
       <button type="button" id="bnavHistory">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
         Riwayat
-      </button>
-      <button type="button" id="bnavSeller" class="hidden">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/><path d="M9.5 20v-5h5v5"/></svg>
-        Panel Penjual
       </button>
     </nav>
 
@@ -2258,69 +1916,6 @@
       </div>
     </div>
 
-    <!-- ============ MODAL FORM PRODUK ============ -->
-    <div class="overlay" id="formOverlay" role="dialog" aria-modal="true">
-      <div class="sheet">
-        <button class="sheet-close" id="formClose" type="button" aria-label="Tutup">✕</button>
-        <h2 id="formTitle">Tambah Jasa</h2>
-        <form id="productForm">
-          <label class="f" for="fName">Nama jasa</label>
-          <input class="in" id="fName" type="text" required />
-          <label class="f" for="fCat">Kategori</label>
-          <select class="in" id="fCat">
-            <option value="CV">CV</option>
-            <option value="Undangan">Undangan</option>
-            <option value="Pamflet">Pamflet</option>
-            <option value="Skripsi">Skripsi</option>
-            <option value="Olah Data">Olah Data</option>
-            <option value="Transkrip">Transkrip</option>
-            <option value="PPT">PPT</option>
-            <option value="Edit Foto">Edit Foto</option>
-            <option value="Toko Online">Toko Online</option>
-            <option value="Thrifting">Thrifting (Barang Fisik)</option>
-          </select>
-          <div id="fSubWrap" class="hidden">
-            <label class="f" for="fSub">Sub-kategori Thrifting</label>
-            <select class="in" id="fSub">
-              <option value="Topi">Topi</option>
-              <option value="Jaket">Jaket</option>
-              <option value="Baju">Baju</option>
-              <option value="Celana">Celana</option>
-              <option value="Sepatu">Sepatu</option>
-              <option value="Tas">Tas</option>
-            </select>
-            <p class="hint">Pilih jenis barangnya — pembeli bisa menyaring barang thrifting per jenis ini lewat chip sub-kategori (Semua, Topi, Jaket, Baju, Celana, Sepatu, Tas) di bawah judul Thrifting.</p>
-          </div>
-          <label class="f" for="fPrice">Harga (Rp) — khusus pemilik di Panel Penjual</label>
-          <input class="in" id="fPrice" type="number" min="0" step="500" placeholder="Contoh: 35000 — kosongkan untuk Tanya Harga" />
-          <p class="hint">Harga yang tampil di toko saat ini adalah <b>harga contoh</b>. Kamu (pemilik) bisa mengubah atau menghapusnya kapan saja di sini: ubah angkanya lalu Simpan, atau <b>kosongkan kolom ini</b> lalu Simpan — produk langsung kembali tampil <b>“Tanya Harga”</b>. Keranjang &amp; checkout pembeli otomatis menghitung dari harga yang terpasang. Pembeli <b>tidak bisa</b> mengubah atau menghapus harga — mereka hanya melihat harga dan membeli.</p>
-          <label class="f" for="fStock">Stok</label>
-          <input class="in" id="fStock" type="number" min="0" step="1" required />
-          <label class="f" for="fWeight">Berat barang (kg) — khusus barang fisik</label>
-          <input class="in" id="fWeight" type="number" min="0" step="0.1" value="1" />
-          <p class="hint">Berat per 1 barang dalam kg (boleh desimal, contoh: 0,5 atau 1,5). Hanya dipakai untuk barang fisik (Thrifting): ongkir dihitung per kg dari berat total paket, dibulatkan ke atas ke kg penuh (minimal 1 kg). Bawaan topi &amp; jaket: 1 kg. Untuk jasa, abaikan saja.</p>
-          <label class="f" for="fDesc">Deskripsi</label>
-          <textarea class="in" id="fDesc" placeholder="Ceritakan produknya: bahan, ukuran, isi kemasan, dan sebagainya."></textarea>
-          <label class="f">Foto produk</label>
-          <div class="img-pick">
-            <button class="btn ghost small" id="btnCam" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              Foto Pakai Kamera
-            </button>
-            <button class="btn ghost small" id="btnGal" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              Dari Galeri
-            </button>
-          </div>
-          <input id="fImgCam" type="file" accept="image/*" capture="environment" class="hidden" />
-          <input id="fImgFile" type="file" accept="image/*" class="hidden" />
-          <div id="imgPreview" class="hidden"><img id="imgPreviewImg" src="assets/img-7d7493e01875.webp" alt="Pratinjau foto produk" /></div>
-          <p class="hint">Foto langsung pakai kamera atau pilih dari galeri. Kosongkan untuk memakai foto contoh sesuai kategori.</p>
-          <button class="btn" type="submit" style="margin-top:18px;width:100%">Simpan Produk</button>
-        </form>
-      </div>
-    </div>
-
     <!-- ============ MODAL KONFIRMASI ============ -->
     <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true">
       <div class="sheet" style="max-width:420px">
@@ -2330,60 +1925,6 @@
           <button class="btn ghost" id="confirmNo" type="button">Batal</button>
           <button class="btn danger" id="confirmYes" type="button" style="background:var(--danger);color:#fff">Ya, Hapus</button>
         </div>
-      </div>
-    </div>
-
-    <!-- ============ MODAL BATALKAN PESANAN (PENJUAL) ============ -->
-    <div class="overlay" id="cancelOverlay" role="dialog" aria-modal="true" aria-label="Konfirmasi pembatalan pesanan">
-      <div class="sheet" style="max-width:440px">
-        <button class="sheet-close" id="cancelClose" type="button" aria-label="Tutup">✕</button>
-        <h2 style="margin-bottom:4px">Batalkan Pesanan Ini?</h2>
-        <p class="desc" id="cancelOrderInfo" style="margin-top:0"></p>
-        <div class="cancel-warn" id="cancelPayWarn"></div>
-        <div id="cancelRefundData"></div>
-        <label class="f">Alasan pembatalan</label>
-        <div class="pay-opts" role="radiogroup" aria-label="Alasan pembatalan">
-          <label class="pay-opt">
-            <input type="radio" name="cancelReason" value="Stok habis" checked />
-            <span><b>Stok habis</b><small>Barang / slot pengerjaan sudah habis.</small></span>
-          </label>
-          <label class="pay-opt">
-            <input type="radio" name="cancelReason" value="Jasa tidak bisa dikerjakan" />
-            <span><b>Jasa tidak bisa dikerjakan</b><small>Jasa sedang tidak bisa dikerjakan saat ini.</small></span>
-          </label>
-          <label class="pay-opt">
-            <input type="radio" name="cancelReason" value="Lainnya" />
-            <span><b>Lainnya</b><small>Alasan lain di luar dua pilihan di atas.</small></span>
-          </label>
-        </div>
-        <div class="detail-actions">
-          <button class="btn ghost" id="cancelNo" type="button">Kembali</button>
-          <button class="btn danger" id="cancelYes" type="button" style="background:var(--danger);color:#fff">Ya, Batalkan Pesanan</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============ MODAL PULIHKAN CADANGAN ============ -->
-    <div class="overlay" id="restoreOverlay" role="dialog" aria-modal="true">
-      <div class="sheet" style="max-width:440px">
-        <button class="sheet-close" id="restoreClose" type="button" aria-label="Tutup">✕</button>
-        <h2 style="margin-bottom:10px">Pulihkan Cadangan?</h2>
-        <div id="restoreSummary"></div>
-        <p style="margin-top:12px;padding:10px 12px;border:1px solid var(--danger);border-radius:10px;color:var(--danger);font-size:.88rem;line-height:1.45">⚠️ <b>Peringatan:</b> memulihkan akan <b>MENGGANTI semua data toko yang ada sekarang</b> (produk, pesanan, pengaturan, dan chat) dengan isi file cadangan ini. Sebagai pengaman, cadangan data saat ini akan <b>otomatis diunduh</b> sebelum diganti — simpan file pengaman itu baik-baik.</p>
-        <div class="detail-actions">
-          <button class="btn ghost" id="restoreNo" type="button">Batal</button>
-          <button class="btn danger" id="restoreYes" type="button" style="background:var(--danger);color:#fff">Ya, Pulihkan</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============ MODAL LIHAT BUKTI PEMBAYARAN ============ -->
-    <div class="overlay" id="proofOverlay" role="dialog" aria-modal="true">
-      <div class="sheet" style="max-width:440px">
-        <button class="sheet-close" id="proofClose" type="button" aria-label="Tutup">✕</button>
-        <h2 style="margin-bottom:12px">Bukti Pembayaran</h2>
-        <img id="proofImg" src="assets/img-7d7493e01875.webp" alt="Foto bukti pembayaran" style="width:100%;border-radius:14px;border:1px solid var(--line)" />
-        <p class="hint" id="proofMeta" style="margin-top:10px"></p>
       </div>
     </div>
 
@@ -2499,43 +2040,6 @@
       </div>
     </div>
 
-    <!-- ============ LOGIN PEMILIK (SUPABASE AUTH) ============ -->
-    <div id="ownerLoginOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ownerLoginTitle" style="position:fixed;inset:0;z-index:1200;background:rgba(10,20,16,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px">
-      <div style="background:var(--surface,#fff);color:var(--ink,#1c2b22);border-radius:18px;max-width:420px;width:100%;padding:24px 22px;margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.35)">
-        <div style="text-align:center;margin-bottom:6px">
-          <img src="assets/img-75a9e42f752c.png" alt="Logo emas TTG" style="width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #c9a227" />
-        </div>
-        <div style="text-align:center;margin:4px 0 2px" aria-hidden="true">
-          <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        </div>
-        <h2 id="ownerLoginTitle" style="text-align:center;margin:2px 0 4px;font-size:1.25rem">Login Pemilik Toko</h2>
-        <p style="text-align:center;margin:0 0 16px;color:var(--ink-soft,#5a6b60);font-size:.92rem;line-height:1.5">Panel Penjual hanya untuk pemilik toko. Masuk dengan email &amp; kata sandi pemilik.</p>
-        <form id="ownerLoginForm" autocomplete="off">
-          <label style="display:block;font-weight:700;font-size:.9rem;margin-bottom:5px" for="ownerEmail">Email pemilik</label>
-          <input id="ownerEmail" type="email" value="putragandara36@gmail.com" readonly style="width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line,#cfd8d1);border-radius:10px;background:var(--surface-2,#f2f5f2);margin-bottom:12px" />
-          <label style="display:block;font-weight:700;font-size:.9rem;margin-bottom:5px" for="ownerPass">Kata sandi</label>
-          <div style="position:relative;margin-bottom:6px">
-            <input id="ownerPass" type="password" placeholder="Kata sandi pemilik" autocomplete="current-password" style="width:100%;min-height:46px;padding:10px 46px 10px 12px;border:1px solid var(--line,#cfd8d1);border-radius:10px" />
-            <button type="button" id="ownerPassEye" aria-label="Lihat atau sembunyikan kata sandi" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;font-size:19px;cursor:pointer">👁</button>
-          </div>
-          <div id="ownerPass2Wrap" class="hidden">
-            <label style="display:block;font-weight:700;font-size:.9rem;margin:8px 0 5px" for="ownerPass2">Ulangi kata sandi baru</label>
-            <input id="ownerPass2" type="password" placeholder="Ulangi kata sandi baru" autocomplete="new-password" style="width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line,#cfd8d1);border-radius:10px;margin-bottom:6px" />
-          </div>
-          <p id="ownerLoginErr" class="hidden" style="color:#b3261e;font-size:.9rem;margin:8px 0;line-height:1.5"></p>
-          <p id="ownerLoginInfo" class="hidden" style="color:#145c3a;font-size:.9rem;margin:8px 0;line-height:1.5"></p>
-          <button type="submit" id="ownerLoginSubmit" class="btn" style="width:100%;min-height:48px;margin-top:8px">Masuk ke Panel Penjual</button>
-        </form>
-        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap">
-          <button type="button" id="ownerForgot" style="background:none;border:0;color:#145c3a;text-decoration:underline;min-height:36px;padding:6px 2px;cursor:pointer;font-size:.92rem">Lupa sandi</button>
-          <button type="button" id="ownerLoginClose" style="background:none;border:0;color:var(--ink-soft,#5a6b60);min-height:36px;padding:6px 2px;cursor:pointer;font-size:.92rem">Tutup</button>
-        </div>
-        <hr style="border:0;border-top:1px solid var(--line,#e2e8e3);margin:14px 0" />
-        <p style="font-size:.92rem;line-height:1.55;margin:0 0 8px">Belum mengatur kata sandi pemilik? <button type="button" id="ownerSignupToggle" style="background:none;border:0;color:#145c3a;font-weight:700;text-decoration:underline;min-height:36px;padding:4px 2px;cursor:pointer;font-size:.92rem">Buat kata sandi pemilik</button></p>
-        <p id="ownerSignupNote" class="hidden" style="font-size:.88rem;line-height:1.55;margin:0;color:var(--ink-soft,#5a6b60)">Isi kata sandi pilihanmu sendiri di kolom kata sandi di atas (dua kali), lalu ketuk tombol buat. Setelah itu buka email <b>putragandara36@gmail.com</b> dan ketuk tautan konfirmasi dari Supabase — baru kamu bisa masuk dengan kata sandi itu.</p>
-      </div>
-    </div>
-
     <!-- ============ MODAL INSTAL APLIKASI ============ -->
     <div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="Instal aplikasi TTG">
       <div class="sheet" style="max-width:440px">
@@ -2588,7 +2092,7 @@
         /* Pengiriman barang thrifting: harga tergantung ZONA TUJUAN penerima.
            Pembeli memilih zona tujuannya dulu, lalu kurirnya — harga tiap kurir yang
            tampil adalah tarif kurir itu untuk zona tujuan tersebut. Semua tarif diatur
-           penjual di Panel Penjual → Pengaturan. Tarif 0 = dikonfirmasi penjual per pesanan. */
+           penjual lewat aplikasi pemilik. Tarif 0 = dikonfirmasi penjual per pesanan. */
         shipRates: [
           { id: "jne", name: "JNE REG", note: "Layanan reguler dari Bogor · per 1 kg · Estimasi 2–4 hari kerja", prices: { jabodetabek: 10000, jawa: 15000, luarjawa: 35000 } },
           { id: "jnt", name: "J&T Reguler", note: "Layanan reguler dari Bogor · per 1 kg · Estimasi 2–4 hari kerja", prices: { jabodetabek: 9000, jawa: 14000, luarjawa: 25000 } },
@@ -2598,7 +2102,7 @@
       };
       var products = [
         /* ===== ETALASE JASA — tiap pilihan desain = satu produk. Harga yang terpasang saat ini adalah HARGA CONTOH:
-           pemilik bisa mengubah/menghapusnya kapan saja lewat Panel Penjual → Produk → Edit
+           pemilik bisa mengubah/menghapusnya kapan saja lewat aplikasi pemilik
            (kosongkan kolom harga = produk kembali "Tanya Harga"). Pembeli tidak bisa mengubah harga. ===== */
         { id: "j1", name: "Bikin CV — Template Modern", cat: "CV", price: 30000, stock: 999, img: "assets/img-7d7493e01875.webp",
           desc: "Jasa Bikin CV dengan template Modern. YANG KAMU DAPAT: file PDF siap kirim ke HRD + file Word yang bisa kamu edit sendiri nanti. Desain sidebar navy yang bersih dan profesional, susunan rapi dan mudah dibaca sistem ATS perusahaan. CARA PESAN: checkout jasa ini, lalu kirim lewat WhatsApp data dirimu — nama, kontak, ringkasan diri, pendidikan, pengalaman kerja/organisasi/magang, dan keahlian — plus foto formal (kalau belum punya pas foto, bisa sekalian pesan jasa Edit Foto Pas Formal). TERMASUK: penulisan ulang kalimat pengalaman jadi poin-poin yang menjual, pemilihan kata kunci sesuai posisi yang dilamar, dan 2x revisi minor (perbaiki typo, ganti foto, tambah/kurang isi). Pengerjaan 1 hari kerja setelah data lengkap. Cocok untuk fresh graduate dan profesional yang melamar ke perusahaan besar, bank, dan BUMN. Harga tergantung banyaknya isi dan tingkat revisi — tanya dulu lewat checkout WA, tanya-tanya gratis." },
@@ -2885,11 +2389,7 @@
       var THRIFT_SUBS = ["Topi", "Jaket", "Baju", "Celana", "Sepatu", "Tas"];
       var activeThriftSub = "Semua";
       var detailPid = null, detailQty = 1;
-      var editingPid = null, pendingImgData = "";
       var confirmCb = null;
-      var orderSearch = "";
-      var orderKind = "jasa"; /* tab pesanan aktif di Panel Penjual: "jasa" | "thrifting" */
-      var sellerFilter = "semua"; /* filter tahapan aktif di Panel Penjual: semua | belum | proses | selesai | dibatalkan — berlaku di dalam jenis pesanan yang dipilih */
       var historyFilter = "semua"; /* filter status aktif di Riwayat: semua | belum | proses | selesai | dibatalkan */
       var historyKind = "jasa"; /* tab jenis aktif di Riwayat: "jasa" | "thrifting" — filter status berlaku di dalam jenis ini */
       var shipChoice = "jne"; /* kurir pilihan pembeli untuk pengiriman barang thrifting */
@@ -3107,7 +2607,6 @@
         if (hp) s += " · HP: " + hp;
         return s;
       }
-      var LOW_STOCK = 10; /* stok ≤ angka ini dianggap menipis */
       var PAY_LIMIT_MS = 24 * 60 * 60 * 1000; /* batas waktu bayar: 1x24 jam sejak pesanan dibuat */
 
       /* ================= HELPER ================= */
@@ -3147,7 +2646,7 @@
          keranjang yang kecil selalu sempat tersimpan walau pesanan sedang
          besar. Pemicu simpannya: setiap gambar ulang tampilan setelah ada
          perubahan (schedulePersist, terpanggil dari renderCart / renderGrid
-         / renderSeller / renderHistory / renderChat), simpan langsung saat
+         / renderHistory / renderChat), simpan langsung saat
          keranjang berubah, pemeriksaan berkala, dan simpan terakhir saat
          halaman ditutup / disembunyikan / di-refresh (beforeunload,
          pagehide, visibilitychange).
@@ -3155,9 +2654,7 @@
          data yang dipakai adalah data yang sudah ada di halaman ini apa
          adanya — tidak di-reset dan tidak dikosongkan — lalu data itulah
          yang mulai tersimpan otomatis. Bila sudah ada simpanan, simpanan
-         selalu menang atas data bawaan halaman. File Cadangan JSON di
-         Panel Penjual tetap ada sebagai pengaman tambahan (isinya diambil
-         dari data yang sedang tampil, bukan dari simpanan perangkat).
+         selalu menang atas data bawaan halaman.
          Batas ukuran penyimpanan perangkat sekitar 5 MB: file hasil / foto
          bukti yang sangat besar bisa jadi tidak muat. Bila itu terjadi,
          pesanannya tetap tersimpan lengkap TANPA isi file raksasanya saja
@@ -3201,7 +2698,7 @@
       function storeWarnFull() {
         if (storePersistWarned) return;
         storePersistWarned = true;
-        toast("Penyimpanan perangkat hampir penuh — file yang sangat besar tidak ikut tersimpan otomatis di perangkat ini. Unduh Cadangan Data di Panel Penjual sebagai pengaman ya.");
+        toast("Penyimpanan perangkat hampir penuh — file yang sangat besar tidak ikut tersimpan otomatis di perangkat ini.");
       }
       /* Salinan pesanan untuk penyimpanan: level 0 = apa adanya; level 1 =
          isi file hasil raksasa dikosongkan (nama file, sandi, ukuran, dan
@@ -3347,14 +2844,6 @@
         o.stockRestored = true;
         (o.items || []).forEach(function (it) { var p = prod(it.pid); if (p) p.stock += it.qty; });
       }
-      function cancelOrder(o) {
-        o.status = "Dibatalkan";
-        if (!o.cancelReason) o.cancelReason = "Batas waktu bayar lewat";
-        if (payStatusOf(o) === "Sudah Bayar" || payStatusOf(o) === "Menunggu Verifikasi") o.payStatus = "Dikembalikan";
-        restoreStock(o);
-        renderSeller(); renderHistory(); renderGrid(); renderCart();
-        toast("Pesanan " + (o.no || "") + " dibatalkan — stok barangnya sudah dikembalikan.");
-      }
       /* ================= PEMBATALAN OLEH PEMBELI =================
          Tombol "Batalkan Pesanan" untuk pembeli HANYA muncul bila pesanan
          masih berstatus "Baru" DAN pembayarannya BELUM terverifikasi —
@@ -3396,14 +2885,6 @@
         if (o.status === "Dikirim") return "Selesai";
         return "";
       }
-      function allowedSellerStatusChanges(o) {
-        if (!o || isFinalOrderStatus(o.status)) return [];
-        var out = [];
-        var nx = nextOrderStatus(o);
-        if (nx) out.push(nx);
-        if (o.status === "Baru" || o.status === "Diproses" || o.status === "Dikirim") out.push("Dibatalkan");
-        return out;
-      }
       /* ================= KONFIRMASI TERIMA PAKET (PEMBELI — THRIFTING) =================
          Tombol "Pesanan Diterima" HANYA untuk pesanan thrifting (barang
          fisik) yang sudah berstatus "Dikirim" — tampil di Riwayat dan di
@@ -3420,7 +2901,7 @@
         if (!canBuyerConfirmReceived(o)) return;
         o.status = "Selesai";
         o.buyerReceivedAt = nowLabel();
-        renderSeller(); renderHistory(); renderGrid();
+        renderHistory(); renderGrid();
         if (detailOrder === o) renderOrderDetail();
         toast("Terima kasih — pesanan " + (o.no || "") + " ditandai Selesai karena paketnya sudah kamu terima.");
       }
@@ -3453,7 +2934,7 @@
         if (o.refundReq === "Diminta") o.refundReq = "Disetujui";
         if (refunded) o.payStatus = "Dikembalikan";
         restoreStock(o);
-        renderSeller(); renderHistory(); renderGrid(); renderCart();
+        renderHistory(); renderGrid(); renderCart();
         if (detailOrder === o) renderOrderDetail();
         toast(refunded
           ? "Pesanan " + (o.no || "") + " dibatalkan — status pembayaran: Dikembalikan. Pengembalian dana diproses manual maksimal 1×24 jam."
@@ -3468,12 +2949,6 @@
           : "Pesanan " + (o.no || "") + " (" + rp(o.total) + ") akan dibatalkan dan tidak jadi diproses. Karena pesanan ini belum dibayar, tidak ada dana yang dikembalikan dan status pembayaran tetap Belum Bayar. Stok barangnya dikembalikan. Lanjutkan?";
         askConfirm("Batalkan pesanan ini?", text, function () { buyerCancelOrder(o); }, "Ya, Batalkan Pesanan");
       }
-      function openProof(o) {
-        if (!o.proof) return;
-        $("proofImg").src = o.proof;
-        $("proofMeta").textContent = "Pesanan " + (o.no || "") + " · " + (o.name || "") + " · " + rp(o.total) + " · Status bayar: " + payStatusOf(o);
-        $("proofOverlay").classList.add("open");
-      }
       function handleProofPick(o, input) {
         var f = input.files && input.files[0];
         if (!f) return;
@@ -3482,14 +2957,14 @@
           o.proof = String(r.result || "");
           o.proofName = f.name || "bukti-pembayaran";
           o.payStatus = "Menunggu Verifikasi";
-          renderHistory(); renderSeller(); refreshPayNotif();
+          renderHistory(); refreshPayNotif();
           if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
           toast("Bukti pembayaran terkirim — pesanan " + (o.no || "") + " sekarang Menunggu Verifikasi.");
         };
         r.readAsDataURL(f);
       }
       /* Kotak pembayaran di kartu pesanan — dipakai Riwayat (pembeli) & Panel Penjual */
-      function buildPayBox(o, isSeller) {
+      function buildPayBox(o) {
         var box = document.createElement("div"); box.className = "pay-box";
         var ps = payStatusOf(o);
         var line = document.createElement("div"); line.className = "pay-line";
@@ -3520,28 +2995,7 @@
           }
           box.appendChild(dl);
         }
-        if (o.proof && isSeller) {
-          /* Gambar/file bukti pembayaran HANYA tampil di Panel Penjual —
-             penjual memeriksanya di sini untuk memverifikasi pembayaran. */
-          var pr = document.createElement("div"); pr.className = "proof-row";
-          var img = document.createElement("img");
-          img.className = "proof-thumb"; img.src = o.proof;
-          img.alt = "Bukti pembayaran pesanan " + (o.no || "");
-          img.addEventListener("click", function () { openProof(o); });
-          var pinfo = document.createElement("div");
-          pinfo.innerHTML = "<b>Bukti pembayaran</b>" +
-            (o.proofName ? '<div style="color:var(--ink-soft);font-size:.85rem">' + esc(o.proofName) + "</div>" : "") +
-            '<div style="color:var(--ink-soft);font-size:.85rem">' +
-            (ps === "Sudah Bayar" ? "Sudah diverifikasi penjual." :
-             ps === "Menunggu Verifikasi" ? "Menunggu penjual memeriksa bukti ini." :
-             "Bukti ini ditolak penjual — silakan upload ulang bukti yang benar.") + "</div>";
-          var vb = document.createElement("button");
-          vb.type = "button"; vb.className = "copy-btn"; vb.textContent = "Lihat Bukti";
-          vb.addEventListener("click", function () { openProof(o); });
-          pr.appendChild(img); pr.appendChild(pinfo); pr.appendChild(vb);
-          box.appendChild(pr);
-        }
-        if (o.proof && !isSeller) {
+        if (o.proof) {
           /* Sisi pembeli (Riwayat & Detail Pesanan): gambar/file bukti TIDAK
              ditampilkan lagi — cukup catatan status bahwa bukti sudah
              dilampirkan. Gambarnya hanya ada di Panel Penjual. */
@@ -3557,7 +3011,7 @@
         }
         var acts = document.createElement("div"); acts.className = "pay-actions";
         var hasActs = false;
-        if (!isSeller && ps !== "Sudah Bayar" && (!o.proof || ps === "Belum Bayar")) {
+        if (ps !== "Sudah Bayar" && (!o.proof || ps === "Belum Bayar")) {
           /* Tombol upload di sisi pembeli hanya untuk pesanan yang buktinya
              BELUM dilampirkan (misalnya layar Ringkasan Pesanan terlewat)
              atau buktinya ditolak penjual. Bila bukti sudah dilampirkan &
@@ -3572,36 +3026,7 @@
           up.addEventListener("click", function () { fin.click(); });
           acts.appendChild(up); acts.appendChild(fin); hasActs = true;
         }
-        if (isSeller && ps === "Menunggu Verifikasi" && o.proof) {
-          var ok = document.createElement("button");
-          ok.type = "button"; ok.className = "btn small"; ok.textContent = "✓ Verifikasi — Sudah Bayar";
-          ok.addEventListener("click", function () {
-            o.payStatus = "Sudah Bayar";
-            renderSeller(); renderHistory();
-            toast("Pembayaran pesanan " + (o.no || "") + " terverifikasi — status: Sudah Bayar.");
-          });
-          var no = document.createElement("button");
-          no.type = "button"; no.className = "btn danger small"; no.textContent = "Tolak Bukti";
-          no.addEventListener("click", function () {
-            askConfirm("Tolak bukti pembayaran ini?", "Status bayar pesanan " + (o.no || "") + " kembali ke Belum Bayar dan pembeli diminta upload ulang buktinya.", function () {
-              o.payStatus = "Belum Bayar";
-              renderSeller(); renderHistory();
-              toast("Bukti ditolak — pesanan " + (o.no || "") + " kembali Belum Bayar.");
-            }, "Ya, Tolak");
-          });
-          acts.appendChild(ok); acts.appendChild(no); hasActs = true;
-        }
-        if (isSeller && ps === "Belum Bayar") {
-          var mk = document.createElement("button");
-          mk.type = "button"; mk.className = "btn ghost small"; mk.textContent = "Tandai Sudah Bayar";
-          mk.addEventListener("click", function () {
-            o.payStatus = "Sudah Bayar";
-            renderSeller(); renderHistory();
-            toast("Pesanan " + (o.no || "") + " ditandai Sudah Bayar.");
-          });
-          acts.appendChild(mk); hasActs = true;
-        }
-        if (!isSeller && canBuyerCancel(o)) {
+        if (canBuyerCancel(o)) {
           /* Batalkan Pesanan oleh pembeli: tampil hanya selama pesanan masih
              "Baru" DAN pembayarannya belum terverifikasi (Belum Bayar /
              Menunggu Verifikasi). Bila Sudah Bayar, tombol ini tidak muncul —
@@ -3611,16 +3036,6 @@
           bc.type = "button"; bc.className = "btn danger small"; bc.textContent = "Batalkan Pesanan";
           bc.addEventListener("click", function () { askBuyerCancel(o); });
           acts.appendChild(bc); hasActs = true;
-        }
-        if (isSeller && isPayOverdue(o) && !isFinalOrderStatus(o.status)) {
-          var cb = document.createElement("button");
-          cb.type = "button"; cb.className = "btn danger small"; cb.textContent = "Batalkan Pesanan";
-          cb.addEventListener("click", function () {
-            askConfirm("Batalkan pesanan ini?", "Batas waktu bayar pesanan " + (o.no || "") + " sudah lewat. Pesanan dibatalkan dan stok barangnya dikembalikan.", function () {
-              cancelOrder(o);
-            }, "Ya, Batalkan");
-          });
-          acts.appendChild(cb); hasActs = true;
         }
         if (hasActs) box.appendChild(acts);
         return box;
@@ -3661,10 +3076,9 @@
       }
       /* Kotak pengembalian dana — sisi pembeli tampil di halaman Detail Pesanan
          (bukan lagi di kartu Riwayat); sisi penjual tetap di Panel Penjual */
-      function buildRefundBox(o, isSeller) {
+      function buildRefundBox(o) {
         var ps = payStatusOf(o);
-        if (!isSeller) {
-          /* ---------- Sisi pembeli (Riwayat) ---------- */
+        /* ---------- Sisi pembeli (Riwayat) ---------- */
           if (o.status === "Dibatalkan") {
             var bx = document.createElement("div"); bx.className = "refund-box";
             var hd = document.createElement("div"); hd.className = "rb-title"; hd.textContent = "Pengembalian Dana";
@@ -3724,7 +3138,7 @@
                   (hasRefundData(o) ? " ke " + refundDestLabel(o) : "") + " maksimal 1×24 jam.",
                   function () {
                     o.refundReq = "Diminta";
-                    renderHistory(); renderSeller();
+                    renderHistory();
                     if (detailOrder === o) renderOrderDetail();
                     toast("Permintaan refund terkirim — penjual melihatnya di Panel Penjual.");
                   }, "Ya, Minta Refund");
@@ -3738,84 +3152,6 @@
           }
           return null;
         }
-        /* ---------- Sisi penjual (Panel Penjual) ---------- */
-        var showData = hasRefundData(o);
-        var showReq = o.refundReq === "Diminta" && o.status !== "Dibatalkan";
-        var showCancel = o.status === "Dibatalkan";
-        var showDitolak = o.refundReq === "Ditolak" && o.status !== "Dibatalkan";
-        if (!showData && !showReq && !showCancel && !showDitolak) return null;
-        var box = document.createElement("div"); box.className = "refund-box";
-        var head = document.createElement("div"); head.className = "rb-title"; head.textContent = "Pengembalian Dana";
-        box.appendChild(head);
-        if (showData) {
-          var rows = document.createElement("div"); rows.innerHTML = refundDataRows(o);
-          box.appendChild(rows);
-          if (o.refundNo) {
-            var cpActs = document.createElement("div"); cpActs.className = "refund-actions";
-            var cp = document.createElement("button");
-            cp.type = "button"; cp.className = "copy-btn"; cp.textContent = "Salin Nomor Tujuan Refund";
-            cp.addEventListener("click", function () { copyText(o.refundNo, "Nomor tujuan pengembalian dana pesanan " + (o.no || "")); });
-            cpActs.appendChild(cp);
-            box.appendChild(cpActs);
-          }
-          var dh = document.createElement("p"); dh.className = "hint"; dh.style.marginTop = "6px";
-          dh.textContent = "Data ini diisi pembeli di checkout — pakai nomor ini sebagai tujuan transfer balik apabila pesanan dibatalkan / refund disetujui.";
-          box.appendChild(dh);
-        } else if (showReq || showCancel) {
-          var nd = document.createElement("div"); nd.className = "rb-line";
-          nd.textContent = "Pembeli tidak mengisi Data Pengembalian Dana di checkout — minta nomor rekening / nomor DANA pembeli lewat Chat Penjual / WhatsApp sebelum mentransfer balik.";
-          box.appendChild(nd);
-        }
-        if (showReq) {
-          var rq = document.createElement("div"); rq.className = "rb-line";
-          rq.innerHTML = "🔔 <b>Pembeli meminta pengembalian dana</b> untuk pesanan ini (pesanan masih Baru &amp; sudah dibayar, total " + rp(o.total) + "). Setujui untuk membatalkan pesanan &amp; mengembalikan dananya, atau tolak bila permintaan tidak memenuhi aturan refund.";
-          box.appendChild(rq);
-          var racts = document.createElement("div"); racts.className = "refund-actions";
-          var okb = document.createElement("button");
-          okb.type = "button"; okb.className = "btn small"; okb.textContent = "Setujui Refund";
-          okb.addEventListener("click", function () {
-            askConfirm("Setujui permintaan refund ini?",
-              "Pesanan " + (o.no || "") + " dibatalkan, status pembayarannya berubah menjadi Dikembalikan, dan stoknya dikembalikan. Kamu wajib mentransfer manual " + rp(o.total) + " ke " + (hasRefundData(o) ? refundDestLabel(o) : "rekening / DANA pembeli") + " maksimal 1×24 jam.",
-              function () {
-                o.status = "Dibatalkan";
-                o.payStatus = "Dikembalikan";
-                o.cancelReason = "Refund atas permintaan pembeli — disetujui penjual";
-                o.refundReq = "Disetujui";
-                restoreStock(o);
-                renderSeller(); renderHistory(); renderGrid();
-                toast("Refund disetujui — pesanan " + (o.no || "") + " dibatalkan & status pembayaran: Dikembalikan. Jangan lupa transfer balik dananya maksimal 1×24 jam.");
-              }, "Ya, Setujui Refund");
-          });
-          var nob = document.createElement("button");
-          nob.type = "button"; nob.className = "btn danger small"; nob.textContent = "Tolak Refund";
-          nob.addEventListener("click", function () {
-            askConfirm("Tolak permintaan refund ini?",
-              "Permintaan refund pesanan " + (o.no || "") + " ditolak. Pesanan tetap berjalan seperti biasa dan pembeli melihat keterangan penolakannya di Riwayat.",
-              function () {
-                o.refundReq = "Ditolak";
-                renderSeller(); renderHistory();
-                toast("Permintaan refund pesanan " + (o.no || "") + " ditolak.");
-              }, "Ya, Tolak Refund");
-          });
-          racts.appendChild(okb); racts.appendChild(nob);
-          box.appendChild(racts);
-        }
-        if (showDitolak) {
-          var dt = document.createElement("div"); dt.className = "rb-line";
-          dt.textContent = "Permintaan refund pembeli untuk pesanan ini sudah kamu tolak.";
-          box.appendChild(dt);
-        }
-        if (showCancel) {
-          var ci = document.createElement("div"); ci.className = "rb-line";
-          ci.innerHTML = "Pesanan ini <b>dibatalkan</b>" + (o.cancelReason ? " — alasan: <b>" + esc(o.cancelReason) + "</b>." : ".") +
-            (ps === "Dikembalikan"
-              ? " Status pembayaran: <b>Dikembalikan</b> — pastikan dana " + rp(o.total) + " sudah kamu transfer manual ke data pengembalian dana pembeli di atas, maksimal 1×24 jam sejak pembatalan."
-              : " Pesanan ini belum dibayar, jadi tidak ada dana yang perlu dikembalikan.");
-          box.appendChild(ci);
-        }
-        return box;
-      }
-
       /* ================= PENGIRIMAN FILE BERKUNCI SANDI =================
          Alur: pesanan Selesai → penjual upload file hasil jadi + preview + sandi.
          Pembeli hanya melihat preview (tidak bisa download file asli).
@@ -3961,108 +3297,13 @@
         }
         return wrap;
       }
-      /* Bagian revisi di kotak File Hasil — sisi PENJUAL (Panel Penjual):
-         penjual melihat sisa revisi + semua permintaan revisi pembeli. */
-      function buildRevisionSellerSection(o) {
-        var reqs = revisionRequestsOf(o);
-        if (!reqs.length && !o.revisionPending) {
-          var w0 = document.createElement("div"); w0.className = "rev-box";
-          var c0 = document.createElement("div"); c0.className = "rev-count" + (revisionIsExhausted(o) ? " habis" : "");
-          c0.textContent = revisionCountText(o);
-          w0.appendChild(c0);
-          var s0 = document.createElement("div"); s0.className = "rev-note-small";
-          s0.textContent = "Belum ada permintaan revisi dari pembeli untuk pesanan ini.";
-          w0.appendChild(s0);
-          return w0;
-        }
-        var wrap = document.createElement("div"); wrap.className = "rev-box";
-        var cnt = document.createElement("div");
-        cnt.className = "rev-count" + (revisionIsExhausted(o) ? " habis" : "");
-        cnt.textContent = revisionCountText(o);
-        wrap.appendChild(cnt);
-        reqs.forEach(function (r, idx) {
-          var it = document.createElement("div"); it.className = "rev-req-item";
-          var wh = document.createElement("span"); wh.className = "rev-req-when";
-          wh.textContent = "Revisi ke-" + (idx + 1) + (r.time ? " · " + r.time : "") + (r.done ? " · Sudah dikerjakan" : " · Menunggu dikerjakan");
-          it.appendChild(wh);
-          it.appendChild(document.createTextNode(r.text || ""));
-          wrap.appendChild(it);
-        });
-        return wrap;
-      }
-      /* Form upload file HASIL REVISI (sisi penjual): mengganti file hasil,
-         menandai permintaan revisi selesai, dan mengembalikan status
-         pesanan ke "Selesai". Sandi bawaan = sandi file sebelumnya. */
-      function buildRevisionUploadForm(o) {
-        var form = document.createElement("div"); form.className = "deliv-form";
-        var title = document.createElement("p"); title.style.fontWeight = "800"; title.style.margin = "12px 0 0";
-        title.textContent = "Upload File Hasil Revisi";
-        form.appendChild(title);
-        var fl = document.createElement("label"); fl.textContent = "1) Pilih file hasil revisi (file asli — maks 5 MB)";
-        var fin = document.createElement("input");
-        fin.type = "file"; fin.className = "in"; fin.setAttribute("aria-label", "Pilih file hasil revisi");
-        var pl = document.createElement("label"); pl.textContent = "2) Gambar preview untuk pembeli (opsional)";
-        var pin = document.createElement("input");
-        pin.type = "file"; pin.accept = "image/*"; pin.className = "in"; pin.setAttribute("aria-label", "Pilih gambar preview hasil revisi");
-        var sl = document.createElement("label"); sl.textContent = "3) Sandi untuk membuka file asli";
-        var sin = document.createElement("input");
-        sin.type = "text"; sin.className = "in"; sin.autocomplete = "off";
-        sin.value = (o.delivery && o.delivery.password) ? o.delivery.password : "";
-        sin.placeholder = "Contoh: TOKO-4821";
-        var sh = document.createElement("p"); sh.className = "hint";
-        sh.textContent = "Sandi bawaan sama dengan file sebelumnya — ganti hanya bila perlu. Setelah di-upload, status pesanan otomatis kembali ke Selesai.";
-        var up = document.createElement("button");
-        up.type = "button"; up.className = "btn small"; up.style.marginTop = "12px";
-        up.textContent = "Upload Hasil Revisi & Tandai Selesai";
-        up.addEventListener("click", function () {
-          var f = fin.files && fin.files[0];
-          if (!f) { toast("Pilih file hasil revisinya dulu ya."); return; }
-          if (f.size > MAX_DELIV_BYTES) { toast("File terlalu besar — maksimal 5 MB."); return; }
-          var pwd = sin.value.trim();
-          if (pwd.length < 4) { toast("Sandi minimal 4 karakter."); return; }
-          readFileAsDataURL(f, function (fileData) {
-            function finish(previewData) {
-              var prevDownloads = (o.delivery && o.delivery.downloads) || 0;
-              o.delivery = {
-                fileName: f.name, fileData: fileData, fileSize: f.size,
-                preview: previewData, password: pwd,
-                uploadedAt: nowLabel(), downloads: prevDownloads
-              };
-              var reqs = revisionRequestsOf(o);
-              if (reqs.length) reqs[reqs.length - 1].done = true;
-              o.revisionPending = "";
-              o.status = "Selesai";
-              renderSeller(); renderHistory();
-              if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
-              toast("Hasil revisi \"" + f.name + "\" terkirim — pesanan " + (o.no || "") + " kembali Selesai.");
-            }
-            var pf = pin.files && pin.files[0];
-            if (pf) {
-              readFileAsDataURL(pf, function (pd) { finish(pd); });
-            } else if ((f.type || "").indexOf("image/") === 0) {
-              finish(fileData);
-            } else if (o.delivery && o.delivery.preview) {
-              finish(o.delivery.preview);
-            } else {
-              var first = (o.items && o.items[0]) ? prod(o.items[0].pid) : null;
-              finish(first ? first.img : "");
-            }
-          });
-        });
-        form.appendChild(fl); form.appendChild(fin);
-        form.appendChild(pl); form.appendChild(pin);
-        form.appendChild(sl); form.appendChild(sin); form.appendChild(sh);
-        form.appendChild(up);
-        return form;
-      }
-      /* Kotak pengiriman file — dipakai Panel Penjual (isSeller) & Riwayat (pembeli) */
-      function buildDeliveryBox(o, isSeller) {
+      function buildDeliveryBox(o) {
         /* Kirim File Hasil HANYA untuk pesanan jasa online — pesanan thrifting
            (barang fisik) tidak punya file hasil, jadi kotaknya tidak ditampilkan sama sekali. */
         if (orderHasFisik(o)) return null;
         if (o.status === "Dibatalkan") return null;
         var d = o.delivery || null;
-        if (!isSeller && !d) {
+        if (!d) {
           /* --- Sisi pembeli, file hasil BELUM dikirim penjual ---
              Tampilkan kotak placeholder (bukan null) supaya pembeli tahu
              file-nya belum tersedia dan apa langkah berikutnya. Hanya untuk
@@ -4086,94 +3327,8 @@
         var box = document.createElement("div"); box.className = "deliv-box";
         var head = document.createElement("div"); head.className = "deliv-head";
         head.innerHTML = '<span class="dic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>' +
-          (d ? "File Hasil — Terkunci Sandi" : "Kirim File Hasil (Berkunci Sandi)");
+          "File Hasil — Terkunci Sandi";
         box.appendChild(head);
-
-        if (!d) {
-          /* --- Sisi penjual, belum ada file --- */
-          if (o.status !== "Selesai" && !o.revisionPending) {
-            var h1 = document.createElement("p"); h1.className = "hint"; h1.style.marginTop = "8px";
-            h1.textContent = "Upload file hasil jadi tersedia setelah status pesanan diubah ke \"Selesai\". Pembeli nanti hanya bisa melihat preview-nya — file aslinya terkunci sandi dan baru terbuka setelah pembayaran terverifikasi dan kamu memberikan sandinya.";
-            box.appendChild(h1);
-            return box;
-          }
-          var form = document.createElement("div"); form.className = "deliv-form";
-          var fl = document.createElement("label"); fl.textContent = "1) Pilih file hasil jadi (file asli — maks 5 MB)";
-          var fin = document.createElement("input");
-          fin.type = "file"; fin.className = "in"; fin.setAttribute("aria-label", "Pilih file hasil jadi");
-          var pl = document.createElement("label"); pl.textContent = "2) Gambar preview untuk pembeli (opsional)";
-          var pin = document.createElement("input");
-          pin.type = "file"; pin.accept = "image/*"; pin.className = "in"; pin.setAttribute("aria-label", "Pilih gambar preview");
-          var ph = document.createElement("p"); ph.className = "hint";
-          ph.textContent = "Preview ini yang dilihat pembeli — bukan file aslinya, jadi tidak bisa dipakai/di-download sebagai hasil jadi. Kalau file aslinya gambar, preview dibuat otomatis dari file itu. Kalau kosong, dipakai foto contoh jasa yang dipesan.";
-          var sl = document.createElement("label"); sl.textContent = "3) Sandi untuk membuka file asli";
-          var sin = document.createElement("input");
-          sin.type = "text"; sin.className = "in"; sin.placeholder = "Contoh: TOKO-4821"; sin.autocomplete = "off";
-          var srow = document.createElement("div"); srow.className = "pwd-row";
-          srow.appendChild(sin);
-          var gen = document.createElement("button");
-          gen.type = "button"; gen.className = "btn small"; gen.textContent = "Buat Kode Otomatis";
-          gen.addEventListener("click", function () {
-            sin.value = "TOKO-" + String(Math.floor(1000 + Math.random() * 9000));
-            sin.focus();
-          });
-          srow.appendChild(gen);
-          var cpb = document.createElement("button");
-          cpb.type = "button"; cpb.className = "copy-btn"; cpb.textContent = "Salin";
-          cpb.addEventListener("click", function () {
-            var v = sin.value.trim();
-            if (!v) { toast("Kolom sandi masih kosong — buat kode otomatis dulu atau ketik sandinya."); return; }
-            copyText(v, "Sandi file");
-          });
-          srow.appendChild(cpb);
-          var sh = document.createElement("p"); sh.className = "hint";
-          sh.textContent = "Catat sandi ini. Berikan ke pembeli HANYA setelah pembayaran terverifikasi (status bayar: Sudah Bayar).";
-          var up = document.createElement("button");
-          up.type = "button"; up.className = "btn small"; up.style.marginTop = "12px";
-          up.textContent = "Upload & Kunci File";
-          up.addEventListener("click", function () {
-            var f = fin.files && fin.files[0];
-            if (!f) { toast("Pilih file hasil jadinya dulu ya."); return; }
-            if (f.size > MAX_DELIV_BYTES) { toast("File terlalu besar — maksimal 5 MB."); return; }
-            var pwd = sin.value.trim();
-            if (pwd.length < 4) { toast("Sandi minimal 4 karakter."); return; }
-            readFileAsDataURL(f, function (fileData) {
-              function finish(previewData) {
-                o.delivery = {
-                  fileName: f.name, fileData: fileData, fileSize: f.size,
-                  preview: previewData, password: pwd,
-                  uploadedAt: nowLabel(), downloads: 0
-                };
-                if (typeof o.revisionLeft !== "number") o.revisionLeft = 3;
-                if (!Array.isArray(o.revisionRequests)) o.revisionRequests = [];
-                if (o.revisionPending) {
-                  var rq = revisionRequestsOf(o);
-                  if (rq.length) rq[rq.length - 1].done = true;
-                  o.revisionPending = "";
-                  o.status = "Selesai";
-                }
-                renderSeller(); renderHistory();
-                if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
-                toast("File \"" + f.name + "\" terkunci & terkirim ke pesanan " + (o.no || "") + ".");
-              }
-              var pf = pin.files && pin.files[0];
-              if (pf) {
-                readFileAsDataURL(pf, function (pd) { finish(pd); });
-              } else if ((f.type || "").indexOf("image/") === 0) {
-                finish(fileData);
-              } else {
-                var first = (o.items && o.items[0]) ? prod(o.items[0].pid) : null;
-                finish(first ? first.img : "");
-              }
-            });
-          });
-          form.appendChild(fl); form.appendChild(fin);
-          form.appendChild(pl); form.appendChild(pin); form.appendChild(ph);
-          form.appendChild(sl); form.appendChild(srow); form.appendChild(sh);
-          form.appendChild(up);
-          box.appendChild(form);
-          return box;
-        }
 
         /* --- Sudah ada file terkunci --- */
         if (d.preview) {
@@ -4185,9 +3340,7 @@
           var badge = document.createElement("span"); badge.className = "pv-badge"; badge.textContent = "Preview";
           pv.appendChild(badge);
           var lock = document.createElement("div"); lock.className = "pv-lock";
-          lock.textContent = isSeller
-            ? "🔒 Ini preview yang dilihat pembeli — file aslinya tetap terkunci sandi."
-            : "🔒 Ini hanya preview. File aslinya terkunci — cara download file aslinya ada di keterangan di bawah preview ini.";
+          lock.textContent = "🔒 Ini hanya preview. File aslinya terkunci — cara download file aslinya ada di keterangan di bawah preview ini.";
           pv.appendChild(lock);
           box.appendChild(pv);
         }
@@ -4195,52 +3348,9 @@
         meta.innerHTML = '<span class="fm">' + esc(d.fileName) + '</span>' +
           (d.fileSize ? ' <span class="fs">(' + esc(fmtSize(d.fileSize)) + ')</span>' : "") +
           '<div class="fs">Di-upload penjual: ' + esc(d.uploadedAt || "-") +
-          (isSeller ? ' · Sudah di-download pembeli: ' + (d.downloads || 0) + '×' : "") + '</div>';
+          '</div>';
         box.appendChild(meta);
 
-        if (isSeller) {
-          var ps = payStatusOf(o);
-          if (ps === "Sudah Bayar") {
-            var ok = document.createElement("div"); ok.className = "deliv-ok";
-            ok.innerHTML = "✅ Pembayaran pesanan ini <b>sudah terverifikasi</b> — sandi di bawah sudah boleh kamu kirim ke pembeli (misalnya lewat WhatsApp).";
-            box.appendChild(ok);
-          } else {
-            var wn = document.createElement("div"); wn.className = "deliv-warn";
-            wn.innerHTML = "⚠️ Pembayaran <b>belum terverifikasi</b> (status: " + esc(ps) + "). <b>Jangan berikan sandi dulu</b> — tunggu pembeli bayar dan kamu verifikasi buktinya.";
-            box.appendChild(wn);
-          }
-          var chip = document.createElement("div"); chip.className = "pwd-chip";
-          var code = document.createElement("span"); code.textContent = d.password;
-          var cp = document.createElement("button");
-          cp.type = "button"; cp.className = "copy-btn"; cp.textContent = "Salin Sandi";
-          (function (pwd, no) {
-            cp.addEventListener("click", function () { copyText(pwd, "Sandi file pesanan " + no); });
-          })(d.password, o.no || "");
-          chip.appendChild(code); chip.appendChild(cp);
-          box.appendChild(chip);
-          var actsS = document.createElement("div"); actsS.className = "deliv-actions";
-          var del = document.createElement("button");
-          del.type = "button"; del.className = "btn danger small"; del.textContent = "Hapus File Terkunci";
-          del.addEventListener("click", function () {
-            askConfirm("Hapus file terkunci ini?", "File hasil untuk pesanan " + (o.no || "") + " dihapus. Pembeli tidak bisa melihat preview / download lagi sampai kamu upload ulang.", function () {
-              o.delivery = null;
-              renderSeller(); renderHistory();
-              toast("File terkunci pesanan " + (o.no || "") + " dihapus.");
-            }, "Ya, Hapus");
-          });
-          actsS.appendChild(del);
-          box.appendChild(actsS);
-          /* Permintaan revisi pembeli — terlihat penjual di Panel Penjual.
-             Saat ada revisi yang menunggu, tampilkan peringatannya + form
-             upload hasil revisi (upload = status kembali Selesai). */
-          if (o.revisionPending) {
-            var ra = document.createElement("div"); ra.className = "rev-seller-alert";
-            ra.innerHTML = "<b>Ada permintaan revisi dari pembeli</b> — pesanan ini kembali berstatus Diproses selama revisi dikerjakan. Baca isi revisinya di bawah, kerjakan, lalu upload file hasil revisinya: status pesanan otomatis kembali ke Selesai.";
-            box.appendChild(ra);
-          }
-          box.appendChild(buildRevisionSellerSection(o));
-          if (o.revisionPending) box.appendChild(buildRevisionUploadForm(o));
-        } else {
           var psB = payStatusOf(o);
           /* Kode unduhan HANYA tampil untuk pembeli bila pesanan sudah
              Selesai DAN pembayaran sudah terverifikasi (Sudah Bayar) —
@@ -4285,27 +3395,12 @@
             box.appendChild(dn);
           }
           box.appendChild(buildRevisionBuyerSection(o));
-        }
         return box;
       }
 
       /* ================= NAVIGASI ================= */
       var currentView = "shop";
-      /* Tab "Panel Penjual" di navigasi atas & bawah HANYA tampil bila
-         pemilik sudah login (window.__sbOwner). Pembeli biasa tidak
-         melihatnya sama sekali; jalan masuk pemilik adalah tautan kecil
-         "Masuk Pemilik" di footer yang membuka layar login pemilik. */
-      function syncSellerTabs() {
-        var isOwner = !!window.__sbOwner;
-        var t = $("tabSeller"); if (t) t.classList.toggle("hidden", !isOwner);
-        var b = $("bnavSeller"); if (b) b.classList.toggle("hidden", !isOwner);
-      }
-      window.__syncSellerTabs = syncSellerTabs;
       function showView(name) {
-        syncSellerTabs();
-        /* TTG PERMANEN: Panel Penjual terkunci login pemilik (Supabase Auth).
-           Tanpa sesi pemilik, tampilkan layar login pemilik. */
-        if (name === "seller" && !window.__sbOwner) { if (window.__sbGateSeller) window.__sbGateSeller(); return; }
         /* Keluar dari Ringkasan Pesanan TANPA mengirim bukti pembayaran
            (belum klik Kirim / belum ada bukti terkirim): pembeli TIDAK
            diarahkan ke Riwayat — tujuannya diganti jadi Keranjang, dan di
@@ -4325,16 +3420,13 @@
         $("viewHistory").classList.toggle("hidden", name !== "history");
         $("viewFaq").classList.toggle("hidden", name !== "faq");
         $("viewOrderDetail").classList.toggle("hidden", name !== "orderdetail");
-        $("viewSeller").classList.toggle("hidden", name !== "seller");
         $("tabShop").classList.toggle("active", name === "shop");
         $("tabCart").classList.toggle("active", name === "cart");
         $("tabHistory").classList.toggle("active", name === "history");
         $("tabFaq").classList.toggle("active", name === "faq");
-        $("tabSeller").classList.toggle("active", name === "seller");
         $("bnavShop").classList.toggle("active", name === "shop");
         $("bnavCart").classList.toggle("active", name === "cart");
         $("bnavHistory").classList.toggle("active", name === "history");
-        $("bnavSeller").classList.toggle("active", name === "seller");
         window.scrollTo({ top: 0 });
         if (bouncedToCart) {
           showPayNotif();
@@ -4344,27 +3436,18 @@
       $("tabShop").addEventListener("click", function () { showView("shop"); });
       $("tabCart").addEventListener("click", function () { showView("cart"); });
       $("tabHistory").addEventListener("click", function () { showView("history"); });
-      $("tabSeller").addEventListener("click", function () { showView("seller"); });
       /* FAQ: tombol Kembali mengantar ke halaman asal dibukanya FAQ */
       var faqBackTarget = "shop";
       function openFaq(from) { faqBackTarget = from || "shop"; showView("faq"); }
       $("tabFaq").addEventListener("click", function () { openFaq("shop"); });
       $("historyFaqBtn").addEventListener("click", function () { openFaq("history"); });
       $("footerFaqBtn").addEventListener("click", function () { openFaq("shop"); });
-      /* Tautan kecil "Masuk Pemilik" di footer: membuka layar login pemilik;
-         bila pemilik sudah login, langsung masuk ke Panel Penjual. */
-      $("ownerEntryLink").addEventListener("click", function () {
-        if (window.__sbOwner) { showView("seller"); return; }
-        if (window.__sbOpenOwnerLogin) window.__sbOpenOwnerLogin();
-        else if (window.__sbGateSeller) window.__sbGateSeller();
-      });
       $("faqBack").addEventListener("click", function () { showView(faqBackTarget); });
       $("faqToHistory").addEventListener("click", function () { showView("history"); });
       $("faqToShop").addEventListener("click", function () { showView("shop"); });
       $("bnavShop").addEventListener("click", function () { showView("shop"); });
       $("bnavCart").addEventListener("click", function () { showView("cart"); });
       $("bnavHistory").addEventListener("click", function () { showView("history"); });
-      $("bnavSeller").addEventListener("click", function () { showView("seller"); });
       $("cartBtn").addEventListener("click", function () { showView("cart"); });
 
       /* ================= MENU TOKO (⋮) & INSTAL APLIKASI =================
@@ -6162,7 +5245,7 @@
         });
         summaryStagedProof = null;
         hidePayNotif();
-        renderSummary(); renderHistory(); renderSeller();
+        renderSummary(); renderHistory();
         toast("Bukti pembayaran terkirim — pesananmu sekarang Menunggu Verifikasi penjual.");
       });
       $("summaryProofStagedRemove").addEventListener("click", function () {
@@ -6175,7 +5258,7 @@
           o.proof = ""; o.proofName = "";
           if (payStatusOf(o) === "Menunggu Verifikasi") o.payStatus = "Belum Bayar";
         });
-        renderSummary(); renderHistory(); renderSeller();
+        renderSummary(); renderHistory();
         toast("Lampiran bukti pembayaran dihapus.");
       });
       $("summaryToHistory").addEventListener("click", function () { showView("history"); });
@@ -6237,13 +5320,10 @@
         var wa = $("chatChoiceWa"); if (wa) wa.href = waChatURL();
         renderChatBadges();
       }
-      function chatUnreadSeller() { return chatMsgs.filter(function (m) { return m.from === "buyer" && !m.read; }).length; }
       function chatUnreadBuyer() { return chatMsgs.filter(function (m) { return m.from === "seller" && !m.read; }).length; }
       function renderChatBadges() {
         var b1 = $("chatBtnBadge");
         if (b1) { var n1 = chatUnreadBuyer(); b1.textContent = n1; b1.classList.toggle("hidden", n1 === 0); }
-        var b2 = $("chatBadge");
-        if (b2) { var n2 = chatUnreadSeller(); b2.textContent = n2; b2.classList.toggle("hidden", n2 === 0); }
       }
       function chatBubbleHTML(m, viewer) {
         var mine = m.from === viewer;
@@ -6268,13 +5348,6 @@
             ? chatMsgs.map(function (m) { return chatBubbleHTML(m, "buyer"); }).join("")
             : '<div class="chat-empty">Belum ada pesan. Tulis pesan pertamamu di bawah — penjual membalas dari Panel Penjual dan balasannya muncul di sini.</div>';
           lb.scrollTop = lb.scrollHeight;
-        }
-        var sb = $("sellerChatMsgs");
-        if (sb) {
-          sb.innerHTML = chatMsgs.length
-            ? chatMsgs.map(function (m) { return chatBubbleHTML(m, "seller"); }).join("")
-            : '<div class="chat-empty">Belum ada pesan dari pembeli. Pesan pembeli yang memilih Live Chat akan masuk ke sini.</div>';
-          sb.scrollTop = sb.scrollHeight;
         }
         var st = $("liveChatStore"); if (st) st.textContent = settings.storeName;
         renderChatBadges();
@@ -6333,17 +5406,6 @@
         renderChat();
         toast("Pesan terkirim ke penjual — balasannya muncul di Live Chat ini.");
       });
-      /* Live Chat — sisi penjual (balas dari Panel Penjual) */
-      $("sellerChatForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var text = $("sellerChatInput").value.trim();
-        if (!text) { toast("Tulis balasan dulu ya."); return; }
-        chatMsgs.push({ from: "seller", name: "", text: text, ts: Date.now(), read: false });
-        $("sellerChatInput").value = "";
-        renderChat();
-        toast("Balasan terkirim — pembeli melihatnya di Live Chat toko.");
-      });
-
       /* ================= CHECKOUT (TANPA WHATSAPP) ================= */
       var checkoutPlacing = false; /* cegah ketuk ganda selama pesanan dibuat di server */
       $("checkoutForm").addEventListener("submit", function (e) {
@@ -6467,7 +5529,7 @@
           cart = {};
           /* Tab Riwayat dibuka pada jenis pesanan yang baru dibuat */
           historyKind = jasaItems.length ? "jasa" : "thrifting";
-          renderCart(); renderGrid(); renderSeller(); renderHistory();
+          renderCart(); renderGrid(); renderHistory();
           if (isSplit) {
             toast("Keranjangmu berisi jasa + thrifting, jadi dibuat 2 pesanan terpisah: Jasa Online " + createdNos.jasa + " & Thrifting " + createdNos.thrifting + ". Upload bukti pembayaranmu di layar Ringkasan Pesanan ini ya — satu bukti berlaku untuk kedua pesanan.");
           } else {
@@ -6626,10 +5688,10 @@
             if (e.target.closest("button")) return;
             openOrderDetail(o);
           });
-          card.querySelector(".order-body").appendChild(buildPayBox(o, false));
+          card.querySelector(".order-body").appendChild(buildPayBox(o));
           /* Kotak refund TIDAK lagi ditampilkan di kartu Riwayat — sudah pindah
              ke halaman Detail Pesanan (lihat renderOrderDetail). */
-          var dboxH = buildDeliveryBox(o, false);
+          var dboxH = buildDeliveryBox(o);
           if (dboxH) card.querySelector(".order-body").appendChild(dboxH);
           if (o.resi && orderHasFisik(o)) {
             var rbox = document.createElement("div"); rbox.className = "resi-box";
@@ -6741,8 +5803,8 @@
           (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) : "") + '</div></div>';
         card.querySelector(".inv-copy").addEventListener("click", function () { copyInvoiceNo(o); });
         var ob = card.querySelector(".order-body");
-        ob.appendChild(buildPayBox(o, false));
-        var dboxD = buildDeliveryBox(o, false);
+        ob.appendChild(buildPayBox(o));
+        var dboxD = buildDeliveryBox(o);
         if (dboxD) ob.appendChild(dboxD);
         if (o.resi && orderHasFisik(o)) {
           var rboxD = document.createElement("div"); rboxD.className = "resi-box";
@@ -6774,7 +5836,7 @@
         if (rcvD) ob.appendChild(rcvD);
         /* Bagian Pengembalian Dana — tombol Minta Refund & aturan refund
            tinggal di halaman detail ini */
-        var rboxDetail = buildRefundBox(o, false);
+        var rboxDetail = buildRefundBox(o);
         if (rboxDetail) ob.appendChild(rboxDetail);
         var footD = document.createElement("div"); footD.className = "order-foot";
         var totD = document.createElement("div"); totD.className = "tot";
@@ -6792,486 +5854,11 @@
       }
       $("orderDetailBack").addEventListener("click", function () { showView("history"); });
 
-      /* ================= PANEL PENJUAL ================= */
-      function showSellerTab(name) {
-        $("sellerProducts").classList.toggle("hidden", name !== "products");
-        $("sellerOrders").classList.toggle("hidden", name !== "orders");
-        $("sellerChat").classList.toggle("hidden", name !== "chat");
-        $("sellerSettings").classList.toggle("hidden", name !== "settings");
-        $("stabProducts").classList.toggle("active", name === "products");
-        $("stabOrders").classList.toggle("active", name === "orders");
-        $("stabChat").classList.toggle("active", name === "chat");
-        $("stabSettings").classList.toggle("active", name === "settings");
-      }
-      $("stabProducts").addEventListener("click", function () { showSellerTab("products"); });
-      $("stabOrders").addEventListener("click", function () { showSellerTab("orders"); });
-      $("stabChat").addEventListener("click", function () {
-        showSellerTab("chat");
-        chatMsgs.forEach(function (m) { if (m.from === "buyer") m.read = true; });
-        renderChat();
-      });
-      $("stabSettings").addEventListener("click", function () { showSellerTab("settings"); });
-
-      function renderSeller() {
-        schedulePersist();
-        $("statProducts").textContent = products.length;
-        $("statOrders").textContent = orders.length;
-        var nb = 0, revenue = 0;
-        orders.forEach(function (o) { if (o.status === "Baru") nb++; if (o.status !== "Dibatalkan") revenue += o.total || 0; });
-        $("statNew").textContent = nb;
-        $("statRevenue").textContent = rp(revenue);
-        var ob = $("ordersBadge");
-        ob.textContent = nb;
-        ob.classList.toggle("hidden", nb === 0);
-        $("sellerStoreName").textContent = settings.storeName;
-        $("sellerAvatar").textContent = (settings.storeName || "T").trim().charAt(0).toUpperCase() || "T";
-        renderLowStock();
-        /* Daftar produk penjual */
-        var list = $("sellerProductList"); list.innerHTML = "";
-        products.forEach(function (p) {
-          var row = document.createElement("div"); row.className = "prod-row";
-          var stockCls = p.stock <= 0 ? "stock-out" : (p.stock <= 10 ? "stock-low" : "stock-ok");
-          var stockTxt = (isAsk(p) || !p.fisik) ? "Selalu bisa dipesan" : (p.stock <= 0 ? "Stok habis" : "Stok " + p.stock);
-          var stinfo2 = THEME_LAYOUTS[p.id];
-          row.innerHTML =
-            (stinfo2
-              ? '<div style="width:68px;height:68px;border-radius:12px;overflow:hidden;flex:none;border:1px solid var(--line)">' + rsThumbHTML(p) + '</div>'
-              : '<img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" />') +
-            '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
-            '<span class="cat-chip">' + esc(p.cat) + (p.cat === "Thrifting" && p.sub ? " · " + esc(p.sub) : "") + '</span>' +
-            '<div class="pr">' + priceLabel(p) + '</div>' +
-            '<div class="meta"><span class="stock-badge ' + stockCls + '">' + stockTxt + '</span>' + (p.fisik ? ' <span class="stock-badge stock-ok">Berat: ' + fmtKg(productWeight(p)) + ' kg</span>' : '') + '</div></div>';
-          var acts = document.createElement("div"); acts.className = "row-actions";
-          var eb = document.createElement("button"); eb.type = "button"; eb.className = "btn ghost small";
-          eb.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> Edit';
-          eb.addEventListener("click", function () { openProductForm(p.id); });
-          var db = document.createElement("button"); db.type = "button"; db.className = "btn danger small";
-          db.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Hapus';
-          db.addEventListener("click", function () {
-            askConfirm("Hapus produk ini?", '"' + p.name + '" akan dihapus dari katalog dan tidak bisa dikembalikan.', function () {
-              products = products.filter(function (x) { return x.id !== p.id; });
-              delete cart[p.id];
-              renderGrid(); renderCart(); renderSeller();
-              toast("Produk dihapus: " + p.name);
-            });
-          });
-          acts.appendChild(eb); acts.appendChild(db);
-          row.appendChild(acts);
-          list.appendChild(row);
-        });
-        renderOrders();
-      }
-
-      /* ================= PERINGATAN STOK MENIPIS ================= */
-      function renderLowStock() {
-        var box = $("lowStockBox"); if (!box) return;
-        var low = products.filter(function (p) { return p.stock <= LOW_STOCK; });
-        if (!low.length) { box.innerHTML = ""; box.className = ""; return; }
-        box.className = "lowstock-box";
-        var rows = low.map(function (p) {
-          return '<div class="lowstock-row"><span class="ls-name">' + esc(p.name) + '</span>' +
-            '<span class="stock-badge ' + (p.stock <= 0 ? "stock-out" : "stock-low") + '">' +
-            (p.stock <= 0 ? "Stok habis" : "Sisa " + p.stock) + '</span></div>';
-        }).join("");
-        box.innerHTML =
-          '<div class="lowstock-head">' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
-          'Stok Menipis — ' + low.length + ' produk perlu perhatian</div>' + rows +
-          '<p class="hint" style="margin-top:8px">Segera restok supaya tidak kehabisan. Tambah stoknya lewat tombol Edit di daftar Produk.</p>';
-      }
-
-      /* ================= DAFTAR PESANAN PENJUAL (bisa dicari) =================
-         Dua tempat terpisah: tab "Pesanan Jasa Online" hanya berisi pesanan jasa
-         digital; tab "Pesanan Thrifting" hanya berisi pesanan barang fisik
-         (Thrifting). Satu pesanan selalu SATU jenis: checkout memecah keranjang
-         campuran jadi dua pesanan terpisah, dan pesanan campuran lama dipecah
-         otomatis oleh splitMixedOrders() — jasa tidak pernah lagi dianggap
-         pesanan thrifting hanya karena dibeli bersamaan. */
-      function orderKindOf(o) {
-        if (o && (o.kind === "jasa" || o.kind === "thrifting")) return o.kind;
-        return orderHasFisik(o) ? "thrifting" : "jasa";
-      }
-      /* Waktu pesanan untuk pengurutan Panel Penjual: pakai stempel "created"
-         (milidetik). Pesanan lama tanpa stempel dianggap paling lama (0),
-         jadi tetap tampil paling atas. */
-      function orderCreatedTs(o) { return (o && typeof o.created === "number" && isFinite(o.created)) ? o.created : 0; }
-      function renderOrders() {
-        var q = orderSearch.trim().toLowerCase();
-        var ol = $("orderList"); ol.innerHTML = "";
-        var nJasa = 0, nThrift = 0;
-        orders.forEach(function (o) { if (orderKindOf(o) === "thrifting") nThrift++; else nJasa++; });
-        $("okCountJasa").textContent = nJasa;
-        $("okCountThrift").textContent = nThrift;
-        $("oktabJasa").classList.toggle("active", orderKind === "jasa");
-        $("oktabThrift").classList.toggle("active", orderKind === "thrifting");
-        /* Filter tahapan (sama seperti di Riwayat): hitungan tiap chip hanya
-           di dalam jenis pesanan yang sedang dipilih, supaya penjual tidak
-           perlu scroll & cek satu-satu. Kelompoknya memakai historyGroupOf:
-           Belum Proses = Baru; Proses = Diproses + Dikirim. */
-        var kindLabel = orderKind === "thrifting" ? "Thrifting" : "Jasa Online";
-        var counts = { semua: 0, belum: 0, proses: 0, selesai: 0, dibatalkan: 0 };
-        orders.forEach(function (o) {
-          if (orderKindOf(o) !== orderKind) return;
-          counts.semua++;
-          counts[historyGroupOf(o.status)]++;
-        });
-        document.querySelectorAll("[data-sfilter]").forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-sfilter") === sellerFilter);
-        });
-        document.querySelectorAll("[data-scount]").forEach(function (s) {
-          s.textContent = counts[s.getAttribute("data-scount")] || 0;
-        });
-        var sHint = $("sellerFilterHint");
-        if (sHint) {
-          sHint.textContent = sellerFilter === "semua"
-            ? "Menampilkan semua pesanan " + kindLabel + " (" + counts.semua + ") — diurutkan dari yang terlama. Ketuk chip tahapan di atas untuk menampilkan satu tahapan saja."
-            : "Menampilkan pesanan " + kindLabel + ": " + HISTORY_FILTER_LABELS[sellerFilter] + " (" + (counts[sellerFilter] || 0) + " pesanan) — diurutkan dari yang terlama.";
-        }
-        /* Urutan Panel Penjual: TERLAMA dulu (waktu pesanan paling lama di
-           atas), supaya pesanan yang paling lama menunggu terlihat pertama.
-           Diurutkan dari salinan — urutan asli data pesanan tidak diubah,
-           jadi Riwayat pembeli tetap seperti sebelumnya. */
-        var sorted = orders.filter(function (o) { return orderKindOf(o) === orderKind; });
-        sorted.sort(function (a, b) { return orderCreatedTs(a) - orderCreatedTs(b); });
-        var shown = 0, kindShown = counts.semua, filterShown = 0;
-        sorted.forEach(function (o) {
-          if (sellerFilter !== "semua" && historyGroupOf(o.status) !== sellerFilter) return;
-          filterShown++;
-          if (q && (o.no || "").toLowerCase().indexOf(q) === -1 &&
-              (o.name || "").toLowerCase().indexOf(q) === -1) return;
-          shown++;
-          var card = document.createElement("div"); card.className = "order-card";
-          var itemsHtml = o.items.map(function (it) {
-            return "<div><span>" + esc(it.name) + " × " + it.qty + '</span><span class="amt">' + itemPriceLabel(it) + "</span></div>";
-          }).join("");
-          if (orderHasFisik(o)) {
-            itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
-            itemsHtml += '<div><span>' + esc(orderWeightLabel(o)) + '</span><span class="amt"></span></div>';
-          }
-          card.innerHTML =
-            '<div class="order-top"><div class="buyer-avatar">' + esc((o.name || "?").trim().charAt(0).toUpperCase()) + '</div>' +
-            '<div><div class="who">' + esc(o.name) + '</div>' +
-            '<div class="ono">' + esc(o.no || "") + '</div>' +
-            '<div class="when">' + esc(o.time) + '</div>' +
-            '<button type="button" class="copy-btn inv-copy" style="margin-top:6px">' + INV_COPY_SVG + ' Salin Invoice</button></div>' +
-            '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
-            '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
-            '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
-            (o.note ? '<br /><span>Catatan:</span> ' + esc(o.note) : "") +
-            (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) : "") +
-            (o.resi && o.status !== "Dikirim" && orderHasFisik(o) ? '<br /><span>Resi:</span> ' + esc(o.resi) : "") + '</div></div>';
-          card.querySelector(".inv-copy").addEventListener("click", function () { copyInvoiceNo(o); });
-          card.querySelector(".order-body").appendChild(buildPayBox(o, true));
-          var rboxS = buildRefundBox(o, true);
-          if (rboxS) card.querySelector(".order-body").appendChild(rboxS);
-          var dboxS = buildDeliveryBox(o, true);
-          if (dboxS) card.querySelector(".order-body").appendChild(dboxS);
-          /* Kolom harga paket kiriman (ongkir) — KHUSUS pesanan barang fisik (Thrifting);
-             pesanan jasa tidak punya kolom ini */
-          if (orderHasFisik(o)) {
-            var oed = document.createElement("div"); oed.className = "resi-edit";
-            oed.innerHTML = '<label for="ongkir-' + o.id + '">Harga paket kiriman (ongkir) — barang fisik</label>';
-            var orow = document.createElement("div"); orow.className = "resi-row";
-            var oinp = document.createElement("input");
-            oinp.className = "in"; oinp.type = "number"; oinp.min = "0"; oinp.id = "ongkir-" + o.id;
-            oinp.placeholder = "Contoh: 15000";
-            oinp.value = o.ongkir > 0 ? o.ongkir : "";
-            var obtn = document.createElement("button");
-            obtn.type = "button"; obtn.className = "btn small";
-            obtn.textContent = o.ongkir > 0 ? "Perbarui Ongkir" : "Simpan Ongkir";
-            obtn.addEventListener("click", function () {
-              var v = parseInt(oinp.value, 10);
-              if (isNaN(v) || v < 0) { toast("Isi harga paket kiriman (ongkir) dulu ya, contoh: 15000."); return; }
-              o.total = (o.total || 0) - (o.ongkir || 0) + v;
-              o.ongkir = v;
-              renderSeller(); renderHistory();
-              toast("Ongkir " + rp(v) + " tersimpan untuk pesanan " + (o.no || o.name) + " — total pembayaran pembeli sudah termasuk ongkir.");
-            });
-            orow.appendChild(oinp); orow.appendChild(obtn);
-            oed.appendChild(orow);
-            var onote = document.createElement("p"); onote.className = "hint";
-            onote.textContent = o.ongkir > 0
-              ? "Ongkir aktif: " + rp(o.ongkir) + " — dipilih pembeli saat checkout (kurir & zona tujuannya tertera di baris ongkir pesanan ini) dan sudah termasuk di Total pembayaran. Ubah di sini hanya bila perlu koreksi."
-              : "Tarif kurir pilihan pembeli untuk zona tujuannya masih “Dikonfirmasi penjual”. Isi ongkirnya di sini sesuai alamat & berat paket, lalu Simpan Ongkir — total pembayaran pembeli otomatis bertambah dan ongkirnya tampil di Riwayat Pesanan pembeli.";
-            oed.appendChild(onote);
-            card.querySelector(".order-body").appendChild(oed);
-          }
-          /* Kolom nomor resi — KHUSUS pesanan thrifting, muncul saat status Dikirim */
-          if (o.status === "Dikirim" && orderHasFisik(o)) {
-            var red = document.createElement("div"); red.className = "resi-edit";
-            red.innerHTML = '<label for="resi-' + o.id + '">Nomor resi</label>';
-            var rrow = document.createElement("div"); rrow.className = "resi-row";
-            var rinp = document.createElement("input");
-            rinp.className = "in"; rinp.type = "text"; rinp.id = "resi-" + o.id;
-            rinp.placeholder = "Contoh: JNE004582917630";
-            rinp.value = o.resi || "";
-            var rbtn = document.createElement("button");
-            rbtn.type = "button"; rbtn.className = "btn small";
-            rbtn.textContent = o.resi ? "Perbarui Resi" : "Simpan Resi";
-            rbtn.addEventListener("click", function () {
-              var v = rinp.value.trim();
-              if (!v) { toast("Isi nomor resinya dulu ya."); return; }
-              o.resi = v;
-              renderSeller(); renderHistory();
-              toast("Resi " + v + " tersimpan untuk pesanan " + (o.no || o.name) + ".");
-            });
-            rrow.appendChild(rinp); rrow.appendChild(rbtn);
-            red.appendChild(rrow);
-            if (o.resi) {
-              var rnote = document.createElement("p"); rnote.className = "hint";
-              rnote.textContent = "Resi aktif: " + o.resi + " — pembeli bisa melihat & melacaknya di Riwayat Pesanan.";
-              red.appendChild(rnote);
-            } else {
-              var rnote2 = document.createElement("p"); rnote2.className = "hint";
-              rnote2.textContent = "Isi nomor resi dari kurir, lalu Simpan Resi. Pembeli langsung bisa melihat & melacak paketnya.";
-              red.appendChild(rnote2);
-            }
-            card.querySelector(".order-body").appendChild(red);
-          }
-          var foot = document.createElement("div"); foot.className = "order-foot";
-          var tot = document.createElement("div"); tot.className = "tot";
-          tot.innerHTML = "<span>Total pembayaran</span><b>" + rp(o.total) + "</b>";
-          var ctl = document.createElement("div"); ctl.className = "status-ctl";
-          var lab = document.createElement("label"); lab.textContent = "Ubah status:";
-          var sel = document.createElement("select");
-          sel.setAttribute("aria-label", "Ubah status pesanan");
-          /* Dropdown TERKUNCI selangkah: status hanya bisa maju satu langkah
-             dari status saat ini — tidak bisa lompat dan tidak bisa mundur.
-               Jasa Online : Baru → Diproses → Selesai
-               Thrifting   : Baru → Diproses → Dikirim → Selesai
-             "Dibatalkan" tetap bisa dipilih dari Baru / Diproses / Dikirim.
-             Status saat ini tampil sebagai pilihan nonaktif (penanda saja,
-             tidak bisa dipilih ulang); yang bisa dipilih hanya langkah
-             berikutnya + Dibatalkan. Untuk status FINAL (Selesai /
-             Dibatalkan) dropdown dinonaktifkan total — hanya berisi status
-             saat ini — jadi pesanan selesai tidak bisa dibuka lagi dan
-             pesanan Dibatalkan tidak bisa dihidupkan lagi.
-             Pesanan jasa lama yang terlanjur berstatus "Dikirim": langkah
-             berikutnya yang diizinkan adalah "Selesai" (+ Dibatalkan),
-             sesuai helper nextOrderStatus(). */
-          var isFinal = isFinalOrderStatus(o.status);
-          var allowedChanges = allowedSellerStatusChanges(o);
-          var curOp = document.createElement("option");
-          curOp.value = o.status; curOp.textContent = o.status + " (saat ini)";
-          curOp.selected = true; curOp.disabled = true;
-          sel.appendChild(curOp);
-          allowedChanges.forEach(function (s) {
-            var op = document.createElement("option"); op.value = s; op.textContent = s;
-            sel.appendChild(op);
-          });
-          if (isFinal) {
-            sel.disabled = true;
-            sel.setAttribute("aria-disabled", "true");
-            sel.title = "Status final — tidak bisa diubah lagi";
-          }
-          sel.addEventListener("change", function () {
-            var target = sel.value;
-            /* Penjaga kedua di kode (selain daftar pilihan di atas): tolak
-               perubahan apa pun yang bukan langkah yang diizinkan. */
-            if (isFinalOrderStatus(o.status) || allowedSellerStatusChanges(o).indexOf(target) === -1) {
-              sel.value = o.status;
-              toast("Status pesanan ini tidak bisa diubah ke \"" + target + "\" — status hanya bisa maju selangkah dari " + o.status + ".");
-              return;
-            }
-            if (target === "Dibatalkan") {
-              /* Pengaman pembatalan: jangan langsung batal — wajib lewat dialog
-                 konfirmasi (peringatan refund manual + pilihan alasan) dulu.
-                 Dropdown dikembalikan ke status semula sampai dikonfirmasi. */
-              sel.value = o.status;
-              openCancelDialog(o);
-              return;
-            }
-            o.status = target;
-            renderSeller(); renderHistory(); renderGrid();
-            if (target === "Dikirim" && !o.resi && orderHasFisik(o)) {
-              toast("Status → Dikirim. Jangan lupa isi nomor resinya di kartu pesanan ini ya.");
-            } else {
-              toast("Status pesanan " + (o.no || o.name) + " → " + target);
-            }
-          });
-          ctl.appendChild(lab); ctl.appendChild(sel);
-          foot.appendChild(tot); foot.appendChild(ctl);
-          if (isFinal) {
-            var finNote = document.createElement("div"); finNote.className = "status-next-hint";
-            finNote.textContent = o.status === "Dibatalkan"
-              ? "Status final — pesanan yang Dibatalkan tidak bisa dihidupkan atau diubah lagi."
-              : "Status final — pesanan Selesai tidak bisa diubah lagi.";
-            foot.appendChild(finNote);
-          } else if (o.status === "Dikirim" && orderHasFisik(o)) {
-            var shipHint = document.createElement("div"); shipHint.className = "status-next-hint";
-            shipHint.textContent = "Pembeli bisa menandai pesanan ini Selesai lewat tombol Pesanan Diterima di Riwayat / Detail Pesanannya. Kalau pembeli tidak mengetuknya, kamu tetap bisa mengubahnya ke Selesai di sini.";
-            foot.appendChild(shipHint);
-          }
-          /* Invoice penjual: bisa dibuka untuk SEMUA pesanan (termasuk yang belum bayar) sebagai
-             catatan — status pembayarannya tertulis jelas di dalam invoice. */
-          var ivs = document.createElement("button");
-          ivs.type = "button"; ivs.className = "btn ghost small";
-          ivs.textContent = "Lihat Invoice";
-          ivs.addEventListener("click", function () { openInvoice(o); });
-          foot.appendChild(ivs);
-          card.querySelector(".order-body").appendChild(foot);
-          ol.appendChild(card);
-        });
-        $("ordersEmpty").classList.toggle("hidden", orders.length > 0);
-        var showKindEmpty = orders.length > 0 && kindShown === 0;
-        $("ordersKindEmpty").classList.toggle("hidden", !showKindEmpty);
-        $("ordersKindEmptyText").textContent = orderKind === "thrifting"
-          ? "Belum ada pesanan thrifting (Thrifting) masuk."
-          : "Belum ada pesanan jasa online masuk.";
-        /* Keadaan kosong karena filter tahapan: jenis ini punya pesanan,
-           tapi tidak ada yang masuk tahapan terpilih (dan tidak sedang mencari) */
-        var showFilterEmpty = !showKindEmpty && orders.length > 0 && shown === 0 && !q;
-        var fEmptyEl = $("ordersFilterEmpty");
-        if (fEmptyEl) {
-          fEmptyEl.classList.toggle("hidden", !showFilterEmpty);
-          if (showFilterEmpty) {
-            $("ordersFilterEmptyText").textContent = "Belum ada pesanan " + kindLabel + " " +
-              (sellerFilter === "belum" ? "Belum Proses" : sellerFilter === "proses" ? "yang sedang Proses" : sellerFilter === "selesai" ? "yang Selesai" : "yang Dibatalkan") +
-              ". Ketuk chip Semua untuk melihat semua pesanan " + kindLabel + ".";
-          }
-        }
-        $("ordersNotFound").classList.toggle("hidden", !(!showKindEmpty && !showFilterEmpty && orders.length > 0 && shown === 0 && !!q));
-      }
-      $("orderSearch").addEventListener("input", function (e) {
-        orderSearch = e.target.value; renderOrders();
-      });
-      $("oktabJasa").addEventListener("click", function () { orderKind = "jasa"; renderOrders(); });
-      $("oktabThrift").addEventListener("click", function () { orderKind = "thrifting"; renderOrders(); });
-      document.querySelectorAll("[data-sfilter]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          sellerFilter = b.getAttribute("data-sfilter") || "semua";
-          renderOrders();
-        });
-      });
-
-      /* ================= FORM PRODUK ================= */
-      /* Kolom sub-kategori hanya muncul saat kategori Thrifting dipilih */
-      function syncThriftSubField() {
-        $("fSubWrap").classList.toggle("hidden", $("fCat").value !== "Thrifting");
-      }
-      $("fCat").addEventListener("change", syncThriftSubField);
-      function openProductForm(pid) {
-        editingPid = pid || null; pendingImgData = "";
-        $("fImgFile").value = "";
-        $("fImgCam").value = "";
-        if (pid) {
-          var p = prod(pid);
-          $("formTitle").textContent = "Edit Jasa";
-          $("fName").value = p.name; $("fCat").value = p.cat;
-          $("fSub").value = (p.sub && THRIFT_SUBS.indexOf(p.sub) !== -1) ? p.sub : "Topi";
-          $("fPrice").value = (p.price > 0 && !isAsk(p)) ? p.price : ""; $("fStock").value = p.stock;
-          $("fWeight").value = p.fisik ? productWeight(p) : 1;
-          $("fDesc").value = p.desc || "";
-          $("imgPreviewImg").src = p.img;
-          $("imgPreview").classList.remove("hidden");
-        } else {
-          $("formTitle").textContent = "Tambah Jasa";
-          $("productForm").reset();
-          $("imgPreview").classList.add("hidden");
-        }
-        syncThriftSubField();
-        $("formOverlay").classList.add("open");
-      }
-      function closeProductForm() { $("formOverlay").classList.remove("open"); }
-      $("addProductBtn").addEventListener("click", function () { openProductForm(null); });
-      $("formClose").addEventListener("click", closeProductForm);
-      $("formOverlay").addEventListener("click", function (e) { if (e.target === this) closeProductForm(); });
-      function handleImgPick(e) {
-        var f = e.target.files && e.target.files[0];
-        if (!f) return;
-        var r = new FileReader();
-        r.onload = function () {
-          pendingImgData = String(r.result || "");
-          if (pendingImgData) {
-            $("imgPreviewImg").src = pendingImgData;
-            $("imgPreview").classList.remove("hidden");
-          }
-        };
-        r.readAsDataURL(f);
-      }
-      $("fImgFile").addEventListener("change", handleImgPick);
-      $("fImgCam").addEventListener("change", handleImgPick);
-      $("btnCam").addEventListener("click", function () { $("fImgCam").click(); });
-      $("btnGal").addEventListener("click", function () { $("fImgFile").click(); });
-      $("productForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var wVal = parseFloat($("fWeight").value);
-        var isFisikCat = $("fCat").value === "Thrifting";
-        var data = {
-          name: $("fName").value.trim(),
-          cat: $("fCat").value,
-          sub: isFisikCat ? $("fSub").value : "",
-          price: Math.max(0, parseInt($("fPrice").value, 10) || 0),
-          stock: Math.max(0, parseInt($("fStock").value, 10) || 0),
-          weight: (isNaN(wVal) || wVal <= 0) ? 1 : wVal,
-          fisik: isFisikCat,
-          desc: $("fDesc").value.trim()
-        };
-        if (!data.name) { toast("Nama produk wajib diisi."); return; }
-        if (editingPid) {
-          var p = prod(editingPid);
-          p.name = data.name; p.cat = data.cat; p.sub = data.sub; p.price = data.price; p.stock = data.stock; p.desc = data.desc;
-          /* Harga dikosongkan/diisi 0 oleh pemilik = kembali "Tanya Harga"; ada angka = harga langsung tampil & terhitung di keranjang/checkout */
-          p.askPrice = !(data.price > 0);
-          p.fisik = data.fisik; p.thrift = data.fisik ? true : p.thrift && data.fisik;
-          if (data.fisik) p.weight = data.weight;
-          if (pendingImgData) p.img = pendingImgData;
-          toast("Produk diperbarui: " + p.name);
-        } else {
-          products.unshift({
-            id: "p" + Date.now(), name: data.name, cat: data.cat, sub: data.sub, price: data.price,
-            stock: data.stock, desc: data.desc,
-            fisik: data.fisik, thrift: data.fisik, weight: data.fisik ? data.weight : 0,
-            askPrice: data.price > 0 ? false : true,
-            img: pendingImgData || CAT_FALLBACK[data.cat] || "assets/img-7d7493e01875.webp"
-          });
-          toast("Produk baru ditambahkan: " + data.name);
-        }
-        closeProductForm();
-        renderGrid(); renderCart(); renderSeller();
-      });
-
-      /* ================= TARIF KURIR PER ZONA TUJUAN (PENGATURAN) ================= */
-      function renderShipSettings() {
-        var box = $("shipRateFields"); if (!box) return;
-        box.innerHTML = "";
-        shipOptions().forEach(function (s) {
-          var wrap = document.createElement("div"); wrap.className = "ship-rate";
-          var head = document.createElement("div");
-          head.innerHTML = '<span class="sr-name">' + esc(s.name) + "</span>" +
-            (s.note ? ' <span class="sr-note">' + esc(s.note) + "</span>" : "");
-          wrap.appendChild(head);
-          var grid = document.createElement("div"); grid.className = "sr-grid";
-          SHIP_ZONES.forEach(function (z) {
-            var cell = document.createElement("div");
-            var lab = document.createElement("label");
-            lab.setAttribute("for", "ship-" + s.id + "-" + z.id);
-            lab.textContent = z.name + " (Rp)";
-            var inp = document.createElement("input");
-            inp.className = "in"; inp.type = "number"; inp.min = "0"; inp.step = "500";
-            inp.id = "ship-" + s.id + "-" + z.id;
-            inp.value = shipPriceFor(s, z.id);
-            cell.appendChild(lab); cell.appendChild(inp);
-            grid.appendChild(cell);
-          });
-          wrap.appendChild(grid);
-          box.appendChild(wrap);
-        });
-      }
-
       /* ================= PROFIL TOKO: NAMA, DESKRIPSI & LOGO =================
-         Pemilik punya akses penuh dari Panel Penjual → Pengaturan: ganti
-         nama toko, deskripsi toko, dan logo (upload logo baru + pratinjau,
-         atau kembali ke logo bawaan TTG). Begitu "Simpan Pengaturan"
-         diketuk, ketiganya langsung tampil di header toko (logo bulat di
-         samping nama + deskripsi di bawah nama) dan ikut tersimpan di
-         perangkat lewat penyimpanan otomatis (settings memang tersimpan
-         utuh), jadi tetap tampil setelah refresh. Logo upload dikecilkan
-         ke maks 256×256 dulu supaya ringan dan muat di penyimpanan. */
+         Nama, deskripsi & logo toko dibaca dari pengaturan toko di Supabase
+         (diatur pemilik lewat aplikasi pemilik) dan dipasang ke header. */
       var DEFAULT_STORE_DESC = "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu";
       var DEFAULT_STORE_LOGO = "assets/img-9f6ae8327499.png";
-      var pendingLogoData = ""; /* logo baru pilihan pemilik — terpasang saat Simpan Pengaturan */
-      var pendingLogoReset = false; /* pemilik memilih kembali ke logo bawaan — berlaku saat Simpan Pengaturan */
       function storeLogoSrc() { return settings.storeLogo || DEFAULT_STORE_LOGO; }
       function applyStoreBranding() {
         if (typeof settings.storeDesc !== "string") settings.storeDesc = DEFAULT_STORE_DESC;
@@ -7279,182 +5866,7 @@
         var nmEl = $("storeName"); if (nmEl) nmEl.textContent = settings.storeName;
         var lgEl = $("storeLogoImg"); if (lgEl) lgEl.src = storeLogoSrc();
         var dsEl = $("storeDesc"); if (dsEl) dsEl.textContent = settings.storeDesc;
-        var ssEl = $("sellerStoreName"); if (ssEl) ssEl.textContent = settings.storeName;
       }
-      function syncSettingsBrandingFields() {
-        var dEl = $("setStoreDesc"); if (dEl) dEl.value = settings.storeDesc || "";
-        var pEl = $("setLogoPreview"); if (pEl) pEl.src = pendingLogoData || storeLogoSrc();
-      }
-      $("setLogoBtn").addEventListener("click", function () { $("setLogoFile").click(); });
-      $("setLogoFile").addEventListener("change", function () {
-        var f = this.files && this.files[0];
-        this.value = "";
-        if (!f) return;
-        var r = new FileReader();
-        r.onload = function () {
-          var raw = String(r.result || "");
-          var img = new Image();
-          img.onload = function () {
-            try {
-              var scale = Math.min(1, 256 / Math.max(img.width, img.height));
-              var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
-              var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-              cv.getContext("2d").drawImage(img, 0, 0, w, h);
-              pendingLogoData = cv.toDataURL("image/png");
-            } catch (err) { pendingLogoData = raw; }
-            pendingLogoReset = false;
-            $("setLogoPreview").src = pendingLogoData;
-            toast("Logo baru sudah dipilih dan pratinjaunya tampil — ketuk Simpan Pengaturan untuk memasangnya di header.");
-          };
-          img.onerror = function () {
-            pendingLogoData = raw; pendingLogoReset = false;
-            $("setLogoPreview").src = raw;
-          };
-          img.src = raw;
-        };
-        r.readAsDataURL(f);
-      });
-      $("setLogoReset").addEventListener("click", function () {
-        pendingLogoData = "";
-        pendingLogoReset = true;
-        $("setLogoPreview").src = DEFAULT_STORE_LOGO;
-        toast("Logo bawaan TTG dipilih — ketuk Simpan Pengaturan untuk memasangnya di header.");
-      });
-
-      /* ================= PENGATURAN & CADANGAN ================= */
-      $("settingsForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var nm = $("setStoreName").value.trim();
-        var wa = $("setWa").value.replace(/[^0-9]/g, "");
-        if (!nm || !wa) { toast("Nama toko dan nomor WhatsApp wajib diisi."); return; }
-        settings.storeName = nm; settings.wa = wa;
-        settings.storeDesc = $("setStoreDesc").value.trim();
-        if (pendingLogoData) { settings.storeLogo = pendingLogoData; pendingLogoData = ""; }
-        else if (pendingLogoReset) { settings.storeLogo = ""; pendingLogoReset = false; }
-        settings.mandiriNo = $("setMandiriNo").value.replace(/[^0-9]/g, "");
-        settings.mandiriName = $("setMandiriName").value.trim();
-        settings.danaNo = $("setDanaNo").value.replace(/[^0-9]/g, "");
-        shipOptions().forEach(function (s) {
-          SHIP_ZONES.forEach(function (z) {
-            var el = $("ship-" + s.id + "-" + z.id);
-            if (el) s.prices[z.id] = Math.max(0, parseInt(el.value, 10) || 0);
-          });
-        });
-        applyStoreBranding(); /* nama, deskripsi & logo baru langsung tampil di header */
-        syncSettingsBrandingFields();
-        $("setWa").value = wa;
-        $("setMandiriNo").value = settings.mandiriNo;
-        $("setDanaNo").value = settings.danaNo;
-        renderShipSettings();
-        renderSeller(); renderPayDetail(); renderCart(); updateChatBtn();
-        persistStoreNow(); /* pengaturan baru (termasuk logo & deskripsi) langsung tersimpan di perangkat */
-        toast("Pengaturan disimpan — nama, deskripsi & logo toko sudah tampil di header.");
-      });
-      /* Isi file cadangan toko: satu bentuk untuk Unduh Cadangan & Pulihkan Cadangan */
-      function buildBackupData() {
-        return {
-          toko: settings.storeName,
-          diekspor: new Date().toISOString(),
-          pengaturan: settings,
-          produk: products,
-          pesanan: orders,
-          chat: chatMsgs
-        };
-      }
-      function downloadBackupFile(data, prefix) {
-        var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-        var a = document.createElement("a");
-        var d = new Date();
-        function p2(x) { return (x < 10 ? "0" : "") + x; }
-        a.href = URL.createObjectURL(blob);
-        a.download = prefix + "-" + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + ".json";
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-      }
-      $("backupBtn").addEventListener("click", function () {
-        downloadBackupFile(buildBackupData(), "cadangan-toko-online");
-        toast("File cadangan diunduh.");
-      });
-
-      /* ================= PULIHKAN CADANGAN =================
-         Pilih file cadangan JSON → periksa keabsahannya (harus cadangan
-         TTG yang sah: ada produk, pesanan, & pengaturan) → dialog
-         konfirmasi berisi ringkasan isi + peringatan menimpa → sebelum
-         menimpa, cadangan data SAAT INI otomatis diunduh sebagai pengaman
-         → data diganti lalu semua tampilan dirender ulang. */
-      var pendingRestore = null;
-      function validateBackup(d) {
-        if (!d || typeof d !== "object" || Array.isArray(d)) return "Isi file bukan data cadangan yang dikenal.";
-        if (!Array.isArray(d.produk)) return "File ini tidak berisi daftar produk — bukan file cadangan TTG yang sah.";
-        if (!Array.isArray(d.pesanan)) return "File ini tidak berisi daftar pesanan — bukan file cadangan TTG yang sah.";
-        if (!d.pengaturan || typeof d.pengaturan !== "object" || typeof d.pengaturan.storeName !== "string") return "File ini tidak berisi pengaturan toko — bukan file cadangan TTG yang sah.";
-        for (var i = 0; i < d.produk.length; i++) {
-          var p = d.produk[i];
-          if (!p || typeof p.id !== "string" || typeof p.name !== "string") return "Daftar produk di file cadangan tidak lengkap atau rusak.";
-        }
-        return "";
-      }
-      $("restoreBtn").addEventListener("click", function () { $("restoreFile").click(); });
-      $("restoreFile").addEventListener("change", function (e) {
-        var f = e.target.files && e.target.files[0];
-        e.target.value = "";
-        if (!f) return;
-        var r = new FileReader();
-        r.onload = function () {
-          var d;
-          try { d = JSON.parse(String(r.result || "")); }
-          catch (err) { toast("File tidak bisa dibaca — pastikan file-nya adalah file cadangan JSON toko ini."); return; }
-          var bad = validateBackup(d);
-          if (bad) { toast(bad); return; }
-          pendingRestore = d;
-          var when = d.diekspor ? new Date(d.diekspor) : null;
-          $("restoreSummary").innerHTML =
-            '<div class="sum-row"><span>Nama toko</span><span>' + esc(d.pengaturan.storeName) + '</span></div>' +
-            (when && !isNaN(when.getTime()) ? '<div class="sum-row"><span>Tanggal cadangan</span><span>' + esc(when.toLocaleString("id-ID")) + '</span></div>' : '') +
-            '<div class="sum-row"><span>Jumlah produk</span><span>' + d.produk.length + ' produk</span></div>' +
-            '<div class="sum-row"><span>Jumlah pesanan</span><span>' + d.pesanan.length + ' pesanan</span></div>' +
-            (Array.isArray(d.chat) ? '<div class="sum-row"><span>Pesan chat</span><span>' + d.chat.length + ' pesan</span></div>' : '');
-          $("restoreOverlay").classList.add("open");
-        };
-        r.onerror = function () { toast("File tidak bisa dibaca."); };
-        r.readAsText(f);
-      });
-      function closeRestore() { $("restoreOverlay").classList.remove("open"); pendingRestore = null; }
-      $("restoreClose").addEventListener("click", closeRestore);
-      $("restoreNo").addEventListener("click", closeRestore);
-      $("restoreOverlay").addEventListener("click", function (e) { if (e.target === this) closeRestore(); });
-      $("restoreYes").addEventListener("click", function () {
-        var d = pendingRestore;
-        if (!d) { closeRestore(); return; }
-        /* Pengaman: unduh dulu cadangan data SAAT INI sebelum ditimpa */
-        downloadBackupFile(buildBackupData(), "pengaman-sebelum-pulih-toko-online");
-        /* Cadangan lama tanpa tarif kurir: pakai tarif yang sedang berlaku */
-        if (!Array.isArray(d.pengaturan.shipRates) || !d.pengaturan.shipRates.length) d.pengaturan.shipRates = settings.shipRates;
-        settings = d.pengaturan;
-        products = d.produk;
-        orders = d.pesanan;
-        splitMixedOrders(); /* cadangan lama bisa berisi pesanan campuran — pecah jadi pesanan jasa & thrifting terpisah */
-        if (Array.isArray(d.chat)) chatMsgs = d.chat;
-        cart = {};
-        activeCat = "Semua"; activeThriftSub = "Semua"; searchText = "";
-        var si = $("searchInput"); if (si) si.value = "";
-        /* Segarkan semua tampilan, sama seperti saat halaman pertama dibuka */
-        $("storeName").textContent = settings.storeName;
-        $("setStoreName").value = settings.storeName;
-        $("setWa").value = settings.wa || "";
-        $("setMandiriNo").value = settings.mandiriNo || "";
-        $("setMandiriName").value = settings.mandiriName || "";
-        $("setDanaNo").value = settings.danaNo || "";
-        pendingLogoData = ""; pendingLogoReset = false;
-        applyStoreBranding(); /* header & pratinjau langsung mengikuti profil toko dari cadangan */
-        syncSettingsBrandingFields();
-        renderShipSettings();
-        renderChips(); renderGrid(); renderCart(); renderSeller(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
-        persistStoreNow(); /* data hasil pemulihan langsung jadi simpanan perangkat yang aktif */
-        closeRestore();
-        toast("Cadangan dipulihkan: " + d.produk.length + " produk & " + d.pesanan.length + " pesanan. Data sebelumnya sudah diunduh sebagai file pengaman.");
-      });
-
       /* ================= KONFIRMASI ================= */
       function askConfirm(title, text, cb, yesLabel) {
         $("confirmTitle").textContent = title;
@@ -7470,65 +5882,6 @@
       });
       $("confirmOverlay").addEventListener("click", function (e) { if (e.target === this) { this.classList.remove("open"); confirmCb = null; } });
 
-      /* ================= DIALOG BATALKAN PESANAN (PENJUAL) =================
-         Muncul saat penjual memilih "Dibatalkan" di dropdown "Ubah status:".
-         Berisi peringatan refund manual (bila sudah dibayar), data pengembalian
-         dana pembeli, dan pilihan alasan pembatalan. Setelah dikonfirmasi:
-         status -> "Dibatalkan", alasan tersimpan & tampil di Riwayat pembeli,
-         dan bila sudah dibayar status pembayaran -> "Dikembalikan". */
-      var pendingCancelOrder = null;
-      function openCancelDialog(o) {
-        pendingCancelOrder = o;
-        var ps = payStatusOf(o);
-        var paid = ps === "Sudah Bayar" || ps === "Menunggu Verifikasi";
-        $("cancelOrderInfo").textContent = "Pesanan " + (o.no || "") + " · " + (o.name || "") + " · Total " + rp(o.total) + " · Status bayar: " + ps + ".";
-        var warn = $("cancelPayWarn");
-        if (paid) {
-          warn.className = "cancel-warn";
-          warn.innerHTML = "⚠️ <b>Pesanan ini sudah dibayar.</b> Apabila dibatalkan, kamu <b>wajib mengembalikan uang pembeli secara manual</b> — transfer lewat <b>Mandiri / DANA</b> ke data pengembalian dana pembeli di bawah ini, <b>maksimal 1×24 jam</b>. Setelah kamu konfirmasi, status pembayaran pesanan ini berubah menjadi <b>“Dikembalikan”</b> dan alasan pembatalannya tampil di Riwayat pembeli.";
-        } else {
-          warn.className = "cancel-warn info";
-          warn.innerHTML = "Pesanan ini <b>belum dibayar</b>, jadi tidak ada dana yang perlu dikembalikan. Stok barangnya akan dikembalikan setelah pesanan dibatalkan, dan alasan pembatalan tampil di Riwayat pembeli.";
-        }
-        var rd = $("cancelRefundData");
-        if (hasRefundData(o)) {
-          rd.innerHTML = '<label class="f">Data Pengembalian Dana pembeli</label><div class="refund-box" style="margin-top:0">' + refundDataRows(o) + "</div>";
-        } else {
-          rd.innerHTML = '<p class="hint" style="margin-top:10px">Pembeli tidak mengisi Data Pengembalian Dana di checkout — bila perlu refund, minta nomor rekening / nomor DANA pembeli lewat Chat Penjual / WhatsApp.</p>';
-        }
-        var r0 = document.querySelector('input[name="cancelReason"][value="Stok habis"]');
-        if (r0) r0.checked = true;
-        $("cancelOverlay").classList.add("open");
-      }
-      function closeCancelDialog() {
-        $("cancelOverlay").classList.remove("open");
-        pendingCancelOrder = null;
-        renderOrders();
-      }
-      $("cancelClose").addEventListener("click", closeCancelDialog);
-      $("cancelNo").addEventListener("click", closeCancelDialog);
-      $("cancelOverlay").addEventListener("click", function (e) { if (e.target === this) closeCancelDialog(); });
-      $("cancelYes").addEventListener("click", function () {
-        var o = pendingCancelOrder;
-        if (!o) { closeCancelDialog(); return; }
-        var selR = document.querySelector('input[name="cancelReason"]:checked');
-        var reason = selR ? selR.value : "Lainnya";
-        var ps = payStatusOf(o);
-        var wasPaid = ps === "Sudah Bayar" || ps === "Menunggu Verifikasi";
-        o.status = "Dibatalkan";
-        o.cancelReason = reason;
-        if (o.refundReq === "Diminta") o.refundReq = "Disetujui";
-        if (wasPaid) o.payStatus = "Dikembalikan";
-        restoreStock(o);
-        $("cancelOverlay").classList.remove("open");
-        pendingCancelOrder = null;
-        renderSeller(); renderHistory(); renderGrid();
-        toast(wasPaid
-          ? "Pesanan " + (o.no || "") + " dibatalkan (" + reason + ") — status pembayaran: Dikembalikan. Transfer manual dana pembeli maksimal 1×24 jam ya."
-          : "Pesanan " + (o.no || "") + " dibatalkan (" + reason + ").");
-      });
-      $("proofClose").addEventListener("click", function () { $("proofOverlay").classList.remove("open"); });
-      $("proofOverlay").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("open"); });
       /* Modal Minta Revisi (pembeli — jasa online) */
       $("revisionClose").addEventListener("click", closeRevision);
       $("revisionCancel").addEventListener("click", closeRevision);
@@ -7554,7 +5907,7 @@
         o.revisionPending = txt;
         o.status = "Diproses";
         closeRevision();
-        renderSeller(); renderHistory();
+        renderHistory();
         if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
         toast("Permintaan revisi terkirim untuk pesanan " + (o.no || "") + " — " + revisionCountText(o) + ". Kamu diarahkan ke WhatsApp penjual untuk lanjut diskusi revisinya.");
         openRevisionWhatsApp(o, txt);
@@ -7573,7 +5926,7 @@
           downloadDataURL(d.fileData, d.fileName);
           d.downloads = (d.downloads || 0) + 1;
           closeUnlock();
-          renderHistory(); renderSeller();
+          renderHistory();
           toast("Sandi benar — file \"" + d.fileName + "\" mulai di-download.");
         } else {
           $("unlockErr").textContent = "Sandi salah. Cek lagi sandi dari penjual — huruf besar/kecil berpengaruh.";
@@ -7683,15 +6036,8 @@
       loadPersistedStore(); /* muat data tersimpan di perangkat (keranjang, pesanan, produk, pengaturan, chat) — bila belum ada simpanan, data yang sudah ada di halaman ini dipakai apa adanya, tidak di-reset */
       splitMixedOrders(); /* pecah pesanan campuran lama (jasa + thrifting) jadi dua pesanan terpisah */
       $("storeName").textContent = settings.storeName;
-      $("setStoreName").value = settings.storeName;
-      $("setWa").value = settings.wa;
-      $("setMandiriNo").value = settings.mandiriNo || "";
-      $("setMandiriName").value = settings.mandiriName || "";
-      $("setDanaNo").value = settings.danaNo || "";
       applyStoreBranding(); /* header langsung memakai nama, deskripsi & logo tersimpan */
-      syncSettingsBrandingFields();
-      renderShipSettings();
-      renderChips(); renderGrid(); renderCart(); renderSeller(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
+      renderChips(); renderGrid(); renderCart(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
       /* Banner Thrifting di tampilan depan: tombol & foto menyaring katalog ke kategori "Thrifting" */
       function showFisikCatalog() {
         activeCat = "Thrifting"; renderChips(); renderGrid();
@@ -7708,7 +6054,7 @@
     <script>
     /* ================= TTG PERMANEN — LAPISAN DATA SUPABASE =================
        Sistem toko (katalog, keranjang, checkout, pesanan, refund, revisi,
-       Panel Penjual, chat) sama persis seperti toko contoh — yang berubah
+       chat) sama persis seperti toko contoh — yang berubah
        hanya tempat datanya disimpan: Supabase, bukan localStorage.
        - localStorage HANYA untuk: buyer_token (pengenal browser pembeli)
          dan keranjang belanja (draf sebelum checkout).
@@ -7719,8 +6065,10 @@
          dibaca HANYA lewat RPC store_get_my_orders / store_get_order, dan
          diubah HANYA lewat RPC pembeli (upload bukti, batal, konfirmasi
          terima, minta refund, minta revisi).
-       - Pemilik yang login (Supabase Auth) mengelola semuanya lewat REST
-         dengan token sesinya. Tidak ada service_role key di sini. */
+       - Toko ini khusus pembeli: tidak ada login/pengelolaan pemilik
+         di halaman ini. Pengelolaan toko dilakukan pemilik lewat aplikasi
+         pemilik terpisah pada proyek Supabase yang sama.
+         Tidak ada service_role key di sini. */
     (function () {
       "use strict";
       var SB_URL = "https://lrscmoopyecezuddnkpu.supabase.co";
@@ -7748,8 +6096,6 @@
       if (window.supabase && window.supabase.createClient) {
         try { sb = window.supabase.createClient(SB_URL, SB_ANON); } catch (e) { sb = null; }
       }
-      var ownerSession = null;
-      window.__sbOwner = false;
       var sbReady = false;
       var syncTimer = null;
       var syncBusy = false;
@@ -7788,7 +6134,6 @@
           dana: settings.danaNo || "",
           ship_rates: settings.shipRates || [],
           owner_email: OWNER_EMAIL,
-          owner_setup_done: !!window.__sbSetupDone
         };
       }
       function applySettingsRow(r) {
@@ -7806,7 +6151,6 @@
         }
         if (typeof r.dana === "string" && r.dana) settings.danaNo = r.dana;
         if (Array.isArray(r.ship_rates) && r.ship_rates.length) settings.shipRates = r.ship_rates;
-        window.__sbSetupDone = !!r.owner_setup_done;
       }
       /* ================= PEMETAAN PESANAN ================= */
       function orderToRow(o) {
@@ -7910,25 +6254,12 @@
       function refreshUI() {
         try {
           var nm = $("storeName"); if (nm) nm.textContent = settings.storeName;
-          var f;
-          f = $("setStoreName"); if (f) f.value = settings.storeName || "";
-          f = $("setWa"); if (f) f.value = settings.wa || "";
-          f = $("setMandiriNo"); if (f) f.value = settings.mandiriNo || "";
-          f = $("setMandiriName"); if (f) f.value = settings.mandiriName || "";
-          f = $("setDanaNo"); if (f) f.value = settings.danaNo || "";
           if (typeof applyStoreBranding === "function") applyStoreBranding();
-          if (typeof syncSettingsBrandingFields === "function") syncSettingsBrandingFields();
-          if (typeof renderShipSettings === "function") renderShipSettings();
-          renderChips(); renderGrid(); renderCart(); renderSeller(); renderHistory(); renderPayDetail();
+          renderChips(); renderGrid(); renderCart(); renderHistory(); renderPayDetail();
           if (typeof updateChatBtn === "function") updateChatBtn();
           renderChat();
         } catch (e) {}
       }
-      function updateSetupPrompt() {
-        var el = $("ownerSetupPrompt");
-        if (el) el.classList.toggle("hidden", !!window.__sbSetupDone);
-      }
-
       /* ================= MUAT DATA DARI SUPABASE ================= */
       function mergeOrders(serverOrders) {
         var byNo = {};
@@ -7965,13 +6296,6 @@
           });
       }
       function loadOrders() {
-        if (ownerSession) {
-          return sb.from("store_orders").select("*").order("created_at", { ascending: true }).limit(1000)
-            .then(function (res) {
-              if (res.error || !res.data) return;
-              mergeOrders(res.data.map(rowToOrder));
-            });
-        }
         return sb.rpc("store_get_my_orders", { p_token: buyerToken })
           .then(function (res) {
             if (res.error || !res.data) return;
@@ -8175,37 +6499,11 @@
               return null;
             }));
           } else if (old !== js) {
-            if (ownerSession) {
-              var patch = orderToRow(o); delete patch.id; delete patch.created_at;
-              jobs.push(sb.from("store_orders").update(patch).eq("order_no", o.no).then(function () { return null; }));
-            } else if ((o._token || buyerToken) === buyerToken) {
+            if ((o._token || buyerToken) === buyerToken) {
               jobs.push(syncBuyerOrder(o, old));
             }
           }
         });
-        if (ownerSession) {
-          Object.keys(snap.orders).forEach(function (no) {
-            if (!curNos[no]) jobs.push(sb.from("store_orders").delete().eq("order_no", no).then(function () { return null; }));
-          });
-        }
-        /* --- Produk & pengaturan: hanya pemilik yang menulis --- */
-        if (ownerSession) {
-          var curIds = {};
-          products.forEach(function (p, i) {
-            curIds[p.id] = 1;
-            var js = JSON.stringify(productToRow(p, i));
-            if (snap.products[p.id] !== js) {
-              jobs.push(sb.from("store_products").upsert(productToRow(p, i)).then(function () { return null; }));
-            }
-          });
-          Object.keys(snap.products).forEach(function (id) {
-            if (!curIds[id]) jobs.push(sb.from("store_products").delete().eq("id", id).then(function () { return null; }));
-          });
-          var sjs = JSON.stringify(settingsToRow());
-          if (snap.settings !== sjs) {
-            jobs.push(sb.from("store_settings").update(settingsToRow()).eq("id", "main").then(function () { return null; }));
-          }
-        }
         /* --- Chat: pesan baru --- */
         chatMsgs.forEach(function (m) {
           if (!m._cid) { m._cid = "local-" + uuid(); }
@@ -8230,181 +6528,29 @@
         syncTimer = setTimeout(function () { syncTimer = null; syncAll(); }, 250);
       };
 
-      /* ================= LOGIN PEMILIK ================= */
-      var loginMode = "signin"; /* signin | signup | recovery */
-      function loginMsg(el, txt, isErr) {
-        var e = $(el); if (!e) return;
-        e.textContent = txt || ""; e.classList.toggle("hidden", !txt);
-      }
-      function setLoginMode(mode) {
-        loginMode = mode;
-        var isSignup = mode === "signup", isRec = mode === "recovery";
-        $("ownerPass2Wrap").classList.toggle("hidden", !(isSignup || isRec));
-        $("ownerSignupNote").classList.toggle("hidden", !isSignup);
-        $("ownerLoginSubmit").textContent = isSignup ? "Buat Kata Sandi Pemilik" : (isRec ? "Simpan Kata Sandi Baru" : "Masuk ke Panel Penjual");
-        $("ownerPass").setAttribute("autocomplete", (isSignup || isRec) ? "new-password" : "current-password");
-        loginMsg("ownerLoginErr", ""); loginMsg("ownerLoginInfo", "");
-      }
-      function openOwnerLogin() {
-        var ov = $("ownerLoginOverlay"); if (!ov) return;
-        ov.classList.remove("hidden");
-        if (loginMode !== "recovery") setLoginMode("signin");
-        setTimeout(function () { var p = $("ownerPass"); if (p) p.focus(); }, 60);
-      }
-      function closeOwnerLogin() { var ov = $("ownerLoginOverlay"); if (ov) ov.classList.add("hidden"); }
-      window.__sbGateSeller = function () {
-        if (ownerSession) { showView("seller"); return; }
-        openOwnerLogin();
-        if (typeof toast === "function") toast("Panel Penjual terkunci — masuk dulu dengan email & kata sandi pemilik.");
-      };
-      /* Jalan masuk pemilik dari tautan kecil "Masuk Pemilik" di footer:
-         langsung membuka layar login pemilik (tanpa pemberitahuan tambahan). */
-      window.__sbOpenOwnerLogin = function () {
-        if (ownerSession) { showView("seller"); return; }
-        openOwnerLogin();
-      };
-      function markSetupDone() {
-        window.__sbSetupDone = true;
-        updateSetupPrompt();
-        if (!sb || !ownerSession) return;
-        sb.from("store_settings").update({ owner_setup_done: true }).eq("id", "main").then(function () { snap.settings = JSON.stringify(settingsToRow()); });
-      }
-      function afterLogin() {
-        window.__sbOwner = true;
-        closeOwnerLogin();
-        markSetupDone();
-        injectOwnerBar();
-        loadOrders().then(function () { takeSnapshots(); refreshUI(); showView("seller"); });
-        if (typeof toast === "function") toast("Selamat datang, pemilik TTG — kamu masuk ke Panel Penjual.");
-      }
-      function injectOwnerBar() {
-        if ($("ownerBar")) return;
-        var vs = $("viewSeller"); if (!vs) return;
-        var bar = document.createElement("div");
-        bar.id = "ownerBar";
-        bar.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin-bottom:12px;border:1px solid var(--line,#d8e0da);border-radius:12px;background:var(--surface-2,#f2f5f2)";
-        bar.innerHTML = '<span style="font-size:.9rem">👑 Masuk sebagai pemilik: <b>' + OWNER_EMAIL + '</b> — data toko tersimpan di Supabase.</span>';
-        var out = document.createElement("button");
-        out.type = "button"; out.className = "btn ghost"; out.textContent = "Logout Pemilik";
-        out.style.minHeight = "40px";
-        out.addEventListener("click", function () {
-          if (!sb) return;
-          sb.auth.signOut().then(function () {
-            ownerSession = null; window.__sbOwner = false;
-            var b = $("ownerBar"); if (b) b.remove();
-            showView("shop");
-            loadOrders().then(function () { takeSnapshots(); refreshUI(); });
-            if (typeof toast === "function") toast("Kamu sudah logout dari Panel Penjual.");
-          });
-        });
-        bar.appendChild(out);
-        vs.insertBefore(bar, vs.firstChild);
-      }
-      function wireLogin() {
-        var eye = $("ownerPassEye");
-        if (eye) eye.addEventListener("click", function () {
-          var p = $("ownerPass");
-          p.type = p.type === "password" ? "text" : "password";
-        });
-        var close = $("ownerLoginClose");
-        if (close) close.addEventListener("click", closeOwnerLogin);
-        var tog = $("ownerSignupToggle");
-        if (tog) tog.addEventListener("click", function () { setLoginMode(loginMode === "signup" ? "signin" : "signup"); });
-        var setupBtn = $("ownerSetupBtn");
-        if (setupBtn) setupBtn.addEventListener("click", function () { setLoginMode("signup"); openOwnerLogin(); });
-        var forgot = $("ownerForgot");
-        if (forgot) forgot.addEventListener("click", function () {
-          if (!sb) { loginMsg("ownerLoginErr", "Koneksi ke Supabase belum tersedia. Coba muat ulang halaman ini."); return; }
-          loginMsg("ownerLoginErr", ""); loginMsg("ownerLoginInfo", "Mengirim tautan atur ulang kata sandi ke email pemilik…");
-          /* Tanpa redirectTo: halaman ini tidak membaca alamatnya sendiri;
-             tautan di email mengikuti Site URL yang diatur di Supabase. */
-          sb.auth.resetPasswordForEmail(OWNER_EMAIL)
-            .then(function (res) {
-              if (res.error) loginMsg("ownerLoginErr", "Gagal mengirim email atur ulang: " + res.error.message);
-              else loginMsg("ownerLoginInfo", "Tautan atur ulang kata sandi sudah dikirim ke " + OWNER_EMAIL + ". Buka email itu, ketuk tautannya, lalu atur kata sandi barumu di halaman ini.");
-            });
-        });
-        var form = $("ownerLoginForm");
-        if (form) form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          if (!sb) { loginMsg("ownerLoginErr", "Koneksi ke Supabase belum tersedia. Coba muat ulang halaman ini."); return; }
-          var pw = $("ownerPass").value || "";
-          loginMsg("ownerLoginErr", ""); loginMsg("ownerLoginInfo", "");
-          if (loginMode === "signup" || loginMode === "recovery") {
-            var pw2 = $("ownerPass2").value || "";
-            if (pw.length < 6) { loginMsg("ownerLoginErr", "Kata sandi minimal 6 karakter."); return; }
-            if (pw !== pw2) { loginMsg("ownerLoginErr", "Ulangi kata sandinya belum sama. Periksa lagi ya."); return; }
-            if (loginMode === "recovery") {
-              sb.auth.updateUser({ password: pw }).then(function (res) {
-                if (res.error) { loginMsg("ownerLoginErr", "Gagal menyimpan kata sandi baru: " + res.error.message); return; }
-                setLoginMode("signin");
-                loginMsg("ownerLoginInfo", "Kata sandi baru tersimpan. Sekarang masuk dengan kata sandi barumu.");
-              });
-              return;
-            }
-            sb.auth.signUp({ email: OWNER_EMAIL, password: pw }).then(function (res) {
-              if (res.error) { loginMsg("ownerLoginErr", "Gagal membuat kata sandi pemilik: " + res.error.message); return; }
-              setLoginMode("signin");
-              loginMsg("ownerLoginInfo", "Akun pemilik dibuat. Sekarang buka email " + OWNER_EMAIL + " dan ketuk tautan konfirmasi dari Supabase — setelah dikonfirmasi, kembali ke sini dan masuk dengan kata sandi yang baru kamu buat.");
-            });
-            return;
-          }
-          sb.auth.signInWithPassword({ email: OWNER_EMAIL, password: pw }).then(function (res) {
-            if (res.error) {
-              loginMsg("ownerLoginErr", "Gagal masuk: " + res.error.message + (res.error.message === "Invalid login credentials" ? " — email atau kata sandi salah, atau akun pemilik belum dibuat/dikonfirmasi." : ""));
-              return;
-            }
-            ownerSession = res.data.session;
-            afterLogin();
-          });
-        });
-        if (sb) {
-          sb.auth.onAuthStateChange(function (event, session) {
-            if (event === "PASSWORD_RECOVERY") {
-              ownerSession = session || ownerSession;
-              setLoginMode("recovery");
-              openOwnerLogin();
-              loginMsg("ownerLoginInfo", "Kamu membuka tautan atur ulang kata sandi. Silakan buat kata sandi baru di bawah ini.");
-            }
-          });
-        }
-      }
-
       /* ================= BOOT ================= */
       function boot() {
-        wireLogin();
-        if (!sb) { updateSetupPrompt(); return; }
-        sb.auth.getSession().then(function (res) {
-          ownerSession = (res.data && res.data.session) || null;
-          if (ownerSession && ownerSession.user && ownerSession.user.email === OWNER_EMAIL) {
-            window.__sbOwner = true;
-          } else if (ownerSession) {
-            ownerSession = null;
-          }
-          /* Sesi pemilik yang masih aktif: tampilkan tab Panel Penjual. */
-          if (window.__syncSellerTabs) window.__syncSellerTabs();
-          return loadProductsSettings()
-            .then(seedIfEmpty)
-            .then(function () { return loadOrders(); })
-            .then(function () { return loadChat(); })
-            .then(function () {
-              sbReady = true;
-              if (window.__sbOwner) { injectOwnerBar(); if (!window.__sbSetupDone) markSetupDone(); }
-              takeSnapshots();
-              refreshUI();
-              updateSetupPrompt();
-              /* Segarkan data dari server berkala (pesanan/chat dari perangkat lain). */
-              setInterval(function () {
-                if (syncBusy) return;
-                loadProductsSettings()
-                  .then(function (pr) { if (!pr.error && pr.data && pr.data.length) products = pr.data.map(rowToProduct); })
-                  .then(function () { return loadOrders(); })
-                  .then(function () { return loadChat(); })
-                  .then(function () { takeSnapshots(); refreshUI(); updateSetupPrompt(); })
-                  .catch(function () {});
-              }, 45000);
-            });
-        }).catch(function () { updateSetupPrompt(); });
+        if (!sb) return;
+        loadProductsSettings()
+          .then(seedIfEmpty)
+          .then(function () { return loadOrders(); })
+          .then(function () { return loadChat(); })
+          .then(function () {
+            sbReady = true;
+            takeSnapshots();
+            refreshUI();
+            /* Segarkan data dari server berkala (pesanan/chat dari perangkat lain). */
+            setInterval(function () {
+              if (syncBusy) return;
+              loadProductsSettings()
+                .then(function (pr) { if (!pr.error && pr.data && pr.data.length) products = pr.data.map(rowToProduct); })
+                .then(function () { return loadOrders(); })
+                .then(function () { return loadChat(); })
+                .then(function () { takeSnapshots(); refreshUI(); })
+                .catch(function () {});
+            }, 45000);
+          })
+          .catch(function () {});
       }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
       else boot();
