@@ -1491,9 +1491,100 @@
         min-width: 19px; height: 19px; border-radius: 999px; padding: 0 5px;
         display: inline-flex; align-items: center; justify-content: center;
       }
+      /* ---------- Live Chat melayang + stiker Selamat Berbelanja ---------- */
+      .chat-fab-wrap {
+        position: fixed; right: 14px; z-index: 56;
+        bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 14px);
+        display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+        pointer-events: none;
+      }
+      .shop-sticker {
+        pointer-events: none; position: relative;
+        display: inline-flex; align-items: center; gap: 7px;
+        background: #ffc531; color: #4a3500;
+        border: 2px solid #fff; border-radius: 999px;
+        padding: 7px 13px 7px 10px;
+        font-weight: 800; font-size: .84rem; letter-spacing: .01em; white-space: nowrap;
+        box-shadow: 0 8px 20px rgba(90, 64, 0, .28);
+        transform-origin: 85% 100%;
+        animation: ttgStickerBob 2.6s ease-in-out infinite;
+      }
+      .shop-sticker::after {
+        content: ""; position: absolute; right: 28px; bottom: -7px;
+        width: 12px; height: 12px; background: #ffc531;
+        border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+        transform: rotate(45deg); border-bottom-right-radius: 3px;
+      }
+      .shop-sticker svg { flex: none; }
+      @keyframes ttgStickerBob {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-7px) rotate(1.5deg); }
+      }
+      .chat-fab {
+        pointer-events: auto; position: relative;
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--brand); color: #fff; border: none;
+        min-height: 52px; padding: 0 20px; border-radius: 999px;
+        font-weight: 800; font-size: .95rem; font-family: inherit; cursor: pointer;
+        box-shadow: 0 10px 24px rgba(20, 92, 58, .35);
+        animation: ttgFabPulse 2.6s ease-out infinite;
+      }
+      .chat-fab:active { background: var(--brand-dark); animation: none; }
+      @keyframes ttgFabPulse {
+        0% { box-shadow: 0 10px 24px rgba(20, 92, 58, .35), 0 0 0 0 rgba(29, 122, 79, .35); }
+        70% { box-shadow: 0 10px 24px rgba(20, 92, 58, .35), 0 0 0 13px rgba(29, 122, 79, 0); }
+        100% { box-shadow: 0 10px 24px rgba(20, 92, 58, .35), 0 0 0 0 rgba(29, 122, 79, 0); }
+      }
+      .chat-fab-badge {
+        position: absolute; top: -5px; right: -3px;
+        background: var(--danger); color: #fff; font-size: .7rem; font-weight: 800;
+        min-width: 21px; height: 21px; border-radius: 999px; padding: 0 5px;
+        border: 2px solid #fff;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      /* ---------- Layar sambutan (sekali saat toko pertama dibuka) ---------- */
+      .welcome-splash {
+        position: fixed; inset: 0; z-index: 200;
+        background: linear-gradient(155deg, #145c3a 0%, #1d7a4f 58%, #22a35a 100%);
+        display: flex; align-items: center; justify-content: center;
+        padding: 24px; text-align: center;
+        transition: opacity .5s ease, visibility 0s linear .5s;
+      }
+      .welcome-splash.ws-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+      .welcome-splash.ws-gone { display: none; }
+      .ws-inner { max-width: 420px; }
+      .ws-logo {
+        width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
+        border: 3px solid #ffc531; background: #fff;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+        animation: ttgWsPop .7s cubic-bezier(.34, 1.56, .64, 1) both;
+      }
+      .ws-title {
+        margin-top: 20px; color: #fff; font-weight: 800;
+        font-size: clamp(1.55rem, 6.4vw, 2.15rem); line-height: 1.25;
+        animation: ttgWsUp .6s ease .18s both;
+      }
+      .ws-title .ws-brand { color: #ffc531; }
+      .ws-sub {
+        margin-top: 10px; color: rgba(255, 255, 255, .9); font-size: .98rem; line-height: 1.55;
+        animation: ttgWsUp .6s ease .34s both;
+      }
+      @keyframes ttgWsPop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      @keyframes ttgWsUp { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .shop-sticker, .chat-fab, .ws-logo, .ws-title, .ws-sub { animation: none !important; }
+      }
     </style>
   </head>
   <body>
+    <!-- ============ LAYAR SAMBUTAN (sekali saat toko pertama dibuka) ============ -->
+    <div class="welcome-splash" id="welcomeSplash" aria-hidden="true">
+      <div class="ws-inner">
+        <img class="ws-logo" src="assets/img-9f6ae8327499.png" alt="" />
+        <div class="ws-title">Selamat Datang di <span class="ws-brand">TTG Shop</span></div>
+        <div class="ws-sub">Jasa online &amp; thrifting pilihan — selamat berbelanja!</div>
+      </div>
+    </div>
     <header class="topbar">
       <div class="topbar-in">
         <img class="store-logo" id="storeLogoImg" src="assets/img-9f6ae8327499.png" alt="Logo TTG" />
@@ -1908,6 +1999,19 @@
         Riwayat
       </button>
     </nav>
+
+    <!-- ============ LIVE CHAT MELAYANG + STIKER SELAMAT BERBELANJA ============ -->
+    <div class="chat-fab-wrap">
+      <div class="shop-sticker" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Selamat Berbelanja</span>
+      </div>
+      <button class="chat-fab" id="chatFabBtn" type="button" aria-label="Buka Live Chat penjual">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Live Chat</span>
+        <span class="chat-fab-badge hidden" id="chatFabBadge">0</span>
+      </button>
+    </div>
 
     <!-- ============ MODAL DETAIL PRODUK ============ -->
     <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
@@ -5363,8 +5467,11 @@
       }
       function chatUnreadBuyer() { return chatMsgs.filter(function (m) { return m.from === "seller" && !m.read; }).length; }
       function renderChatBadges() {
+        var n = chatUnreadBuyer();
         var b1 = $("chatBtnBadge");
-        if (b1) { var n1 = chatUnreadBuyer(); b1.textContent = n1; b1.classList.toggle("hidden", n1 === 0); }
+        if (b1) { b1.textContent = n; b1.classList.toggle("hidden", n === 0); }
+        var b2 = $("chatFabBadge");
+        if (b2) { b2.textContent = n; b2.classList.toggle("hidden", n === 0); }
       }
       function chatBubbleHTML(m, viewer) {
         var mine = m.from === viewer;
@@ -20402,5 +20509,41 @@ renderProducts(); renderCart(); renderHistory(); renderSeller(); syncCartBadges(
 };
 </script>
 <!-- RS-GENERATED-END -->
+    <script>
+    /* ============ LIVE CHAT MELAYANG + LAYAR SAMBUTAN ============ */
+    (function () {
+      "use strict";
+      /* Tombol Live Chat melayang membuka jendela Live Chat yang sama seperti
+         tombol Chat Penjual: riwayat chat tersimpan di Supabase (store_chat)
+         dan terhubung ke pemilik lewat buyer_token perangkat ini. */
+      var fab = document.getElementById("chatFabBtn");
+      if (fab) {
+        fab.addEventListener("click", function () {
+          if (typeof window.openLiveChat === "function") { window.openLiveChat(); return; }
+          var live = document.getElementById("chatChoiceLive");
+          if (live) live.click();
+        });
+      }
+      /* Layar sambutan: tampil sekali per sesi saat toko pertama dibuka,
+         lalu hilang sendiri setelah beberapa detik (ketuk untuk langsung
+         menutup) supaya pembeli bisa langsung belanja. */
+      var splash = document.getElementById("welcomeSplash");
+      if (splash) {
+        var seen = false;
+        try { seen = window.sessionStorage.getItem("ttg:welcomed") === "1"; } catch (e) {}
+        var hideSplash = function () {
+          splash.classList.add("ws-hide");
+          setTimeout(function () { splash.classList.add("ws-gone"); }, 560);
+        };
+        if (seen) {
+          splash.classList.add("ws-gone");
+        } else {
+          try { window.sessionStorage.setItem("ttg:welcomed", "1"); } catch (e) {}
+          setTimeout(hideSplash, 2600);
+          splash.addEventListener("click", hideSplash);
+        }
+      }
+    })();
+    </script>
 </body>
 </html>
