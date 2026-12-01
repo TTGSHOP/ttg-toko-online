@@ -3648,6 +3648,115 @@
 
       /* ================= NAVIGASI ================= */
       var currentView = "shop";
+      /* ---------- Posisi tampilan menetap saat refresh ----------
+         Tab/menu yang sedang dibuka pembeli (Belanja / Keranjang /
+         Riwayat / FAQ, Ringkasan Pesanan, dan Detail Pesanan beserta
+         nomor pesanannya) disimpan ke localStorage SETIAP kali
+         berpindah tampilan (lewat showView di bawah), lalu dibuka
+         kembali saat halaman dimuat: menu sederhana langsung dibuka
+         di INIT, sedangkan Detail Pesanan & Ringkasan Pesanan dibuka
+         setelah daftar pesanan selesai dimuat dari server (lewat
+         window.__ttgRestoreView yang dipanggil lapisan Supabase),
+         karena pesanannya harus ditemukan dulu di daftar pesanan.
+         Bila pesanan yang tersimpan sudah tidak ada, pembeli dibuka
+         di Riwayat. Bila pembeli sudah pindah menu sendiri sebelum
+         data pesanan selesai dimuat, pilihan terakhir pembeli yang
+         dipakai — pemulihan yang tertunda dibatalkan. */
+      var VIEW_LS_KEY = STORE_LS_PREFIX + "tampilan";
+      var pendingViewRestore = null;
+      var viewRestoreDone = false;
+      var restoringView = false;
+      function persistViewState() {
+        try {
+          var st = { view: currentView, faqBack: (typeof faqBackTarget !== "undefined" && faqBackTarget) ? faqBackTarget : "shop" };
+          if (currentView === "orderdetail" && typeof detailOrder !== "undefined" && detailOrder && detailOrder.no) st.detailNo = detailOrder.no;
+          if (currentView === "ordersummary" && typeof summaryOrders !== "undefined" && summaryOrders && summaryOrders.length) {
+            st.summaryNos = summaryOrders.map(function (o) { return o && o.no ? o.no : ""; }).filter(Boolean);
+          }
+          window.localStorage.setItem(VIEW_LS_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+      function readPersistedView() {
+        try {
+          var raw = window.localStorage.getItem(VIEW_LS_KEY);
+          if (!raw) return null;
+          var p = JSON.parse(raw);
+          if (!p || typeof p.view !== "string") return null;
+          return p;
+        } catch (e) { return null; }
+      }
+      function findOrderByNo(no) {
+        if (!no) return null;
+        for (var i = 0; i < orders.length; i++) if (orders[i].no === no) return orders[i];
+        return null;
+      }
+      function restorePersistedView() {
+        if (viewRestoreDone) return;
+        var saved = readPersistedView();
+        if (!saved) { viewRestoreDone = true; return; }
+        var v = saved.view;
+        if (v === "shop" || v === "cart" || v === "history") {
+          viewRestoreDone = true;
+          restoringView = true;
+          showView(v);
+          restoringView = false;
+          return;
+        }
+        if (v === "faq") {
+          viewRestoreDone = true;
+          if (saved.faqBack === "history" || saved.faqBack === "shop") faqBackTarget = saved.faqBack;
+          restoringView = true;
+          showView("faq");
+          restoringView = false;
+          return;
+        }
+        if (v === "orderdetail" || v === "ordersummary") {
+          /* Pesanannya mungkin belum termuat (daftar pesanan diambil
+             dari server sesaat setelah halaman dibuka) — coba selesaikan
+             sekarang; bila belum ketemu, tunda dan selesaikan lewat
+             __ttgRestoreView setelah data pesanan tiba, dengan cadangan
+             waktu supaya tidak menggantung selamanya. */
+          pendingViewRestore = saved;
+          window.__ttgRestoreView();
+          if (!viewRestoreDone) setTimeout(function () { window.__ttgRestoreView(true); }, 4000);
+          return;
+        }
+        viewRestoreDone = true;
+      }
+      window.__ttgRestoreView = function (force) {
+        if (viewRestoreDone || !pendingViewRestore) return;
+        var saved = pendingViewRestore;
+        if (saved.view === "orderdetail") {
+          var o = findOrderByNo(saved.detailNo);
+          if (!o && !orders.length && !force) return; /* daftar pesanan belum tiba — tunggu panggilan berikutnya */
+          pendingViewRestore = null;
+          viewRestoreDone = true;
+          restoringView = true;
+          if (o) openOrderDetail(o); else showView("history");
+          restoringView = false;
+          return;
+        }
+        if (saved.view === "ordersummary") {
+          var nos = saved.summaryNos || [];
+          var found = [];
+          nos.forEach(function (no) { var oo = findOrderByNo(no); if (oo) found.push(oo); });
+          if (!found.length && !orders.length && !force) return; /* daftar pesanan belum tiba — tunggu panggilan berikutnya */
+          pendingViewRestore = null;
+          viewRestoreDone = true;
+          restoringView = true;
+          if (found.length) {
+            summaryOrders = found;
+            if (typeof summaryStagedProof !== "undefined") summaryStagedProof = null;
+            showView("ordersummary");
+          } else {
+            showView("history");
+          }
+          restoringView = false;
+          return;
+        }
+        pendingViewRestore = null;
+        viewRestoreDone = true;
+      };
       function showView(name) {
         /* Keluar dari Ringkasan Pesanan TANPA mengirim bukti pembayaran
            (belum klik Kirim / belum ada bukti terkirim): pembeli TIDAK
@@ -3659,6 +3768,12 @@
           bouncedToCart = true;
         }
         currentView = name;
+        /* Simpan posisi tampilan terakhir (sudah termasuk hasil
+           pengalihan ke Keranjang di atas) supaya menetap saat refresh.
+           Perpindahan manual pembeli juga membatalkan pemulihan Detail
+           Pesanan / Ringkasan Pesanan yang masih tertunda. */
+        persistViewState();
+        if (!restoringView && pendingViewRestore) { pendingViewRestore = null; viewRestoreDone = true; }
         if (name === "cart") renderCart();
         if (name === "history") renderHistory();
         if (name === "ordersummary") renderSummary();
@@ -6562,6 +6677,7 @@
       $("storeName").textContent = settings.storeName;
       applyStoreBranding(); /* header langsung memakai nama, deskripsi & logo tersimpan */
       renderChips(); renderGrid(); renderCart(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
+      restorePersistedView(); /* buka kembali tab/menu terakhir sebelum refresh (Belanja / Keranjang / Riwayat / FAQ langsung; Detail Pesanan & Ringkasan Pesanan diselesaikan setelah pesanan termuat dari server) */
       /* Banner Thrifting di tampilan depan: tombol & foto menyaring katalog ke kategori "Thrifting" */
       function showFisikCatalog() {
         activeCat = "Thrifting"; renderChips(); renderGrid();
@@ -7116,6 +7232,11 @@
             sbReady = true;
             takeSnapshots();
             refreshUI();
+            /* Daftar pesanan sudah termuat: selesaikan pemulihan posisi
+               tampilan terakhir (Detail Pesanan / Ringkasan Pesanan yang
+               sedang dibuka sebelum refresh) — fungsi ini di skrip utama
+               toko dan hanya berjalan sekali. */
+            if (typeof window.__ttgRestoreView === "function") { try { window.__ttgRestoreView(true); } catch (e) {} }
             /* Segarkan data dari server berkala (pesanan/chat dari perangkat lain). */
             setInterval(function () {
               if (syncBusy) return;
@@ -7127,7 +7248,9 @@
                 .catch(function () {});
             }, 45000);
           })
-          .catch(function () {});
+          .catch(function () {
+            if (typeof window.__ttgRestoreView === "function") { try { window.__ttgRestoreView(true); } catch (e) {} }
+          });
       }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
       else boot();
