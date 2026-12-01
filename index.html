@@ -106,6 +106,17 @@
       .store-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
       .store-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; margin-right: auto; }
       .store-name small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-soft); letter-spacing: 0; }
+      /* Layar sempit: baris atas header hanya logo + nama toko + Keranjang + menu;
+         deskripsi toko turun ke baris sendiri selebar penuh di bawahnya. */
+      @media (max-width: 640px) {
+        body > header.topbar .topbar-in { flex-wrap: wrap; row-gap: 2px; }
+        body > header.topbar .store-name { display: contents; }
+        body > header.topbar #storeName { margin-right: auto; align-self: center; }
+        body > header.topbar #storeDesc {
+          order: 5; flex: 1 1 100%; min-width: 0;
+          font-size: .82rem; line-height: 1.5; margin-top: 3px;
+        }
+      }
       .icon-btn {
         position: relative; display: inline-flex; align-items: center; gap: 7px;
         background: var(--surface-2); border: 1px solid var(--line);
