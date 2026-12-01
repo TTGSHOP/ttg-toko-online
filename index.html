@@ -1482,9 +1482,10 @@
       /* ---------- Toast ---------- */
       .toast {
         position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(20px);
-        background: var(--ink); color: var(--bg); padding: 11px 20px; border-radius: 999px;
-        font-weight: 600; font-size: .92rem; opacity: 0; pointer-events: none; transition: all .25s;
-        z-index: 90; max-width: calc(100vw - 32px); text-align: center;
+        background: #fff8e7; color: var(--ink); padding: 12px 16px; border-radius: 14px;
+        border: 1px solid #ecd9a3; box-shadow: 0 10px 28px rgba(20, 40, 28, .18);
+        font-weight: 600; font-size: .88rem; line-height: 1.45; opacity: 0; pointer-events: none; transition: all .25s;
+        z-index: 90; width: min(92vw, 520px); text-align: left;
       }
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
       .hidden { display: none !important; }
@@ -2793,7 +2794,10 @@
       function toast(msg) {
         var t = $("toast"); t.textContent = msg; t.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+        /* Pesan panjang (mis. keterangan error) diberi waktu tampil lebih
+           lama supaya sempat dibaca; tetap hilang sendiri setelahnya. */
+        var dur = Math.min(6500, 2400 + Math.max(0, String(msg || "").length - 60) * 45);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, dur);
       }
       /* ================= PENYIMPANAN OTOMATIS DI PERANGKAT =================
          Semua data toko tersimpan OTOMATIS di perangkat ini (localStorage)
@@ -4936,6 +4940,16 @@
           if (it.fisik) return false;
           var p = prod(it.pid); return !(p && p.fisik);
         });
+      }
+      /* Jenis pesanan: "jasa" atau "thrifting". Label kind yang tersimpan
+         di pesanan didahulukan; bila belum ada (pesanan lama), ditentukan
+         dari isinya — ada barang fisik berarti thrifting, selain itu jasa.
+         Logika yang sama dipakai pemisahan pesanan campuran, pemetaan
+         pesanan ke server, dan tab Riwayat. */
+      function orderKindOf(o) {
+        if (!o) return "jasa";
+        if (o.kind === "thrifting" || o.kind === "jasa") return o.kind;
+        return orderHasFisik(o) ? "thrifting" : "jasa";
       }
       /* ---------- Pisahkan pesanan CAMPURAN (jasa + thrifting dalam satu pesanan) ----------
          Satu pesanan TIDAK BOLEH berisi jasa sekaligus thrifting: jasa bukan
