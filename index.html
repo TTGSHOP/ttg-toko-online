@@ -1625,6 +1625,18 @@
         <div class="ws-sub">Jasa online &amp; thrifting pilihan — selamat berbelanja!</div>
       </div>
     </div>
+    <script>
+      /* Sembunyikan layar sambutan SEJAK AWAL bila perangkat ini sudah
+         pernah melihatnya (tanda di localStorage), supaya saat refresh /
+         buka ulang tidak sempat berkedip muncul sebelum skrip utama
+         di akhir halaman berjalan. */
+      try {
+        if (window.localStorage.getItem("ttg:welcomed") === "1") {
+          var __wsEarly = document.getElementById("welcomeSplash");
+          if (__wsEarly) __wsEarly.classList.add("ws-gone");
+        }
+      } catch (e) {}
+    </script>
     <header class="topbar">
       <div class="topbar-in">
         <img class="store-logo" id="storeLogoImg" src="assets/img-9f6ae8327499.png" alt="Logo TTG" />
@@ -21076,13 +21088,18 @@ renderProducts(); renderCart(); renderHistory(); renderSeller(); syncCartBadges(
           if (live) live.click();
         });
       }
-      /* Layar sambutan: tampil sekali per sesi saat toko pertama dibuka,
-         lalu hilang sendiri setelah beberapa detik (ketuk untuk langsung
-         menutup) supaya pembeli bisa langsung belanja. */
+      /* Layar sambutan: tampil HANYA SEKALI, saat toko pertama kali
+         dibuka di perangkat ini. Tandanya disimpan di localStorage
+         (bukan sessionStorage), jadi tidak muncul lagi saat halaman
+         di-refresh maupun saat aplikasi dibuka ulang — pembeli
+         langsung masuk ke menu terakhir yang tersimpan. Setelah
+         sambutan hilang, menu yang dibuka adalah posisi terakhir
+         pembeli (pemulihan tampilan ditangani logika "posisi tampilan
+         menetap" di bagian navigasi), bukan selalu Belanja. */
       var splash = document.getElementById("welcomeSplash");
       if (splash) {
         var seen = false;
-        try { seen = window.sessionStorage.getItem("ttg:welcomed") === "1"; } catch (e) {}
+        try { seen = window.localStorage.getItem("ttg:welcomed") === "1"; } catch (e) {}
         var hideSplash = function () {
           splash.classList.add("ws-hide");
           setTimeout(function () { splash.classList.add("ws-gone"); }, 560);
@@ -21090,7 +21107,7 @@ renderProducts(); renderCart(); renderHistory(); renderSeller(); syncCartBadges(
         if (seen) {
           splash.classList.add("ws-gone");
         } else {
-          try { window.sessionStorage.setItem("ttg:welcomed", "1"); } catch (e) {}
+          try { window.localStorage.setItem("ttg:welcomed", "1"); } catch (e) {}
           setTimeout(hideSplash, 2600);
           splash.addEventListener("click", hideSplash);
         }
