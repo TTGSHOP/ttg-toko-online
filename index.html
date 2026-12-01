@@ -809,6 +809,25 @@
       .chat-compose .btn { flex: none; }
       .chat-attach-name { font-size: .82rem; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
       .chat-empty { text-align: center; color: var(--ink-soft); font-size: .9rem; padding: 18px 10px; line-height: 1.6; }
+      /* Pesan sistem (sambutan) di Live Chat per-pembeli */
+      .cmsg.system {
+        align-self: center; max-width: 94%; text-align: center;
+        background: var(--brand-soft); border: 1px solid #bfe3cf; color: var(--ink);
+        border-radius: 14px; font-size: .88rem;
+      }
+      /* Baris perihal di atas utas chat aktif */
+      .chat-topic-line {
+        margin-top: 10px; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 10px; padding: 8px 12px; font-size: .86rem; line-height: 1.5;
+        color: var(--ink-soft);
+      }
+      .chat-topic-line b { color: var(--ink); }
+      /* Layar antrian Live Chat */
+      .chat-queue { text-align: center; padding: 22px 8px 6px; }
+      .chat-queue-label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+      .chat-queue-num { font-size: 3.2rem; font-weight: 800; color: var(--brand-dark); line-height: 1.1; margin: 2px 0 6px; }
+      .chat-queue-text { font-size: 1rem; line-height: 1.6; margin: 0 0 6px; }
+      .chat-queue .btn { width: 100%; margin-top: 14px; min-height: 48px; }
 
       /* ---------- Invoice ---------- */
       .inv-doc { border: 1.5px solid var(--line); border-radius: 14px; padding: 18px; background: var(--surface); }
@@ -2112,23 +2131,48 @@
       </div>
     </div>
 
-    <!-- ============ MODAL LIVE CHAT (CHAT DI DALAM TOKO) ============ -->
+    <!-- ============ MODAL LIVE CHAT (CHAT PER-PEMBELI + ANTRIAN) ============ -->
     <div class="overlay" id="liveChatOverlay" role="dialog" aria-modal="true" aria-label="Live Chat penjual">
       <div class="sheet">
         <button class="sheet-close" id="liveChatClose" type="button" aria-label="Tutup">✕</button>
         <h2 style="margin-bottom:2px">Live Chat — <span id="liveChatStore">TTG</span></h2>
-        <p class="desc" style="margin-top:0">Chat langsung di dalam toko. Penjual membalas dari Panel Penjual — pesanmu tersimpan di toko ini, buka lagi jendela ini untuk melihat balasannya.</p>
-        <label class="f" for="liveChatName">Namamu</label>
-        <input class="in" id="liveChatName" type="text" placeholder="Contoh: Budi" autocomplete="name" />
-        <div class="chat-thread" id="liveChatMsgs"></div>
-        <div class="chat-attach-name hidden" id="liveChatAttachInfo"></div>
-        <form class="chat-compose" id="liveChatForm">
-          <button class="btn ghost" id="liveChatAttachBtn" type="button" aria-label="Lampirkan file" style="padding:10px 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
-          <input class="in" id="liveChatInput" type="text" placeholder="Tulis pesan…" aria-label="Tulis pesan" autocomplete="off" />
-          <button class="btn" type="submit">Kirim</button>
+        <p class="desc" style="margin-top:0" id="liveChatDesc">Isi nama &amp; perihal dulu, lalu ketuk Mulai Chat. Penjual melayani beberapa obrolan sekaligus — kalau lagi penuh, kamu masuk antrian dulu.</p>
+
+        <!-- Langkah 1: form Nama + Perihal -->
+        <form id="liveChatStartForm">
+          <label class="f" for="liveChatName">Nama</label>
+          <input class="in" id="liveChatName" type="text" placeholder="Contoh: Budi" autocomplete="name" />
+          <label class="f" for="liveChatTopic">Perihal — mau tanya apa?</label>
+          <input class="in" id="liveChatTopic" type="text" placeholder="Contoh: Tanya jasa bikin CV / kirim data pesanan" autocomplete="off" />
+          <button class="btn" id="liveChatStartBtn" type="submit" style="width:100%;margin-top:16px;min-height:50px">Mulai Chat</button>
+          <p class="hint" style="margin-top:10px">Nama &amp; perihalmu tampil jelas ke penjual, jadi penjual tahu siapa yang bertanya dan soal apa.</p>
         </form>
-        <input id="liveChatFile" type="file" class="hidden" aria-label="Pilih file untuk dikirim ke penjual" />
-        <p class="hint" style="margin-top:10px">Bisa juga melampirkan file (data CV, file skripsi, foto, rekaman) pakai tombol klip di samping kolom pesan. Untuk file besar, pilih WhatsApp.</p>
+
+        <!-- Langkah 2: layar antrian (maks 3 obrolan aktif) -->
+        <div id="liveChatQueueView" class="hidden">
+          <div class="chat-queue">
+            <div class="chat-queue-label">Antrian ke</div>
+            <div class="chat-queue-num" id="liveChatQueuePos">–</div>
+            <p class="chat-queue-text" id="liveChatQueueText">Kamu antrian ke-… Ditunggu ya — admin sedang melayani pembeli lain.</p>
+            <p class="hint" id="liveChatQueueMeta" style="margin-top:2px"></p>
+            <button class="btn danger" id="liveChatLeaveBtn" type="button">Batalkan Antrian</button>
+            <p class="hint" style="margin-top:10px">Halaman ini otomatis membuka obrolan begitu giliranmu tiba. Kalau jendela ini ditutup, kamu dianggap keluar dari antrian dan antrian berikutnya otomatis naik.</p>
+          </div>
+        </div>
+
+        <!-- Langkah 3: jendela chat aktif -->
+        <div id="liveChatChatView" class="hidden">
+          <div class="chat-topic-line hidden" id="liveChatTopicLine"></div>
+          <div class="chat-thread" id="liveChatMsgs"></div>
+          <div class="chat-attach-name hidden" id="liveChatAttachInfo"></div>
+          <form class="chat-compose" id="liveChatForm">
+            <button class="btn ghost" id="liveChatAttachBtn" type="button" aria-label="Lampirkan file" style="padding:10px 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+            <input class="in" id="liveChatInput" type="text" placeholder="Tulis pesan…" aria-label="Tulis pesan" autocomplete="off" />
+            <button class="btn" type="submit">Kirim</button>
+          </form>
+          <input id="liveChatFile" type="file" class="hidden" aria-label="Pilih file untuk dikirim ke penjual" />
+          <p class="hint" style="margin-top:10px">Bisa juga melampirkan file (data CV, file skripsi, foto, rekaman) pakai tombol klip di samping kolom pesan. Untuk file besar, pilih WhatsApp. Menutup jendela ini tidak menghapus obrolanmu — buka lagi Live Chat untuk melanjutkan.</p>
+        </div>
       </div>
     </div>
 
@@ -5450,13 +5494,167 @@
       });
       /* ================= CHAT PENJUAL — 2 PILIHAN: LIVE CHAT & WHATSAPP =================
          Tombol "Chat Penjual" membuka lembar pilihan:
-         (1) Live Chat — chat langsung di dalam toko; pesan tersimpan di chatMsgs dan
-             penjual membalas dari tab Chat di Panel Penjual.
+         (1) Live Chat — chat PER-PEMBELI di dalam toko: pembeli mengisi Nama +
+             Perihal lalu "Mulai Chat" (RPC store_chat_start_thread). Maks 3
+             obrolan aktif; selebihnya masuk ANTRIAN (layar antrian menampilkan
+             posisi, polling store_chat_get_my_thread sampai status jadi
+             'active'). Pesan dikirim/diambil lewat RPC store_chat_send_message
+             & store_chat_get_my_thread (jembatan window.__sbChat di lapisan
+             Supabase, memakai buyer_token perangkat ini). Menutup jendela saat
+             'waiting' = keluar antrian (store_chat_leave_queue); menutup saat
+             'active' TIDAK menghapus obrolan — bisa dibuka lagi & dilanjutkan.
          (2) WhatsApp — tautan wa.me ke nomor penjual yang diatur di Pengaturan. */
-      var chatMsgs = [
-        { from: "seller", name: "", text: "Halo, selamat datang! Silakan tanya-tanya dulu soal jasa/barang di toko ini, atau kirim file/data untuk pesananmu lewat sini — penjual membalas dari Panel Penjual secepatnya.", ts: Date.now(), read: false }
-      ];
+      var CHAT_WELCOME = "Halo, selamat datang! Silakan tanya-tanya dulu soal jasa/barang di toko ini, atau kirim file/data untuk pesananmu lewat sini — penjual membalas dari Panel Penjual secepatnya.";
+      var chatMsgs = []; /* pesan utas chat pembeli ini (dari store_chat_get_my_thread) */
+      var chatThread = null; /* {id, status:'active'|'waiting', queue_position, buyer_name, topic} */
+      var chatPollTimer = null;
+      var chatStarting = false;
+      var chatLeaving = false;
       var pendingChatFile = null; /* {name, data, isImg} lampiran Live Chat yang belum dikirim */
+      function sbChat() { return window.__sbChat || null; }
+      function normThread(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        if (Array.isArray(raw)) raw = raw[0];
+        if (!raw || typeof raw !== "object") return null;
+        if (raw.thread && typeof raw.thread === "object") raw = raw.thread;
+        if (!raw.id) return null;
+        var pos = raw.queue_position;
+        if (pos == null) pos = raw.queuePosition;
+        if (pos == null) pos = raw.position;
+        return {
+          id: raw.id,
+          status: raw.status || "active",
+          queue_position: (pos == null ? null : Number(pos)),
+          buyer_name: raw.buyer_name || raw.name || "",
+          topic: raw.topic || ""
+        };
+      }
+      function threadMsgMap(r, keepRead) {
+        var cid = r.id || r._cid || null;
+        var prev = null;
+        if (cid) { for (var i = 0; i < chatMsgs.length; i++) if (chatMsgs[i]._cid === cid) { prev = chatMsgs[i]; break; } }
+        var m = {
+          from: r.sender || r.from || "seller",
+          name: r.name || "",
+          text: (r.message != null ? r.message : (r.text || "")),
+          ts: r.created_at ? Date.parse(r.created_at) : (r.ts || Date.now()),
+          read: prev ? !!prev.read : !!keepRead,
+          _cid: cid || ("srv-" + Date.now() + "-" + Math.floor(Math.random() * 1e6)),
+          _local: true
+        };
+        var fu = (r.file_url != null ? r.file_url : (r.fileUrl != null ? r.fileUrl : null));
+        if (typeof fu === "string" && fu) {
+          if (fu.charAt(0) === "{") {
+            try { var f = JSON.parse(fu); if (f && f.name) { m.fileName = f.name; m.fileData = f.data || ""; m.fileIsImg = !!f.isImg; } } catch (e) {}
+          } else {
+            m.fileName = "Lampiran"; m.fileData = fu; m.fileIsImg = /\.(png|jpe?g|gif|webp)(\?|#|$)/i.test(fu);
+          }
+        }
+        if (r.fileName) { m.fileName = r.fileName; m.fileData = r.fileData || m.fileData || ""; m.fileIsImg = !!r.fileIsImg; }
+        return m;
+      }
+      function chatOverlayOpen() { var o = $("liveChatOverlay"); return !!(o && o.classList.contains("open")); }
+      function showChatState(state) {
+        var sf = $("liveChatStartForm"), qv = $("liveChatQueueView"), cv = $("liveChatChatView"), d = $("liveChatDesc");
+        if (sf) sf.classList.toggle("hidden", state !== "start");
+        if (qv) qv.classList.toggle("hidden", state !== "queue");
+        if (cv) cv.classList.toggle("hidden", state !== "chat");
+        if (d) {
+          d.textContent = state === "queue"
+            ? "Kamu lagi di antrian. Begitu ada obrolan yang selesai, giliranmu otomatis naik dan obrolan langsung terbuka di sini."
+            : state === "chat"
+              ? "Chat langsung dengan penjual di dalam toko. Penjual membalas dari Panel Penjual — balasannya muncul di sini."
+              : "Isi nama & perihal dulu, lalu ketuk Mulai Chat. Penjual melayani beberapa obrolan sekaligus — kalau lagi penuh, kamu masuk antrian dulu.";
+        }
+      }
+      function applyThreadView(prevStatus) {
+        var st = $("liveChatStore"); if (st) st.textContent = settings.storeName;
+        if (!chatThread) { showChatState("start"); renderChatBadges(); return; }
+        if (chatThread.status === "waiting") {
+          var pos = chatThread.queue_position;
+          var posEl = $("liveChatQueuePos"); if (posEl) posEl.textContent = (pos == null ? "–" : pos);
+          var qt = $("liveChatQueueText");
+          if (qt) qt.textContent = "Kamu antrian ke-" + (pos == null ? "…" : pos) + ". Ditunggu ya — admin sedang melayani pembeli lain.";
+          var meta = $("liveChatQueueMeta");
+          if (meta) meta.textContent = ((chatThread.buyer_name || "") + (chatThread.topic ? " • Perihal: " + chatThread.topic : "")).trim();
+          showChatState("queue");
+        } else if (chatThread.status === "active") {
+          var tl = $("liveChatTopicLine");
+          if (tl) {
+            if (chatThread.topic || chatThread.buyer_name) {
+              tl.innerHTML = (chatThread.buyer_name ? "<b>" + esc(chatThread.buyer_name) + "</b>" : "") +
+                (chatThread.topic ? (chatThread.buyer_name ? " • " : "") + "Perihal: <b>" + esc(chatThread.topic) + "</b>" : "");
+              tl.classList.remove("hidden");
+            } else tl.classList.add("hidden");
+          }
+          showChatState("chat");
+          renderChat();
+          if (prevStatus === "waiting" && chatOverlayOpen()) toast("Giliranmu tiba — kamu sudah terhubung dengan penjual. Silakan mulai chat.");
+        } else {
+          /* status lain (obrolan sudah diakhiri penjual) -> kembali ke form mulai */
+          chatThread = null; chatMsgs = [];
+          showChatState("start"); renderChat();
+        }
+        renderChatBadges();
+      }
+      function refreshThread() {
+        var api = sbChat();
+        if (!api) return Promise.resolve();
+        return api.mine().then(function (data) {
+          var payload = data;
+          if (Array.isArray(payload)) payload = payload[0];
+          if (!payload || typeof payload !== "object") return;
+          var prevStatus = chatThread ? chatThread.status : null;
+          var th = null;
+          if (payload.thread) th = normThread(payload.thread);
+          else if (payload.id && payload.status) th = normThread(payload);
+          var msgs = payload.messages || payload.msgs || null;
+          if (th) {
+            chatThread = th;
+            if (Array.isArray(msgs)) {
+              var markRead = chatOverlayOpen() && th.status === "active";
+              var pendingLocal = chatMsgs.filter(function (m) { return m._local && String(m._cid || "").indexOf("local-") === 0; });
+              var mapped = msgs.map(function (r) { return threadMsgMap(r, markRead); });
+              pendingLocal.forEach(function (lm) {
+                var dup = mapped.some(function (sm) { return sm.from === lm.from && sm.text === lm.text && (sm.fileName || "") === (lm.fileName || ""); });
+                if (!dup) mapped.push(lm);
+              });
+              chatMsgs = mapped;
+              if (markRead) chatMsgs.forEach(function (m) { if (m.from === "seller") m.read = true; });
+            }
+          } else if (chatThread && (chatThread.status === "active" || chatThread.status === "waiting")) {
+            /* Utas hilang di server = obrolan sudah diakhiri penjual. */
+            var wasOpen = chatOverlayOpen();
+            chatThread = null; chatMsgs = [];
+            if (wasOpen) toast("Obrolan telah diakhiri oleh penjual. Kalau masih ada yang mau ditanyakan, silakan mulai obrolan baru.");
+          }
+          applyThreadView(prevStatus);
+        }).catch(function () {});
+      }
+      window.__ttgChatRefresh = function () { return refreshThread(); };
+      function startChatPolling() {
+        stopChatPolling();
+        chatPollTimer = setInterval(function () { refreshThread(); }, 5000);
+      }
+      function stopChatPolling() {
+        if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+      }
+      function leaveChatQueue(closeAfter) {
+        if (chatLeaving) return;
+        var th = chatThread;
+        chatThread = null; chatMsgs = [];
+        stopChatPolling();
+        if (closeAfter) $("liveChatOverlay").classList.remove("open");
+        applyThreadView(null); renderChat();
+        if (th && th.id) {
+          var api = sbChat();
+          if (api) {
+            chatLeaving = true;
+            api.leave(th.id).then(function () { chatLeaving = false; }).catch(function () { chatLeaving = false; });
+          }
+        }
+        toast("Kamu keluar dari antrian — antrian berikutnya otomatis naik.");
+      }
       function waChatURL() {
         var txt = "Halo " + settings.storeName + ", saya mau bertanya / mengirim file untuk pesanan saya.";
         return "https://wa.me/" + settings.wa.replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(txt);
@@ -5492,9 +5690,11 @@
         schedulePersist();
         var lb = $("liveChatMsgs");
         if (lb) {
-          lb.innerHTML = chatMsgs.length
+          var h = '<div class="cmsg system"><span>' + esc(CHAT_WELCOME) + "</span></div>";
+          h += chatMsgs.length
             ? chatMsgs.map(function (m) { return chatBubbleHTML(m, "buyer"); }).join("")
             : '<div class="chat-empty">Belum ada pesan. Tulis pesan pertamamu di bawah — penjual membalas dari Panel Penjual dan balasannya muncul di sini.</div>';
+          lb.innerHTML = h;
           lb.scrollTop = lb.scrollHeight;
         }
         var st = $("liveChatStore"); if (st) st.textContent = settings.storeName;
@@ -5510,17 +5710,66 @@
       /* Live Chat — sisi pembeli */
       function openLiveChat() {
         closeChatChoice();
-        chatMsgs.forEach(function (m) { if (m.from === "seller") m.read = true; });
         var bn = $("buyerName");
         if (bn && bn.value.trim() && !$("liveChatName").value) $("liveChatName").value = bn.value.trim();
+        if (chatThread && chatThread.buyer_name && !$("liveChatName").value) $("liveChatName").value = chatThread.buyer_name;
+        if (chatThread && chatThread.topic && !$("liveChatTopic").value) $("liveChatTopic").value = chatThread.topic;
+        if (chatThread && chatThread.status === "active") chatMsgs.forEach(function (m) { if (m.from === "seller") m.read = true; });
+        applyThreadView(null);
         renderChat();
         $("liveChatOverlay").classList.add("open");
-        setTimeout(function () { var i = $("liveChatInput"); if (i) i.focus(); }, 60);
+        startChatPolling();
+        refreshThread();
+        setTimeout(function () {
+          if (!chatOverlayOpen()) return;
+          if (chatThread && chatThread.status === "active") { var i = $("liveChatInput"); if (i) i.focus(); }
+          else if (!chatThread) { var t = $("liveChatTopic"); if (t && !$("liveChatName").value) { var n = $("liveChatName"); if (n) n.focus(); } else if (t) t.focus(); }
+        }, 60);
       }
-      function closeLiveChat() { $("liveChatOverlay").classList.remove("open"); }
+      function closeLiveChat() {
+        /* 'waiting' + menutup jendela = keluar antrian (store_chat_leave_queue).
+           'active' + menutup jendela = obrolan TETAP ada di server, tidak dihapus. */
+        var wasWaiting = !!(chatThread && chatThread.status === "waiting");
+        $("liveChatOverlay").classList.remove("open");
+        stopChatPolling();
+        if (wasWaiting) leaveChatQueue(false);
+      }
       $("chatChoiceLive").addEventListener("click", openLiveChat);
       $("liveChatClose").addEventListener("click", closeLiveChat);
       $("liveChatOverlay").addEventListener("click", function (e) { if (e.target === this) closeLiveChat(); });
+      /* Form Nama + Perihal -> store_chat_start_thread */
+      $("liveChatStartForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (chatStarting) return;
+        var name = $("liveChatName").value.trim();
+        var topic = $("liveChatTopic").value.trim();
+        if (!name) { toast("Isi namamu dulu ya."); $("liveChatName").focus(); return; }
+        if (!topic) { toast("Isi perihalnya dulu ya — mau tanya apa?"); $("liveChatTopic").focus(); return; }
+        var api = sbChat();
+        if (!api) { toast("Chat belum terhubung ke server — coba lagi sebentar lagi ya."); return; }
+        chatStarting = true;
+        var btn = $("liveChatStartBtn");
+        if (btn) { btn.disabled = true; btn.textContent = "Menghubungkan…"; }
+        api.start(name, topic).then(function (raw) {
+          chatStarting = false;
+          if (btn) { btn.disabled = false; btn.textContent = "Mulai Chat"; }
+          var th = normThread(raw);
+          if (!th) { toast("Gagal memulai chat — coba lagi ya."); return; }
+          chatThread = th;
+          chatMsgs = [];
+          applyThreadView(null);
+          startChatPolling();
+          refreshThread();
+          if (th.status === "active") toast("Kamu terhubung dengan penjual — silakan mulai chat.");
+          else if (th.status === "waiting") toast("Kamu masuk antrian — ditunggu ya, giliranmu otomatis naik.");
+        }).catch(function () {
+          chatStarting = false;
+          if (btn) { btn.disabled = false; btn.textContent = "Mulai Chat"; }
+          toast("Gagal memulai chat — periksa koneksimu lalu coba lagi.");
+        });
+      });
+      /* Tombol Batalkan Antrian -> store_chat_leave_queue */
+      $("liveChatLeaveBtn").addEventListener("click", function () { leaveChatQueue(true); });
       $("liveChatAttachBtn").addEventListener("click", function () { $("liveChatFile").click(); });
       $("liveChatFile").addEventListener("change", function () {
         var f = this.files && this.files[0];
@@ -5543,16 +5792,33 @@
       });
       $("liveChatForm").addEventListener("submit", function (e) {
         e.preventDefault();
+        if (!chatThread || chatThread.status !== "active") {
+          toast("Mulai chat dulu ya — isi nama & perihal, lalu ketuk Mulai Chat.");
+          showChatState(chatThread && chatThread.status === "waiting" ? "queue" : "start");
+          return;
+        }
         var text = $("liveChatInput").value.trim();
         if (!text && !pendingChatFile) { toast("Tulis pesan dulu, atau lampirkan file pakai tombol klip."); return; }
-        var m = { from: "buyer", name: $("liveChatName").value.trim() || "Pembeli", text: text, ts: Date.now(), read: false };
-        if (pendingChatFile) { m.fileName = pendingChatFile.name; m.fileData = pendingChatFile.data; m.fileIsImg = !!pendingChatFile.isImg; }
+        var name = chatThread.buyer_name || $("liveChatName").value.trim() || "Pembeli";
+        var fileUrl = null;
+        var m = { from: "buyer", name: name, text: text, ts: Date.now(), read: true, _cid: "local-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), _local: true };
+        if (pendingChatFile) {
+          m.fileName = pendingChatFile.name; m.fileData = pendingChatFile.data; m.fileIsImg = !!pendingChatFile.isImg;
+          fileUrl = JSON.stringify({ name: pendingChatFile.name, data: pendingChatFile.data || "", isImg: !!pendingChatFile.isImg });
+        }
         chatMsgs.push(m);
         pendingChatFile = null;
         $("liveChatAttachInfo").classList.add("hidden"); $("liveChatAttachInfo").textContent = "";
         $("liveChatInput").value = "";
         renderChat();
-        toast("Pesan terkirim ke penjual — balasannya muncul di Live Chat ini.");
+        var api = sbChat();
+        if (!api) { toast("Chat belum terhubung ke server — pesanmu belum terkirim, coba lagi sebentar lagi ya."); return; }
+        api.send(chatThread.id, name, text, fileUrl).then(function () {
+          refreshThread();
+        }).catch(function () {
+          toast("Pesan gagal terkirim — periksa koneksimu lalu coba kirim lagi.");
+          refreshThread();
+        });
       });
       /* ================= CHECKOUT (TANPA WHATSAPP) ================= */
       var checkoutPlacing = false; /* cegah ketuk ganda selama pesanan dibuat di server */
@@ -6244,6 +6510,30 @@
       if (window.supabase && window.supabase.createClient) {
         try { sb = window.supabase.createClient(SB_URL, SB_ANON); } catch (e) { sb = null; }
       }
+      /* ---------- Jembatan Live Chat per-pembeli (RPC store_chat_*) ----------
+         Dipakai skrip utama toko: mulai utas (nama + perihal, maks 3 aktif,
+         selebihnya antrian), ambil utas + pesan milik buyer_token ini, kirim
+         pesan, dan keluar antrian. buyer_token diambil dari localStorage
+         perangkat ini (satu per browser), persis seperti pesanan. */
+      function rpcData(p) { return p.then(function (res) { if (res.error) throw res.error; return res.data; }); }
+      window.__sbChat = {
+        start: function (name, topic) {
+          if (!sb) return Promise.reject(new Error("supabase-offline"));
+          return rpcData(sb.rpc("store_chat_start_thread", { p_buyer_token: buyerToken, p_buyer_name: name, p_topic: topic }));
+        },
+        mine: function () {
+          if (!sb) return Promise.reject(new Error("supabase-offline"));
+          return rpcData(sb.rpc("store_chat_get_my_thread", { p_buyer_token: buyerToken }));
+        },
+        send: function (threadId, name, message, fileUrl) {
+          if (!sb) return Promise.reject(new Error("supabase-offline"));
+          return rpcData(sb.rpc("store_chat_send_message", { p_thread_id: threadId, p_buyer_token: buyerToken, p_sender: "buyer", p_name: name, p_message: message, p_file_url: fileUrl || null }));
+        },
+        leave: function (threadId) {
+          if (!sb) return Promise.reject(new Error("supabase-offline"));
+          return rpcData(sb.rpc("store_chat_leave_queue", { p_thread_id: threadId, p_buyer_token: buyerToken }));
+        }
+      };
       var sbReady = false;
       var syncTimer = null;
       var syncBusy = false;
@@ -6435,13 +6725,13 @@
         if (typeof splitMixedOrders === "function") splitMixedOrders();
       }
       function loadChat() {
-        return sb.from("store_chat").select("*").order("created_at", { ascending: true }).limit(500)
-          .then(function (res) {
-            if (res.error || !res.data) return;
-            if (res.data.length) {
-              chatMsgs = res.data.map(rowToChat);
-            }
-          });
+        /* Live Chat kini per-pembeli lewat RPC store_chat_get_my_thread —
+           penyegarannya dipegang skrip utama toko (__ttgChatRefresh memakai
+           jembatan __sbChat di atas). Tabel store_chat lama tidak lagi dibaca. */
+        if (typeof window.__ttgChatRefresh === "function") {
+          try { return Promise.resolve(window.__ttgChatRefresh()); } catch (e) { return Promise.resolve(); }
+        }
+        return Promise.resolve();
       }
       function loadOrders() {
         return sb.rpc("store_get_my_orders", { p_token: buyerToken })
@@ -6652,15 +6942,10 @@
             }
           }
         });
-        /* --- Chat: pesan baru --- */
-        chatMsgs.forEach(function (m) {
-          if (!m._cid) { m._cid = "local-" + uuid(); }
-          if (m._local) { snap.chat[m._cid] = 1; return; }
-          if (!snap.chat[m._cid]) {
-            snap.chat[m._cid] = 1; /* tandai dulu agar tidak dobel kirim */
-            jobs.push(sb.from("store_chat").insert(chatToRow(m)).then(function () { return null; }));
-          }
-        });
+        /* --- Chat: TIDAK lagi disinkronkan ke tabel store_chat. Live Chat
+           per-pembeli berjalan lewat RPC store_chat_send_message /
+           store_chat_get_my_thread (jembatan __sbChat), jadi tidak ada
+           INSERT langsung dari sini. --- */
         return Promise.all(jobs).then(function () {
           takeSnapshots();
           syncBusy = false;
