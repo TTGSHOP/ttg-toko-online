@@ -1059,6 +1059,32 @@
       .phone-check-box .pc-num { font-size: 1.05rem; font-weight: 800; letter-spacing: .02em; margin-top: 2px; word-break: break-all; }
       .phone-check-box .pc-note { font-size: .9rem; line-height: 1.55; margin-top: 8px; }
 
+      /* ---------- Form Data Undangan (checkout jasa Undangan) ----------
+         Kotak isian data undangan per produk Undangan di form checkout:
+         isian teks, lampiran foto, pilihan cover & lagu, plus kotak
+         keterangan (nama tamu, hitung mundur). */
+      .inv-box {
+        border: 2px solid var(--brand); background: var(--brand-soft);
+        border-radius: 14px; padding: 14px; margin-top: 16px;
+      }
+      .inv-title { display: flex; gap: 8px; align-items: flex-start; font-weight: 800; font-size: 1rem; color: var(--brand-dark); line-height: 1.4; }
+      .inv-title svg { flex: none; margin-top: 2px; }
+      .inv-sub { font-size: .88rem; line-height: 1.55; margin: 5px 0 2px; }
+      .inv-note {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 12px; font-size: .9rem; line-height: 1.6; margin-top: 10px;
+      }
+      .inv-note b { display: block; margin-bottom: 2px; }
+      .inv-photos { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+      .inv-photos:empty { margin: 0; }
+      .inv-thumb { position: relative; width: 76px; height: 76px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); flex: none; }
+      .inv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .inv-thumb-del {
+        position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; min-height: 0;
+        border: 0; border-radius: 999px; background: rgba(20, 26, 23, .72); color: #fff;
+        font-size: 15px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+
       /* ---------- Pilihan foto produk ---------- */
       .img-pick { display: flex; gap: 8px; flex-wrap: wrap; }
       .img-pick .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 140px; }
@@ -1996,6 +2022,7 @@
                 <span><b>Perhatian:</b> Ongkos kirim (ongkir) <b>ditanggung oleh pembeli</b> dan <b>sudah termasuk dalam Total Keseluruhan</b> — jadi jumlah yang kamu bayar nanti adalah harga barang + ongkir sesuai kurir &amp; tujuan yang kamu pilih di atas.</span>
               </div>
             </div>
+            <div id="invFormWrap" class="hidden"></div>
             <label class="f" for="buyerNote">Catatan (opsional)</label>
             <input class="in" id="buyerNote" type="text" placeholder="Contoh: tulis detail pesananmu, misal data diri & foto dikirim via WA" />
             <label class="f">Metode pembayaran</label>
@@ -5764,6 +5791,371 @@
         syncKecamatan();
         if (addrKecSel === KEC_MANUAL) { var ki = $("addrKec"); if (ki) ki.focus(); }
       });
+
+      /* ================= FORM DATA UNDANGAN (CHECKOUT) =================
+         Khusus jasa kategori "Undangan": pembeli mengisi data undangannya
+         langsung di form checkout, sebelum pesanan dibuat — jadi penjual
+         tidak perlu lagi menanyakan data lewat chat. Jasa lain (CV,
+         Pamflet, iklan, dll) TIDAK memakai form ini; datanya tetap lewat
+         WhatsApp / Live Chat seperti sebelumnya.
+         Isi form mengikuti DESKRIPSI tiap produk undangan: fitur yang
+         tidak disebut di deskripsi tidak ditanyakan. Contoh yang berlaku
+         saat ini: tidak ada deskripsi undangan yang menyebut barcode,
+         jadi tidak ada isian barcode; amplop digital hanya ditanyakan
+         bila deskripsi menyebutnya; dress code hanya bila disebut;
+         galeri foto (maks 6 foto) hanya bila disebut, selain itu maks 4 —
+         khusus Ulang Tahun tepat 3 foto, 4 pilihan cover, dan 3 pilihan
+         lagu ulang tahun sesuai ketetapan produknya. */
+      var invFormState = {}; /* pid -> { vals:{key:isi}, cover, coverReq, song, songReq, photos:[{name,data}] } */
+      var invRenderSig = "";
+      var INV_GUEST_TEXT = "Nama tamu akan tampil di cover undangan. Satu undangan bisa dipakai untuk semua tamu — Anda tinggal mengganti nama di ujung tautan sebelum mengirimnya. Contoh: tautan Anda ...?to=Budi, ganti Budi dengan nama tamu berikutnya, lalu kirim. Praktis, tanpa perlu banyak tautan.";
+      function invField(key, label, kind, required, placeholder, hint) {
+        return { key: key, label: label, kind: kind || "text", required: !!required, placeholder: placeholder || "", hint: hint || "" };
+      }
+      function invSpecFor(p) {
+        if (!p || p.cat !== "Undangan") return null;
+        var name = p.name || "", desc = p.desc || "";
+        var spec = {
+          fields: [],
+          covers: ["Sama seperti contoh produk ini"],
+          songs: ["Instrumental Piano Lembut", "Instrumental Akustik Ceria"],
+          photoLabel: "Foto untuk Undangan",
+          photoMin: 1, photoMax: /galeri/i.test(desc) ? 6 : 4,
+          countdown: "Hitung mundur di undangan akan disesuaikan dengan tanggal acaramu — otomatis mengikuti Tanggal Acara yang kamu isi di atas, jadi kamu tidak perlu mengisi apa pun di sini.",
+          barcode: /barcode/i.test(desc)
+        };
+        var acara = [
+          invField("tanggal", "Tanggal Acara", "date", true),
+          invField("jam", "Jam Acara", "text", true, "Contoh: 10.00 WIB – selesai"),
+          invField("tempat", "Tempat Acara", "text", true, "Contoh: Gedung Serbaguna Melati / rumah kami")
+        ];
+        var alamat = invField("alamat", "Alamat Lengkap Lokasi Acara (untuk Peta)", "textarea", true,
+          "Tulis alamat selengkap-lengkapnya: jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota/kabupaten",
+          "Alamat ini akan disinkronkan dengan peta (Google Maps) di undanganmu.");
+        if (/ulang tahun/i.test(name)) {
+          spec.fields = [
+            invField("nama", "Nama yang Ulang Tahun", "text", true, "Contoh: Nayla Putri"),
+            invField("umur", "Umur yang Dirayakan", "text", true, "Contoh: 7 tahun")
+          ].concat(acara, [alamat]);
+          spec.covers = ["Ceria Warna-Warni", "Elegan Emas", "Biru Ceria", "Pink Manis"];
+          spec.songs = ["Happy Birthday (Instrumental)", "Selamat Ulang Tahun", "Tiup Lilinnya"];
+          spec.photoLabel = "Foto — Lampirkan 3 Foto";
+          spec.photoMin = 3; spec.photoMax = 3;
+          spec.countdown = "Hitung mundur di undangan akan disesuaikan dengan tanggal ulang tahunnya — otomatis mengikuti Tanggal Acara yang kamu isi di atas, jadi kamu tidak perlu mengisi apa pun di sini.";
+        } else if (/nikah|pernikahan/i.test(name)) {
+          spec.fields = [
+            invField("mempelaiWanita", "Nama Mempelai Wanita", "text", true),
+            invField("mempelaiPria", "Nama Mempelai Pria", "text", true),
+            invField("ortuWanita", "Nama Orang Tua Mempelai Wanita", "text", true, "Contoh: Bapak … & Ibu …"),
+            invField("ortuPria", "Nama Orang Tua Mempelai Pria", "text", true, "Contoh: Bapak … & Ibu …"),
+            invField("tglAkad", "Tanggal Akad", "date", true),
+            invField("jamAkad", "Jam Akad", "text", true, "Contoh: 08.00 WIB"),
+            invField("tempatAkad", "Tempat Akad", "text", true),
+            invField("tglResepsi", "Tanggal Resepsi", "date", true),
+            invField("jamResepsi", "Jam Resepsi", "text", true, "Contoh: 11.00 – 13.00 WIB"),
+            invField("tempatResepsi", "Tempat Resepsi", "text", true),
+            alamat
+          ];
+          spec.photoLabel = "Foto Prewedding / Pasangan & Galeri";
+          spec.songs = /islami/i.test(name)
+            ? ["Barakallah — Maher Zain", "Thank You Allah — Maher Zain", "Sholawat / Gambus (Instrumental)"]
+            : ["A Thousand Years — Christina Perri", "Perfect — Ed Sheeran", "Beautiful in White — Shane Filan"];
+          spec.countdown = "Hitung mundur di undangan akan disesuaikan dengan tanggal akadmu — otomatis mengikuti Tanggal Akad yang kamu isi di atas, jadi kamu tidak perlu mengisi apa pun di sini.";
+        } else if (/aqiqah/i.test(name)) {
+          spec.fields = [
+            invField("namaBayi", "Nama Lengkap Bayi", "text", true),
+            invField("artiNama", "Arti Nama Bayi (opsional)", "text", false),
+            invField("tglLahir", "Tanggal Lahir Bayi", "date", true),
+            invField("beratPanjang", "Berat & Panjang Lahir", "text", true, "Contoh: 3,2 kg / 49 cm"),
+            invField("ortu", "Nama Ayah & Ibu", "text", true, "Contoh: Bapak … & Ibu …")
+          ].concat(acara, [alamat]);
+          spec.photoLabel = "Foto Bayi & Keluarga";
+          spec.songs = ["Deen Assalam — Sabyan", "Sholawat Badar (Instrumental)", "Lagu Anak Ceria (Instrumental)"];
+        } else if (/khitanan/i.test(name)) {
+          spec.fields = [
+            invField("namaAnak", "Nama Anak yang Dikhitan", "text", true),
+            invField("umurAnak", "Umur Anak (opsional)", "text", false, "Contoh: 9 tahun"),
+            invField("ortu", "Nama Orang Tua", "text", true, "Contoh: Bapak … & Ibu …"),
+            invField("hiburan", "Hiburan Acara (opsional)", "text", false, "Contoh: organ tunggal, badut, dll")
+          ].concat(acara, [alamat]);
+          spec.photoLabel = "Foto Anak & Keluarga";
+          spec.songs = ["Sholawat Badar (Instrumental)", "Deen Assalam — Sabyan", "Lagu Anak Ceria (Instrumental)"];
+        } else if (/wisuda/i.test(name)) {
+          spec.fields = [
+            invField("nama", "Nama Wisudawan / Wisudawati", "text", true),
+            invField("gelar", "Gelar yang Diraih", "text", true, "Contoh: S.Pd. / S.E. / A.Md."),
+            invField("kampus", "Nama Kampus / Sekolah", "text", true)
+          ].concat(acara, [alamat]);
+          spec.photoLabel = "Foto Wisuda & Keluarga";
+          spec.songs = ["Instrumental Piano Ceria", "A Million Dreams (Instrumental)", "Lagu Perpisahan (Instrumental)"];
+        } else if (/tunangan/i.test(name)) {
+          spec.fields = [
+            invField("namaWanita", "Nama Calon Mempelai Wanita", "text", true),
+            invField("namaPria", "Nama Calon Mempelai Pria", "text", true),
+            invField("kisah", "Kisah Singkat Pertemuan (opsional)", "textarea", false, "Ceritakan singkat awal pertemuan kalian — akan tampil di undangan")
+          ].concat(acara, [alamat]);
+          spec.photoLabel = "Foto Pasangan & Galeri";
+          spec.songs = ["A Thousand Years — Christina Perri", "Perfect — Ed Sheeran", "Beautiful in White — Shane Filan"];
+        } else if (/rumah/i.test(name)) {
+          spec.fields = [
+            invField("nama", "Nama Keluarga / Pemilik Rumah", "text", true)
+          ].concat(acara, [alamat]);
+          spec.photoLabel = "Foto Rumah & Keluarga";
+          spec.songs = ["Sholawat Badar (Instrumental)", "Deen Assalam — Sabyan", "Instrumental Religi Tenang"];
+        } else if (/anniversary|syukuran/i.test(name)) {
+          spec.fields = [
+            invField("nama", "Nama yang Merayakan", "text", true, "Contoh: Bapak … & Ibu … / Keluarga …"),
+            invField("dirayakan", "Acara yang Dirayakan", "text", true, "Contoh: Anniversary pernikahan ke-25 / Syukuran")
+          ].concat(acara, [alamat]);
+          spec.photoLabel = "Foto Perjalanan & Keluarga";
+          spec.songs = ["A Thousand Years — Christina Perri", "Perfect — Ed Sheeran", "Instrumental Akustik Romantis"];
+        } else if (/reuni|gathering/i.test(name)) {
+          spec.fields = [
+            invField("namaAcara", "Nama Acara", "text", true, "Contoh: Reuni Akbar SMPN 1 Bogor"),
+            invField("angkatan", "Sekolah / Kampus / Komunitas & Angkatan", "text", true, "Contoh: SMA Negeri 3 Bandung, angkatan 2010")
+          ].concat(acara, [alamat], [
+            invField("susunan", "Susunan Acara (opsional)", "textarea", false, "Tulis susunan acaramu bila sudah ada")
+          ]);
+          spec.photoLabel = "Foto Angkatan & Kenangan";
+          spec.songs = ["Instrumental Akustik Santai", "Lagu Nostalgia (Instrumental)", "Pop Ceria (Instrumental)"];
+        } else {
+          spec.fields = [
+            invField("nama", "Nama yang Merayakan", "text", true)
+          ].concat(acara, [alamat]);
+        }
+        /* Amplop digital & dress code: hanya ditanyakan bila deskripsi
+           produk menyebutnya. */
+        if (/amplop/i.test(desc)) {
+          spec.fields.push(invField("amplopBank", "Amplop Digital — Bank / E-Wallet (opsional)", "text", false, "Contoh: DANA / BCA / Mandiri"));
+          spec.fields.push(invField("amplopNo", "Amplop Digital — Nomor Rekening / E-Wallet (opsional)", "text", false));
+          spec.fields.push(invField("amplopNama", "Amplop Digital — Atas Nama (opsional)", "text", false));
+        }
+        if (/dress code/i.test(desc)) {
+          spec.fields.push(invField("dresscode", "Dress Code (opsional)", "text", false, "Contoh: biru & putih / batik"));
+        }
+        return spec;
+      }
+      function invState(pid, spec) {
+        if (!invFormState[pid]) {
+          invFormState[pid] = { vals: {}, cover: spec.covers[0], coverReq: "", song: spec.songs[0], songReq: "", photos: [] };
+        }
+        return invFormState[pid];
+      }
+      function invFmtDate(v) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+        if (!m) return v;
+        var bln = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        return parseInt(m[3], 10) + " " + bln[parseInt(m[2], 10) - 1] + " " + m[1];
+      }
+      /* Foto undangan disimpan seperti bukti pembayaran: sebagai data URL
+         yang menempel pada pesanan. Supaya ukuran pesanan tetap wajar,
+         foto diperkecil dulu ke maks 1280px (JPEG) sebelum disimpan. */
+      function invReadPhotoRaw(file, cb) {
+        var r = new FileReader();
+        r.onload = function () { cb(String(r.result || "")); };
+        r.onerror = function () { cb(""); };
+        r.readAsDataURL(file);
+      }
+      function invReadPhoto(file, cb) {
+        var url = "";
+        try { url = URL.createObjectURL(file); } catch (e) { url = ""; }
+        if (!url) { invReadPhotoRaw(file, cb); return; }
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var max = 1280, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            var sc = Math.min(1, max / Math.max(w, h));
+            var c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            cb(c.toDataURL("image/jpeg", 0.85));
+          } catch (e) { URL.revokeObjectURL(url); invReadPhotoRaw(file, cb); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); invReadPhotoRaw(file, cb); };
+        img.src = url;
+      }
+      function buildInvSection(p) {
+        var spec = invSpecFor(p), st = invState(p.id, spec);
+        var box = document.createElement("div"); box.className = "inv-box"; box.id = "invSec-" + p.id;
+        var head = document.createElement("div"); head.className = "inv-title";
+        head.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Data Undangan — ' + esc(p.name) + "</span>";
+        box.appendChild(head);
+        var sub = document.createElement("p"); sub.className = "inv-sub";
+        sub.textContent = "Isi data undanganmu di sini selengkap-lengkapnya — penjual langsung mengerjakan undanganmu dari data ini, jadi kamu tidak perlu mengirim data lagi lewat chat.";
+        box.appendChild(sub);
+        spec.fields.forEach(function (f) {
+          var lab = document.createElement("label"); lab.className = "f"; lab.textContent = f.label; lab.htmlFor = "inv-" + p.id + "-" + f.key;
+          box.appendChild(lab);
+          var inp;
+          if (f.kind === "textarea") { inp = document.createElement("textarea"); inp.rows = 2; }
+          else { inp = document.createElement("input"); inp.type = f.kind; }
+          inp.className = "in"; inp.id = "inv-" + p.id + "-" + f.key;
+          if (f.placeholder) inp.placeholder = f.placeholder;
+          inp.value = st.vals[f.key] || "";
+          inp.addEventListener("input", function () { st.vals[f.key] = inp.value; });
+          box.appendChild(inp);
+          if (f.hint) { var hp = document.createElement("p"); hp.className = "hint"; hp.textContent = f.hint; box.appendChild(hp); }
+        });
+        /* ---- Foto (lampiran) ---- */
+        var flab = document.createElement("label"); flab.className = "f"; flab.textContent = spec.photoLabel; box.appendChild(flab);
+        var grid = document.createElement("div"); grid.className = "inv-photos"; box.appendChild(grid);
+        var fin = document.createElement("input");
+        fin.type = "file"; fin.accept = "image/*"; fin.multiple = true; fin.className = "hidden";
+        fin.setAttribute("aria-label", "Lampirkan foto untuk " + p.name);
+        box.appendChild(fin);
+        var addBtn = document.createElement("button");
+        addBtn.type = "button"; addBtn.className = "btn ghost small"; addBtn.textContent = "Lampirkan Foto";
+        addBtn.addEventListener("click", function () { fin.click(); });
+        box.appendChild(addBtn);
+        var fhint = document.createElement("p"); fhint.className = "hint";
+        fhint.textContent = spec.photoMin === spec.photoMax
+          ? "Lampirkan tepat " + spec.photoMax + " foto terbaikmu — foto-foto ini tampil di undanganmu."
+          : "Lampirkan " + spec.photoMin + "–" + spec.photoMax + " foto terbaikmu — foto-foto ini tampil di undanganmu.";
+        box.appendChild(fhint);
+        function drawPhotos() {
+          grid.innerHTML = "";
+          st.photos.forEach(function (ph, idx) {
+            var th = document.createElement("div"); th.className = "inv-thumb";
+            var im = document.createElement("img"); im.src = ph.data; im.alt = "Foto " + (idx + 1) + " untuk " + p.name;
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "inv-thumb-del"; del.textContent = "×";
+            del.setAttribute("aria-label", "Hapus foto " + (idx + 1));
+            del.addEventListener("click", function () { st.photos.splice(idx, 1); drawPhotos(); syncAddBtn(); });
+            th.appendChild(im); th.appendChild(del); grid.appendChild(th);
+          });
+        }
+        function syncAddBtn() { addBtn.classList.toggle("hidden", st.photos.length >= spec.photoMax); }
+        fin.addEventListener("change", function () {
+          var files = Array.prototype.slice.call(fin.files || []);
+          fin.value = "";
+          files.forEach(function (file) {
+            if (st.photos.length >= spec.photoMax) return;
+            invReadPhoto(file, function (data) {
+              if (!data || st.photos.length >= spec.photoMax) return;
+              st.photos.push({ name: file.name || "foto-undangan", data: data });
+              drawPhotos(); syncAddBtn();
+            });
+          });
+        });
+        drawPhotos(); syncAddBtn();
+        /* ---- Cover: pilihan tema + request sendiri ---- */
+        var clab = document.createElement("label"); clab.className = "f"; clab.textContent = "Cover Undangan"; box.appendChild(clab);
+        var copts = document.createElement("div"); copts.className = "pay-opts";
+        copts.setAttribute("role", "radiogroup"); copts.setAttribute("aria-label", "Pilihan cover undangan " + p.name);
+        spec.covers.concat(["__request"]).forEach(function (cv) {
+          var lab = document.createElement("label"); lab.className = "pay-opt";
+          var inp = document.createElement("input");
+          inp.type = "radio"; inp.name = "invCover-" + p.id; inp.value = cv;
+          inp.checked = st.cover === cv;
+          inp.addEventListener("change", function () { st.cover = cv; });
+          var sp = document.createElement("span");
+          sp.innerHTML = cv === "__request"
+            ? "<b>Request Cover Sendiri</b><small>Punya cover pilihan sendiri? Pilih ini, lalu tulis requestmu di kolom di bawah.</small>"
+            : "<b>" + esc(cv) + "</b>";
+          lab.appendChild(inp); lab.appendChild(sp); copts.appendChild(lab);
+        });
+        box.appendChild(copts);
+        var creq = document.createElement("input");
+        creq.type = "text"; creq.className = "in"; creq.id = "inv-" + p.id + "-coverReq";
+        creq.placeholder = "Tulis request covermu di sini (diisi bila memilih Request Cover Sendiri)";
+        creq.value = st.coverReq;
+        creq.addEventListener("input", function () { st.coverReq = creq.value; });
+        box.appendChild(creq);
+        /* ---- Nama tamu: keterangan tautan manual ---- */
+        var gnote = document.createElement("div"); gnote.className = "inv-note";
+        gnote.innerHTML = "<b>Nama Tamu</b>" + esc(INV_GUEST_TEXT);
+        box.appendChild(gnote);
+        /* ---- Lagu latar: pilihan + request ---- */
+        var slab = document.createElement("label"); slab.className = "f"; slab.textContent = "Lagu Latar"; box.appendChild(slab);
+        var sopts = document.createElement("div"); sopts.className = "pay-opts";
+        sopts.setAttribute("role", "radiogroup"); sopts.setAttribute("aria-label", "Pilihan lagu latar " + p.name);
+        spec.songs.forEach(function (sg) {
+          var lab = document.createElement("label"); lab.className = "pay-opt";
+          var inp = document.createElement("input");
+          inp.type = "radio"; inp.name = "invSong-" + p.id; inp.value = sg;
+          inp.checked = st.song === sg;
+          inp.addEventListener("change", function () { st.song = sg; });
+          var sp = document.createElement("span");
+          sp.innerHTML = "<b>" + esc(sg) + "</b>";
+          lab.appendChild(inp); lab.appendChild(sp); sopts.appendChild(lab);
+        });
+        box.appendChild(sopts);
+        var sreq = document.createElement("input");
+        sreq.type = "text"; sreq.className = "in"; sreq.id = "inv-" + p.id + "-songReq";
+        sreq.placeholder = "Request lagu lain — tulis judul lagu yang kamu inginkan";
+        sreq.value = st.songReq;
+        sreq.addEventListener("input", function () { st.songReq = sreq.value; });
+        box.appendChild(sreq);
+        var shint = document.createElement("p"); shint.className = "hint";
+        shint.textContent = "Tidak tertarik dengan pilihan lagu di atas? Isi kolom request lagu — bila kolom itu diisi, lagu requestmu yang dipakai.";
+        box.appendChild(shint);
+        /* ---- Hitung mundur: keterangan saja ---- */
+        var cnote = document.createElement("div"); cnote.className = "inv-note";
+        cnote.innerHTML = "<b>Hitung Mundur</b>" + esc(spec.countdown);
+        box.appendChild(cnote);
+        /* ---- Barcode: hanya tampil bila deskripsi produk menyebutnya ---- */
+        if (spec.barcode) {
+          var bnote = document.createElement("div"); bnote.className = "inv-note";
+          bnote.innerHTML = "<b>Barcode Kehadiran</b>Sesuai deskripsi produk, undanganmu dilengkapi barcode kehadiran — barcode dibuatkan penjual dari data pesanan ini, kamu tidak perlu mengisi apa pun.";
+          box.appendChild(bnote);
+        }
+        return box;
+      }
+      function renderInvForms() {
+        var wrap = $("invFormWrap"); if (!wrap) return;
+        Object.keys(invFormState).forEach(function (pid) { if (!cart[pid]) delete invFormState[pid]; });
+        var pids = Object.keys(cart).filter(function (pid) { return !!invSpecFor(prod(pid)); });
+        var sig = pids.join(",");
+        wrap.classList.toggle("hidden", !pids.length);
+        if (sig === invRenderSig && wrap.childElementCount === pids.length) return;
+        invRenderSig = sig;
+        wrap.innerHTML = "";
+        pids.forEach(function (pid) { wrap.appendChild(buildInvSection(prod(pid))); });
+      }
+      /* Kumpulkan isian form satu produk undangan jadi data pesanan:
+         { v, product, fields:[{label, value}], photos:[{name, data}] } —
+         data inilah yang menempel ke item pesanan (items[].inv_form). */
+      function invCollect(pid) {
+        var p = prod(pid), spec = invSpecFor(p), st = invState(pid, spec);
+        var fields = [];
+        spec.fields.forEach(function (f) {
+          var v = String(st.vals[f.key] || "").trim();
+          if (!v) return;
+          fields.push({ label: f.label.replace(/ \(opsional\)$/, ""), value: f.kind === "date" ? invFmtDate(v) : v });
+        });
+        fields.push({ label: "Cover", value: st.cover === "__request" ? "Request sendiri: " + String(st.coverReq || "").trim() : st.cover });
+        fields.push({ label: "Lagu Latar", value: String(st.songReq || "").trim() ? "Request: " + String(st.songReq).trim() : st.song });
+        return { v: 1, product: p.name, fields: fields, photos: st.photos.slice() };
+      }
+      function invValidate() {
+        var pids = Object.keys(cart).filter(function (pid) { return !!invSpecFor(prod(pid)); });
+        for (var i = 0; i < pids.length; i++) {
+          var pid = pids[i], p = prod(pid), spec = invSpecFor(p), st = invState(pid, spec);
+          for (var j = 0; j < spec.fields.length; j++) {
+            var f = spec.fields[j];
+            if (f.required && !String(st.vals[f.key] || "").trim()) {
+              return { pid: pid, key: f.key, msg: "Data undangan belum lengkap: isi dulu \u201C" + f.label + "\u201D untuk " + p.name + ", supaya penjual bisa langsung mengerjakan undanganmu." };
+            }
+          }
+          if (st.photos.length < spec.photoMin) {
+            return { pid: pid, key: "", msg: "Data undangan belum lengkap: lampirkan minimal " + spec.photoMin + " foto untuk " + p.name + " (sekarang " + st.photos.length + " foto)." };
+          }
+          if (st.cover === "__request" && !String(st.coverReq || "").trim()) {
+            return { pid: pid, key: "coverReq", msg: "Kamu memilih Request Cover Sendiri untuk " + p.name + " — tulis dulu request covermu di kolom request cover." };
+          }
+        }
+        return null;
+      }
+      function invFocusErr(err) {
+        var sec = $("invSec-" + err.pid);
+        if (sec) sec.scrollIntoView({ block: "center", behavior: "smooth" });
+        if (err.key) {
+          var el = $("inv-" + err.pid + "-" + err.key);
+          if (el) setTimeout(function () { try { el.focus(); } catch (e) {} }, 350);
+        }
+      }
+
       function renderCart() {
         schedulePersist();
         $("cartCount").textContent = cartCountTotal();
@@ -5870,6 +6262,9 @@
         if (coO) coO.textContent = ongTxt;
         if (coT) coT.textContent = totTxt;
         renderShipOptions();
+        /* Form Data Undangan mengikuti isi keranjang (hanya tampil bila
+           ada jasa Undangan di keranjang) */
+        renderInvForms();
       }
 
       /* ================= DETAIL PEMBAYARAN (MANDIRI & DANA) ================= */
@@ -6581,6 +6976,29 @@
           lines.push("• " + p.name + " x" + cart[pid] + " = " + (isAsk(p) ? "Tanya Harga" : rp(sub)));
         });
         var hasFisikOrder = items.some(function (it) { return it.fisik; });
+        /* ===== FORM DATA UNDANGAN (KHUSUS JASA UNDANGAN) =====
+           Bila keranjang berisi jasa Undangan, data undangannya WAJIB
+           sudah diisi pembeli di form checkout — pesanan tidak dibuat
+           bila ada isian wajib yang kosong. Data yang terkumpul menempel
+           ke item undangan di pesanan (items[].inv_form; foto sebagai
+           data URL seperti bukti pembayaran) dan ringkasan terbacanya
+           ditambahkan ke catatan pesanan Jasa Online, supaya penjual bisa
+           langsung mengerjakan tanpa menanyakan data lagi lewat chat.
+           Jasa lain (CV, Pamflet, dll) tidak terpengaruh aturan ini. */
+        var invNoteSuffix = "";
+        var invErr = invValidate();
+        if (invErr) { toast(invErr.msg); invFocusErr(invErr); return; }
+        var invBlocks = [];
+        items.forEach(function (it) {
+          if (!invSpecFor(prod(it.pid))) return;
+          var data = invCollect(it.pid);
+          it.inv_form = data;
+          var bl = ["— DATA UNDANGAN: " + data.product + " —"];
+          data.fields.forEach(function (fd) { bl.push(fd.label + ": " + fd.value); });
+          bl.push("Foto: " + data.photos.length + " foto terlampir pada data pesanan ini (items → inv_form → photos).");
+          invBlocks.push(bl.join("\n"));
+        });
+        if (invBlocks.length) invNoteSuffix = (note ? "\n\n" : "") + invBlocks.join("\n\n");
         /* Alamat: barang fisik/thrifting wajib form berstruktur; jasa memakai kolom alamat biasa */
         var addr = "", addrParts = null;
         if (hasFisikOrder) {
@@ -6682,7 +7100,7 @@
           var no = freshBatchNo();
           var ord = {
             id: "o" + nowTs + (isThrift ? "-t" : "-j"), no: no, name: name,
-            addr: addr, addrParts: isThrift ? addrParts : null, phone: checkoutPhone || buyerWa, note: note,
+            addr: addr, addrParts: isThrift ? addrParts : null, phone: checkoutPhone || buyerWa, note: isThrift ? note : note + invNoteSuffix,
             items: partItems, total: partTotal, ongkir: partOngkir,
             shipWeightKg: isThrift ? cartWeightKg() : 0,
             shipName: isThrift && shipSel ? shipSel.name : "", shipZone: isThrift && shipSel ? shipZoneName(shipZone) : "",
@@ -7631,7 +8049,12 @@
           kind: row.kind,
           items: (o.items || []).map(function (it) {
             var p = (typeof prod === "function") ? prod(it.pid) : null;
-            return { product_id: it.pid, name: it.name || "", qty: it.qty || 0, price: it.price || 0, img: (p && p.img) || it.img || "" };
+            var io = { product_id: it.pid, name: it.name || "", qty: it.qty || 0, price: it.price || 0, img: (p && p.img) || it.img || "" };
+            /* Data Form Undangan (hanya ada pada item jasa Undangan yang
+               formulirnya diisi pembeli saat checkout): ikut tersimpan
+               apa adanya di items pesanan di server. */
+            if (it.inv_form) io.inv_form = it.inv_form;
+            return io;
           }),
           subtotal: row.subtotal, ongkir: row.ongkir, total: row.total,
           pay_method: row.pay_method,
