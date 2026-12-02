@@ -60,9 +60,19 @@
            skrip utama memutuskan posisinya — lalu tampil sekali saja.
          Skrip utama melepas atribut/kelas ini begitu mengambil alih
          (clearEarlyViewPreset di dalam showView), jadi tidak mengganggu
-         navigasi setelahnya. */
+         navigasi setelahnya.
+         PENGECUALIAN — aplikasi dibuka dari awal (layar sambutan akan
+         tampil, tanda "ttg:welcomed" belum ada di sessionStorage):
+         posisi terakhir TIDAK dipasang di sini, supaya di balik layar
+         sambutan yang tampil adalah Belanja; begitu sambutan tertutup,
+         pembeli langsung berada di Belanja, bukan di tampilan lain
+         yang tersimpan. Penanda window.__ttgSplashWillShow dipakai
+         skrip utama untuk melewati pemulihan posisi dengan cara yang
+         sama (lihat restorePersistedView). */
       window.__ttgEarlyView = null;
-      try {
+      window.__ttgSplashWillShow = false;
+      try { window.__ttgSplashWillShow = window.sessionStorage.getItem("ttg:welcomed") !== "1"; } catch (e) { window.__ttgSplashWillShow = true; }
+      if (!window.__ttgSplashWillShow) try {
         var __evRaw = window.localStorage.getItem("ttg:v1:tampilan");
         if (__evRaw) {
           var __ev = JSON.parse(__evRaw);
@@ -176,6 +186,12 @@
       .store-logo { height: 42px; width: auto; max-width: 148px; object-fit: contain; flex: none; background: #0d1b38; border: 1px solid #c9a227; border-radius: 9px; padding: 5px 9px; }
       .store-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; margin-right: auto; }
       .store-name small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-soft); letter-spacing: 0; }
+      /* Logo + nama toko di pojok kiri header bisa diklik — membuka
+         panel Profil Toko, buat pembeli yang penasaran sama tokonya. */
+      .store-logo, .store-name { cursor: pointer; }
+      .store-logo { transition: transform .15s ease; }
+      .store-logo:active { transform: scale(.95); }
+      .store-name:active { opacity: .65; }
       /* Layar sempit: baris atas header hanya logo + nama toko + Keranjang + menu;
          deskripsi toko turun ke baris sendiri selebar penuh di bawahnya. */
       @media (max-width: 640px) {
@@ -1574,6 +1590,15 @@
       .sheet .ph { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); margin-bottom: 14px; }
       .sheet .ph img { width: 100%; height: 100%; object-fit: cover; }
       .sheet h2 { margin: 0 0 2px; font-size: 1.25rem; }
+      /* ---------- Profil Toko (dibuka dari klik logo/nama di header) ---------- */
+      .store-profile-sheet { text-align: center; }
+      .sp-logo {
+        width: auto; max-width: min(300px, 78vw); max-height: 200px; object-fit: contain;
+        margin: 4px auto 14px;
+        background: #0d1b38; border: 2px solid #c9a227; border-radius: 16px; padding: 16px 20px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+      }
+      .store-profile-sheet .desc { text-align: center; }
       .sheet .price { font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); }
       @media (prefers-color-scheme: dark) { .sheet .price { color: var(--brand); } }
       .sheet .desc { color: var(--ink-soft); margin: 10px 0 4px; font-size: .95rem; line-height: 1.65; }
@@ -1785,8 +1810,8 @@
     </script>
     <header class="topbar">
       <div class="topbar-in">
-        <img class="store-logo" id="storeLogoImg" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
-        <div class="store-name"><span id="storeName">TTG</span><small id="storeDesc">Jasa Online &amp; Thrifting — katalog &amp; checkout langsung di toko, tanpa perlu chat dulu</small></div>
+        <img class="store-logo" id="storeLogoImg" src="assets/img-24a1d2627039.png" alt="Logo TTG" title="Lihat profil toko" role="button" tabindex="0" />
+        <div class="store-name" id="storeBrand" title="Lihat profil toko" role="button" tabindex="0"><span id="storeName">TTG</span><small id="storeDesc">Jasa Online &amp; Thrifting — katalog &amp; checkout langsung di toko, tanpa perlu chat dulu</small></div>
         <button class="icon-btn" id="cartBtn" type="button" aria-label="Buka keranjang">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           Keranjang <span class="cart-badge" id="cartCount">0</span>
@@ -2252,6 +2277,19 @@
         <div class="detail-actions">
           <button class="btn ghost" id="confirmNo" type="button">Batal</button>
           <button class="btn danger" id="confirmYes" type="button" style="background:var(--danger);color:#fff">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL PROFIL TOKO ============ -->
+    <div class="overlay" id="storeProfileOverlay" role="dialog" aria-modal="true" aria-label="Profil toko">
+      <div class="sheet store-profile-sheet" style="max-width:440px">
+        <button class="sheet-close" id="storeProfileClose" type="button" aria-label="Tutup profil toko">✕</button>
+        <img class="sp-logo" id="storeProfileLogo" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
+        <h2 id="storeProfileName">TTG</h2>
+        <p class="desc" id="storeProfileDesc"></p>
+        <div class="detail-actions">
+          <button class="btn" id="storeProfileShopBtn" type="button">Mulai Belanja</button>
         </div>
       </div>
     </div>
@@ -3995,7 +4033,11 @@
          Bila pesanan yang tersimpan sudah tidak ada, pembeli dibuka
          di Riwayat. Bila pembeli sudah pindah menu sendiri sebelum
          data pesanan selesai dimuat, pilihan terakhir pembeli yang
-         dipakai — pemulihan yang tertunda dibatalkan. */
+         dipakai — pemulihan yang tertunda dibatalkan.
+         Pemulihan ini HANYA berlaku untuk refresh di sesi yang sama
+         (tanpa layar sambutan). Bila aplikasi dibuka dari awal dan
+         layar sambutan tampil, pemulihan dilewati: setelah sambutan
+         tertutup pembeli langsung dibuka di Belanja. */
       var VIEW_LS_KEY = STORE_LS_PREFIX + "tampilan";
       var pendingViewRestore = null;
       var viewRestoreDone = false;
@@ -4040,6 +4082,21 @@
       }
       function restorePersistedView() {
         if (viewRestoreDone) return;
+        if (window.__ttgSplashWillShow) {
+          /* Aplikasi dibuka dari awal — layar sambutan sedang tampil.
+             Setelah sambutan tertutup pembeli harus langsung di
+             Belanja, BUKAN di tampilan terakhir yang tersimpan, jadi
+             pemulihan posisi dilewati dan Belanja dipasang (lewat
+             showView, jadi Belanja juga tersimpan sebagai posisi
+             terakhir sesi ini). Pemulihan posisi terakhir tetap
+             berlaku untuk refresh di sesi yang sama, saat layar
+             sambutan tidak tampil. */
+          viewRestoreDone = true;
+          restoringView = true;
+          showView("shop");
+          restoringView = false;
+          return;
+        }
         var saved = readPersistedView();
         if (!saved) { viewRestoreDone = true; clearEarlyViewPreset(); return; }
         var v = saved.view;
@@ -7053,7 +7110,28 @@
           };
         }
         var dsEl = $("storeDesc"); if (dsEl) dsEl.textContent = settings.storeDesc;
+        /* Panel Profil Toko (dibuka dari klik logo/nama di header) ikut
+           memakai nama, logo & deskripsi dari pengaturan yang sama. */
+        var pfName = $("storeProfileName"); if (pfName) pfName.textContent = settings.storeName;
+        var pfLogo = $("storeProfileLogo"); if (pfLogo) { pfLogo.src = storeLogoSrc(); pfLogo.alt = "Logo " + settings.storeName; }
+        var pfDesc = $("storeProfileDesc"); if (pfDesc) pfDesc.textContent = settings.storeDesc;
       }
+      /* ================= PROFIL TOKO (klik logo/nama di header) =================
+         Pembeli yang penasaran dengan tokonya bisa mengetuk logo atau
+         nama toko di pojok kiri atas header: terbuka panel Profil Toko
+         berisi logo, nama & deskripsi toko. Tutup lewat tombol ✕,
+         ketuk di luar panel, atau tombol "Mulai Belanja" (tutup panel
+         sekalian pindah ke Belanja). */
+      function openStoreProfile() { $("storeProfileOverlay").classList.add("open"); }
+      function closeStoreProfile() { $("storeProfileOverlay").classList.remove("open"); }
+      $("storeLogoImg").addEventListener("click", openStoreProfile);
+      $("storeBrand").addEventListener("click", openStoreProfile);
+      function brandKeyOpen(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStoreProfile(); } }
+      $("storeLogoImg").addEventListener("keydown", brandKeyOpen);
+      $("storeBrand").addEventListener("keydown", brandKeyOpen);
+      $("storeProfileClose").addEventListener("click", closeStoreProfile);
+      $("storeProfileOverlay").addEventListener("click", function (e) { if (e.target === this) closeStoreProfile(); });
+      $("storeProfileShopBtn").addEventListener("click", function () { closeStoreProfile(); showView("shop"); });
       /* ================= KONFIRMASI ================= */
       function askConfirm(title, text, cb, yesLabel) {
         $("confirmTitle").textContent = title;
@@ -7236,7 +7314,7 @@
       $("storeName").textContent = settings.storeName;
       applyStoreBranding(); /* header langsung memakai nama, deskripsi & logo tersimpan */
       renderChips(); renderGrid(); renderCart(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
-      restorePersistedView(); /* buka kembali tab/menu terakhir sebelum refresh (Belanja / Keranjang / Riwayat / FAQ langsung; Detail Pesanan & Ringkasan Pesanan diselesaikan setelah pesanan termuat dari server) */
+      restorePersistedView(); /* buka kembali tab/menu terakhir sebelum refresh (Belanja / Keranjang / Riwayat / FAQ langsung; Detail Pesanan & Ringkasan Pesanan diselesaikan setelah pesanan termuat dari server) — kecuali bila aplikasi dibuka dari awal dan layar sambutan tampil: langsung Belanja */
       /* Banner Thrifting di tampilan depan: tombol & foto menyaring katalog ke kategori "Thrifting" */
       function showFisikCatalog() {
         activeCat = "Thrifting"; renderChips(); renderGrid();
@@ -21648,11 +21726,14 @@ renderProducts(); renderCart(); renderHistory(); renderSeller(); syncCartBadges(
          (satu sesi buka). Tandanya disimpan di sessionStorage, jadi
          sambutan menyapa lagi setiap pembeli membuka aplikasi dari
          awal, tapi TIDAK muncul berulang saat halaman di-refresh di
-         sesi yang sama — dan pemulihan posisi tampilan terakhir tetap
-         berjalan di balik sambutan. Setelah sambutan hilang, menu
-         yang dibuka adalah posisi terakhir pembeli (pemulihan
-         tampilan ditangani logika "posisi tampilan menetap" di
-         bagian navigasi), bukan selalu Belanja. */
+         sesi yang sama. Bila sambutan tampil, di baliknya yang dibuka
+         adalah Belanja: setelah sambutan hilang pembeli langsung
+         berada di Belanja, bukan di tampilan terakhir yang tersimpan
+         (logika "posisi tampilan menetap" di bagian navigasi
+         melewati pemulihan posisi khusus untuk buka-dari-awal ini —
+         penanda window.__ttgSplashWillShow dari skrip <head>).
+         Pemulihan posisi terakhir hanya berjalan saat refresh di
+         sesi yang sama, tanpa layar sambutan. */
       var splash = document.getElementById("welcomeSplash");
       if (splash) {
         var seen = false;
