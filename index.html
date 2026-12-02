@@ -1084,17 +1084,48 @@
         border: 0; border-radius: 999px; background: rgba(20, 26, 23, .72); color: #fff;
         font-size: 15px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer;
       }
-      /* Kolom tanggal undangan: sekali ketuk langsung buka kalender */
-      input.in[type="date"] {
-        cursor: pointer; min-height: 52px; padding-right: 12px;
-        color-scheme: light;
+      /* Kolom tanggal undangan: kalender buatan sendiri di dalam halaman.
+         Kalender bawaan browser (showPicker) terbukti menutup tanpa mengisi
+         kolom saat angka tanggalnya diketuk, jadi tanggal dipilih lewat
+         tombol hari biasa — ketukan langsung mengisi kolom. */
+      .inv-date-wrap { position: relative; }
+      button.in.inv-date-field {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        min-height: 52px; cursor: pointer; text-align: left; font-family: inherit;
       }
-      input.in[type="date"]::-webkit-calendar-picker-indicator {
-        cursor: pointer; opacity: 1; width: 26px; height: 26px; margin-left: 8px;
-        padding: 4px; border-radius: 8px; background-color: var(--brand-soft);
+      button.in.inv-date-field:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+      .inv-date-field .inv-date-txt { flex: 1; min-width: 0; }
+      .inv-date-field.inv-date-empty .inv-date-txt { color: var(--ink-soft); font-weight: 500; }
+      .inv-date-ico { flex: none; display: inline-flex; padding: 4px; border-radius: 8px; background: var(--brand-soft); color: var(--brand-dark); }
+      .inv-cal {
+        display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 80;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: 0 14px 34px rgba(20, 26, 23, .22); padding: 10px;
       }
-      input.in[type="date"]::-webkit-datetime-edit { padding: 2px 0; }
-      input.in[type="date"]:empty { color: var(--ink-soft); }
+      .inv-cal.open { display: block; }
+      .inv-cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+      .inv-cal-nav {
+        flex: none; width: 38px; height: 38px; min-height: 0; border: 1px solid var(--line);
+        border-radius: 9px; background: var(--surface-2); color: var(--ink);
+        font-size: 1.25rem; font-weight: 800; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; padding: 0;
+      }
+      .inv-cal-nav:active { background: var(--brand-soft); }
+      .inv-cal-mid { flex: 1; display: flex; gap: 6px; min-width: 0; }
+      .inv-cal-sel {
+        flex: 1; min-width: 0; padding: 8px 6px; border: 1px solid var(--line); border-radius: 9px;
+        background: var(--surface); color: var(--ink); font-size: .95rem; font-weight: 700; min-height: 38px;
+      }
+      .inv-cal-wk, .inv-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+      .inv-cal-wk span { text-align: center; font-size: .74rem; font-weight: 800; color: var(--ink-soft); padding: 3px 0; }
+      .inv-cal-day {
+        min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--ink);
+        font-size: .95rem; font-weight: 600; cursor: pointer; padding: 0; font-family: inherit;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .inv-cal-day:active { background: var(--brand-soft); }
+      .inv-cal-day.today { box-shadow: inset 0 0 0 2px var(--brand); }
+      .inv-cal-day.sel { background: var(--brand); color: #fff; font-weight: 800; }
 
       /* ---------- Pilihan foto produk ---------- */
       .img-pick { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -5986,6 +6017,137 @@
         img.onerror = function () { URL.revokeObjectURL(url); invReadPhotoRaw(file, cb); };
         img.src = url;
       }
+      /* Pemilih tanggal undangan: kalender buatan sendiri (bukan kalender
+         bawaan browser). Kalender bawaan yang dibuka lewat showPicker()
+         terbukti menutup tanpa mengisi kolom saat angka tanggalnya diketuk,
+         jadi di sini tanggal dipilih lewat tombol hari biasa di halaman —
+         ketukan pada angka tanggal langsung tercatat dan kolom terisi. */
+      var INV_MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      var invCalOpenWrap = null;
+      function invCalCloseAll(except) {
+        document.querySelectorAll(".inv-cal.open").forEach(function (cal) {
+          if (cal.parentElement !== except) cal.classList.remove("open");
+        });
+        if (invCalOpenWrap && invCalOpenWrap !== except) invCalOpenWrap = null;
+      }
+      document.addEventListener("click", function (e) {
+        if (invCalOpenWrap && !invCalOpenWrap.contains(e.target)) {
+          var c = invCalOpenWrap.querySelector(".inv-cal");
+          if (c) c.classList.remove("open");
+          invCalOpenWrap = null;
+        }
+      });
+      function buildInvDateField(p, f, st) {
+        var wrap = document.createElement("div"); wrap.className = "inv-date-wrap";
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "in inv-date-field"; btn.id = "inv-" + p.id + "-" + f.key;
+        btn.setAttribute("aria-label", f.label + " — ketuk untuk memilih tanggal dari kalender");
+        btn.setAttribute("aria-haspopup", "true");
+        var txt = document.createElement("span"); txt.className = "inv-date-txt";
+        var ico = document.createElement("span"); ico.className = "inv-date-ico"; ico.setAttribute("aria-hidden", "true");
+        ico.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+        btn.appendChild(txt); btn.appendChild(ico);
+        wrap.appendChild(btn);
+        var cal = document.createElement("div"); cal.className = "inv-cal";
+        cal.setAttribute("role", "group"); cal.setAttribute("aria-label", "Kalender " + f.label);
+        wrap.appendChild(cal);
+
+        var now = new Date();
+        function pad2(n) { return (n < 10 ? "0" : "") + n; }
+        function syncBtn() {
+          var v = st.vals[f.key] || "";
+          txt.textContent = v ? invFmtDate(v) : "Pilih tanggal…";
+          btn.classList.toggle("inv-date-empty", !v);
+        }
+        var view = (function () {
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(st.vals[f.key] || "");
+          if (m) return { y: parseInt(m[1], 10), mo: parseInt(m[2], 10) - 1 };
+          return { y: now.getFullYear(), mo: now.getMonth() };
+        })();
+        function renderCal() {
+          cal.innerHTML = "";
+          var head = document.createElement("div"); head.className = "inv-cal-head";
+          var prev = document.createElement("button");
+          prev.type = "button"; prev.className = "inv-cal-nav"; prev.textContent = "‹";
+          prev.setAttribute("aria-label", "Bulan sebelumnya");
+          prev.addEventListener("click", function () {
+            view.mo--; if (view.mo < 0) { view.mo = 11; view.y--; } renderCal();
+          });
+          var mid = document.createElement("div"); mid.className = "inv-cal-mid";
+          var msel = document.createElement("select"); msel.className = "inv-cal-sel";
+          msel.setAttribute("aria-label", "Pilih bulan");
+          INV_MONTHS.forEach(function (mn, i) {
+            var o = document.createElement("option"); o.value = i; o.textContent = mn;
+            if (i === view.mo) o.selected = true;
+            msel.appendChild(o);
+          });
+          msel.addEventListener("change", function () { view.mo = parseInt(msel.value, 10); renderCal(); });
+          var ysel = document.createElement("select"); ysel.className = "inv-cal-sel";
+          ysel.setAttribute("aria-label", "Pilih tahun");
+          var y0 = now.getFullYear() - 5, y1 = now.getFullYear() + 10;
+          if (view.y < y0) y0 = view.y;
+          if (view.y > y1) y1 = view.y;
+          for (var yy = y0; yy <= y1; yy++) {
+            var yo = document.createElement("option"); yo.value = yy; yo.textContent = yy;
+            if (yy === view.y) yo.selected = true;
+            ysel.appendChild(yo);
+          }
+          ysel.addEventListener("change", function () { view.y = parseInt(ysel.value, 10); renderCal(); });
+          mid.appendChild(msel); mid.appendChild(ysel);
+          var next = document.createElement("button");
+          next.type = "button"; next.className = "inv-cal-nav"; next.textContent = "›";
+          next.setAttribute("aria-label", "Bulan berikutnya");
+          next.addEventListener("click", function () {
+            view.mo++; if (view.mo > 11) { view.mo = 0; view.y++; } renderCal();
+          });
+          head.appendChild(prev); head.appendChild(mid); head.appendChild(next);
+          cal.appendChild(head);
+          var wk = document.createElement("div"); wk.className = "inv-cal-wk";
+          ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].forEach(function (d) {
+            var s = document.createElement("span"); s.textContent = d; wk.appendChild(s);
+          });
+          cal.appendChild(wk);
+          var grid = document.createElement("div"); grid.className = "inv-cal-grid";
+          var first = new Date(view.y, view.mo, 1).getDay();
+          var days = new Date(view.y, view.mo + 1, 0).getDate();
+          var selIso = st.vals[f.key] || "";
+          var todayIso = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+          for (var b = 0; b < first; b++) grid.appendChild(document.createElement("span"));
+          for (var d = 1; d <= days; d++) {
+            (function (day) {
+              var iso = view.y + "-" + pad2(view.mo + 1) + "-" + pad2(day);
+              var db = document.createElement("button");
+              db.type = "button"; db.className = "inv-cal-day"; db.textContent = day;
+              db.setAttribute("aria-label", invFmtDate(iso));
+              if (iso === selIso) db.classList.add("sel");
+              if (iso === todayIso) db.classList.add("today");
+              db.addEventListener("click", function () {
+                st.vals[f.key] = iso;
+                syncBtn();
+                cal.classList.remove("open");
+                if (invCalOpenWrap === wrap) invCalOpenWrap = null;
+              });
+              grid.appendChild(db);
+            })(d);
+          }
+          cal.appendChild(grid);
+        }
+        btn.addEventListener("click", function () {
+          var willOpen = !cal.classList.contains("open");
+          invCalCloseAll(wrap);
+          if (willOpen) {
+            var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(st.vals[f.key] || "");
+            if (m) { view.y = parseInt(m[1], 10); view.mo = parseInt(m[2], 10) - 1; }
+            renderCal();
+            cal.classList.add("open");
+            invCalOpenWrap = wrap;
+          } else {
+            invCalOpenWrap = null;
+          }
+        });
+        syncBtn();
+        return wrap;
+      }
       function buildInvSection(p) {
         var spec = invSpecFor(p), st = invState(p.id, spec);
         var box = document.createElement("div"); box.className = "inv-box"; box.id = "invSec-" + p.id;
@@ -5998,23 +6160,18 @@
         spec.fields.forEach(function (f) {
           var lab = document.createElement("label"); lab.className = "f"; lab.textContent = f.label; lab.htmlFor = "inv-" + p.id + "-" + f.key;
           box.appendChild(lab);
-          var inp;
-          if (f.kind === "textarea") { inp = document.createElement("textarea"); inp.rows = 2; }
-          else { inp = document.createElement("input"); inp.type = f.kind; }
-          inp.className = "in"; inp.id = "inv-" + p.id + "-" + f.key;
-          if (f.placeholder) inp.placeholder = f.placeholder;
-          inp.value = st.vals[f.key] || "";
-          inp.addEventListener("input", function () { st.vals[f.key] = inp.value; });
           if (f.kind === "date") {
-            inp.setAttribute("aria-label", f.label + " — ketuk untuk memilih tanggal dari kalender");
-            inp.addEventListener("change", function () { st.vals[f.key] = inp.value; });
-            var openPicker = function () {
-              try { if (typeof inp.showPicker === "function") inp.showPicker(); } catch (e) {}
-            };
-            inp.addEventListener("click", openPicker);
-            inp.addEventListener("focus", openPicker);
+            box.appendChild(buildInvDateField(p, f, st));
+          } else {
+            var inp;
+            if (f.kind === "textarea") { inp = document.createElement("textarea"); inp.rows = 2; }
+            else { inp = document.createElement("input"); inp.type = f.kind; }
+            inp.className = "in"; inp.id = "inv-" + p.id + "-" + f.key;
+            if (f.placeholder) inp.placeholder = f.placeholder;
+            inp.value = st.vals[f.key] || "";
+            inp.addEventListener("input", function () { st.vals[f.key] = inp.value; });
+            box.appendChild(inp);
           }
-          box.appendChild(inp);
           if (f.kind === "date") {
             var dhp = document.createElement("p"); dhp.className = "hint";
             dhp.textContent = "Ketuk kolom ini untuk membuka kalender, lalu pilih tanggalnya — bulan & tahun bisa kamu ganti di bagian atas kalender.";
