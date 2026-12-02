@@ -1729,11 +1729,20 @@
       .welcome-splash.ws-gone { display: none; }
       .ws-inner { max-width: 420px; }
       .ws-logo {
-        width: min(320px, 80vw); height: auto; object-fit: contain;
+        width: min(320px, 80vw); height: auto; max-height: 48vh; object-fit: contain;
         background: #0d1b38; border: 2px solid #c9a227; border-radius: 18px;
         padding: 20px 24px;
         box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
         animation: ttgWsPop .7s cubic-bezier(.34, 1.56, .64, 1) both;
+      }
+      /* Logo hasil upload pemilik (settings.storeLogo) bisa berupa gambar
+         besar, misalnya poster utuh: tampilkan SELURUH gambar (contain)
+         di dalam kotak terbatas — lebar maks 82vw, tinggi maks 48vh —
+         di atas plakat navy berbingkai emas yang sama, jadi tetap rapi
+         dan judul sambutan di bawahnya tidak terdorong keluar layar. */
+      .ws-logo.ws-custom {
+        width: auto; max-width: min(320px, 82vw); max-height: 48vh;
+        padding: 10px;
       }
       .ws-title {
         margin-top: 20px; color: #fff; font-weight: 800;
@@ -1756,7 +1765,7 @@
     <!-- ============ LAYAR SAMBUTAN (sekali setiap aplikasi dibuka) ============ -->
     <div class="welcome-splash" id="welcomeSplash" aria-hidden="true">
       <div class="ws-inner">
-        <img class="ws-logo" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
+        <img class="ws-logo" id="welcomeLogoImg" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
         <div class="ws-title">Selamat Datang di <span class="ws-brand">TTG Shop</span></div>
         <div class="ws-sub">Jasa online &amp; thrifting pilihan — selamat berbelanja!</div>
       </div>
@@ -7000,7 +7009,9 @@
 
       /* ================= PROFIL TOKO: NAMA, DESKRIPSI & LOGO =================
          Nama, deskripsi & logo toko dibaca dari pengaturan toko di Supabase
-         (diatur pemilik lewat aplikasi pemilik) dan dipasang ke header. */
+         (diatur pemilik lewat aplikasi pemilik) dan dipasang ke header
+         DAN ke logo layar sambutan — satu upload logo berlaku untuk
+         keduanya. */
       var DEFAULT_STORE_DESC = "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu";
       var DEFAULT_STORE_LOGO = "assets/img-24a1d2627039.png";
       function storeLogoSrc() { return settings.storeLogo || DEFAULT_STORE_LOGO; }
@@ -7009,6 +7020,26 @@
         if (typeof settings.storeLogo !== "string") settings.storeLogo = "";
         var nmEl = $("storeName"); if (nmEl) nmEl.textContent = settings.storeName;
         var lgEl = $("storeLogoImg"); if (lgEl) lgEl.src = storeLogoSrc();
+        /* Logo layar sambutan (welcome splash) memakai logo yang SAMA
+           dengan header: satu tempat upload di Profil Toko aplikasi
+           pemilik (settings.storeLogo) berlaku untuk keduanya. Belum
+           ada logo yang di-upload → storeLogoSrc() memberi logo bawaan
+           (huruf TTG emas). Logo upload bisa berupa gambar besar/poster,
+           jadi diberi kelas ws-custom supaya tampil utuh & terbatas
+           rapi (lihat CSS .ws-logo.ws-custom). Bila gambar upload gagal
+           dimuat, kembali ke logo bawaan. */
+        var wsEl = $("welcomeLogoImg");
+        if (wsEl) {
+          var wsSrc = storeLogoSrc();
+          if (wsEl.getAttribute("src") !== wsSrc) wsEl.src = wsSrc;
+          wsEl.classList.toggle("ws-custom", !!settings.storeLogo);
+          wsEl.onerror = function () {
+            if (wsEl.getAttribute("src") !== DEFAULT_STORE_LOGO) {
+              wsEl.classList.remove("ws-custom");
+              wsEl.src = DEFAULT_STORE_LOGO;
+            }
+          };
+        }
         var dsEl = $("storeDesc"); if (dsEl) dsEl.textContent = settings.storeDesc;
       }
       /* ================= KONFIRMASI ================= */
