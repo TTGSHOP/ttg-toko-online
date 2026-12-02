@@ -1879,9 +1879,12 @@
           <form id="checkoutForm">
             <label class="f" for="buyerName">Nama kamu</label>
             <input class="in" id="buyerName" type="text" placeholder="Contoh: Budi Santoso" required />
+            <label class="f" for="buyerPhone">Nomor WhatsApp</label>
+            <input class="in" id="buyerPhone" type="tel" inputmode="tel" placeholder="Contoh: 0812xxxxxxx" autocomplete="tel" />
+            <p class="hint">Nomor WhatsApp aktif kamu — penjual menghubungimu ke nomor ini. Khusus jasa Pembuatan Toko Online, link toko &amp; login pemilik dikirim ke nomor ini.</p>
             <div id="addrSimpleWrap">
               <label class="f" for="buyerAddr">Alamat lengkap</label>
-              <textarea class="in" id="buyerAddr" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota/kabupaten, provinsi, kode pos, dan nomor HP aktif"></textarea>
+              <textarea class="in" id="buyerAddr" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota/kabupaten, provinsi, kode pos"></textarea>
             </div>
             <div id="addrStructWrap" class="hidden">
               <label class="f">Alamat pengiriman barang — isi berurutan</label>
@@ -1980,7 +1983,7 @@
             <p class="hint">Klik tombol Buat Pesanan — pesananmu langsung tercatat di tab Riwayat dan Panel Penjual lengkap dengan Nomor Pesanannya, tanpa membuka WhatsApp. Setelah pesanan dibuat, kamu masuk ke layar <b>Ringkasan Pesanan</b> — di sana tampil isi pesanan, total, dan metode pembayaranmu, dan di layar itulah kamu <b>upload bukti pembayaranmu</b> setelah transfer. Kalau mau <b>bertanya</b> atau <b>mengirim file/data</b> untuk pesananmu (misalnya data CV, file skripsi, foto, atau rekaman), pakai tombol <b>Chat Penjual</b> di bawah — kamu bisa pilih <b>Live Chat</b> langsung di toko ini atau lanjut ke <b>WhatsApp</b> penjual. Batas waktu bayar 1×24 jam sejak pesanan dibuat.</p>
             <div class="toko-online-notice hidden" id="tokoOnlineNotice" role="note">
               <span class="ton-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.11.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.94-4.45 9.94-9.93C21.98 6.45 17.52 2 12.04 2z"/></svg></span>
-              <span><b>Khusus jasa Pembuatan Toko Online:</b> link toko dan login pemilik <b>tidak tampil di toko ini</b> — keduanya akan <b>dikirim ke nomor WhatsApp kamu</b>. Pastikan nomor HP yang kamu tulis di alamat di atas sudah benar &amp; aktif di WhatsApp. Sebelum pesanan dibuat, kamu akan diminta <b>memeriksa nomor itu sekali lagi</b> supaya link &amp; login tidak salah kirim.</span>
+              <span><b>Khusus jasa Pembuatan Toko Online:</b> link toko dan login pemilik <b>tidak tampil di toko ini</b> — keduanya akan <b>dikirim ke nomor WhatsApp kamu</b>. Pastikan nomor yang kamu tulis di kolom Nomor WhatsApp di atas sudah benar &amp; aktif di WhatsApp. Sebelum pesanan dibuat, kamu akan diminta <b>memeriksa nomor itu sekali lagi</b> supaya link &amp; login tidak salah kirim.</span>
             </div>
             <div class="co-recap" id="coRecap">
               <div class="sum-row"><span>Subtotal Barang</span><span id="coSubtotal">Rp0</span></div>
@@ -5489,10 +5492,10 @@
         for (var k in cart) { if (isTokoOnlineProduct(prod(k))) return true; }
         return false;
       }
-      /* Ambil nomor HP/WhatsApp dari teks bebas (alamat jasa ditulis bebas
-         di satu kolom, nomor HP-nya dicari dari teks itu). Mengembalikan
-         nomor dalam bentuk digit saja (diawali 0 atau 62), atau "" bila
-         tidak ketemu nomor yang masuk akal. */
+      /* Ambil nomor HP/WhatsApp dari teks (isi kolom Nomor WhatsApp, atau
+         teks bebas seperti alamat pesanan lama). Mengembalikan nomor dalam
+         bentuk digit saja (diawali 0 atau 62), atau "" bila tidak ketemu
+         nomor yang masuk akal. */
       function extractPhone(text) {
         var m = String(text || "").match(/(?:\+?62|0)8[0-9\s.\-]{7,16}/);
         if (!m) return "";
@@ -5500,11 +5503,16 @@
         if (d.indexOf("62") === 0) d = "0" + d.slice(2);
         return (d.length >= 9 && d.length <= 15) ? d : "";
       }
-      /* Nomor HP tujuan pengiriman link untuk sebuah pesanan: dari bagian
-         alamat terstruktur (pesanan thrifting) bila ada, selain itu dicari
-         dari teks alamat bebasnya. */
+      /* Nomor HP tujuan pengiriman link untuk sebuah pesanan: dari kolom
+         Nomor WhatsApp checkout (o.phone) bila ada, lalu dari bagian alamat
+         terstruktur (pesanan thrifting), selain itu dicari dari teks alamat
+         bebasnya (pesanan lama yang nomornya masih tertulis di alamat). */
       function orderPhone(o) {
         if (!o) return "";
+        if (o.phone) {
+          var ph = extractPhone(o.phone);
+          if (ph) return ph;
+        }
         if (o.addrParts && o.addrParts.hp) {
           var hp = extractPhone(o.addrParts.hp);
           if (hp) return hp;
@@ -5538,7 +5546,7 @@
           /* Bagian thrifting meneruskan pesanan aslinya (nomor, resi, ongkir,
              alamat kirim tetap) — item jasanya dikeluarkan. */
           var jasaOrder = {
-            id: o.id + "-jasa", no: "", name: o.name, addr: o.addr, addrParts: null, note: o.note || "",
+            id: o.id + "-jasa", no: "", name: o.name, addr: o.addr, addrParts: null, phone: o.phone || "", note: o.note || "",
             items: jasaItems, total: jasaSub, ongkir: 0,
             shipWeightKg: 0, shipName: "", shipZone: "",
             payment: o.payment, status: o.status === "Dikirim" ? "Diproses" : o.status, time: o.time,
@@ -6453,8 +6461,7 @@
       $("phoneCheckOverlay").addEventListener("click", function (e) { if (e.target === this) closePhoneCheck(); });
       $("phoneCheckEdit").addEventListener("click", function () {
         closePhoneCheck();
-        var hpEl = $("addrHp"), structVisible = !$("addrStructWrap").classList.contains("hidden");
-        var target = (structVisible && hpEl) ? hpEl : $("buyerAddr");
+        var target = $("buyerPhone") || $("addrHp") || $("buyerAddr");
         if (target) {
           target.focus();
           target.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -6467,6 +6474,17 @@
         if (f.requestSubmit) f.requestSubmit();
         else f.dispatchEvent(new Event("submit", { cancelable: true }));
       });
+      /* Kolom Nomor WhatsApp (buyerPhone) dan kolom Nomor HP di alamat
+         terstruktur (addrHp, untuk kurir barang fisik) adalah nomor yang
+         sama — samakan isinya dua arah supaya nomor yang diperiksa di
+         layar Periksa Nomor, yang tersimpan di pesanan, dan yang dipakai
+         kurir tidak pernah berbeda. */
+      (function () {
+        var bp = $("buyerPhone"), ah = $("addrHp");
+        if (!bp || !ah) return;
+        bp.addEventListener("input", function () { if (ah.value !== bp.value) ah.value = bp.value; });
+        ah.addEventListener("input", function () { if (bp.value !== ah.value) bp.value = ah.value; });
+      })();
       var checkoutPlacing = false; /* cegah ketuk ganda selama pesanan dibuat di server */
       $("checkoutForm").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -6482,6 +6500,9 @@
         var refundNo = $("refundNo") ? $("refundNo").value.trim() : "";
         var refundName = $("refundName") ? $("refundName").value.trim() : "";
         if (!name) { toast("Nama wajib diisi."); $("buyerName").focus(); return; }
+        /* Nomor WhatsApp dari kolom khususnya sendiri di form checkout —
+           sumber nomor untuk layar Periksa Nomor & pengiriman link Toko Online */
+        var buyerWa = $("buyerPhone") ? $("buyerPhone").value.trim() : "";
         var items = [], lines = [], total = 0;
         keys.forEach(function (pid) {
           var p = prod(pid); if (!p) return;
@@ -6510,7 +6531,7 @@
           if (!desa) { toast("Isi dulu desa/kelurahannya ya (contoh: Cimandala)."); $("addrDesa").focus(); return; }
           if (!/^[0-9]{5}$/.test(pos)) { toast("Kode pos wajib 5 angka ya (contoh: 16710)."); $("addrPos").focus(); return; }
           if (!detail) { toast("Isi dulu detail alamatnya ya: jalan, nomor rumah, RT/RW, patokan."); $("addrDetail").focus(); return; }
-          addrParts = { prov: addrProvSel, city: addrCitySel, kec: kec, desa: desa, pos: pos, hp: $("addrHp").value.trim(), detail: detail };
+          addrParts = { prov: addrProvSel, city: addrCitySel, kec: kec, desa: desa, pos: pos, hp: $("addrHp").value.trim() || buyerWa, detail: detail };
           addr = composeAddress();
         } else {
           addr = $("buyerAddr").value.trim();
@@ -6522,10 +6543,11 @@
            Keranjang berisi jasa Pembuatan Toko Online: link toko & login
            pemilik dikirim ke nomor WhatsApp pembeli, jadi SEBELUM pesanan
            dibuat pembeli wajib memeriksa nomornya sekali lagi lewat layar
-           Periksa Nomor. Nomor diambil dari kolom Nomor HP (alamat
-           terstruktur) atau dicari dari teks alamat bebas (pesanan jasa).
-           Bila nomornya tidak ketemu sama sekali, pesanan tidak dibuat —
-           pembeli diminta menulis nomor HP aktifnya dulu. Setelah pembeli
+           Periksa Nomor. Nomor diambil dari kolom Nomor WhatsApp di form
+           checkout (untuk pesanan campuran, cadangan dari Nomor HP alamat
+           terstruktur). Bila kolomnya kosong / nomornya tidak ketemu,
+           pesanan tidak dibuat — pembeli diminta mengisi kolom Nomor
+           WhatsApp dulu. Setelah pembeli
            mengetuk "Nomor Sudah Benar, Lanjut", formulir dikirim ulang
            dengan penanda phoneCheckConfirmed supaya pemeriksaan ini tidak
            berputar; penandanya langsung dipakai habis di bawah ini. */
@@ -6533,11 +6555,13 @@
           var pp = prod(it.pid);
           return isTokoOnlineProduct(pp) || it.cat === "Toko Online";
         });
+        var checkoutPhone = extractPhone(buyerWa) || (hasFisikOrder && addrParts ? extractPhone(addrParts.hp) : "");
         if (hasTokoOnlineOrder) {
-          var buyerPhone = hasFisikOrder ? extractPhone(addrParts ? addrParts.hp : "") : extractPhone(addr);
+          var buyerPhone = checkoutPhone;
           if (!buyerPhone) {
-            toast("Tulis dulu nomor HP / WhatsApp aktifmu ya — link toko & login pemilik akan dikirim ke nomor itu, jadi nomornya wajib ada dan benar.");
-            if (hasFisikOrder) { $("addrHp").focus(); } else { $("buyerAddr").focus(); }
+            toast("Isi dulu kolom Nomor WhatsApp ya — link toko & login pemilik akan dikirim ke nomor itu, jadi nomornya wajib ada dan benar.");
+            var bpFocus = $("buyerPhone");
+            if (bpFocus) { bpFocus.focus(); bpFocus.scrollIntoView({ block: "center", behavior: "smooth" }); }
             return;
           }
           if (!phoneCheckConfirmed) {
@@ -6588,7 +6612,7 @@
           var no = freshBatchNo();
           var ord = {
             id: "o" + nowTs + (isThrift ? "-t" : "-j"), no: no, name: name,
-            addr: addr, addrParts: isThrift ? addrParts : null, note: note,
+            addr: addr, addrParts: isThrift ? addrParts : null, phone: checkoutPhone || buyerWa, note: note,
             items: partItems, total: partTotal, ongkir: partOngkir,
             shipWeightKg: isThrift ? cartWeightKg() : 0,
             shipName: isThrift && shipSel ? shipSel.name : "", shipZone: isThrift && shipSel ? shipZoneName(shipZone) : "",
@@ -6630,6 +6654,7 @@
           hidePayNotif();
           showView("ordersummary");
           $("buyerName").value = ""; $("buyerAddr").value = ""; $("buyerNote").value = "";
+          if ($("buyerPhone")) $("buyerPhone").value = "";
           if ($("refundBank")) $("refundBank").value = "";
           if ($("refundNo")) $("refundNo").value = "";
           if ($("refundName")) $("refundName").value = "";
@@ -7283,12 +7308,12 @@
         return {
           id: o._dbid,
           order_no: o.no, buyer_name: o.name || "",
-          buyer_phone: (o.addrParts && o.addrParts.hp) || "",
+          buyer_phone: o.phone || (o.addrParts && o.addrParts.hp) || "",
           kind: o.kind || (orderHasFisik(o) ? "thrifting" : "jasa"),
           items: o.items || [], subtotal: total - ongkir, ongkir: ongkir, total: total,
           status: o.status || "Baru", pay_status: payStatusOf(o), pay_method: o.payment || "",
           proof: o.proof || "", proof_name: o.proofName || "",
-          address: { addr: o.addr || "", addrParts: o.addrParts || null, shipName: o.shipName || "", shipZone: o.shipZone || "", shipWeightKg: o.shipWeightKg || 0, time: o.time || "" },
+          address: { addr: o.addr || "", addrParts: o.addrParts || null, phone: o.phone || "", shipName: o.shipName || "", shipZone: o.shipZone || "", shipWeightKg: o.shipWeightKg || 0, time: o.time || "" },
           note: o.note || "", cancel_reason: o.cancelReason || "", resi: o.resi || "", courier: o.shipName || "",
           refund: refund, refund_requested: o.refundReq === "Diminta",
           revision_left: (typeof o.revisionLeft === "number" ? o.revisionLeft : 3),
@@ -7325,7 +7350,7 @@
         var ad = r.address || {};
         var o = {
           id: r.id, _dbid: r.id, _token: r.buyer_token || "",
-          no: r.order_no, name: r.buyer_name || "", addr: ad.addr || "", addrParts: ad.addrParts || null,
+          no: r.order_no, name: r.buyer_name || "", addr: ad.addr || "", addrParts: ad.addrParts || null, phone: r.buyer_phone || ad.phone || "",
           note: r.note || "", items: normRowItems(r.items, r.kind), total: Number(r.total) || 0, ongkir: Number(r.ongkir) || 0,
           shipWeightKg: ad.shipWeightKg || 0, shipName: ad.shipName || r.courier || "", shipZone: ad.shipZone || "",
           payment: r.pay_method || "", status: r.status || "Baru", time: ad.time || "",
