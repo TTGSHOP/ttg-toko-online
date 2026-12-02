@@ -2471,7 +2471,7 @@
         "Thrifting": "https://ttgshop.github.io/ttg-toko-online/assets/img-d6b27475b0ff.jpg"
       };
       var settings = {
-        storeName: "TTG", storeDesc: "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu", storeLogo: "", wa: "6281234567890",
+        storeName: "TTG", storeDesc: "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu", storeLogo: "", welcomeImage: "", wa: "6281234567890",
         mandiriNo: "1370012345678", mandiriName: "TTG", danaNo: "081234567890",
         /* Pengiriman barang thrifting: harga tergantung ZONA TUJUAN penerima.
            Pembeli memilih zona tujuannya dulu, lalu kurirnya — harga tiap kurir yang
@@ -7009,9 +7009,11 @@
 
       /* ================= PROFIL TOKO: NAMA, DESKRIPSI & LOGO =================
          Nama, deskripsi & logo toko dibaca dari pengaturan toko di Supabase
-         (diatur pemilik lewat aplikasi pemilik) dan dipasang ke header
-         DAN ke logo layar sambutan — satu upload logo berlaku untuk
-         keduanya. */
+         (diatur pemilik lewat aplikasi pemilik) dan dipasang ke header.
+         Gambar layar sambutan memakai urutan prioritas: Foto Sambutan
+         yang di-upload pemilik (settings.welcomeImage) bila ada; kalau
+         belum ada, logo toko yang di-upload (settings.storeLogo); kalau
+         tidak ada keduanya, logo bawaan huruf TTG emas. */
       var DEFAULT_STORE_DESC = "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu";
       var DEFAULT_STORE_LOGO = "assets/img-24a1d2627039.png";
       function storeLogoSrc() { return settings.storeLogo || DEFAULT_STORE_LOGO; }
@@ -7020,21 +7022,31 @@
         if (typeof settings.storeLogo !== "string") settings.storeLogo = "";
         var nmEl = $("storeName"); if (nmEl) nmEl.textContent = settings.storeName;
         var lgEl = $("storeLogoImg"); if (lgEl) lgEl.src = storeLogoSrc();
-        /* Logo layar sambutan (welcome splash) memakai logo yang SAMA
-           dengan header: satu tempat upload di Profil Toko aplikasi
-           pemilik (settings.storeLogo) berlaku untuk keduanya. Belum
-           ada logo yang di-upload → storeLogoSrc() memberi logo bawaan
-           (huruf TTG emas). Logo upload bisa berupa gambar besar/poster,
-           jadi diberi kelas ws-custom supaya tampil utuh & terbatas
-           rapi (lihat CSS .ws-logo.ws-custom). Bila gambar upload gagal
-           dimuat, kembali ke logo bawaan. */
+        /* Gambar layar sambutan (welcome splash) memakai urutan
+           prioritas dari pengaturan pemilik yang sama:
+           1. Foto Sambutan (settings.welcomeImage) — foto khusus layar
+              sambutan yang di-upload pemilik di Profil Toko aplikasi
+              pemilik (kolom welcome_image di store_settings).
+           2. Logo toko yang di-upload (settings.storeLogo).
+           3. Logo bawaan huruf TTG emas (DEFAULT_STORE_LOGO).
+           Gambar hasil upload bisa berupa gambar besar/poster, jadi
+           diberi kelas ws-custom supaya tampil utuh & terbatas rapi
+           (lihat CSS .ws-logo.ws-custom). Bila gambar pilihan gagal
+           dimuat, turun satu tingkat prioritas sampai ke logo bawaan. */
         var wsEl = $("welcomeLogoImg");
         if (wsEl) {
-          var wsSrc = storeLogoSrc();
+          if (typeof settings.welcomeImage !== "string") settings.welcomeImage = "";
+          var wsSrc = settings.welcomeImage || storeLogoSrc();
           if (wsEl.getAttribute("src") !== wsSrc) wsEl.src = wsSrc;
-          wsEl.classList.toggle("ws-custom", !!settings.storeLogo);
+          wsEl.alt = settings.welcomeImage ? "Foto sambutan " + settings.storeName : "Logo TTG";
+          wsEl.classList.toggle("ws-custom", !!settings.welcomeImage || !!settings.storeLogo);
           wsEl.onerror = function () {
-            if (wsEl.getAttribute("src") !== DEFAULT_STORE_LOGO) {
+            var cur = wsEl.getAttribute("src");
+            if (settings.welcomeImage && cur === settings.welcomeImage) {
+              var lgSrc = storeLogoSrc();
+              if (lgSrc !== cur) { wsEl.src = lgSrc; return; }
+            }
+            if (cur !== DEFAULT_STORE_LOGO) {
               wsEl.classList.remove("ws-custom");
               wsEl.src = DEFAULT_STORE_LOGO;
             }
@@ -7340,6 +7352,7 @@
           store_name: settings.storeName || "TTG",
           store_desc: settings.storeDesc || "",
           store_logo: settings.storeLogo || "",
+          welcome_image: settings.welcomeImage || "",
           wa: settings.wa || "",
           mandiri: JSON.stringify({ no: settings.mandiriNo || "", name: settings.mandiriName || "" }),
           dana: settings.danaNo || "",
@@ -7352,6 +7365,7 @@
         if (typeof r.store_name === "string" && r.store_name) settings.storeName = r.store_name;
         if (typeof r.store_desc === "string") settings.storeDesc = r.store_desc;
         if (typeof r.store_logo === "string") settings.storeLogo = r.store_logo;
+        if (typeof r.welcome_image === "string") settings.welcomeImage = r.welcome_image;
         if (typeof r.wa === "string" && r.wa) settings.wa = r.wa;
         if (typeof r.mandiri === "string" && r.mandiri) {
           try {
