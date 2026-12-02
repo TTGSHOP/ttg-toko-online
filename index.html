@@ -1698,7 +1698,7 @@
         border: 2px solid #fff;
         display: inline-flex; align-items: center; justify-content: center;
       }
-      /* ---------- Layar sambutan (sekali saat toko pertama dibuka) ---------- */
+      /* ---------- Layar sambutan (sekali setiap aplikasi dibuka) ---------- */
       .welcome-splash {
         position: fixed; inset: 0; z-index: 200;
         background: linear-gradient(155deg, #145c3a 0%, #1d7a4f 58%, #22a35a 100%);
@@ -1733,7 +1733,7 @@
     </style>
   </head>
   <body>
-    <!-- ============ LAYAR SAMBUTAN (sekali saat toko pertama dibuka) ============ -->
+    <!-- ============ LAYAR SAMBUTAN (sekali setiap aplikasi dibuka) ============ -->
     <div class="welcome-splash" id="welcomeSplash" aria-hidden="true">
       <div class="ws-inner">
         <img class="ws-logo" src="https://ttgshop.github.io/ttg-toko-online/assets/img-9f6ae8327499.png" alt="" />
@@ -1742,12 +1742,13 @@
       </div>
     </div>
     <script>
-      /* Sembunyikan layar sambutan SEJAK AWAL bila perangkat ini sudah
-         pernah melihatnya (tanda di localStorage), supaya saat refresh /
-         buka ulang tidak sempat berkedip muncul sebelum skrip utama
-         di akhir halaman berjalan. */
+      /* Sembunyikan layar sambutan SEJAK AWAL bila sambutan sudah tampil
+         di SESI buka aplikasi ini (tanda di sessionStorage), supaya saat
+         refresh di sesi yang sama tidak sempat berkedip muncul sebelum
+         skrip utama di akhir halaman berjalan. Sesi baru (aplikasi
+         ditutup lalu dibuka lagi) = sambutan tampil lagi. */
       try {
-        if (window.localStorage.getItem("ttg:welcomed") === "1") {
+        if (window.sessionStorage.getItem("ttg:welcomed") === "1") {
           var __wsEarly = document.getElementById("welcomeSplash");
           if (__wsEarly) __wsEarly.classList.add("ws-gone");
         }
@@ -4083,7 +4084,7 @@
         viewRestoreDone = true;
         clearEarlyViewPreset();
       };
-      function showView(name) {
+      function showView(name, opts) {
         /* Skrip utama mengambil alih tampilan: lepas penanda posisi-awal
            dari <head> dalam eksekusi yang sama, supaya tidak ada gambar
            peralihan antara tampilan awal dan tampilan yang dipasang di sini. */
@@ -4091,11 +4092,21 @@
         /* Keluar dari Ringkasan Pesanan TANPA mengirim bukti pembayaran
            (belum klik Kirim / belum ada bukti terkirim): pembeli TIDAK
            diarahkan ke Riwayat — tujuannya diganti jadi Keranjang, dan di
-           toko muncul notifikasi "Lanjutkan proses pembayaran". */
+           toko muncul notifikasi "Lanjutkan proses pembayaran".
+           PENGECUALIAN: tombol "Ke Riwayat Pesanan" di Ringkasan Pesanan
+           sendiri (opts.keHistory) — tombol itu memang berjanji mengantar
+           ke Riwayat, jadi tujuannya TIDAK diganti; notifikasi "Lanjutkan
+           proses pembayaran" tetap ditampilkan supaya pembeli bisa balik
+           mengirim buktinya dari sana. */
         var bouncedToCart = false;
+        var leftSummaryPending = false;
         if (name !== "ordersummary" && currentView === "ordersummary" && summaryProofPending()) {
-          name = "cart";
-          bouncedToCart = true;
+          if (opts && opts.keHistory && name === "history") {
+            leftSummaryPending = true;
+          } else {
+            name = "cart";
+            bouncedToCart = true;
+          }
         }
         currentView = name;
         /* Simpan posisi tampilan terakhir (sudah termasuk hasil
@@ -4124,6 +4135,10 @@
         if (bouncedToCart) {
           showPayNotif();
           toast("Bukti pembayaranmu belum terkirim, jadi kamu dikembalikan ke Keranjang. Lanjutkan pembayaranmu lewat notifikasi “Lanjutkan proses pembayaran” di toko ya.");
+        } else if (leftSummaryPending) {
+          /* Sampai di Riwayat sesuai janji tombolnya — pengingat bayar
+             tetap dipasang, tanpa toast "dikembalikan ke Keranjang". */
+          showPayNotif();
         }
       }
       $("tabShop").addEventListener("click", function () { showView("shop"); });
@@ -6073,7 +6088,7 @@
         renderSummary(); renderHistory();
         toast("Lampiran bukti pembayaran dihapus.");
       });
-      $("summaryToHistory").addEventListener("click", function () { showView("history"); });
+      $("summaryToHistory").addEventListener("click", function () { showView("history", { keHistory: true }); });
       $("summaryToShop").addEventListener("click", function () { showView("shop"); });
 
       /* ============ NOTIFIKASI "LANJUTKAN PROSES PEMBAYARAN" ============
@@ -21564,18 +21579,19 @@ renderProducts(); renderCart(); renderHistory(); renderSeller(); syncCartBadges(
           if (live) live.click();
         });
       }
-      /* Layar sambutan: tampil HANYA SEKALI, saat toko pertama kali
-         dibuka di perangkat ini. Tandanya disimpan di localStorage
-         (bukan sessionStorage), jadi tidak muncul lagi saat halaman
-         di-refresh maupun saat aplikasi dibuka ulang — pembeli
-         langsung masuk ke menu terakhir yang tersimpan. Setelah
-         sambutan hilang, menu yang dibuka adalah posisi terakhir
-         pembeli (pemulihan tampilan ditangani logika "posisi tampilan
-         menetap" di bagian navigasi), bukan selalu Belanja. */
+      /* Layar sambutan: tampil SEKALI SETIAP KALI aplikasi dibuka
+         (satu sesi buka). Tandanya disimpan di sessionStorage, jadi
+         sambutan menyapa lagi setiap pembeli membuka aplikasi dari
+         awal, tapi TIDAK muncul berulang saat halaman di-refresh di
+         sesi yang sama — dan pemulihan posisi tampilan terakhir tetap
+         berjalan di balik sambutan. Setelah sambutan hilang, menu
+         yang dibuka adalah posisi terakhir pembeli (pemulihan
+         tampilan ditangani logika "posisi tampilan menetap" di
+         bagian navigasi), bukan selalu Belanja. */
       var splash = document.getElementById("welcomeSplash");
       if (splash) {
         var seen = false;
-        try { seen = window.localStorage.getItem("ttg:welcomed") === "1"; } catch (e) {}
+        try { seen = window.sessionStorage.getItem("ttg:welcomed") === "1"; } catch (e) {}
         var hideSplash = function () {
           splash.classList.add("ws-hide");
           setTimeout(function () { splash.classList.add("ws-gone"); }, 560);
@@ -21583,7 +21599,7 @@ renderProducts(); renderCart(); renderHistory(); renderSeller(); syncCartBadges(
         if (seen) {
           splash.classList.add("ws-gone");
         } else {
-          try { window.localStorage.setItem("ttg:welcomed", "1"); } catch (e) {}
+          try { window.sessionStorage.setItem("ttg:welcomed", "1"); } catch (e) {}
           setTimeout(hideSplash, 2600);
           splash.addEventListener("click", hideSplash);
         }
