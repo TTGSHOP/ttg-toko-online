@@ -134,14 +134,14 @@
         margin: 0;
         font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
         /* Latar toko (mockup yang disetujui): gradasi lembut krem → biru muda
-           pucat, pola geometris emas samar, dan watermark logo TTG bulat emas
+           pucat, pola geometris emas samar, dan watermark huruf TTG emas
            besar yang samar di tengah latar, di balik konten. Semua lapisan
            menempel (fixed) jadi watermark tetap di tengah layar saat halaman
            digulir. Kartu/panel tetap putih pekat (--surface) dan header tetap
            pekat, jadi tulisan & harga selalu mudah dibaca. */
         background-color: #f5f0e1;
         background-image:
-          url("assets/img-61005c58d77c.png"),
+          url("assets/img-1526a82c41bb.png"),
           url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 5 L51 28 L28 51 L5 28 Z' fill='none' stroke='%23b9892e' stroke-opacity='0.09'/%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%23b9892e' fill-opacity='0.09'/%3E%3C/svg%3E"),
           linear-gradient(168deg, #fdf8ec 0%, #f8f3e4 38%, #eef3ec 68%, #e6f0f7 100%);
         background-repeat: no-repeat, repeat, no-repeat;
@@ -170,7 +170,10 @@
         max-width: 1080px; margin: 0 auto; padding: 10px 16px;
         display: flex; align-items: center; gap: 10px;
       }
-      .store-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
+      /* Logo toko baru: huruf TTG emas lebar (bukan bulat) — tampil di atas
+         plakat navy berbingkai emas tipis, sama seperti di poster iklan,
+         supaya huruf emasnya tetap jelas di header yang putih. */
+      .store-logo { height: 42px; width: auto; max-width: 148px; object-fit: contain; flex: none; background: #0d1b38; border: 1px solid #c9a227; border-radius: 9px; padding: 5px 9px; }
       .store-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -.01em; margin-right: auto; }
       .store-name small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-soft); letter-spacing: 0; }
       /* Layar sempit: baris atas header hanya logo + nama toko + Keranjang + menu;
@@ -212,7 +215,7 @@
       }
       .menu-item b { display: block; font-size: .95rem; line-height: 1.25; }
       .menu-item small { display: block; font-size: .76rem; color: var(--ink-soft); line-height: 1.35; margin-top: 1px; }
-      .install-logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin: 2px 0 8px; }
+      .install-logo { width: 196px; max-width: 72vw; height: auto; object-fit: contain; background: #0d1b38; border: 1.5px solid #c9a227; border-radius: 14px; padding: 12px 16px; margin: 2px 0 10px; }
       .install-now {
         display: flex; align-items: center; justify-content: center; gap: 9px;
         width: 100%; min-height: 50px; margin: 12px 0 4px;
@@ -1726,8 +1729,9 @@
       .welcome-splash.ws-gone { display: none; }
       .ws-inner { max-width: 420px; }
       .ws-logo {
-        width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
-        border: 3px solid #ffc531; background: #fff;
+        width: min(320px, 80vw); height: auto; object-fit: contain;
+        background: #0d1b38; border: 2px solid #c9a227; border-radius: 18px;
+        padding: 20px 24px;
         box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
         animation: ttgWsPop .7s cubic-bezier(.34, 1.56, .64, 1) both;
       }
@@ -1752,7 +1756,7 @@
     <!-- ============ LAYAR SAMBUTAN (sekali setiap aplikasi dibuka) ============ -->
     <div class="welcome-splash" id="welcomeSplash" aria-hidden="true">
       <div class="ws-inner">
-        <img class="ws-logo" src="https://ttgshop.github.io/ttg-toko-online/assets/img-9f6ae8327499.png" alt="" />
+        <img class="ws-logo" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
         <div class="ws-title">Selamat Datang di <span class="ws-brand">TTG Shop</span></div>
         <div class="ws-sub">Jasa online &amp; thrifting pilihan — selamat berbelanja!</div>
       </div>
@@ -1772,7 +1776,7 @@
     </script>
     <header class="topbar">
       <div class="topbar-in">
-        <img class="store-logo" id="storeLogoImg" src="https://ttgshop.github.io/ttg-toko-online/assets/img-9f6ae8327499.png" alt="Logo TTG" />
+        <img class="store-logo" id="storeLogoImg" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
         <div class="store-name"><span id="storeName">TTG</span><small id="storeDesc">Jasa Online &amp; Thrifting — katalog &amp; checkout langsung di toko, tanpa perlu chat dulu</small></div>
         <button class="icon-btn" id="cartBtn" type="button" aria-label="Buka keranjang">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -2413,7 +2417,7 @@
     <div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="Instal aplikasi TTG">
       <div class="sheet" style="max-width:440px">
         <button class="sheet-close" id="installClose" type="button" aria-label="Tutup">✕</button>
-        <img class="install-logo" src="https://ttgshop.github.io/ttg-toko-online/assets/img-9f6ae8327499.png" alt="Logo TTG" />
+        <img class="install-logo" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
         <h2 style="margin-bottom:2px">Instal Aplikasi TTG</h2>
         <p class="desc" style="margin-top:0">Pasang toko ini ke HP kamu biar gampang dibuka lagi. Setelah terpasang, toko jadi <b>ikon di layar utama</b> seperti aplikasi biasa — tinggal ketuk ikon <b>TTG</b> untuk buka dan pesan lagi, <b>tidak perlu cari tautan lagi</b>.</p>
         <button class="install-now hidden" id="installNowBtn" type="button">
@@ -6998,7 +7002,7 @@
          Nama, deskripsi & logo toko dibaca dari pengaturan toko di Supabase
          (diatur pemilik lewat aplikasi pemilik) dan dipasang ke header. */
       var DEFAULT_STORE_DESC = "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu";
-      var DEFAULT_STORE_LOGO = "https://ttgshop.github.io/ttg-toko-online/assets/img-9f6ae8327499.png";
+      var DEFAULT_STORE_LOGO = "assets/img-24a1d2627039.png";
       function storeLogoSrc() { return settings.storeLogo || DEFAULT_STORE_LOGO; }
       function applyStoreBranding() {
         if (typeof settings.storeDesc !== "string") settings.storeDesc = DEFAULT_STORE_DESC;
@@ -7505,7 +7509,7 @@
         seedSettings.storeName = settings.storeName; seedSettings.storeDesc = settings.storeDesc;
         seedSettings.storeLogo = settings.storeLogo; seedSettings.mandiriNo = settings.mandiriNo;
         seedSettings.mandiriName = settings.mandiriName; seedSettings.danaNo = settings.danaNo;
-        seedSettings.shipRates = settings.shipRates; seedSettings.store_logo = "https://ttgshop.github.io/ttg-toko-online/assets/img-9f6ae8327499.png";
+        seedSettings.shipRates = settings.shipRates; seedSettings.store_logo = "assets/img-24a1d2627039.png";
         seedSettings.store_desc = settings.storeDesc;
         return sb.rpc("store_seed_catalog", { p_products: seedProducts, p_settings: seedSettings })
           .then(function (res) {
