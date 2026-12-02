@@ -6070,7 +6070,12 @@
           var prev = document.createElement("button");
           prev.type = "button"; prev.className = "inv-cal-nav"; prev.textContent = "‹";
           prev.setAttribute("aria-label", "Bulan sebelumnya");
-          prev.addEventListener("click", function () {
+          prev.addEventListener("click", function (e) {
+            /* stopPropagation wajib: renderCal() membangun ulang isi kalender
+               sehingga tombol ini terlepas dari DOM; tanpa ini, handler klik
+               dokumen mengira klik terjadi di luar kalender (contains() gagal
+               pada elemen yang sudah terlepas) lalu menutup kalender. */
+            e.stopPropagation();
             view.mo--; if (view.mo < 0) { view.mo = 11; view.y--; } renderCal();
           });
           var mid = document.createElement("div"); mid.className = "inv-cal-mid";
@@ -6097,7 +6102,8 @@
           var next = document.createElement("button");
           next.type = "button"; next.className = "inv-cal-nav"; next.textContent = "›";
           next.setAttribute("aria-label", "Bulan berikutnya");
-          next.addEventListener("click", function () {
+          next.addEventListener("click", function (e) {
+            e.stopPropagation();
             view.mo++; if (view.mo > 11) { view.mo = 0; view.y++; } renderCal();
           });
           head.appendChild(prev); head.appendChild(mid); head.appendChild(next);
