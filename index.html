@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f8f3e4" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -127,16 +127,32 @@
       html {
         -webkit-text-size-adjust: 100%;
         color-scheme: only light;
-        background: #ffffff;
-        background-color: #ffffff;
+        background: #f6f1e2;
+        background-color: #f6f1e2;
       }
       body {
         margin: 0;
         font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        background: #ffffff;
-        background-color: #ffffff;
+        /* Latar toko (mockup yang disetujui): gradasi lembut krem → biru muda
+           pucat, pola geometris emas samar, dan watermark logo TTG bulat emas
+           besar yang samar di tengah latar, di balik konten. Semua lapisan
+           menempel (fixed) jadi watermark tetap di tengah layar saat halaman
+           digulir. Kartu/panel tetap putih pekat (--surface) dan header tetap
+           pekat, jadi tulisan & harga selalu mudah dibaca. */
+        background-color: #f5f0e1;
+        background-image:
+          url("assets/img-61005c58d77c.png"),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 5 L51 28 L28 51 L5 28 Z' fill='none' stroke='%23b9892e' stroke-opacity='0.09'/%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%23b9892e' fill-opacity='0.09'/%3E%3C/svg%3E"),
+          linear-gradient(168deg, #fdf8ec 0%, #f8f3e4 38%, #eef3ec 68%, #e6f0f7 100%);
+        background-repeat: no-repeat, repeat, no-repeat;
+        background-position: center center, 0 0, 0 0;
+        background-size: min(86vw, 580px) auto, 56px 56px, cover;
+        background-attachment: fixed, fixed, fixed;
         color: var(--ink);
         line-height: 1.5;
+      }
+      @media (max-width: 640px) {
+        body { background-size: 88vw auto, 56px 56px, cover; }
       }
       button, input, select, textarea { font: inherit; color: inherit; }
       button { cursor: pointer; }
@@ -1621,7 +1637,7 @@
         visibility: visible;
         position: fixed; inset: 0; z-index: 120;
         display: flex; align-items: center; justify-content: center;
-        background: #ffffff; color: var(--ink-soft);
+        background: linear-gradient(168deg, #fdf8ec 0%, #f8f3e4 38%, #e6f0f7 100%); color: var(--ink-soft);
         font-weight: 700; font-size: .98rem; line-height: 1.5;
         padding: 24px; text-align: center;
       }
