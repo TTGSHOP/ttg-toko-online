@@ -5,7 +5,7 @@
   "icons": [
     {
       "purpose": "any",
-      "sizes": "256x256",
+      "sizes": "512x512",
       "src": "logo-ttg.png",
       "type": "image/png"
     },
