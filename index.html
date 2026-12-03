@@ -51,7 +51,7 @@
          posisi itu — tidak sempat terlihat Belanja dulu lalu loncat ke
          Riwayat/Keranjang/FAQ. Kuncinya sama dengan yang dipakai skrip
          utama: "ttg:v1:tampilan" (STORE_LS_PREFIX + "tampilan").
-         - Belanja/Keranjang/Riwayat/FAQ: pasang data-ttg-view di <html>;
+         - Belanja/Keranjang/Riwayat/FAQ/Tentang Kami: pasang data-ttg-view di <html>;
            aturan CSS memasang bagian + tab aktif yang sesuai sejak
            gambar pertama.
          - Detail Pesanan / Ringkasan Pesanan: pesanannya harus dimuat
@@ -78,7 +78,7 @@
           var __ev = JSON.parse(__evRaw);
           if (__ev && typeof __ev.view === "string") {
             window.__ttgEarlyView = __ev;
-            if (__ev.view === "cart" || __ev.view === "history" || __ev.view === "faq") {
+            if (__ev.view === "cart" || __ev.view === "history" || __ev.view === "faq" || __ev.view === "about") {
               document.documentElement.setAttribute("data-ttg-view", __ev.view);
             } else if (__ev.view === "orderdetail" || __ev.view === "ordersummary") {
               document.documentElement.setAttribute("data-ttg-view", "hold");
@@ -94,15 +94,21 @@
     <style>
       :root {
         color-scheme: only light;
+        /* Tema NAVY GOLD (disetujui pemilik): latar krem, header & aksen
+           navy, tombol & aksen emas. --brand kini navy; emas dipakai
+           langsung pada tombol utama (.btn), lencana & garis aksen. */
         --bg: #ffffff;
         --surface: #ffffff;
-        --surface-2: #f7f8f7;
-        --ink: #141b17;
-        --ink-soft: #37463c;
-        --line: #dde3da;
-        --brand: #1d7a4f;
-        --brand-dark: #145c3a;
-        --brand-soft: #e3f2e8;
+        --surface-2: #f6f2e7;
+        --ink: #131c2e;
+        --ink-soft: #3d4a63;
+        --line: #ded7c3;
+        --brand: #143a7d;
+        --brand-dark: #0a1c3f;
+        --brand-soft: #e8edf6;
+        --gold: #c9a227;
+        --gold-dark: #a8861c;
+        --gold-soft: #fdf3d7;
         --wa: #22a35a;
         --danger: #c0392b;
         --danger-soft: #fbeae8;
@@ -111,26 +117,29 @@
         --blue: #2563eb;
         --blue-soft: #e6eefe;
         --radius: 14px;
-        --shadow: 0 6px 24px rgba(20, 40, 28, .10);
+        --shadow: 0 6px 24px rgba(10, 25, 50, .12);
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #ffffff;
           --surface: #ffffff;
-          --surface-2: #f7f8f7;
-          --ink: #141b17;
-          --ink-soft: #37463c;
-          --line: #dde3da;
-          --brand: #1d7a4f;
-          --brand-dark: #145c3a;
-          --brand-soft: #e3f2e8;
+          --surface-2: #f6f2e7;
+          --ink: #131c2e;
+          --ink-soft: #3d4a63;
+          --line: #ded7c3;
+          --brand: #143a7d;
+          --brand-dark: #0a1c3f;
+          --brand-soft: #e8edf6;
+          --gold: #c9a227;
+          --gold-dark: #a8861c;
+          --gold-soft: #fdf3d7;
           --danger: #c0392b;
           --danger-soft: #fbeae8;
           --amber: #b97a12;
           --amber-soft: #fdf3dd;
           --blue: #2563eb;
           --blue-soft: #e6eefe;
-          --shadow: 0 6px 24px rgba(20, 40, 28, .10);
+          --shadow: 0 6px 24px rgba(10, 25, 50, .12);
         }
       }
       * { box-sizing: border-box; }
@@ -173,8 +182,19 @@
       /* ---------- Header ---------- */
       header.topbar {
         position: sticky; top: 0; z-index: 40;
-        background: var(--surface);
-        border-bottom: 1px solid var(--line);
+        /* Header NAVY dengan garis emas di bawahnya (tema Navy Gold) */
+        background: linear-gradient(120deg, #0a1c3f 0%, #0e2a5c 68%, #143a7d 100%);
+        border-bottom: 2px solid var(--gold);
+        box-shadow: 0 4px 16px rgba(10, 25, 50, .22);
+      }
+      body > header.topbar .store-name { color: #ffffff; }
+      body > header.topbar .store-name small { color: rgba(226, 234, 248, .85); }
+      body > header.topbar .icon-btn {
+        background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .30); color: #ffffff;
+      }
+      body > header.topbar .icon-btn:active { background: rgba(255, 255, 255, .22); }
+      body > header.topbar .cart-badge {
+        background: linear-gradient(180deg, #f0d47a, var(--gold)); color: #241a02;
       }
       .topbar-in {
         max-width: 1080px; margin: 0 auto; padding: 10px 16px;
@@ -235,10 +255,10 @@
       .install-now {
         display: flex; align-items: center; justify-content: center; gap: 9px;
         width: 100%; min-height: 50px; margin: 12px 0 4px;
-        background: var(--brand); color: #fff; border: none; border-radius: 12px;
+        background: linear-gradient(180deg, #f0d47a, var(--gold)); color: #241a02; border: 1px solid var(--gold-dark); border-radius: 12px;
         font-weight: 800; font-size: 1rem; padding: 12px 16px;
       }
-      .install-now:active { background: var(--brand-dark); transform: scale(.98); }
+      .install-now:active { background: linear-gradient(180deg, #dcbc55, #b28e1f); transform: scale(.98); }
       .install-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: istep; }
       .install-steps li {
         counter-increment: istep; position: relative;
@@ -269,24 +289,24 @@
       }
       nav.tabs button {
         background: none; border: none; padding: 10px 14px; font-weight: 600; font-size: .95rem;
-        color: var(--ink-soft); border-bottom: 3px solid transparent; min-height: 44px;
+        color: rgba(226, 234, 248, .80); border-bottom: 3px solid transparent; min-height: 44px;
       }
-      nav.tabs button.active { color: var(--brand); border-bottom-color: var(--brand); }
+      nav.tabs button.active { color: #f5d97e; border-bottom-color: var(--gold); }
 
       /* ---------- Shop ---------- */
       /* Hero landscape: hero kiri, promo kanan atas, rating & bonus kanan bawah.
          Susunan dua kolom ini dipertahankan juga di HP tegak (dipadatkan),
          supaya tampilannya sama seperti tampilan lebar. */
       .land-hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 10px; margin: 12px 0 4px; }
-      .land-main { position: relative; border-radius: 16px; overflow: hidden; background: #145c3a; min-height: 196px; }
+      .land-main { position: relative; border-radius: 16px; overflow: hidden; background: #0e2a5c; min-height: 196px; }
       .land-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .land-main-overlay { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(10, 38, 24, .88) 55%); color: #fff; }
+      .land-main-overlay { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(6, 17, 38, .88) 55%); color: #fff; }
       .land-main-overlay h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
       .land-main-overlay p { margin: 0 0 10px; font-size: .82rem; line-height: 1.45; color: rgba(255,255,255,.92); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .land-cta { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--brand-dark); font-weight: 800; font-size: .82rem; padding: 7px 14px; border-radius: 999px; text-decoration: none; min-height: 34px; }
       .land-cta:active { transform: scale(.97); }
       .land-side { display: grid; grid-template-rows: 1fr auto; gap: 10px; min-width: 0; }
-      .land-promo { background: linear-gradient(120deg, var(--brand-dark), var(--brand) 60%, #2e9e63); color: #fff; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+      .land-promo { background: linear-gradient(120deg, #0a1c3f, #143a7d 60%, #1d4fa1); color: #fff; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
       .land-promo strong { font-size: 1.02rem; line-height: 1.25; }
       .land-promo span { font-size: .8rem; line-height: 1.45; color: rgba(255,255,255,.92); }
       /* Banner thrifting di posisi promo kanan atas: keterangan teks saja (tanpa tombol, tanpa foto), warna cokelat/amber khas thrifting */
@@ -298,7 +318,7 @@
       .land-mini-big { font-weight: 800; font-size: 1.05rem; margin-top: 5px; line-height: 1.2; }
       .land-mini-title { font-weight: 800; font-size: .92rem; color: var(--brand-dark); display: flex; gap: 6px; align-items: center; line-height: 1.25; }
       .land-mini-sub { font-size: .76rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
-      .land-mini.soft .land-mini-sub { color: #3d5a49; }
+      .land-mini.soft .land-mini-sub { color: #40506e; }
       @media (min-width: 720px) {
         .land-main { min-height: 252px; }
         .land-main-overlay { padding: 48px 18px 16px; }
@@ -335,7 +355,7 @@
       }
       /* ---------- Pengumuman depan: Jasa Online & Thrifting ---------- */
       .mode-strip {
-        margin-top: 12px; background: var(--brand-soft); border: 1px solid #bfe3cf;
+        margin-top: 12px; background: var(--brand-soft); border: 1px solid #c3d0e8;
         border-radius: 14px; padding: 10px 14px; display: flex; align-items: center;
         gap: 8px 10px; flex-wrap: wrap; font-size: .88rem;
       }
@@ -385,14 +405,95 @@
         .fisik-hero-body h2 { font-size: 1.13rem; line-height: 1.25; }
         .fisik-feats { grid-template-columns: 1fr; }
       }
+      /* ---------- Kartu ajakan KONSINYASI (di bawah seluruh bagian thrifting) ----------
+         Kartu sendiri yang terpisah: navy gelap + pola geometris emas samar +
+         cahaya emas lembut, toa kuning dengan gelombang suara emas berdenyut. */
+      .kons-card {
+        position: relative; overflow: hidden; margin-top: 12px;
+        border-radius: 18px; padding: 22px 20px 20px;
+        background: linear-gradient(150deg, #182e63 0%, #0d1b38 55%, #0a142c 100%);
+        border: 1.5px solid #c9a227;
+        box-shadow: 0 12px 30px rgba(13, 27, 56, .30);
+        color: #fdf6dd;
+      }
+      .kons-card::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 5 L51 28 L28 51 L5 28 Z' fill='none' stroke='%23e8c766' stroke-opacity='0.13'/%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%23e8c766' fill-opacity='0.13'/%3E%3C/svg%3E");
+        background-repeat: repeat; background-size: 56px 56px;
+      }
+      .kons-card::after {
+        content: ""; position: absolute; pointer-events: none;
+        width: 360px; height: 360px; right: -120px; top: -150px;
+        background: radial-gradient(circle, rgba(232, 199, 102, .38) 0%, rgba(232, 199, 102, 0) 65%);
+      }
+      .kons-in { position: relative; z-index: 1; display: flex; gap: 20px; align-items: center; }
+      .kons-visual { flex: none; display: flex; align-items: center; justify-content: center; }
+      .kons-mega { animation: konsFloat 3.4s ease-in-out infinite; }
+      .kons-wave { transform-origin: 104px 55px; animation: konsPulse 1.9s ease-out infinite; }
+      .kons-wave.w2 { animation-delay: .32s; }
+      .kons-wave.w3 { animation-delay: .64s; }
+      @keyframes konsPulse {
+        0% { opacity: 0; transform: scale(.55); }
+        35% { opacity: 1; }
+        100% { opacity: 0; transform: scale(1.18); }
+      }
+      @keyframes konsFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .kons-mega { animation: none; }
+        .kons-wave { animation: none; opacity: .85; }
+      }
+      .kons-body { flex: 1; min-width: 0; }
+      .kons-logo {
+        height: 40px; width: auto; max-width: 150px; object-fit: contain;
+        background: rgba(255, 255, 255, .06); border: 1px solid rgba(201, 162, 39, .75);
+        border-radius: 9px; padding: 5px 9px; margin-bottom: 12px;
+      }
+      .kons-body h2 {
+        margin: 0 0 8px; font-size: 1.38rem; line-height: 1.25; letter-spacing: -.01em;
+        color: #ffffff; overflow-wrap: break-word; text-wrap: balance;
+      }
+      .kons-body p {
+        margin: 0; font-size: .95rem; line-height: 1.65; color: rgba(253, 246, 221, .92);
+        overflow-wrap: break-word;
+      }
+      .kons-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+      .kons-btn-gold {
+        flex: 1 1 230px; border: none; border-radius: 999px; min-height: 50px;
+        padding: 12px 18px; font-weight: 800; font-size: .95rem; line-height: 1.3;
+        background: linear-gradient(180deg, #f0d47a 0%, #c9a227 100%); color: #241a02;
+        box-shadow: 0 6px 16px rgba(201, 162, 39, .35);
+      }
+      .kons-btn-gold:active { transform: scale(.97); filter: brightness(.94); }
+      .kons-btn-navy {
+        flex: 1 1 230px; border-radius: 999px; min-height: 50px;
+        padding: 12px 18px; font-weight: 800; font-size: .95rem; line-height: 1.3;
+        background: #1d3a75; color: #f5d97e; border: 1.5px solid #c9a227;
+      }
+      .kons-btn-navy:active { transform: scale(.97); background: #16295c; }
+      @media (max-width: 640px) {
+        .kons-card { padding: 18px 16px 16px; }
+        .kons-in { flex-direction: column; gap: 12px; align-items: stretch; }
+        .kons-visual { order: -1; }
+        .kons-body h2 { font-size: 1.22rem; }
+        .kons-body p { font-size: .92rem; }
+        .kons-btns { flex-direction: column; }
+        .kons-btn-gold, .kons-btn-navy { flex: none; width: 100%; }
+      }
+      /* Pratinjau foto barang di form pendaftaran konsinyasi */
+      .kons-foto-prev { display: flex; align-items: center; gap: 11px; margin-top: 10px; }
+      .kons-foto-prev img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+      .kons-foto-prev span { font-size: .84rem; color: var(--ink-soft); line-height: 1.45; word-break: break-all; }
       /* Penanda barang FISIK (Topi & Jaket): hangat/amber, membedakan dari jasa */
       .ship-tag {
         display: inline-block; align-self: flex-start; margin-top: 6px;
         background: #fdf3dd; border: 1px solid #e8c87a; color: #8a5a00;
         font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
       }
-      /* Penanda THRIFTING / BEKAS (Topi & Jaket): cokelat tegas supaya
-         pelanggan langsung tahu barangnya bekas, bukan baru */
+      /* Penanda THRIFTING (Topi & Jaket): cokelat tegas supaya pelanggan
+         langsung tahu ini barang thrifting pilihan — Kondisi Baik */
       .thrift-tag {
         display: inline-block; align-self: flex-start; margin-top: 6px;
         background: #8a3b12; border: 1px solid #8a3b12; color: #fff;
@@ -491,23 +592,26 @@
         margin-top: auto; padding-top: 10px;
       }
       .add-btn button {
-        width: 100%; background: var(--brand); color: #fff; border: none; border-radius: 10px;
+        width: 100%; background: linear-gradient(180deg, #f0d47a 0%, var(--gold) 100%); color: #241a02; border: 1px solid var(--gold-dark); border-radius: 10px;
         padding: 9px 10px; font-weight: 700; font-size: .9rem; min-height: 40px;
       }
-      .add-btn button:disabled { background: var(--surface-2); color: var(--ink-soft); cursor: not-allowed; }
-      .add-btn button:not(:disabled):active { background: var(--brand-dark); }
+      .add-btn button:disabled { background: var(--surface-2); color: var(--ink-soft); border-color: var(--line); cursor: not-allowed; }
+      .add-btn button:not(:disabled):active { background: linear-gradient(180deg, #dcbc55, #b28e1f); }
       .empty { text-align: center; color: var(--ink-soft); padding: 48px 16px; }
       .empty .big { font-size: 2rem; margin-bottom: 6px; }
 
       /* ---------- Buttons / forms ---------- */
       .btn {
-        border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700;
-        background: var(--brand); color: #fff; min-height: 44px; font-size: .95rem;
+        border: 1px solid var(--gold-dark); border-radius: 10px; padding: 10px 18px; font-weight: 700;
+        /* Tombol utama EMAS (tema Navy Gold) dengan tulisan navy gelap */
+        background: linear-gradient(180deg, #f0d47a 0%, var(--gold) 100%); color: #241a02;
+        box-shadow: 0 3px 10px rgba(201, 162, 39, .28);
+        min-height: 44px; font-size: .95rem;
       }
-      .btn:active { background: var(--brand-dark); }
-      .btn.wa { background: var(--wa); width: 100%; font-size: 1rem; }
-      .btn.ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
-      .btn.danger { background: var(--danger-soft); color: var(--danger); }
+      .btn:active { background: linear-gradient(180deg, #dcbc55, #b28e1f); }
+      .btn.wa { background: linear-gradient(180deg, #f0d47a 0%, var(--gold) 100%); color: #241a02; width: 100%; font-size: 1rem; }
+      .btn.ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+      .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; box-shadow: none; }
       .btn.small { padding: 7px 13px; min-height: 38px; font-size: .87rem; }
       .btn:disabled { opacity: .55; cursor: not-allowed; }
       label.f { display: block; font-weight: 700; font-size: .92rem; color: var(--ink); margin: 14px 0 5px; }
@@ -521,7 +625,7 @@
       /* Teks contoh (placeholder) dibuat gelap & tegas, tidak abu-abu samar */
       input.in::placeholder, textarea.in::placeholder,
       .searchbar input::placeholder {
-        color: #43534a; opacity: 1; font-weight: 500;
+        color: #46536b; opacity: 1; font-weight: 500;
       }
       .hint { font-size: .84rem; color: var(--ink-soft); font-weight: 500; margin-top: 4px; }
 
@@ -543,6 +647,26 @@
       .faq-a { padding: 0 16px 15px; color: var(--ink-soft); font-size: .93rem; line-height: 1.55; }
       .faq-a p { margin: 0; }
       .faq-a p + p { margin-top: 8px; }
+      /* ---------- Tentang Kami ---------- */
+      .about-list { display: flex; flex-direction: column; gap: 12px; }
+      .about-card {
+        background: var(--surface); border: 1px solid var(--line); border-top: 3px solid #c9a227;
+        border-radius: var(--radius); padding: 16px 18px 18px;
+      }
+      .about-card h3 {
+        margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; color: #14315e;
+      }
+      .about-card p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.65; overflow-wrap: break-word; }
+      .about-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+      .about-card li {
+        position: relative; padding-left: 20px; color: var(--ink-soft);
+        font-size: .95rem; line-height: 1.6; overflow-wrap: break-word;
+      }
+      .about-card li::before {
+        content: ""; position: absolute; left: 2px; top: .52em;
+        width: 7px; height: 7px; border-radius: 2px; background: #c9a227;
+        transform: rotate(45deg);
+      }
       .cart-item {
         display: flex; flex-wrap: wrap; gap: 10px 12px; background: var(--surface); border: 1px solid var(--line);
         border-radius: var(--radius); padding: 12px; margin-bottom: 10px; align-items: flex-start;
@@ -589,7 +713,7 @@
         display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px;
       }
       .order-kind-tabs button:active { transform: scale(.98); }
-      .order-kind-tabs button.ok-jasa.active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(29, 122, 79, .3); }
+      .order-kind-tabs button.ok-jasa.active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(10, 28, 63, .30); }
       .order-kind-tabs button.ok-thrift.active { background: #a3540a; border-color: #a3540a; color: #fff; box-shadow: 0 4px 12px rgba(163, 84, 10, .3); }
       .order-kind-tabs .ok-count {
         background: var(--surface-2); color: var(--ink-soft); font-size: .72rem; font-weight: 800;
@@ -622,8 +746,8 @@
       .addr-grid > p.hint.full { margin-top: 5px; margin-bottom: 0; }
       @media (max-width: 420px) { .addr-grid { grid-template-columns: 1fr 1fr; } .addr-grid .half { grid-column: 1 / -1; } }
       .zone-detect {
-        background: var(--brand-soft); border: 1px solid #bfe3cf; border-radius: 10px;
-        padding: 9px 12px; font-size: .88rem; line-height: 1.5; color: #23402f;
+        background: var(--brand-soft); border: 1px solid #c3d0e8; border-radius: 10px;
+        padding: 9px 12px; font-size: .88rem; line-height: 1.5; color: #22355a;
       }
       .zone-detect b { color: var(--brand-dark); }
       /* Notis ongkir ditanggung pembeli — menonjol, tampil di bagian pengiriman & di atas tombol Buat Pesanan */
@@ -1054,7 +1178,7 @@
         display: flex; gap: 10px; align-items: flex-start;
         background: var(--brand-soft); border: 2px solid var(--brand); border-radius: 12px;
         padding: 12px 14px; margin-top: 14px;
-        font-size: .95rem; line-height: 1.55; color: #23402f; font-weight: 600;
+        font-size: .95rem; line-height: 1.55; color: #22355a; font-weight: 600;
       }
       .toko-online-notice .ton-ic { flex: none; color: var(--brand-dark); margin-top: 2px; }
       .toko-online-notice b { color: var(--brand-dark); }
@@ -1068,17 +1192,54 @@
       .phone-check-box .pc-num { font-size: 1.05rem; font-weight: 800; letter-spacing: .02em; margin-top: 2px; word-break: break-all; }
       .phone-check-box .pc-note { font-size: .9rem; line-height: 1.55; margin-top: 8px; }
 
-      /* ---------- Form Data Undangan (checkout jasa Undangan) ----------
-         Kotak isian data undangan per produk Undangan di form checkout:
-         isian teks, lampiran foto, pilihan cover & lagu, plus kotak
-         keterangan (nama tamu, hitung mundur). */
+      /* ---------- Form Data per Produk (checkout jasa Undangan & Pamflet) ----------
+         Kotak isian data per produk di form checkout: kolomnya mengikuti
+         deskripsi tiap produk (isian teks/tanggal/pilihan, lampiran foto,
+         pilihan cover & lagu untuk undangan). Tema Navy Gold: bilah judul
+         navy bergaris emas di atas kotak krem terang berbingkai emas. */
       .inv-box {
-        border: 2px solid var(--brand); background: var(--brand-soft);
-        border-radius: 14px; padding: 14px; margin-top: 16px;
+        border: 1.5px solid var(--gold); background: #fffdf4;
+        border-radius: 14px; padding: 0 14px 14px; margin-top: 16px; overflow: hidden;
       }
-      .inv-title { display: flex; gap: 8px; align-items: flex-start; font-weight: 800; font-size: 1rem; color: var(--brand-dark); line-height: 1.4; }
-      .inv-title svg { flex: none; margin-top: 2px; }
+      .inv-title {
+        display: flex; gap: 8px; align-items: flex-start; font-weight: 800; font-size: 1rem; line-height: 1.4;
+        margin: 0 -14px 4px; padding: 11px 14px;
+        background: linear-gradient(120deg, #0a1c3f, #143a7d); color: #f5d97e;
+        border-bottom: 2px solid var(--gold);
+      }
+      .inv-title svg { flex: none; margin-top: 2px; color: #f5d97e; }
       .inv-sub { font-size: .88rem; line-height: 1.55; margin: 5px 0 2px; }
+      /* Chip keterangan waktu pengerjaan di tiap bagian produk checkout.
+         Nilainya TIDAK ditulis tetap di halaman: dibaca dari pengaturan
+         toko (diubah pemilik lewat aplikasi pemilik) — lihat workTimeFor(). */
+      .wt-row { margin-top: 8px; }
+      .wt-chip {
+        display: inline-flex; align-items: center; gap: 5px;
+        background: var(--gold-soft); border: 1px solid var(--gold); color: #7a5b00;
+        font-size: .78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; line-height: 1.5;
+      }
+      /* Kolom nilai tetap (mis. Kondisi barang thrifting = "Kondisi Baik"):
+         tampil seperti kolom isian tapi tidak bisa diubah pembeli. */
+      .inv-fixed {
+        padding: 10px 12px; border: 1px solid #e8c87a; border-radius: 10px;
+        background: var(--gold-soft); color: #7a5b00; font-weight: 700; font-size: 1rem;
+      }
+      /* ---------- Bagian "Dialihkan ke WhatsApp" (checkout) ----------
+         Jasa CV, PPT, Olah Data, Transkrip & Toko Online TIDAK memakai
+         form isian: tampil sebagai satu kotak keterangan berisi daftar
+         jasanya + chip waktu pengerjaan masing-masing. */
+      .wa-box {
+        border: 1.5px solid var(--gold); background: #fffdf4;
+        border-radius: 14px; padding: 0 14px 14px; margin-top: 16px; overflow: hidden;
+      }
+      .wa-box .inv-title { margin-bottom: 4px; }
+      .wa-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 9px 12px; margin-top: 8px;
+      }
+      .wa-row .wa-nm { font-weight: 700; font-size: .93rem; line-height: 1.4; min-width: 0; }
+      .wa-row .wt-chip { flex: none; }
       /* Tab per produk undangan — hanya tampil bila keranjang berisi LEBIH
          DARI SATU jasa Undangan: satu tab per produk (label = nama produk),
          hanya form tab aktif yang terlihat supaya pembeli tidak mengisi
@@ -1090,7 +1251,7 @@
         font-weight: 800; font-size: .9rem; min-height: 44px; line-height: 1.3;
       }
       .inv-tab:active { transform: scale(.97); }
-      .inv-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(29, 122, 79, .3); }
+      .inv-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(10, 28, 63, .30); }
       .inv-tabs-hint { font-size: .86rem; color: var(--ink-soft); margin: 8px 2px 0; line-height: 1.5; }
       #invFormWrap.inv-tabbed .inv-box { margin-top: 10px; }
       .inv-note {
@@ -1725,7 +1886,7 @@
       .hidden { display: none !important; }
       /* ---------- Posisi terakhir dipasang sebelum gambar pertama ----------
          Pasangan skrip kecil di <head> yang membaca "ttg:v1:tampilan".
-         Untuk Keranjang/Riwayat/FAQ, aturan ini menampilkan bagian yang
+         Untuk Keranjang/Riwayat/FAQ/Tentang Kami, aturan ini menampilkan bagian yang
          sesuai (dan menandai tab aktifnya) sejak gambar pertama, menimpa
          keadaan awal markup (Belanja tampil, lainnya .hidden). Untuk
          Detail Pesanan & Ringkasan Pesanan, isi halaman ditahan dan hanya
@@ -1736,20 +1897,24 @@
          aturan ini tidak mengganggu navigasi setelahnya. */
       html[data-ttg-view="cart"] #viewShop,
       html[data-ttg-view="history"] #viewShop,
-      html[data-ttg-view="faq"] #viewShop { display: none !important; }
+      html[data-ttg-view="faq"] #viewShop,
+      html[data-ttg-view="about"] #viewShop { display: none !important; }
       html[data-ttg-view="cart"] #viewCart { display: block !important; }
       html[data-ttg-view="history"] #viewHistory { display: block !important; }
       html[data-ttg-view="faq"] #viewFaq { display: block !important; }
+      html[data-ttg-view="about"] #viewAbout { display: block !important; }
       html[data-ttg-view="cart"] #tabShop,
       html[data-ttg-view="history"] #tabShop,
-      html[data-ttg-view="faq"] #tabShop { color: var(--ink-soft); border-bottom-color: transparent; }
+      html[data-ttg-view="faq"] #tabShop,
+      html[data-ttg-view="about"] #tabShop { color: rgba(226, 234, 248, .80); border-bottom-color: transparent; }
       html[data-ttg-view="cart"] #tabCart,
       html[data-ttg-view="history"] #tabHistory,
-      html[data-ttg-view="faq"] #tabFaq { color: var(--brand); border-bottom-color: var(--brand); }
+      html[data-ttg-view="faq"] #tabFaq,
+      html[data-ttg-view="about"] #tabAbout { color: #f5d97e; border-bottom-color: var(--gold); }
       html[data-ttg-view="cart"] #bnavShop,
-      html[data-ttg-view="history"] #bnavShop { color: var(--ink-soft); font-weight: 600; }
+      html[data-ttg-view="history"] #bnavShop { color: rgba(226, 234, 248, .75); font-weight: 600; }
       html[data-ttg-view="cart"] #bnavCart,
-      html[data-ttg-view="history"] #bnavHistory { color: var(--brand); font-weight: 800; }
+      html[data-ttg-view="history"] #bnavHistory { color: #f5d97e; font-weight: 800; }
       html.ttg-view-hold body { visibility: hidden; }
       html.ttg-view-hold body::after {
         content: "Memuat tampilan terakhirmu…";
@@ -1764,21 +1929,23 @@
       /* ---------- Navigasi bawah (selalu terlihat) ---------- */
       nav.bottomnav {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-        background: var(--surface); border-top: 1px solid var(--line);
+        /* Navigasi bawah NAVY berbingkai emas, senada header (tema Navy Gold) */
+        background: linear-gradient(120deg, #0a1c3f, #0e2a5c);
+        border-top: 2px solid var(--gold);
         display: flex; padding-bottom: env(safe-area-inset-bottom, 0px);
-        box-shadow: 0 -4px 18px rgba(20, 40, 28, .08);
+        box-shadow: 0 -4px 18px rgba(10, 25, 50, .25);
       }
       nav.bottomnav button {
         flex: 1; background: none; border: none; min-height: 62px;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-        font-size: .8rem; font-weight: 600; color: var(--ink-soft); position: relative;
+        font-size: .8rem; font-weight: 600; color: rgba(226, 234, 248, .75); position: relative;
         padding: 8px 4px;
       }
-      nav.bottomnav button.active { color: var(--brand); font-weight: 800; }
-      nav.bottomnav button:active { background: var(--surface-2); }
+      nav.bottomnav button.active { color: #f5d97e; font-weight: 800; }
+      nav.bottomnav button:active { background: rgba(255, 255, 255, .08); }
       nav.bottomnav .bnav-badge {
         position: absolute; top: 6px; left: calc(50% + 4px);
-        background: var(--brand); color: #fff; font-size: .68rem; font-weight: 700;
+        background: linear-gradient(180deg, #f0d47a, var(--gold)); color: #241a02; font-size: .68rem; font-weight: 700;
         min-width: 19px; height: 19px; border-radius: 999px; padding: 0 5px;
         display: inline-flex; align-items: center; justify-content: center;
       }
@@ -1964,6 +2131,7 @@
         <button type="button" id="tabCart">Keranjang</button>
         <button type="button" id="tabHistory">Riwayat</button>
         <button type="button" id="tabFaq">FAQ</button>
+        <button type="button" id="tabAbout">Tentang Kami</button>
       </nav>
     </header>
 
@@ -1993,7 +2161,7 @@
           <div class="land-side">
             <div class="land-promo thrift">
               <strong>Pakaian &amp; Aksesoris Thrifting</strong>
-              <span>Koleksi pakaian &amp; aksesoris thrifting pilihan berkualitas, dan lain-lain — semuanya bekas pakai, bukan barang baru. Harganya bersahabat dan ramah di kantong. Dikirim ke mana saja di seluruh Indonesia. Kondisi tiap barang bisa berbeda, jadi silakan tanyakan detail &amp; foto aslinya dulu sebelum memesan.</span>
+              <span>Koleksi pakaian &amp; aksesoris thrifting pilihan berkualitas, dan lain-lain — semuanya pilihan dengan Kondisi Baik. Harganya bersahabat dan ramah di kantong. Dikirim ke mana saja di seluruh Indonesia. Silakan tanyakan detail &amp; foto aslinya dulu sebelum memesan.</span>
             </div>
             <div class="land-minirow">
               <div class="land-mini">
@@ -2012,9 +2180,9 @@
           <div class="fisik-hero-body">
             <div class="fisik-hero-kicker">Baru — Koleksi Thrifting Pilihan</div>
             <h2>Sekarang Ada Koleksi Thrifting Juga!</h2>
-            <p class="fisik-hero-sub">Toko kami sekarang juga menjual <strong>barang thrifting pilihan</strong> yang sudah diseleksi — pakaian &amp; aksesoris bekas pakai, dan lain-lain — <strong>bukan barang baru</strong>, jadi kondisinya adalah kondisi bekas pakai yang masih layak dan terawat.</p>
+            <p class="fisik-hero-sub">Toko kami sekarang juga menjual <strong>barang thrifting pilihan</strong> yang sudah diseleksi — pakaian &amp; aksesoris thrifting, dan lain-lain — semuanya dengan <strong>Kondisi Baik</strong>, masih layak dan terawat.</p>
             <ul class="fisik-feats">
-              <li>Barang THRIFTING pilihan — bekas pakai, bukan barang baru</li>
+              <li>Barang THRIFTING pilihan — Kondisi Baik, sudah diseleksi</li>
               <li>Kondisi tiap barang bisa beda-beda — tanya detail &amp; foto aslinya dulu lewat WhatsApp</li>
               <li>Dikemas rapi &amp; dikirim langsung dari toko kami</li>
               <li>Pengiriman bisa ke mana saja di seluruh Indonesia</li>
@@ -2024,7 +2192,38 @@
             <div class="fisik-hero-foot">
               <div class="fisik-price">Harganya bersahabat dan ramah di kantong. <span>Lihat harga tiap barang di katalog di bawah — total otomatis terhitung di keranjang &amp; checkout (+ ongkir untuk barang fisik)</span></div>
             </div>
-            <p class="fisik-hero-note">Pesan lewat toko ini — pesananmu tercatat di Panel Penjual, lalu barang kami kemas &amp; kirim langsung ke alamatmu lengkap dengan nomor resi. Ingat ya: ini <strong>barang thrifting (bekas pakai)</strong>, bukan baru — pastikan kamu sudah menanyakan kondisi barangnya sebelum checkout.</p>
+            <p class="fisik-hero-note">Pesan lewat toko ini — pesananmu tercatat di Panel Penjual, lalu barang kami kemas &amp; kirim langsung ke alamatmu lengkap dengan nomor resi. Ingat ya: ini <strong>barang thrifting pilihan — Kondisi Baik</strong> — pastikan kamu sudah menanyakan kondisi barangnya sebelum checkout.</p>
+          </div>
+        </div>
+        <!-- ============ AJAKAN KONSINYASI (kartu sendiri, di bawah thrifting) ============ -->
+        <div class="kons-card" id="konsCard">
+          <div class="kons-in">
+            <div class="kons-visual" aria-hidden="true">
+              <svg class="kons-mega" width="168" height="104" viewBox="0 0 180 110" fill="none" role="img" aria-label="Toa mengumumkan ajakan kerja sama">
+                <defs>
+                  <linearGradient id="konsGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffd94d" />
+                    <stop offset="1" stop-color="#f0a500" />
+                  </linearGradient>
+                </defs>
+                <rect x="10" y="40" width="16" height="30" rx="5" fill="#d99a06" />
+                <path d="M24 42 L92 20 L92 90 L24 68 Z" fill="url(#konsGold)" stroke="#d99a06" stroke-width="2" stroke-linejoin="round" />
+                <ellipse cx="92" cy="55" rx="7" ry="35" fill="#ffe066" stroke="#d99a06" stroke-width="2" />
+                <path d="M38 68 h13 l-3.5 25 a4 4 0 0 1 -4 3.5 h-6 a4 4 0 0 1 -4 -4.6 Z" fill="#b97a12" />
+                <path class="kons-wave w1" d="M110 42 a18 18 0 0 1 0 26" stroke="#e8c766" stroke-width="5" stroke-linecap="round" />
+                <path class="kons-wave w2" d="M121 33 a31 31 0 0 1 0 44" stroke="#e8c766" stroke-width="5" stroke-linecap="round" />
+                <path class="kons-wave w3" d="M132 24 a44 44 0 0 1 0 62" stroke="#e8c766" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="kons-body">
+              <img class="kons-logo" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
+              <h2>Punya usaha tapi masih offline?</h2>
+              <p>Produkmu bagus, sayang kalau cuma dikenal di sekitar saja. TTG adalah langkah awal untuk mempermudah usahamu berjualan online — titipkan produkmu di toko kami, dan mari kita pasarkan bersama. Kamu tetap pemilik usahanya, kami yang menyediakan tokonya.</p>
+              <div class="kons-btns">
+                <button class="kons-btn-gold" id="konsChatBtn" type="button">Hubungi kami lewat Chat Penjual</button>
+                <button class="kons-btn-navy" id="konsDaftarBtn" type="button">Daftar Kerja Sama</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="searchbar">
@@ -2128,6 +2327,8 @@
               </div>
             </div>
             <div id="invFormWrap" class="hidden"></div>
+            <div id="waFormWrap" class="hidden"></div>
+            <div id="thriftFormWrap" class="hidden"></div>
             <label class="f" for="buyerNote">Catatan (opsional)</label>
             <input class="in" id="buyerNote" type="text" placeholder="Contoh: tulis detail pesananmu, misal data diri & foto dikirim via WA" />
             <label class="f">Metode pembayaran</label>
@@ -2331,6 +2532,30 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn ghost small" id="faqToHistory">Ke Riwayat Pesanan</button>
           <button type="button" class="btn ghost small" id="faqToShop">Ke Belanja</button>
+        </div>
+      </section>
+
+      <!-- ============ TENTANG KAMI ============ -->
+      <section id="viewAbout" class="hidden">
+        <h2 class="section-title" style="margin-top:6px">Tentang Kami</h2>
+        <div class="about-list">
+          <div class="about-card">
+            <h3>Visi</h3>
+            <p>Menjadi toko online yang membantu usaha kecil berkembang lewat layanan digital yang mudah dan terpercaya.</p>
+          </div>
+          <div class="about-card">
+            <h3>Misi</h3>
+            <ul>
+              <li>Menyediakan jasa digital yang rapi dan siap pakai: CV, undangan, pamflet, olah data, transkrip, PPT, edit foto, dan toko online.</li>
+              <li>Membantu pemilik usaha offline berjualan online lewat konsinyasi.</li>
+              <li>Menjalin kerja sama yang baik, jujur, dan saling menguntungkan dengan pemilik usaha dan pelanggan.</li>
+              <li>Memberi harga yang bersahabat dan pelayanan yang jujur.</li>
+            </ul>
+          </div>
+          <div class="about-card">
+            <h3>Deskripsi</h3>
+            <p>TTG (Trust The Grind) adalah toko online yang menyediakan berbagai jasa digital dan barang thrifting pilihan. Kami percaya usaha tidak mengkhianati hasil — setiap pesanan dikerjakan dengan rapi dan penuh tanggung jawab. Kami juga membuka kesempatan bagi pemilik usaha untuk menitipkan produknya di toko kami dan memasarkannya bersama.</p>
+          </div>
         </div>
       </section>
 
@@ -2552,6 +2777,28 @@
       </div>
     </div>
 
+    <!-- ============ MODAL DAFTAR KERJA SAMA (KONSINYASI) ============ -->
+    <div class="overlay" id="konsOverlay" role="dialog" aria-modal="true" aria-label="Daftar Kerja Sama konsinyasi">
+      <div class="sheet" style="max-width:440px">
+        <button class="sheet-close" id="konsClose" type="button" aria-label="Tutup">✕</button>
+        <h2 style="margin-bottom:2px">Daftar Kerja Sama</h2>
+        <p class="desc" style="margin-top:0">Titipkan produkmu di TTG. Isi data singkat ini — pendaftaranmu langsung diteruskan ke pemilik lewat Live Chat.</p>
+        <form id="konsForm">
+          <label class="f" for="konsName">Nama</label>
+          <input class="in" id="konsName" type="text" placeholder="Contoh: Budi" autocomplete="name" />
+          <label class="f" for="konsWa">Nomor WhatsApp</label>
+          <input class="in" id="konsWa" type="tel" inputmode="tel" placeholder="Contoh: 0812xxxxxxx" autocomplete="tel" />
+          <label class="f" for="konsJenis">Jenis Barang</label>
+          <input class="in" id="konsJenis" type="text" placeholder="Contoh: Keripik singkong, batik, tas rajut…" autocomplete="off" />
+          <label class="f" for="konsFoto">Foto Barang</label>
+          <input class="in" id="konsFoto" type="file" accept="image/*" />
+          <div class="kons-foto-prev hidden" id="konsFotoPrevWrap"><img id="konsFotoPrev" alt="Pratinjau foto barang" /><span id="konsFotoName"></span></div>
+          <button class="btn" id="konsSubmitBtn" type="submit" style="width:100%;margin-top:16px;min-height:50px">Kirim Pendaftaran</button>
+          <p class="hint" style="margin-top:10px">Setelah terkirim, Live Chat terbuka dan pesan pendaftaranmu bisa kamu lihat di sana — pemilik membalas lewat chat itu juga.</p>
+        </form>
+      </div>
+    </div>
+
     <!-- ============ MODAL INVOICE ============ -->
     <div class="overlay" id="invoiceOverlay" role="dialog" aria-modal="true" aria-label="Invoice pesanan">
       <div class="sheet">
@@ -2651,7 +2898,17 @@
           { id: "jnt", name: "J&T Reguler", note: "Layanan reguler dari Bogor · per 1 kg · Estimasi 2–4 hari kerja", prices: { jabodetabek: 9000, jawa: 14000, luarjawa: 25000 } },
           { id: "sicepat", name: "SiCepat REG", note: "Layanan reguler dari Bogor · per 1 kg · Estimasi 1–3 hari kerja", prices: { jabodetabek: 11000, jawa: 13000, luarjawa: 22000 } },
           { id: "anteraja", name: "AnterAja Regular", note: "Layanan reguler dari Bogor · per 1 kg · Estimasi 2–4 hari kerja", prices: { jabodetabek: 9000, jawa: 12000, luarjawa: 20000 } }
-        ]
+        ],
+        /* Waktu pengerjaan per kategori jasa — tampil sebagai keterangan
+           di tiap bagian produk pada form checkout. TIDAK di-hardcode di
+           tampilan: nilai di sini hanya NILAI AWAL; pemilik mengubahnya
+           lewat aplikasi pemilik (tersimpan di store_settings.work_times)
+           dan toko pembeli membaca nilai terbarunya lewat workTimeFor().
+           Per produk bisa ditimpa kolom work_time pada produk itu. */
+        workTimes: {
+          "Undangan": "1 hari", "Pamflet": "1 hari", "CV": "2 hari", "PPT": "2-3 hari",
+          "Olah Data": "3 hari", "Transkrip": "2 hari", "Toko Online": "3-5 hari"
+        }
       };
       var products = [
         /* ===== ETALASE JASA — tiap pilihan desain = satu produk. Harga yang terpasang saat ini adalah HARGA CONTOH:
@@ -2880,7 +3137,7 @@
         { id: "j126", name: "Edit Foto — Pas Foto Wisuda Studio", cat: "Edit Foto", price: 38000, stock: 999, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-7eccca8ba0a0.webp",
           desc: "Edit foto paket Pas Foto Wisuda Studio. Foto selfie biasa diubah jadi pas foto wisuda berlatar studio terang: wajah dicerahkan & dipertajam, baju bisa diganti toga atau jas formal, dan ukuran disiapkan 3×4, 4×6, plus file digital untuk upload berkas kampus. YANG KAMU DAPAT: file JPG/PNG resolusi tinggi siap pakai (siap cetak / siap upload). CARA PESAN: checkout jasa ini, lalu kirim foto aslimu lewat WhatsApp sebagai dokumen supaya kualitas tidak turun, dan jelaskan hasil yang kamu mau. Pengerjaan di hari yang sama untuk jumlah sedikit, termasuk 1x revisi per foto. Harga tergantung jumlah foto & tingkat kesulitan — tanya dulu lewat checkout WA, tanya-tanya gratis." },
         { id: "j127", name: "Edit Foto — Hapus Objek Mengganggu", cat: "Edit Foto", price: 42000, stock: 999, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-72fdd5f27978.webp",
-          desc: "Edit foto paket Hapus Objek & Orang Mengganggu. Objek yang merusak foto — orang lewat, kabel, tiang, sampah, watermark tanggal kamera — dihapus bersih dan latarnya diisi ulang mengikuti pola aslinya sampai tidak terlihat bekas editan. YANG KAMU DAPAT: file JPG/PNG resolusi tinggi siap pakai (siap cetak / siap upload). CARA PESAN: checkout jasa ini, lalu kirim foto aslimu lewat WhatsApp sebagai dokumen supaya kualitas tidak turun, dan jelaskan hasil yang kamu mau. Pengerjaan di hari yang sama untuk jumlah sedikit, termasuk 1x revisi per foto. Harga tergantung jumlah foto & tingkat kesulitan — tanya dulu lewat checkout WA, tanya-tanya gratis." },
+          desc: "Edit foto paket Hapus Objek & Orang Mengganggu. Objek yang merusak foto — orang lewat, kabel, tiang, sampah, watermark tanggal kamera — dihapus bersih dan latarnya diisi ulang mengikuti pola aslinya sampai tidak terlihat seperti hasil editan. YANG KAMU DAPAT: file JPG/PNG resolusi tinggi siap pakai (siap cetak / siap upload). CARA PESAN: checkout jasa ini, lalu kirim foto aslimu lewat WhatsApp sebagai dokumen supaya kualitas tidak turun, dan jelaskan hasil yang kamu mau. Pengerjaan di hari yang sama untuk jumlah sedikit, termasuk 1x revisi per foto. Harga tergantung jumlah foto & tingkat kesulitan — tanya dulu lewat checkout WA, tanya-tanya gratis." },
         { id: "j128", name: "Edit Foto — Warnai Foto Hitam Putih", cat: "Edit Foto", price: 27000, stock: 999, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-526c1546d83d.webp",
           desc: "Edit foto paket Pewarnaan Foto Hitam Putih Lama. Foto jadul hitam putih diberi warna alami (kulit, baju, latar mengikuti warna asli zamannya) dan dipertajam — cocok untuk foto orang tua dan kakek-nenek yang mau dicetak ulang atau dibingkai. YANG KAMU DAPAT: file JPG/PNG resolusi tinggi siap pakai (siap cetak / siap upload). CARA PESAN: checkout jasa ini, lalu kirim foto aslimu lewat WhatsApp sebagai dokumen supaya kualitas tidak turun, dan jelaskan hasil yang kamu mau. Pengerjaan di hari yang sama untuk jumlah sedikit, termasuk 1x revisi per foto. Harga tergantung jumlah foto & tingkat kesulitan — tanya dulu lewat checkout WA, tanya-tanya gratis." },
         { id: "j129", name: "Edit Foto — Desain Feed Instagram", cat: "Edit Foto", price: 48000, stock: 999, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-a9ea314fcfab.webp",
@@ -2899,9 +3156,9 @@
           desc: "Jasa pembuatan toko online tema Marun Batik & Tradisional. Tema marun elegan untuk toko batik, kerajinan, dan produk budaya/oleh-oleh khas daerah — memberi kesan premium dan terpercaya untuk pembeli dari luar kota. TAMPILAN PERSIS SEPERTI CONTOH: toko yang kamu terima tampilannya sama persis dengan toko contoh \"Marun Batik\" yang kamu lihat di foto kartu ini dan lewat tombol \"Lihat Toko Jadinya\" \u2014 layout, warna, gaya tulisan (font), dan bagian hero/banner-nya sama. Yang diganti hanya isinya menjadi milikmu: nama toko, logo, foto, dan daftar produk/jasamu sendiri. YANG KAMU DAPAT: toko online satu halaman berisi katalog produk/jasa dengan foto, kategori, pencarian, keranjang belanja, hitung ongkir, dan checkout yang langsung membuka WhatsApp kamu dengan isi pesanan tertulis rapi. TERMASUK PANEL PENJUAL: tambah/edit/hapus produk, kelola pesanan & statusnya, nomor resi, verifikasi bukti pembayaran (rekening Mandiri & DANA), peringatan stok menipis, dan unduh cadangan data. NAMA TOKO, LIVE CHAT & CARA PENGGUNAANNYA: nama toko diganti jadi nama tokomu sendiri \u2014 bukan nama toko contoh \u2014 lengkap dengan logo dan nomor WhatsApp kamu, dan bisa diganti lagi kapan saja lewat Panel Penjual. Di dalam toko ada live chat (tombol \"Chat Penjual\") yang terhubung langsung ke WhatsApp kamu, jadi pembeli bisa bertanya atau mengirim file langsung dari halaman toko tanpa perlu menyimpan nomor dulu. Cara penggunaannya gampang: pembeli cukup buka tautan toko, pilih produk, masukkan ke keranjang, lalu checkout \u2014 pesanan langsung tercatat rapi di Panel Penjual toko kamu; sedangkan kamu mengelola semuanya dari Panel Penjual langsung di HP (tambah/edit produk & harga, atur stok, ubah status pesanan, isi nomor resi). Panduan cara pakai lengkap untuk penjual dan pembeli ikut diberikan saat serah terima, jadi toko langsung siap dipakai jualan. DIBUAT SESUAI JUALAN & KEINGINANMU: toko ini dibuat menyesuaikan dengan apa yang kamu jual dan apa yang kamu mau \u2014 bukan template pasaran yang sama untuk semua orang. Jenis produk/jasa, nama toko, isi katalog, foto, sampai tampilan (tema, warna, dan gaya) disesuaikan dengan dagangan dan seleramu: jualan makanan tampil seperti toko kuliner, jualan fashion tampil seperti butik, jualan gadget tampil seperti toko elektronik. Tinggal ceritakan kamu jualan apa dan maunya seperti apa lewat WhatsApp setelah checkout, sisanya kami yang sesuaikan. CARA PESAN: checkout jasa ini, lalu diskusi lewat WhatsApp soal nama toko, warna tema, dan daftar produk awalmu. Pengerjaan 3–5 hari kerja termasuk pemasangan daftar produk awal dan panduan cara pakainya. Harga tergantung fitur tambahan — tanya dulu lewat checkout WA, konsultasi gratis." },
         /* ===== THRIFTING — Topi & jaket thrifting pilihan; dikirim ke mana saja ===== */
         { id: "j137", name: "Topi Baseball Thrifting — Pilihan Berkualitas", cat: "Thrifting", sub: "Topi", price: 35000, stock: 1, fisik: true, thrift: true, weight: 1, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-9f1b5edf59fa.jpg",
-          desc: "PENTING — INI TOPI THRIFTING (BEKAS PAKAI), BUKAN BARANG BARU: Topi baseball ini adalah topi thrifting (bekas pakai) pilihan yang sudah diseleksi — barang fisik bekas pakai, bukan jasa dan bukan topi baru, jadi mohon jangan mengharapkan kondisi seperti baru dari toko. Karena ini barang thrifting, kondisi tiap topi bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda, warna agak pudar, atau bekas pemakaian — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai topinya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp35.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan topi bekas ini ke keranjang lalu checkout seperti biasa dan isi nama serta alamat lengkap pengiriman — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout; untuk model, warna, dan ukuran yang tersedia, penjual mengonfirmasinya lewat WhatsApp. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, topi kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." },
+          desc: "PENTING — INI TOPI THRIFTING PILIHAN, KONDISI BAIK: Topi baseball ini adalah topi thrifting pilihan yang sudah diseleksi — barang fisik, bukan jasa — dengan Kondisi Baik. Karena ini barang thrifting, kondisi tiap topi bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda atau warna agak pudar — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai topinya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp35.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan topi ini ke keranjang lalu checkout seperti biasa — isi nama, alamat lengkap pengiriman, plus kolom Ukuran & Warna di bagian Detail Barang pada form checkout — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout; untuk model, warna, dan ukuran yang tersedia, penjual mengonfirmasinya lewat WhatsApp. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, topi kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." },
         { id: "j138", name: "Jaket Bomber Thrifting — Pilihan Berkualitas", cat: "Thrifting", sub: "Jaket", price: 120000, stock: 1, fisik: true, thrift: true, weight: 1, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-ccc438340c2d.jpg",
-          desc: "PENTING — INI JAKET THRIFTING (BEKAS PAKAI), BUKAN BARANG BARU: Jaket bomber ini adalah jaket thrifting (bekas pakai) pilihan yang sudah diseleksi — barang fisik bekas pakai, bukan jasa dan bukan jaket baru, jadi mohon jangan mengharapkan kondisi seperti baru dari toko. Karena ini barang thrifting, kondisi tiap jaket bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda, warna agak pudar, resleting/kancing, atau bekas pemakaian — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai jaketnya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp120.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan jaket bekas ini ke keranjang lalu checkout seperti biasa dan isi nama serta alamat lengkap pengiriman, plus tuliskan ukuran yang kamu mau di kolom catatan — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout; untuk warna dan ukuran yang tersedia, penjual mengonfirmasinya lewat WhatsApp. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, jaket kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." }
+          desc: "PENTING — INI JAKET THRIFTING PILIHAN, KONDISI BAIK: Jaket bomber ini adalah jaket thrifting pilihan yang sudah diseleksi — barang fisik, bukan jasa — dengan Kondisi Baik. Karena ini barang thrifting, kondisi tiap jaket bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda, warna agak pudar, atau hal pada resleting/kancing — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai jaketnya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp120.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan jaket ini ke keranjang lalu checkout seperti biasa — isi nama, alamat lengkap pengiriman, plus kolom Ukuran & Warna di bagian Detail Barang pada form checkout — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout; untuk warna dan ukuran yang tersedia, penjual mengonfirmasinya lewat WhatsApp. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, jaket kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." }
       ];
       var orders = [];
       var cart = {}; /* pid -> qty */
@@ -4201,7 +4458,7 @@
         var saved = readPersistedView();
         if (!saved) { viewRestoreDone = true; clearEarlyViewPreset(); return; }
         var v = saved.view;
-        if (v === "shop" || v === "cart" || v === "history") {
+        if (v === "shop" || v === "cart" || v === "history" || v === "about") {
           viewRestoreDone = true;
           restoringView = true;
           showView(v);
@@ -4310,11 +4567,13 @@
         $("viewOrderSummary").classList.toggle("hidden", name !== "ordersummary");
         $("viewHistory").classList.toggle("hidden", name !== "history");
         $("viewFaq").classList.toggle("hidden", name !== "faq");
+        $("viewAbout").classList.toggle("hidden", name !== "about");
         $("viewOrderDetail").classList.toggle("hidden", name !== "orderdetail");
         $("tabShop").classList.toggle("active", name === "shop");
         $("tabCart").classList.toggle("active", name === "cart");
         $("tabHistory").classList.toggle("active", name === "history");
         $("tabFaq").classList.toggle("active", name === "faq");
+        $("tabAbout").classList.toggle("active", name === "about");
         $("bnavShop").classList.toggle("active", name === "shop");
         $("bnavCart").classList.toggle("active", name === "cart");
         $("bnavHistory").classList.toggle("active", name === "history");
@@ -4335,6 +4594,7 @@
       var faqBackTarget = "shop";
       function openFaq(from) { faqBackTarget = from || "shop"; showView("faq"); }
       $("tabFaq").addEventListener("click", function () { openFaq("shop"); });
+      $("tabAbout").addEventListener("click", function () { showView("about"); });
       $("historyFaqBtn").addEventListener("click", function () { openFaq("history"); });
       $("footerFaqBtn").addEventListener("click", function () { openFaq("shop"); });
       $("faqBack").addEventListener("click", function () { showView(faqBackTarget); });
@@ -4918,7 +5178,7 @@
               '<div class="cat">' + esc(p.cat) + (p.cat === "Thrifting" && p.sub ? " · " + esc(p.sub) : "") + '</div>' +
               '<div class="name">' + esc(p.name) + '</div>' +
               (tinfo ? '<span class="layout-tag">Layout: ' + esc(tinfo.label) + '</span>' : '') +
-              (p.thrift ? '<span class="thrift-tag">Thrifting — Bukan Baru</span>' : '') +
+              (p.thrift ? '<span class="thrift-tag">Thrifting — Kondisi Baik</span>' : '') +
               (p.fisik ? '<span class="ship-tag">Barang Fisik — Dikirim ke Seluruh Indonesia</span>' : '') +
               '<div class="price">' + priceLabel(p) + '</div>' +
               '<div class="stock' + (out ? " out" : "") + '">' + ((isAsk(p) || !p.fisik) ? "Bisa dipesan" : (out ? "Stok habis" : "Stok: " + p.stock)) + '</div>' +
@@ -5514,7 +5774,7 @@
         } else {
           $("detailImg").classList.remove("hidden");
           $("detailMock").classList.add("hidden"); $("detailMock").innerHTML = "";
-          $("detailLayout").innerHTML = (p.fisik ? (p.thrift ? '<span class="thrift-tag">Thrifting — Bukan Baru</span> ' : '') + '<span class="ship-tag">Barang Fisik — Dikirim ke Seluruh Indonesia</span>' : "");
+          $("detailLayout").innerHTML = (p.fisik ? (p.thrift ? '<span class="thrift-tag">Thrifting — Kondisi Baik</span> ' : '') + '<span class="ship-tag">Barang Fisik — Dikirim ke Seluruh Indonesia</span>' : "");
         }
         $("detailImg").src = p.img; $("detailImg").alt = "Contoh hasil " + p.name;
         $("detailCat").textContent = p.cat + (p.cat === "Thrifting" && p.sub ? " · " + p.sub : "");
@@ -5527,7 +5787,7 @@
         } else {
           $("detailDesc").textContent = (tinfo2 ? tinfo2.blurb + " " : "") + rawDescText;
         }
-        $("detailStock").textContent = p.fisik ? "THRIFTING (BEKAS PAKAI) — BUKAN BARANG BARU: ini barang bekas pakai pilihan yang sudah diseleksi, kondisinya kondisi bekas (bukan seperti baru). Tanyakan dulu detail kondisi & foto aslinya lewat WhatsApp sebelum memesan. Barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, pengiriman bisa ke mana saja di seluruh Indonesia. " + (isAsk(p) ? "Harga barang ini masih Tanya Harga: masukkan ke keranjang lalu checkout — ongkir paket kiriman tampil di keranjang/checkout, harga barang dikonfirmasi penjual sebelum kamu membayar." : "Harga barang ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — masukkan ke keranjang lalu checkout, totalnya langsung terhitung otomatis bersama ongkir paket kiriman di keranjang/checkout.") + " Nomor resi muncul di Riwayat Pesanan setelah paketmu dikirim." : (isAsk(p) ? "Jasa ini bisa dipesan kapan saja. Masukkan ke keranjang, lalu checkout untuk kirim bahan (data/foto/file) — harganya masih Tanya Harga, dikonfirmasi penjual." : "Harga jasa ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — totalnya langsung terhitung otomatis di keranjang & checkout. Stok: " + (p.stock > 0 ? "tersedia" : "sedang habis") + ".");
+        $("detailStock").textContent = p.fisik ? "THRIFTING — KONDISI BAIK: ini barang thrifting pilihan yang sudah diseleksi, kondisinya Kondisi Baik. Tanyakan dulu detail kondisi & foto aslinya lewat WhatsApp sebelum memesan. Barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, pengiriman bisa ke mana saja di seluruh Indonesia. " + (isAsk(p) ? "Harga barang ini masih Tanya Harga: masukkan ke keranjang lalu checkout — ongkir paket kiriman tampil di keranjang/checkout, harga barang dikonfirmasi penjual sebelum kamu membayar." : "Harga barang ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — masukkan ke keranjang lalu checkout, totalnya langsung terhitung otomatis bersama ongkir paket kiriman di keranjang/checkout.") + " Nomor resi muncul di Riwayat Pesanan setelah paketmu dikirim." : (isAsk(p) ? "Jasa ini bisa dipesan kapan saja. Masukkan ke keranjang, lalu checkout untuk kirim bahan (data/foto/file) — harganya masih Tanya Harga, dikonfirmasi penjual." : "Harga jasa ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — totalnya langsung terhitung otomatis di keranjang & checkout. Stok: " + (p.stock > 0 ? "tersedia" : "sedang habis") + ".");
         var exd = EXAMPLE_STORES[p.id];
         $("detailExample").classList.toggle("hidden", !exd);
         if (exd) $("detailExampleBtn").textContent = "Lihat Toko Jadinya — " + exd.name + " \u2192";
@@ -5897,12 +6157,32 @@
         if (addrKecSel === KEC_MANUAL) { var ki = $("addrKec"); if (ki) ki.focus(); }
       });
 
-      /* ================= FORM DATA UNDANGAN (CHECKOUT) =================
-         Khusus jasa kategori "Undangan": pembeli mengisi data undangannya
+      /* ================= WAKTU PENGERJAAN (DARI PENGATURAN TOKO) =================
+         Keterangan waktu pengerjaan yang tampil di tiap bagian produk
+         checkout dibaca dari settings.workTimes (diubah pemilik lewat
+         aplikasi pemilik → tersimpan di store_settings.work_times) atau
+         dari workTime milik produk itu sendiri; nilai bawaan di objek
+         settings hanya nilai awal sebelum pemilik menggantinya. */
+      function workTimeFor(p) {
+        if (!p) return "";
+        if (p.workTime) return String(p.workTime);
+        var wt = (typeof settings !== "undefined" && settings && settings.workTimes) || {};
+        return wt[p.cat] || "";
+      }
+      function workTimeChipHTML(p) {
+        var t = workTimeFor(p);
+        return t ? '<span class="wt-chip">Pengerjaan: ± ' + esc(t) + "</span>" : "";
+      }
+
+      /* ================= FORM DATA UNDANGAN & PAMFLET (CHECKOUT) =================
+         Jasa kategori "Undangan" dan "Pamflet": pembeli mengisi datanya
          langsung di form checkout, sebelum pesanan dibuat — jadi penjual
-         tidak perlu lagi menanyakan data lewat chat. Jasa lain (CV,
-         Pamflet, iklan, dll) TIDAK memakai form ini; datanya tetap lewat
-         WhatsApp / Live Chat seperti sebelumnya.
+         tidak perlu lagi menanyakan data lewat chat. Kolomnya mengikuti
+         DESKRIPSI tiap produk (tiap jenis undangan/pamflet kolomnya
+         berbeda). Jasa CV, PPT, Olah Data, Transkrip & Toko Online TIDAK
+         memakai form ini — jasanya dialihkan ke WhatsApp (lihat
+         renderWaForms); thrifting memakai form Detail Barang sendiri
+         (lihat renderThriftForms).
          Isi form mengikuti DESKRIPSI tiap produk undangan: fitur yang
          tidak disebut di deskripsi tidak ditanyakan. Contoh yang berlaku
          saat ini: tidak ada deskripsi undangan yang menyebut barcode,
@@ -5915,13 +6195,18 @@
       var invRenderSig = "";
       var invActiveTab = ""; /* pid tab Data Undangan yang sedang aktif (mode tab: >1 produk undangan) */
       var INV_GUEST_TEXT = "Nama tamu akan tampil di cover undangan. Satu undangan bisa dipakai untuk semua tamu — Anda tinggal mengganti nama di ujung tautan sebelum mengirimnya. Contoh: tautan Anda ...?to=Budi, ganti Budi dengan nama tamu berikutnya, lalu kirim. Praktis, tanpa perlu banyak tautan.";
-      function invField(key, label, kind, required, placeholder, hint) {
-        return { key: key, label: label, kind: kind || "text", required: !!required, placeholder: placeholder || "", hint: hint || "" };
+      function invField(key, label, kind, required, placeholder, hint, options) {
+        return { key: key, label: label, kind: kind || "text", required: !!required, placeholder: placeholder || "", hint: hint || "", options: options || null };
       }
       function invSpecFor(p) {
-        if (!p || p.cat !== "Undangan") return null;
+        if (!p) return null;
+        if (p.cat === "Pamflet") return pamSpecFor(p);
+        if (p.cat !== "Undangan") return null;
         var name = p.name || "", desc = p.desc || "";
         var spec = {
+          kindLabel: "Undangan", formNoun: "undangan", titleLabel: "Data Undangan",
+          subText: "Isi data undanganmu di sini selengkap-lengkapnya — penjual langsung mengerjakan undanganmu dari data ini, jadi kamu tidak perlu mengirim data lagi lewat chat.",
+          guestNote: true,
           fields: [],
           covers: ["Sama seperti contoh produk ini"],
           songs: ["Instrumental Piano Lembut", "Instrumental Akustik Ceria"],
@@ -6041,9 +6326,52 @@
         }
         return spec;
       }
+      /* Spesifikasi form PAMFLET: kolomnya mengikuti jenis pamflet pada
+         nama/deskripsi produk — Tema, Ukuran (pilihan), satu kolom khusus
+         sesuai jenis usahanya, Isi Teks Promo, kontak yang ditampilkan,
+         plus lampiran Foto Produk / Logo (opsional, maks 3). Pamflet tidak
+         memakai pilihan cover/lagu, keterangan nama tamu, atau hitung
+         mundur seperti undangan. */
+      function pamSpecFor(p) {
+        var name = p.name || "";
+        var extra;
+        if (/kuliner pedas|street food/i.test(name)) extra = invField("produkPromo", "Menu yang Dipromosikan", "text", true, "Contoh: Seblak & ayam geprek level 1–10");
+        else if (/promo kuliner|kuliner/i.test(name)) extra = invField("produkPromo", "Menu / Produk yang Dipromosikan", "text", true, "Contoh: Ayam geprek + es teh");
+        else if (/minuman|boba/i.test(name)) extra = invField("produkPromo", "Menu Minuman yang Dipromosikan", "text", true, "Contoh: Es teh jumbo, kopi susu, boba");
+        else if (/event|komunitas/i.test(name)) extra = invField("produkPromo", "Nama Acara & Tanggalnya", "text", true, "Contoh: Lomba Futsal Antar RT — 20 Desember 2026");
+        else if (/flash sale|diskon/i.test(name)) extra = invField("produkPromo", "Periode Promo", "text", true, "Contoh: 25–31 Desember 2026");
+        else if (/grand opening/i.test(name)) extra = invField("produkPromo", "Tanggal Grand Opening", "date", true);
+        else if (/properti|perumahan/i.test(name)) extra = invField("produkPromo", "Nama Perumahan / Properti", "text", true, "Contoh: Griya Asri Residence Blok B");
+        else if (/kursus|bimbel/i.test(name)) extra = invField("produkPromo", "Program / Kelas yang Ditawarkan", "text", true, "Contoh: Bimbel Matematika SD–SMA");
+        else if (/klinik|kesehatan/i.test(name)) extra = invField("produkPromo", "Layanan yang Dipromosikan", "text", true, "Contoh: Cek kesehatan & konsultasi dokter");
+        else if (/bengkel|otomotif/i.test(name)) extra = invField("produkPromo", "Layanan yang Dipromosikan", "text", true, "Contoh: Servis & tune up motor");
+        else if (/gym|fitness/i.test(name)) extra = invField("produkPromo", "Program / Paket yang Ditawarkan", "text", true, "Contoh: Membership 1 bulan + free personal trainer");
+        else if (/barber|salon/i.test(name)) extra = invField("produkPromo", "Layanan yang Dipromosikan", "text", true, "Contoh: Potong rambut + creambath");
+        else if (/travel|open trip/i.test(name)) extra = invField("produkPromo", "Destinasi & Tanggal Trip", "text", true, "Contoh: Open Trip Bromo — 27 Desember 2026");
+        else if (/fashion|beauty/i.test(name)) extra = invField("produkPromo", "Produk yang Dipromosikan", "text", true, "Contoh: Koleksi gamis & hijab terbaru");
+        else extra = invField("produkPromo", "Produk / Jasa yang Dipromosikan", "text", true);
+        return {
+          kindLabel: "Pamflet", formNoun: "pamflet", titleLabel: "Data Pamflet",
+          subText: "Isi data pamfletmu di sini selengkap-lengkapnya — penjual langsung mengerjakan pamfletmu dari data ini, jadi kamu tidak perlu mengirim data lagi lewat chat.",
+          guestNote: false,
+          fields: [
+            invField("tema", "Tema Pamflet", "text", true, "Contoh: " + (name.replace(/^Pamflet Iklan — /, "") || "Promo usaha saya")),
+            invField("ukuran", "Ukuran Pamflet", "select", true, "", "", ["Feed Instagram (kotak)", "Story / Status WA (tegak)", "Banner / Spanduk (melebar)", "Cetak A4", "Cetak A3", "Ikuti contoh produk ini"]),
+            extra,
+            invField("isiTeks", "Isi Teks Promo", "textarea", true, "Tulis teks yang mau tampil di pamflet: judul promo, harga, syarat & ketentuan, alamat, jam buka, dll"),
+            invField("kontak", "Nomor WhatsApp / Kontak di Pamflet", "text", true, "Contoh: 0812xxxxxxx")
+          ],
+          covers: null,
+          songs: null,
+          photoLabel: "Foto Produk / Logo Usaha (opsional)",
+          photoMin: 0, photoMax: 3,
+          countdown: "",
+          barcode: false
+        };
+      }
       function invState(pid, spec) {
         if (!invFormState[pid]) {
-          invFormState[pid] = { vals: {}, cover: spec.covers[0], coverReq: "", song: spec.songs[0], songReq: "", photos: [] };
+          invFormState[pid] = { vals: {}, cover: spec.covers ? spec.covers[0] : "", coverReq: "", song: spec.songs ? spec.songs[0] : "", songReq: "", photos: [] };
         }
         return invFormState[pid];
       }
@@ -6222,16 +6550,33 @@
         var spec = invSpecFor(p), st = invState(p.id, spec);
         var box = document.createElement("div"); box.className = "inv-box"; box.id = "invSec-" + p.id;
         var head = document.createElement("div"); head.className = "inv-title";
-        head.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Data Undangan — ' + esc(p.name) + "</span>";
+        head.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>' + esc(spec.titleLabel || "Data Produk") + " — " + esc(p.name) + "</span>";
         box.appendChild(head);
+        /* Keterangan waktu pengerjaan produk ini (dari pengaturan toko) */
+        if (workTimeFor(p)) {
+          var wtRow = document.createElement("div"); wtRow.className = "wt-row";
+          wtRow.innerHTML = workTimeChipHTML(p);
+          box.appendChild(wtRow);
+        }
         var sub = document.createElement("p"); sub.className = "inv-sub";
-        sub.textContent = "Isi data undanganmu di sini selengkap-lengkapnya — penjual langsung mengerjakan undanganmu dari data ini, jadi kamu tidak perlu mengirim data lagi lewat chat.";
+        sub.textContent = spec.subText || "";
         box.appendChild(sub);
         spec.fields.forEach(function (f) {
           var lab = document.createElement("label"); lab.className = "f"; lab.textContent = f.label; lab.htmlFor = "inv-" + p.id + "-" + f.key;
           box.appendChild(lab);
           if (f.kind === "date") {
             box.appendChild(buildInvDateField(p, f, st));
+          } else if (f.kind === "select") {
+            var sel = document.createElement("select");
+            sel.className = "in"; sel.id = "inv-" + p.id + "-" + f.key;
+            (f.options || []).forEach(function (op) {
+              var o = document.createElement("option"); o.value = op; o.textContent = op;
+              sel.appendChild(o);
+            });
+            if (!st.vals[f.key]) st.vals[f.key] = (f.options || [])[0] || "";
+            sel.value = st.vals[f.key];
+            sel.addEventListener("change", function () { st.vals[f.key] = sel.value; });
+            box.appendChild(sel);
           } else {
             var inp;
             if (f.kind === "textarea") { inp = document.createElement("textarea"); inp.rows = 2; }
@@ -6261,9 +6606,11 @@
         addBtn.addEventListener("click", function () { fin.click(); });
         box.appendChild(addBtn);
         var fhint = document.createElement("p"); fhint.className = "hint";
-        fhint.textContent = spec.photoMin === spec.photoMax
-          ? "Lampirkan tepat " + spec.photoMax + " foto terbaikmu — foto-foto ini tampil di undanganmu."
-          : "Lampirkan " + spec.photoMin + "–" + spec.photoMax + " foto terbaikmu — foto-foto ini tampil di undanganmu.";
+        fhint.textContent = spec.photoMin === 0
+          ? "Lampirkan sampai " + spec.photoMax + " foto/logo — akan tampil di " + spec.formNoun + "mu. Boleh dikosongkan bila belum ada."
+          : (spec.photoMin === spec.photoMax
+            ? "Lampirkan tepat " + spec.photoMax + " foto terbaikmu — foto-foto ini tampil di " + spec.formNoun + "mu."
+            : "Lampirkan " + spec.photoMin + "–" + spec.photoMax + " foto terbaikmu — foto-foto ini tampil di " + spec.formNoun + "mu.");
         box.appendChild(fhint);
         function drawPhotos() {
           grid.innerHTML = "";
@@ -6291,7 +6638,8 @@
           });
         });
         drawPhotos(); syncAddBtn();
-        /* ---- Cover: pilihan tema + request sendiri ---- */
+        /* ---- Cover: pilihan tema + request sendiri (khusus Undangan) ---- */
+        if (spec.covers) {
         var clab = document.createElement("label"); clab.className = "f"; clab.textContent = "Cover Undangan"; box.appendChild(clab);
         var copts = document.createElement("div"); copts.className = "pay-opts";
         copts.setAttribute("role", "radiogroup"); copts.setAttribute("aria-label", "Pilihan cover undangan " + p.name);
@@ -6314,11 +6662,15 @@
         creq.value = st.coverReq;
         creq.addEventListener("input", function () { st.coverReq = creq.value; });
         box.appendChild(creq);
-        /* ---- Nama tamu: keterangan tautan manual ---- */
-        var gnote = document.createElement("div"); gnote.className = "inv-note";
-        gnote.innerHTML = "<b>Nama Tamu</b>" + esc(INV_GUEST_TEXT);
-        box.appendChild(gnote);
-        /* ---- Lagu latar: pilihan + request ---- */
+        }
+        /* ---- Nama tamu: keterangan tautan manual (khusus Undangan) ---- */
+        if (spec.guestNote) {
+          var gnote = document.createElement("div"); gnote.className = "inv-note";
+          gnote.innerHTML = "<b>Nama Tamu</b>" + esc(INV_GUEST_TEXT);
+          box.appendChild(gnote);
+        }
+        /* ---- Lagu latar: pilihan + request (khusus Undangan) ---- */
+        if (spec.songs) {
         var slab = document.createElement("label"); slab.className = "f"; slab.textContent = "Lagu Latar"; box.appendChild(slab);
         var sopts = document.createElement("div"); sopts.className = "pay-opts";
         sopts.setAttribute("role", "radiogroup"); sopts.setAttribute("aria-label", "Pilihan lagu latar " + p.name);
@@ -6342,10 +6694,13 @@
         var shint = document.createElement("p"); shint.className = "hint";
         shint.textContent = "Tidak tertarik dengan pilihan lagu di atas? Isi kolom request lagu — bila kolom itu diisi, lagu requestmu yang dipakai.";
         box.appendChild(shint);
-        /* ---- Hitung mundur: keterangan saja ---- */
-        var cnote = document.createElement("div"); cnote.className = "inv-note";
-        cnote.innerHTML = "<b>Hitung Mundur</b>" + esc(spec.countdown);
-        box.appendChild(cnote);
+        }
+        /* ---- Hitung mundur: keterangan saja (khusus Undangan) ---- */
+        if (spec.countdown) {
+          var cnote = document.createElement("div"); cnote.className = "inv-note";
+          cnote.innerHTML = "<b>Hitung Mundur</b>" + esc(spec.countdown);
+          box.appendChild(cnote);
+        }
         /* ---- Barcode: hanya tampil bila deskripsi produk menyebutnya ---- */
         if (spec.barcode) {
           var bnote = document.createElement("div"); bnote.className = "inv-note";
@@ -6389,7 +6744,7 @@
         if (tabbed) {
           var bar = document.createElement("div");
           bar.className = "inv-tabs"; bar.setAttribute("role", "tablist");
-          bar.setAttribute("aria-label", "Pilih undangan yang mau diisi datanya");
+          bar.setAttribute("aria-label", "Pilih produk yang mau diisi datanya");
           pids.forEach(function (pid) {
             var b = document.createElement("button");
             b.type = "button"; b.className = "inv-tab"; b.setAttribute("role", "tab");
@@ -6401,7 +6756,7 @@
           });
           wrap.appendChild(bar);
           var thint = document.createElement("p"); thint.className = "inv-tabs-hint";
-          thint.textContent = "Kamu memesan lebih dari satu undangan — isi data tiap undangan di tabnya masing-masing. Ketuk nama undangannya di atas untuk berpindah mengisi undangan berikutnya.";
+          thint.textContent = "Kamu memesan lebih dari satu produk yang datanya perlu diisi — isi data tiap produk di tabnya masing-masing. Ketuk nama produknya di atas untuk berpindah mengisi produk berikutnya.";
           wrap.appendChild(thint);
         }
         pids.forEach(function (pid) { wrap.appendChild(buildInvSection(prod(pid))); });
@@ -6418,9 +6773,13 @@
           if (!v) return;
           fields.push({ label: f.label.replace(/ \(opsional\)$/, ""), value: f.kind === "date" ? invFmtDate(v) : v });
         });
-        fields.push({ label: "Cover", value: st.cover === "__request" ? "Request sendiri: " + String(st.coverReq || "").trim() : st.cover });
-        fields.push({ label: "Lagu Latar", value: String(st.songReq || "").trim() ? "Request: " + String(st.songReq).trim() : st.song });
-        return { v: 1, product: p.name, fields: fields, photos: st.photos.slice() };
+        if (spec.covers) {
+          fields.push({ label: "Cover", value: st.cover === "__request" ? "Request sendiri: " + String(st.coverReq || "").trim() : st.cover });
+        }
+        if (spec.songs) {
+          fields.push({ label: "Lagu Latar", value: String(st.songReq || "").trim() ? "Request: " + String(st.songReq).trim() : st.song });
+        }
+        return { v: 1, kind: spec.kindLabel || "", product: p.name, fields: fields, photos: st.photos.slice() };
       }
       function invValidate() {
         var pids = Object.keys(cart).filter(function (pid) { return !!invSpecFor(prod(pid)); });
@@ -6429,13 +6788,13 @@
           for (var j = 0; j < spec.fields.length; j++) {
             var f = spec.fields[j];
             if (f.required && !String(st.vals[f.key] || "").trim()) {
-              return { pid: pid, key: f.key, msg: "Data undangan belum lengkap: isi dulu \u201C" + f.label + "\u201D untuk " + p.name + ", supaya penjual bisa langsung mengerjakan undanganmu." };
+              return { pid: pid, key: f.key, msg: "Data " + spec.formNoun + " belum lengkap: isi dulu \u201C" + f.label + "\u201D untuk " + p.name + ", supaya penjual bisa langsung mengerjakan " + spec.formNoun + "mu." };
             }
           }
           if (st.photos.length < spec.photoMin) {
-            return { pid: pid, key: "", msg: "Data undangan belum lengkap: lampirkan minimal " + spec.photoMin + " foto untuk " + p.name + " (sekarang " + st.photos.length + " foto)." };
+            return { pid: pid, key: "", msg: "Data " + spec.formNoun + " belum lengkap: lampirkan minimal " + spec.photoMin + " foto untuk " + p.name + " (sekarang " + st.photos.length + " foto)." };
           }
-          if (st.cover === "__request" && !String(st.coverReq || "").trim()) {
+          if (spec.covers && st.cover === "__request" && !String(st.coverReq || "").trim()) {
             return { pid: pid, key: "coverReq", msg: "Kamu memilih Request Cover Sendiri untuk " + p.name + " — tulis dulu request covermu di kolom request cover." };
           }
         }
@@ -6451,6 +6810,145 @@
           var el = $("inv-" + err.pid + "-" + err.key);
           if (el) setTimeout(function () { try { el.focus(); } catch (e) {} }, 350);
         }
+      }
+
+      /* ================= BAGIAN "DIALIHKAN KE WHATSAPP" (CHECKOUT) =================
+         Jasa CV, PPT, Olah Data, Transkrip & Toko Online TIDAK memakai
+         form isian di checkout: pengerjaannya lewat WhatsApp karena berupa
+         file dan cukup lama. Di checkout jasanya tampil dalam satu kotak
+         keterangan — tanpa kolom isian — berisi nama jasa + keterangan
+         waktu pengerjaannya (dari pengaturan toko, lihat workTimeFor). */
+      var WA_REDIRECT_CATS = { "CV": 1, "PPT": 1, "Olah Data": 1, "Transkrip": 1, "Toko Online": 1 };
+      var waRenderSig = "";
+      function renderWaForms() {
+        var wrap = $("waFormWrap"); if (!wrap) return;
+        var pids = Object.keys(cart).filter(function (pid) {
+          var p = prod(pid);
+          return p && !p.fisik && !!WA_REDIRECT_CATS[p.cat];
+        });
+        var sig = pids.join(",");
+        wrap.classList.toggle("hidden", !pids.length);
+        if (sig === waRenderSig) return;
+        waRenderSig = sig;
+        wrap.innerHTML = "";
+        if (!pids.length) return;
+        var box = document.createElement("div"); box.className = "wa-box";
+        var head = document.createElement("div"); head.className = "inv-title";
+        head.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.11.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.94-4.45 9.94-9.93C21.98 6.45 17.52 2 12.04 2z"/></svg><span>Dialihkan ke WhatsApp</span>';
+        box.appendChild(head);
+        var sub = document.createElement("p"); sub.className = "inv-sub";
+        sub.textContent = "Dialihkan ke WhatsApp — berupa file, pengerjaan cukup lama. Jasa di bawah ini tidak memakai kolom isian di sini: setelah pesanan dibuat, penjual menghubungimu lewat WhatsApp untuk menerima bahan/file dan mengerjakannya.";
+        box.appendChild(sub);
+        pids.forEach(function (pid) {
+          var p = prod(pid);
+          var row = document.createElement("div"); row.className = "wa-row";
+          var nm = document.createElement("span"); nm.className = "wa-nm"; nm.textContent = p.name;
+          row.appendChild(nm);
+          if (workTimeFor(p)) {
+            var chip = document.createElement("span");
+            chip.innerHTML = workTimeChipHTML(p);
+            row.appendChild(chip.firstChild);
+          }
+          box.appendChild(row);
+        });
+        wrap.appendChild(box);
+      }
+
+      /* ================= FORM DETAIL BARANG THRIFTING (CHECKOUT) =================
+         Tiap barang thrifting di keranjang dapat bagian isian sendiri di
+         checkout: Ukuran (pilihan, mengikuti jenis barangnya), Warna
+         (isian), dan Kondisi — nilainya tetap "Kondisi Baik" (ketetapan
+         toko; kata lain untuk kondisi tidak dipakai di mana pun).
+         Alamat pengiriman & pilihan kurir tetap memakai form yang sudah
+         ada di bawahnya. Isian menempel ke item pesanan (items[].thrift_form)
+         dan ringkasannya masuk catatan pesanan Thrifting. */
+      var thriftFormState = {}; /* pid -> { ukuran, warna } */
+      var thriftRenderSig = "";
+      function thriftSizeOptions(p) {
+        var s = ((p.sub || "") + " " + (p.name || "")).toLowerCase();
+        if (/topi/.test(s)) return ["All Size (dewasa)", "Ukuran Anak", "Sesuai yang tersedia — penjual konfirmasi via WhatsApp"];
+        return ["S", "M", "L", "XL", "XXL", "Sesuai yang tersedia — penjual konfirmasi via WhatsApp"];
+      }
+      function thriftState(pid, p) {
+        if (!thriftFormState[pid]) {
+          thriftFormState[pid] = { ukuran: thriftSizeOptions(p)[0] || "", warna: "" };
+        }
+        return thriftFormState[pid];
+      }
+      function buildThriftSection(p) {
+        var st = thriftState(p.id, p);
+        var box = document.createElement("div"); box.className = "inv-box thrift-box"; box.id = "thrSec-" + p.id;
+        var head = document.createElement("div"); head.className = "inv-title";
+        head.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Detail Barang — ' + esc(p.name) + "</span>";
+        box.appendChild(head);
+        var sub = document.createElement("p"); sub.className = "inv-sub";
+        sub.textContent = "Isi ukuran & warna yang kamu mau untuk barang ini — penjual menyiapkan barang sesuai isianmu ini.";
+        box.appendChild(sub);
+        var ulab = document.createElement("label"); ulab.className = "f"; ulab.textContent = "Ukuran"; ulab.htmlFor = "thr-" + p.id + "-ukuran";
+        box.appendChild(ulab);
+        var usel = document.createElement("select");
+        usel.className = "in"; usel.id = "thr-" + p.id + "-ukuran";
+        thriftSizeOptions(p).forEach(function (op) {
+          var o = document.createElement("option"); o.value = op; o.textContent = op;
+          usel.appendChild(o);
+        });
+        usel.value = st.ukuran;
+        usel.addEventListener("change", function () { st.ukuran = usel.value; });
+        box.appendChild(usel);
+        var wlab = document.createElement("label"); wlab.className = "f"; wlab.textContent = "Warna"; wlab.htmlFor = "thr-" + p.id + "-warna";
+        box.appendChild(wlab);
+        var win = document.createElement("input");
+        win.type = "text"; win.className = "in"; win.id = "thr-" + p.id + "-warna";
+        win.placeholder = "Contoh: hitam — atau tulis \u201Csesuai foto\u201D";
+        win.value = st.warna || "";
+        win.addEventListener("input", function () { st.warna = win.value; });
+        box.appendChild(win);
+        var klab = document.createElement("label"); klab.className = "f"; klab.textContent = "Kondisi";
+        box.appendChild(klab);
+        var kfix = document.createElement("div"); kfix.className = "inv-fixed"; kfix.textContent = "✓ Kondisi Baik";
+        box.appendChild(kfix);
+        return box;
+      }
+      function renderThriftForms() {
+        var wrap = $("thriftFormWrap"); if (!wrap) return;
+        Object.keys(thriftFormState).forEach(function (pid) { if (!cart[pid]) delete thriftFormState[pid]; });
+        var pids = Object.keys(cart).filter(function (pid) { var p = prod(pid); return p && p.fisik; });
+        var sig = pids.join(",");
+        wrap.classList.toggle("hidden", !pids.length);
+        if (sig === thriftRenderSig) return;
+        thriftRenderSig = sig;
+        wrap.innerHTML = "";
+        pids.forEach(function (pid) { wrap.appendChild(buildThriftSection(prod(pid))); });
+      }
+      function thriftValidate() {
+        var pids = Object.keys(cart).filter(function (pid) { var p = prod(pid); return p && p.fisik; });
+        for (var i = 0; i < pids.length; i++) {
+          var p = prod(pids[i]), st = thriftState(pids[i], p);
+          if (!String(st.ukuran || "").trim()) {
+            return { pid: pids[i], msg: "Detail barang belum lengkap: pilih dulu Ukuran untuk " + p.name + "." };
+          }
+          if (!String(st.warna || "").trim()) {
+            return { pid: pids[i], msg: "Detail barang belum lengkap: isi dulu Warna untuk " + p.name + " (atau tulis \u201Csesuai foto\u201D)." };
+          }
+        }
+        return null;
+      }
+      function thriftFocusErr(err) {
+        var sec = $("thrSec-" + err.pid);
+        if (sec) sec.scrollIntoView({ block: "center", behavior: "smooth" });
+        var el = $("thr-" + err.pid + "-warna");
+        if (el) setTimeout(function () { try { el.focus(); } catch (e) {} }, 350);
+      }
+      function thriftCollect(pid) {
+        var p = prod(pid), st = thriftState(pid, p);
+        return {
+          v: 1, product: p.name,
+          fields: [
+            { label: "Ukuran", value: String(st.ukuran || "") },
+            { label: "Warna", value: String(st.warna || "").trim() },
+            { label: "Kondisi", value: "Kondisi Baik" }
+          ]
+        };
       }
 
       function renderCart() {
@@ -6559,9 +7057,14 @@
         if (coO) coO.textContent = ongTxt;
         if (coT) coT.textContent = totTxt;
         renderShipOptions();
-        /* Form Data Undangan mengikuti isi keranjang (hanya tampil bila
-           ada jasa Undangan di keranjang) */
+        /* Bagian-bagian produk di form checkout mengikuti isi keranjang:
+           form Data Undangan/Pamflet (bila ada jasa Undangan/Pamflet),
+           kotak "Dialihkan ke WhatsApp" (bila ada jasa CV/PPT/Olah Data/
+           Transkrip/Toko Online), dan form Detail Barang (bila ada
+           barang thrifting). */
         renderInvForms();
+        renderWaForms();
+        renderThriftForms();
       }
 
       /* ================= DETAIL PEMBAYARAN (MANDIRI & DANA) ================= */
@@ -7208,6 +7711,110 @@
           refreshThread();
         });
       });
+      /* ================= KONSINYASI — kartu ajakan di bawah thrifting =================
+         Tombol emas membuka Live Chat (perihal terisi ajakan konsinyasi).
+         Tombol "Daftar Kerja Sama" membuka form singkat; saat dikirim,
+         pendaftaran diteruskan ke pemilik LEWAT LIVE CHAT sebagai pesan
+         pendaftaran konsinyasi di utas chat pembeli ini (perihal
+         "Pendaftaran Konsinyasi — titip produk di TTG"), lengkap dengan
+         foto barang sebagai lampiran bila ada & ukurannya ≤ 2 MB.
+         Kalau utas masih di antrian ('waiting'), pesan ditahan dulu lalu
+         otomatis terkirim begitu utas jadi 'active'. */
+      var konsPhoto = null; /* {name, data} foto barang dari form konsinyasi */
+      var konsPending = null; /* {name, text, fileUrl} pendaftaran menunggu utas aktif */
+      var konsWaitTimer = null;
+      function openKonsForm() { $("konsOverlay").classList.add("open"); }
+      function closeKonsForm() { $("konsOverlay").classList.remove("open"); }
+      $("konsDaftarBtn").addEventListener("click", openKonsForm);
+      $("konsClose").addEventListener("click", closeKonsForm);
+      $("konsOverlay").addEventListener("click", function (e) { if (e.target === this) closeKonsForm(); });
+      $("konsChatBtn").addEventListener("click", function () {
+        var t = $("liveChatTopic");
+        if (t && !t.value.trim()) t.value = "Konsinyasi — mau titip produk di TTG";
+        openLiveChat();
+      });
+      $("konsFoto").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        var wrap = $("konsFotoPrevWrap"), img = $("konsFotoPrev"), nm = $("konsFotoName");
+        if (!f) { konsPhoto = null; wrap.classList.add("hidden"); return; }
+        if (f.size > 2 * 1024 * 1024) {
+          konsPhoto = { name: f.name, data: "" };
+          img.removeAttribute("src");
+          nm.textContent = f.name + " — foto terlalu besar (maks 2 MB), jadi namanya saja yang tercatat; kirim foto aslinya lewat chat ya.";
+          wrap.classList.remove("hidden");
+          return;
+        }
+        var r = new FileReader();
+        r.onload = function () {
+          konsPhoto = { name: f.name, data: String(r.result || "") };
+          img.src = konsPhoto.data;
+          nm.textContent = f.name;
+          wrap.classList.remove("hidden");
+        };
+        r.readAsDataURL(f);
+      });
+      function konsSendNow() {
+        if (!konsPending || !chatThread || chatThread.status !== "active") return false;
+        var p = konsPending; konsPending = null;
+        var name = chatThread.buyer_name || p.name;
+        var m = { from: "buyer", name: name, text: p.text, ts: Date.now(), read: true, _cid: "local-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), _local: true };
+        if (p.fileUrl) {
+          try { var fj = JSON.parse(p.fileUrl); if (fj && fj.name) { m.fileName = fj.name; m.fileData = fj.data || ""; m.fileIsImg = !!fj.isImg; } } catch (e) {}
+        }
+        chatMsgs.push(m);
+        renderChat();
+        var api = sbChat();
+        if (api) api.send(chatThread.id, name, p.text, p.fileUrl).then(function () { refreshThread(); }).catch(function () { refreshThread(); });
+        return true;
+      }
+      function konsWaitActive() {
+        if (konsWaitTimer) clearInterval(konsWaitTimer);
+        var tries = 0;
+        konsWaitTimer = setInterval(function () {
+          tries++;
+          if (konsSendNow()) {
+            clearInterval(konsWaitTimer); konsWaitTimer = null;
+            toast("Pendaftaran konsinyasimu sudah terkirim ke pemilik lewat Live Chat.");
+          } else if (tries > 90) { clearInterval(konsWaitTimer); konsWaitTimer = null; }
+        }, 2000);
+      }
+      $("konsForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $("konsName").value.trim();
+        var wa = $("konsWa").value.trim();
+        var jenis = $("konsJenis").value.trim();
+        if (!name) { toast("Isi namamu dulu ya."); $("konsName").focus(); return; }
+        if (!wa) { toast("Isi nomor WhatsApp-mu dulu ya."); $("konsWa").focus(); return; }
+        if (!jenis) { toast("Isi jenis barangnya dulu ya."); $("konsJenis").focus(); return; }
+        var api = sbChat();
+        if (!api) { toast("Chat belum terhubung ke server — coba lagi sebentar lagi ya."); return; }
+        var text = "PENDAFTARAN KONSINYASI — Titip Produk di TTG\n" +
+          "Nama: " + name + "\n" +
+          "Nomor WhatsApp: " + wa + "\n" +
+          "Jenis Barang: " + jenis + "\n" +
+          (konsPhoto ? "Foto barang terlampir." : "Foto barang: menyusul lewat chat.");
+        var fileUrl = konsPhoto ? JSON.stringify({ name: konsPhoto.name, data: konsPhoto.data || "", isImg: true }) : null;
+        konsPending = { name: name, text: text, fileUrl: fileUrl };
+        var btn = $("konsSubmitBtn");
+        btn.disabled = true; btn.textContent = "Mengirim…";
+        function done() {
+          btn.disabled = false; btn.textContent = "Kirim Pendaftaran";
+          closeKonsForm();
+          openLiveChat();
+          if (konsSendNow()) toast("Pendaftaran konsinyasimu sudah terkirim ke pemilik lewat Live Chat.");
+          else { konsWaitActive(); toast("Pendaftaranmu disiapkan — begitu giliran chatmu aktif, pesan pendaftarannya otomatis terkirim ke pemilik."); }
+        }
+        if (chatThread && (chatThread.status === "active" || chatThread.status === "waiting")) { done(); return; }
+        api.start(name, "Pendaftaran Konsinyasi — titip produk di TTG").then(function (raw) {
+          var th = normThread(raw);
+          if (th) { chatThread = th; chatMsgs = []; }
+          done();
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = "Kirim Pendaftaran";
+          konsPending = null;
+          toast("Gagal mengirim pendaftaran — periksa koneksimu lalu coba lagi.");
+        });
+      });
       /* ================= CHECKOUT (TANPA WHATSAPP) ================= */
       /* Layar Periksa Nomor HP — hanya untuk checkout yang berisi jasa
          Toko Online. "Nomor Sudah Benar, Lanjut" menandai nomor sudah
@@ -7273,15 +7880,17 @@
           lines.push("• " + p.name + " x" + cart[pid] + " = " + (isAsk(p) ? "Tanya Harga" : rp(sub)));
         });
         var hasFisikOrder = items.some(function (it) { return it.fisik; });
-        /* ===== FORM DATA UNDANGAN (KHUSUS JASA UNDANGAN) =====
-           Bila keranjang berisi jasa Undangan, data undangannya WAJIB
+        /* ===== FORM DATA UNDANGAN & PAMFLET (JASA UNDANGAN / PAMFLET) =====
+           Bila keranjang berisi jasa Undangan atau Pamflet, datanya WAJIB
            sudah diisi pembeli di form checkout — pesanan tidak dibuat
-           bila ada isian wajib yang kosong. Data yang terkumpul menempel
-           ke item undangan di pesanan (items[].inv_form; foto sebagai
+           bila ada isian wajib yang kosong (validasi otomatis menunjuk
+           tab produk pertama yang belum lengkap). Data yang terkumpul
+           menempel ke item di pesanan (items[].inv_form; foto sebagai
            data URL seperti bukti pembayaran) dan ringkasan terbacanya
            ditambahkan ke catatan pesanan Jasa Online, supaya penjual bisa
            langsung mengerjakan tanpa menanyakan data lagi lewat chat.
-           Jasa lain (CV, Pamflet, dll) tidak terpengaruh aturan ini. */
+           Jasa CV, PPT, Olah Data, Transkrip & Toko Online tidak memakai
+           form ini (dialihkan ke WhatsApp). */
         var invNoteSuffix = "";
         var invErr = invValidate();
         if (invErr) { toast(invErr.msg); invFocusErr(invErr); return; }
@@ -7290,12 +7899,30 @@
           if (!invSpecFor(prod(it.pid))) return;
           var data = invCollect(it.pid);
           it.inv_form = data;
-          var bl = ["— DATA UNDANGAN: " + data.product + " —"];
+          var bl = ["— DATA " + (data.kind || "PRODUK").toUpperCase() + ": " + data.product + " —"];
           data.fields.forEach(function (fd) { bl.push(fd.label + ": " + fd.value); });
           bl.push("Foto: " + data.photos.length + " foto terlampir pada data pesanan ini (items → inv_form → photos).");
           invBlocks.push(bl.join("\n"));
         });
         if (invBlocks.length) invNoteSuffix = (note ? "\n\n" : "") + invBlocks.join("\n\n");
+        /* ===== FORM DETAIL BARANG (KHUSUS THRIFTING) =====
+           Ukuran & Warna tiap barang thrifting WAJIB terisi; Kondisi
+           selalu "Kondisi Baik". Data menempel ke item pesanan
+           (items[].thrift_form) dan ringkasannya ditambahkan ke catatan
+           pesanan Thrifting. */
+        var thriftNoteSuffix = "";
+        var thriftErr = thriftValidate();
+        if (thriftErr) { toast(thriftErr.msg); thriftFocusErr(thriftErr); return; }
+        var thriftBlocks = [];
+        items.forEach(function (it) {
+          if (!it.fisik) return;
+          var tdata = thriftCollect(it.pid);
+          it.thrift_form = tdata;
+          var tbl = ["— DETAIL BARANG: " + tdata.product + " —"];
+          tdata.fields.forEach(function (fd) { tbl.push(fd.label + ": " + fd.value); });
+          thriftBlocks.push(tbl.join("\n"));
+        });
+        if (thriftBlocks.length) thriftNoteSuffix = (note ? "\n\n" : "") + thriftBlocks.join("\n\n");
         /* Alamat: barang fisik/thrifting wajib form berstruktur; jasa memakai kolom alamat biasa */
         var addr = "", addrParts = null;
         if (hasFisikOrder) {
@@ -7397,7 +8024,7 @@
           var no = freshBatchNo();
           var ord = {
             id: "o" + nowTs + (isThrift ? "-t" : "-j"), no: no, name: name,
-            addr: addr, addrParts: isThrift ? addrParts : null, phone: checkoutPhone || buyerWa, note: isThrift ? note : note + invNoteSuffix,
+            addr: addr, addrParts: isThrift ? addrParts : null, phone: checkoutPhone || buyerWa, note: isThrift ? note + thriftNoteSuffix : note + invNoteSuffix,
             items: partItems, total: partTotal, ongkir: partOngkir,
             shipWeightKg: isThrift ? cartWeightKg() : 0,
             shipName: isThrift && shipSel ? shipSel.name : "", shipZone: isThrift && shipSel ? shipZoneName(shipZone) : "",
@@ -7998,7 +8625,7 @@
       $("storeName").textContent = settings.storeName;
       applyStoreBranding(); /* header langsung memakai nama, deskripsi & logo tersimpan */
       renderChips(); renderGrid(); renderCart(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
-      restorePersistedView(); /* buka kembali tab/menu terakhir sebelum refresh (Belanja / Keranjang / Riwayat / FAQ langsung; Detail Pesanan & Ringkasan Pesanan diselesaikan setelah pesanan termuat dari server) — kecuali bila aplikasi dibuka dari awal dan layar sambutan tampil: langsung Belanja */
+      restorePersistedView(); /* buka kembali tab/menu terakhir sebelum refresh (Belanja / Keranjang / Riwayat / FAQ / Tentang Kami langsung; Detail Pesanan & Ringkasan Pesanan diselesaikan setelah pesanan termuat dari server) — kecuali bila aplikasi dibuka dari awal dan layar sambutan tampil: langsung Belanja */
       /* Banner Thrifting di tampilan depan: tombol & foto menyaring katalog ke kategori "Thrifting" */
       function showFisikCatalog() {
         activeCat = "Thrifting"; renderChips(); renderGrid();
@@ -8104,6 +8731,9 @@
           desc: r.description || ""
         };
         if (r.sub) p.sub = r.sub;
+        /* Waktu pengerjaan khusus produk ini (diisi pemilik lewat aplikasi
+           pemilik bila kolomnya tersedia) — menimpa waktu per kategori. */
+        if (typeof r.work_time === "string" && r.work_time) p.workTime = r.work_time;
         if (fisik) { p.fisik = true; p.thrift = true; p.weight = Number(r.weight) > 0 ? Number(r.weight) : 1; }
         return p;
       }
@@ -8138,6 +8768,21 @@
         }
         if (typeof r.dana === "string" && r.dana) settings.danaNo = r.dana;
         if (Array.isArray(r.ship_rates) && r.ship_rates.length) settings.shipRates = r.ship_rates;
+        /* Waktu pengerjaan per kategori (diubah pemilik lewat aplikasi
+           pemilik, tersimpan sebagai JSON di kolom work_times): gabungkan
+           ke settings.workTimes menimpa nilai awal per kategori yang sama.
+           Bila kolomnya belum ada / kosong, nilai awal tetap dipakai. */
+        if (r.work_times) {
+          try {
+            var wj = (typeof r.work_times === "string") ? JSON.parse(r.work_times) : r.work_times;
+            if (wj && typeof wj === "object") {
+              if (!settings.workTimes) settings.workTimes = {};
+              Object.keys(wj).forEach(function (k) {
+                if (typeof wj[k] === "string" && wj[k]) settings.workTimes[k] = wj[k];
+              });
+            }
+          } catch (e) {}
+        }
       }
       /* ================= PEMETAAN PESANAN ================= */
       function orderToRow(o) {
@@ -8347,10 +8992,13 @@
           items: (o.items || []).map(function (it) {
             var p = (typeof prod === "function") ? prod(it.pid) : null;
             var io = { product_id: it.pid, name: it.name || "", qty: it.qty || 0, price: it.price || 0, img: (p && p.img) || it.img || "" };
-            /* Data Form Undangan (hanya ada pada item jasa Undangan yang
-               formulirnya diisi pembeli saat checkout): ikut tersimpan
-               apa adanya di items pesanan di server. */
+            /* Data Form Undangan/Pamflet (hanya ada pada item jasa Undangan
+               atau Pamflet yang formulirnya diisi pembeli saat checkout):
+               ikut tersimpan apa adanya di items pesanan di server. */
             if (it.inv_form) io.inv_form = it.inv_form;
+            /* Data Detail Barang (hanya ada pada item thrifting: Ukuran,
+               Warna, Kondisi Baik yang diisi pembeli saat checkout). */
+            if (it.thrift_form) io.thrift_form = it.thrift_form;
             return io;
           }),
           subtotal: row.subtotal, ongkir: row.ongkir, total: row.total,
