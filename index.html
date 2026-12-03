@@ -4606,6 +4606,96 @@
           orders.push(co);
         });
       }
+      /* ================= CACHE TAB RIWAYAT (PESANAN TERVERIFIKASI) =================
+         Pola yang sama persis seperti cache Menunggu Verifikasi di atas,
+         khusus untuk pesanan yang sudah terverifikasi: daftar pesanan
+         "Sudah Bayar" TERAKHIR yang berhasil dimuat dari server disimpan
+         di perangkat ini (localStorage, kunci
+         "ttg:v1:riwayat-terverifikasi"). Saat aplikasi dibuka /
+         di-refresh, daftar tersimpan itu langsung ditampilkan di tab
+         Riwayat — kartu pesanannya beserta tanda "Sudah Bayar" — TANPA
+         menunggu jawaban server, dan tetap tampil walau aplikasi sempat
+         ditutup; begitu server menjawab, tampilannya diperbarui dengan
+         data terbaru (server tetap sumber kebenaran). Cache ditulis
+         HANYA oleh lapisan Supabase setiap pemuatan pesanan dari server
+         BERHASIL (saveHistoryCache), dan dibaca sekali saat toko dibuka
+         (loadHistoryCache, sebelum gambar pertama, bersamaan dengan
+         loadPendingCache). Bila belum pernah ada cache, tab Riwayat
+         tampil seperti biasa (kosong sampai server menjawab). Pesanan
+         dari cache ditandai _fromCache: begitu server menjawab, pesanan
+         cache yang tidak ada di jawaban server dibuang oleh mergeOrders
+         di lapisan Supabase, dan yang ada diperbarui isinya dari server. */
+      var HISTORY_CACHE_KEY = STORE_LS_PREFIX + "riwayat-terverifikasi";
+      function saveHistoryCache() {
+        if (!storeLsAvailable) return;
+        try {
+          var verified = orders.filter(function (o) { return !!o && payStatusOf(o) === "Sudah Bayar"; });
+          var str = JSON.stringify(verified);
+          if (str.length > 600000) str = JSON.stringify(verified.map(historyCacheLightCopy));
+          storeWriteRaw(HISTORY_CACHE_KEY, str);
+        } catch (e) {}
+      }
+      /* Salinan ringkas untuk cache Riwayat bila daftarnya besar: isi
+         foto bukti yang panjang (data URL) dikosongkan — tanda
+         "Sudah Bayar" pada kartu datang dari status bayarnya, bukan
+         dari foto, jadi kartu tetap tampil lengkap; foto aslinya
+         datang dari server (mengosongkannya juga mencegah thumbnail
+         bukti rusak di kotak pembayaran Riwayat, yang memakai isi
+         foto sebagai alamat gambar). File hasil raksasa & preview-nya
+         ikut dikosongkan seperti pada penyimpanan pesanan biasa (nama
+         file, sandi, dan hitungan unduhannya tetap). Data formulir
+         Undangan/Pamflet per barang tetap disimpan (label & isinya
+         tampil di panel Detail kartu Riwayat) — yang dikosongkan
+         hanya data foto lampirannya, jumlah fotonya tetap tercatat. */
+      function historyCacheLightCopy(o) {
+        var c = {}, k;
+        for (k in o) if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k];
+        if (typeof c.proof === "string" && c.proof.length > 512) c.proof = "";
+        if (c.delivery && typeof c.delivery === "object") {
+          var d = {};
+          for (k in c.delivery) if (Object.prototype.hasOwnProperty.call(c.delivery, k)) d[k] = c.delivery[k];
+          if (typeof d.fileData === "string" && d.fileData.length > 200000) { d.fileData = ""; d.fileLocalOnly = true; }
+          if (typeof d.preview === "string" && d.preview.length > 200000) d.preview = "";
+          c.delivery = d;
+        }
+        c.items = (o.items || []).map(function (it) {
+          if (!it || typeof it !== "object") return it;
+          var n = {}, j;
+          for (j in it) if (Object.prototype.hasOwnProperty.call(it, j)) n[j] = it[j];
+          if (n.inv_form && typeof n.inv_form === "object") {
+            var iv = {}, m;
+            for (m in n.inv_form) if (Object.prototype.hasOwnProperty.call(n.inv_form, m)) iv[m] = n.inv_form[m];
+            if (Array.isArray(iv.photos)) {
+              iv.photos = iv.photos.map(function (ph) {
+                if (!ph || typeof ph !== "object") return ph;
+                return { name: ph.name || "", data: "" };
+              });
+            }
+            n.inv_form = iv;
+          }
+          return n;
+        });
+        return c;
+      }
+      function loadHistoryCache() {
+        if (!storeLsAvailable) return;
+        var raw = storeReadRaw(HISTORY_CACHE_KEY);
+        if (!raw) return;
+        storePersistLast[HISTORY_CACHE_KEY] = raw;
+        var arr = null;
+        try { arr = JSON.parse(raw); } catch (e) {}
+        if (!Array.isArray(arr)) return;
+        arr.forEach(function (co) {
+          if (!co || !co.no) return;
+          /* Gerbang verifikasi Riwayat tetap berlaku untuk cache:
+             hanya pesanan "Sudah Bayar" yang boleh tampil di sini. */
+          if (payStatusOf(co) !== "Sudah Bayar") return;
+          var dup = orders.some(function (o) { return o.no === co.no; });
+          if (dup) return;
+          co._fromCache = true;
+          orders.push(co);
+        });
+      }
       function buildPendingCard(o) {
         var ps = payStatusOf(o);
         var card = document.createElement("div"); card.className = "sp-card";
@@ -9809,6 +9899,7 @@
       /* ================= INIT ================= */
       loadPersistedStore(); /* muat data tersimpan di perangkat (keranjang, pesanan, produk, pengaturan, chat) — bila belum ada simpanan, data yang sudah ada di halaman ini dipakai apa adanya, tidak di-reset */
       loadPendingCache(); /* tampilkan dulu daftar Menunggu Verifikasi terakhir yang tersimpan di perangkat (kartu + angka jumlah di tab langsung muncul saat refresh) — diperbarui begitu jawaban server tiba */
+      loadHistoryCache(); /* tampilkan dulu daftar Riwayat terverifikasi (Sudah Bayar) terakhir yang tersimpan di perangkat (kartu pesanan + tanda Sudah Bayar langsung muncul saat aplikasi dibuka / di-refresh, tidak hilang walau aplikasi ditutup) — diperbarui begitu jawaban server tiba */
       restoreCheckoutDraft(); /* muat draf isian form (checkout, konsinyasi, chat) yang tersimpan di perangkat — isian pembeli tampil lagi setelah refresh, tidak dikosongkan */
       labelOrderKinds(); /* pastikan label jenis tiap pesanan tegas (jasa / thrifting / campuran = 1 paket) — pesanan TIDAK dipecah */
       $("storeName").textContent = settings.storeName;
@@ -10147,6 +10238,12 @@
                dibuka / di-refresh berikutnya tab Menunggu Verifikasi
                langsung tampil dari simpanan itu tanpa menunggu server. */
             try { if (typeof savePendingCache === "function") savePendingCache(); } catch (e) {}
+            /* Sama untuk pesanan yang sudah terverifikasi: simpan daftar
+               "Sudah Bayar" terbaru ini ke perangkat, supaya saat aplikasi
+               dibuka / di-refresh berikutnya tab Riwayat langsung tampil
+               dari simpanan itu (kartu + tanda Sudah Bayar) tanpa menunggu
+               server dan tidak hilang walau aplikasi sempat ditutup. */
+            try { if (typeof saveHistoryCache === "function") saveHistoryCache(); } catch (e) {}
           });
       }
       function loadProductsSettings() {
