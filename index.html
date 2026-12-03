@@ -826,6 +826,17 @@
       .order-items .oi-name { flex: 1; min-width: 0; }
       .order-addr { font-size: .83rem; margin-top: 8px; line-height: 1.55; }
       .order-addr span { color: var(--ink-soft); }
+      /* Blok data Undangan/Pamflet yang rapih di halaman Detail Pesanan
+         pembeli: dibaca dari items[].inv_form tiap produk (label dipendekkan
+         & field yang berhubungan digabung sebaris), menggantikan teks mentah
+         "— DATA ... —" yang dulu menempel di catatan pesanan. */
+      .inv-data-box {
+        margin-top: 12px; background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 12px; padding: 11px 13px; font-size: .88rem; line-height: 1.55;
+      }
+      .inv-data-box .idb-title { font-weight: 800; color: var(--brand-dark); margin-bottom: 4px; }
+      .inv-data-box .idb-line { padding: 1px 0; overflow-wrap: break-word; }
+      .inv-data-box .idb-line b { font-weight: 700; }
       .status {
         display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 800;
         padding: 4px 11px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em;
@@ -8560,6 +8571,130 @@
         selesai: "Selesai — pesanan yang sudah selesai",
         dibatalkan: "Dibatalkan — pesanan yang dibatalkan"
       };
+      /* Baris nomor HP pembeli untuk blok alamat di kartu Riwayat & halaman
+         Detail Pesanan: tampil bila nomornya ketemu dan belum tertulis di
+         dalam teks alamatnya (alamat pesanan fisik sudah memuat nomor HP
+         di ujungnya, jadi tidak didobel). Blok alamat TIDAK lagi memuat
+         baris "Catatan:" — catatan pesanan berisi teks mentah data
+         Undangan/Pamflet yang tampilnya berantakan; datanya sendiri kini
+         tampil rapih per produk di halaman Detail Pesanan (lihat
+         buildInvDataBox di bawah). */
+      function orderPhoneLineHtml(o) {
+        var ph = orderPhone(o);
+        if (!ph) return "";
+        var addrDigits = String(o.addr || "").replace(/[^0-9]/g, "");
+        var phCore = ph.replace(/^0+/, "");
+        if (phCore && addrDigits.indexOf(phCore) >= 0) return "";
+        return '<br /><span>HP:</span> ' + esc(ph);
+      }
+      /* ================= BLOK DATA UNDANGAN / PAMFLET (DETAIL PESANAN) =================
+         Data isian Undangan/Pamflet dibaca dari items[].inv_form tiap produk
+         dan ditampilkan sebagai blok rapih di halaman Detail Pesanan —
+         menggantikan teks mentah "— DATA UNDANGAN: ... —" / "— DATA
+         PAMFLET: ... —" yang dulu tampil menyatu di bagian Catatan.
+         NILAI isian pembeli tidak diubah, dikurangi, atau diurut ulang:
+         yang dipersingkat hanya cara tampilnya — label dipendekkan dan
+         field yang berhubungan digabung sebaris (mempelai, orang tua,
+         akad, resepsi, acara, amplop digital, tema+ukuran pamflet).
+         Field yang tidak dikenali polanya tampil apa adanya (label: nilai)
+         supaya tidak ada data yang hilang. */
+      function invDataTitle(inv, it) {
+        var kind = (inv && inv.kind) || "";
+        var product = (inv && inv.product) || (it && it.name) || "";
+        var short = product;
+        var idx = product.indexOf(" — ");
+        if (idx >= 0) short = product.slice(idx + 3);
+        return "Data " + kind + (short ? " — " + short : "");
+      }
+      function invDataLines(inv) {
+        var fields = (inv && Array.isArray(inv.fields)) ? inv.fields : [];
+        var byLabel = {};
+        fields.forEach(function (f) {
+          if (f && f.label && !(f.label in byLabel)) byLabel[f.label] = String(f.value == null ? "" : f.value);
+        });
+        var consumed = {};
+        function has(l) { return (l in byLabel) && !consumed[l]; }
+        function take(l) { consumed[l] = true; return byLabel[l]; }
+        function takeJoin(labels, sep) {
+          var parts = [];
+          labels.forEach(function (l) { if (has(l)) parts.push(take(l)); });
+          return parts.join(sep);
+        }
+        var RENAME = {
+          "Periode Promo": "Periode",
+          "Isi Teks Promo": "Isi teks",
+          "Nomor WhatsApp / Kontak di Pamflet": "Kontak",
+          "Lagu Latar": "Lagu",
+          "Alamat Lengkap Lokasi Acara (untuk Peta)": "Lokasi"
+        };
+        var lines = [];
+        fields.forEach(function (f) {
+          if (!f || !f.label || consumed[f.label]) return;
+          var label = f.label;
+          if (label === "Nama Mempelai Wanita" || label === "Nama Mempelai Pria") {
+            var mp = takeJoin(["Nama Mempelai Wanita", "Nama Mempelai Pria"], " & ");
+            if (mp) lines.push({ label: "Mempelai", value: mp });
+            return;
+          }
+          if (label === "Nama Orang Tua Mempelai Wanita" || label === "Nama Orang Tua Mempelai Pria") {
+            var ot = takeJoin(["Nama Orang Tua Mempelai Wanita", "Nama Orang Tua Mempelai Pria"], " & ");
+            if (ot) lines.push({ label: "Orang tua", value: ot });
+            return;
+          }
+          if (label === "Tanggal Akad" || label === "Jam Akad" || label === "Tempat Akad") {
+            var ak = takeJoin(["Tanggal Akad", "Jam Akad", "Tempat Akad"], ", ");
+            if (ak) lines.push({ label: "Akad", value: ak });
+            return;
+          }
+          if (label === "Tanggal Resepsi" || label === "Jam Resepsi" || label === "Tempat Resepsi") {
+            var rs = takeJoin(["Tanggal Resepsi", "Jam Resepsi", "Tempat Resepsi"], ", ");
+            if (rs) lines.push({ label: "Resepsi", value: rs });
+            return;
+          }
+          if (label === "Tanggal Acara" || label === "Jam Acara" || label === "Tempat Acara") {
+            var ac = takeJoin(["Tanggal Acara", "Jam Acara", "Tempat Acara"], ", ");
+            if (ac) lines.push({ label: "Acara", value: ac });
+            return;
+          }
+          if (label.indexOf("Amplop Digital") === 0) {
+            var bank = has("Amplop Digital — Bank / E-Wallet") ? take("Amplop Digital — Bank / E-Wallet") : "";
+            var no = has("Amplop Digital — Nomor Rekening / E-Wallet") ? take("Amplop Digital — Nomor Rekening / E-Wallet") : "";
+            var nm = has("Amplop Digital — Atas Nama") ? take("Amplop Digital — Atas Nama") : "";
+            /* Field Amplop Digital lain yang tidak dikenal: telan apa adanya
+               ke baris yang sama supaya tidak ada nilai yang hilang. */
+            fields.forEach(function (g) {
+              if (g && g.label && g.label.indexOf("Amplop Digital") === 0 && !consumed[g.label]) take(g.label);
+            });
+            var main = [bank, no].filter(Boolean).join(" — ");
+            var val = main;
+            if (nm) val = main ? main + " (atas nama " + nm + ")" : "atas nama " + nm;
+            if (val) lines.push({ label: "Amplop digital", value: val });
+            return;
+          }
+          if (label === "Tema Pamflet" || label === "Ukuran Pamflet") {
+            var tu = takeJoin(["Tema Pamflet", "Ukuran Pamflet"], ", ");
+            if (tu) lines.push({ label: "Tema", value: tu });
+            return;
+          }
+          lines.push({ label: RENAME[label] || label, value: take(label) });
+        });
+        var nPhotos = (inv && Array.isArray(inv.photos)) ? inv.photos.length : 0;
+        if (nPhotos > 0) lines.push({ label: "Foto", value: nPhotos + " foto" });
+        return lines;
+      }
+      function buildInvDataBox(it) {
+        var inv = it && it.inv_form;
+        if (!inv || !Array.isArray(inv.fields)) return null;
+        var lines = invDataLines(inv);
+        if (!lines.length) return null;
+        var box = document.createElement("div"); box.className = "inv-data-box";
+        var html = '<div class="idb-title">' + esc(invDataTitle(inv, it)) + "</div>";
+        lines.forEach(function (ln) {
+          html += '<div class="idb-line"><b>' + esc(ln.label) + ":</b> " + esc(ln.value) + "</div>";
+        });
+        box.innerHTML = html;
+        return box;
+      }
       function renderHistory() {
         schedulePersist();
         var list = $("historyList"); list.innerHTML = "";
@@ -8617,7 +8752,7 @@
             '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
             '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
             '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
-            (o.note ? '<br /><span>Catatan:</span> ' + esc(o.note) : "") +
+            orderPhoneLineHtml(o) +
             (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) : "") + '</div></div>';
           card.querySelector(".inv-copy").addEventListener("click", function () { copyInvoiceNo(o); });
           /* Ketuk kepala kartu pesanan → buka halaman Detail Pesanan
@@ -8745,10 +8880,17 @@
           '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
           '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
           '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
-          (o.note ? '<br /><span>Catatan:</span> ' + esc(o.note) : "") +
+          orderPhoneLineHtml(o) +
           (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) : "") + '</div></div>';
         card.querySelector(".inv-copy").addEventListener("click", function () { copyInvoiceNo(o); });
         var ob = card.querySelector(".order-body");
+        /* Blok data Undangan/Pamflet yang rapih per produk — dibaca dari
+           items[].inv_form, tampil di bawah alamat sebagai keterangan
+           pesanan (menggantikan teks mentah catatan yang sudah dihapus). */
+        o.items.forEach(function (it) {
+          var ib = buildInvDataBox(it);
+          if (ib) ob.appendChild(ib);
+        });
         ob.appendChild(buildPayBox(o));
         var dboxD = buildDeliveryBox(o);
         if (dboxD) ob.appendChild(dboxD);
