@@ -563,14 +563,20 @@
         border-radius: 999px; padding: 4px 11px; font-weight: 600; font-size: .8rem; min-height: 31px;
       }
       .subchip.active { background: #a3540a; border-color: #a3540a; color: #fff; }
-      /* Filter status di Riwayat Pesanan: chip Semua / Belum Proses / Proses /
-         Selesai / Dibatalkan — gaya sama seperti chip kategori katalog */
-      .hist-filter { display: flex; gap: 5px; flex-wrap: nowrap; margin: 0 0 14px; }
-      .hist-filter .chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: clamp(.64rem, 2.7vw, .85rem); min-height: 36px; white-space: nowrap; }
+      /* Filter tahap di Riwayat Pesanan: empat chip (Belum / Proses / Selesai /
+         Dibatalkan) sebaris penuh tanpa tumpang tindih — lebar chip mengikuti
+         isi labelnya (flex-basis auto) lalu sisa ruang dibagi rata. Tidak ada
+         chip "Semua": tampilan awal menampilkan semua pesanan, dan mengetuk
+         chip yang sedang aktif mengembalikan ke tampilan semua pesanan.
+         Label "Belum" adalah pendekkan dari "Belum Proses" supaya muat
+         sebaris di layar HP; nama lengkapnya tetap tampil di keterangan
+         di bawah chip. */
+      .hist-filter { display: flex; gap: 4px; flex-wrap: nowrap; margin: 0 0 14px; }
+      .hist-filter .chip { display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: 1 1 auto; min-width: 0; padding: 5px 3px; font-size: clamp(.62rem, 2.6vw, .8rem); min-height: 34px; white-space: nowrap; }
       .hist-filter .chip:active { transform: scale(.97); }
       .hist-filter .hf-count {
-        background: var(--surface-2); color: var(--ink-soft); font-size: .66rem; font-weight: 800;
-        min-width: 18px; height: 18px; border-radius: 999px; padding: 0 5px;
+        background: var(--surface-2); color: var(--ink-soft); font-size: .58rem; font-weight: 800;
+        min-width: 15px; height: 15px; border-radius: 999px; padding: 0 3px;
         display: inline-flex; align-items: center; justify-content: center;
       }
       .hist-filter .chip.active .hf-count { background: rgba(255,255,255,.25); color: #fff; }
@@ -2799,8 +2805,7 @@
         <p class="section-sub" style="margin-bottom:10px">Semua pesananmu tercatat di sini, lengkap dengan Nomor Pesanannya.</p>
         <div style="margin:0 0 16px"><button type="button" class="btn ghost small" id="historyFaqBtn">Lihat FAQ — cara bayar, resi, refund &amp; batal</button></div>
         <div class="hist-filter" role="group" aria-label="Filter status pesanan">
-          <button type="button" class="chip active" data-hfilter="semua">Semua <span class="hf-count" data-hcount="semua">0</span></button>
-          <button type="button" class="chip" data-hfilter="belum">Belum Proses <span class="hf-count" data-hcount="belum">0</span></button>
+          <button type="button" class="chip" data-hfilter="belum">Belum <span class="hf-count" data-hcount="belum">0</span></button>
           <button type="button" class="chip" data-hfilter="proses">Proses <span class="hf-count" data-hcount="proses">0</span></button>
           <button type="button" class="chip" data-hfilter="selesai">Selesai <span class="hf-count" data-hcount="selesai">0</span></button>
           <button type="button" class="chip" data-hfilter="dibatalkan">Dibatalkan <span class="hf-count" data-hcount="dibatalkan">0</span></button>
@@ -9439,7 +9444,7 @@
           var itemSuffix = { belum: " belum diproses", proses: " sedang diproses", selesai: " sudah selesai", dibatalkan: " dibatalkan" };
           hintEl.textContent = historyFilter === "semua"
             ? "Menampilkan semua pesanan (" + counts.semua + " pesanan · " + itemCounts.semua + " barang). Ketuk tab status di atas untuk menampilkan satu tahapan saja."
-            : "Menampilkan pesanan: " + HISTORY_FILTER_LABELS[historyFilter] + " (" + (counts[historyFilter] || 0) + " pesanan · " + (itemCounts[historyFilter] || 0) + " barang" + (itemSuffix[historyFilter] || "") + ").";
+            : "Menampilkan pesanan: " + HISTORY_FILTER_LABELS[historyFilter] + " (" + (counts[historyFilter] || 0) + " pesanan · " + (itemCounts[historyFilter] || 0) + " barang" + (itemSuffix[historyFilter] || "") + "). Ketuk lagi chip yang aktif untuk menampilkan semua pesanan.";
         }
         var shown = 0;
         verifiedOrders.forEach(function (o) {
@@ -9545,13 +9550,16 @@
           if (showFEmpty) {
             $("historyFilterEmptyText").textContent = historyFilter === "semua"
               ? "Belum ada pesanan."
-              : "Belum ada pesanan " + (historyFilter === "belum" ? "Belum Proses" : historyFilter === "proses" ? "yang sedang Proses" : historyFilter === "selesai" ? "yang Selesai" : "yang Dibatalkan") + ". Ketuk tab Semua untuk melihat semua pesanan.";
+              : "Belum ada pesanan " + (historyFilter === "belum" ? "Belum Proses" : historyFilter === "proses" ? "yang sedang Proses" : historyFilter === "selesai" ? "yang Selesai" : "yang Dibatalkan") + ". Ketuk lagi chip yang aktif untuk melihat semua pesanan.";
           }
         }
       }
       document.querySelectorAll("[data-hfilter]").forEach(function (b) {
         b.addEventListener("click", function () {
-          historyFilter = b.getAttribute("data-hfilter") || "semua";
+          var f = b.getAttribute("data-hfilter") || "semua";
+          /* Tidak ada chip "Semua": mengetuk chip tahap yang sedang aktif
+             mengembalikan tampilan ke semua pesanan. */
+          historyFilter = (f === historyFilter) ? "semua" : f;
           renderHistory();
         });
       });
