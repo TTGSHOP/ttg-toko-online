@@ -2128,6 +2128,15 @@
         transform: rotate(45deg); border-bottom-right-radius: 3px;
       }
       .shop-sticker svg { flex: none; }
+      .shop-sticker-close {
+        pointer-events: auto; position: absolute; top: -9px; right: -9px;
+        width: 22px; height: 22px; border-radius: 50%; padding: 0;
+        background: #4a3500; color: #ffc531; border: 2px solid #fff;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 11px; line-height: 1; cursor: pointer; font-family: inherit;
+        box-shadow: 0 3px 8px rgba(90, 64, 0, .35);
+      }
+      .shop-sticker-close:active { background: #2e2100; transform: scale(.92); }
       @keyframes ttgStickerBob {
         0%, 100% { transform: translateY(0) rotate(-3deg); }
         50% { transform: translateY(-7px) rotate(1.5deg); }
@@ -2759,9 +2768,10 @@
 
     <!-- ============ LIVE CHAT MELAYANG + STIKER SELAMAT BERBELANJA ============ -->
     <div class="chat-fab-wrap">
-      <div class="shop-sticker" aria-hidden="true">
+      <div class="shop-sticker" id="shopSticker">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         <span>Selamat Berbelanja</span>
+        <button type="button" class="shop-sticker-close" id="shopStickerClose" aria-label="Tutup tulisan Selamat Berbelanja">✕</button>
       </div>
       <button class="chat-fab" id="chatFabBtn" type="button" aria-label="Buka Live Chat penjual">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -23433,6 +23443,16 @@ renderProducts(); renderCart(); renderHistory(); renderSeller(); syncCartBadges(
       /* Tombol Live Chat melayang membuka jendela Live Chat yang sama seperti
          tombol Chat Penjual: riwayat chat tersimpan di Supabase (store_chat)
          dan terhubung ke pemilik lewat buyer_token perangkat ini. */
+      /* Tombol tutup pada gelembung "Selamat Berbelanja": pembeli bisa
+         menghilangkannya sendiri bila menutupi konten saat di-scroll.
+         Gelembung tampil lagi setiap aplikasi dibuka dari awal. */
+      var stickerClose = document.getElementById("shopStickerClose");
+      if (stickerClose) {
+        stickerClose.addEventListener("click", function () {
+          var sticker = document.getElementById("shopSticker");
+          if (sticker) sticker.style.display = "none";
+        });
+      }
       var fab = document.getElementById("chatFabBtn");
       if (fab) {
         fab.addEventListener("click", function () {
