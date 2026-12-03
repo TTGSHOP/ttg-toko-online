@@ -565,12 +565,12 @@
       .subchip.active { background: #a3540a; border-color: #a3540a; color: #fff; }
       /* Filter status di Riwayat Pesanan: chip Semua / Belum Proses / Proses /
          Selesai / Dibatalkan — gaya sama seperti chip kategori katalog */
-      .hist-filter { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
-      .hist-filter .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; font-size: .85rem; min-height: 36px; }
+      .hist-filter { display: flex; gap: 5px; flex-wrap: nowrap; margin: 0 0 14px; }
+      .hist-filter .chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: clamp(.64rem, 2.7vw, .85rem); min-height: 36px; white-space: nowrap; }
       .hist-filter .chip:active { transform: scale(.97); }
       .hist-filter .hf-count {
-        background: var(--surface-2); color: var(--ink-soft); font-size: .72rem; font-weight: 800;
-        min-width: 20px; height: 20px; border-radius: 999px; padding: 0 6px;
+        background: var(--surface-2); color: var(--ink-soft); font-size: .66rem; font-weight: 800;
+        min-width: 18px; height: 18px; border-radius: 999px; padding: 0 5px;
         display: inline-flex; align-items: center; justify-content: center;
       }
       .hist-filter .chip.active .hf-count { background: rgba(255,255,255,.25); color: #fff; }
@@ -2798,11 +2798,6 @@
         <h2 class="section-title">Riwayat Pesanan</h2>
         <p class="section-sub" style="margin-bottom:10px">Semua pesananmu tercatat di sini, lengkap dengan Nomor Pesanannya.</p>
         <div style="margin:0 0 16px"><button type="button" class="btn ghost small" id="historyFaqBtn">Lihat FAQ — cara bayar, resi, refund &amp; batal</button></div>
-        <div class="order-kind-tabs hist-kind-tabs" role="group" aria-label="Jenis pesanan di Riwayat">
-          <button type="button" id="hktabJasa" class="ok-jasa active">Jasa Online <span class="ok-count" id="hkCountJasa">0</span></button>
-          <button type="button" id="hktabThrift" class="ok-thrift">Thrifting <span class="ok-count" id="hkCountThrift">0</span></button>
-          <button type="button" id="hktabCampuran" class="ok-campuran">1 Paket <span class="ok-count" id="hkCountCampuran">0</span></button>
-        </div>
         <div class="hist-filter" role="group" aria-label="Filter status pesanan">
           <button type="button" class="chip active" data-hfilter="semua">Semua <span class="hf-count" data-hcount="semua">0</span></button>
           <button type="button" class="chip" data-hfilter="belum">Belum Proses <span class="hf-count" data-hcount="belum">0</span></button>
@@ -9410,27 +9405,28 @@
            checkout, tempat upload bukti bayar), yang tidak terpengaruh
            gerbang ini. */
         var verifiedOrders = orders.filter(function (o) { return payStatusOf(o) === "Sudah Bayar"; });
-        /* Pemisah jenis pesanan: pembeli memilih jenis dulu (Jasa Online /
-           Thrifting), lalu hitungan & filter status di bawahnya hanya
-           berlaku di dalam jenis yang dipilih — keduanya tidak tercampur. */
-        var kindLabel = historyKind === "thrifting" ? "Thrifting" : historyKind === "campuran" ? "1 Paket (Jasa Online + Thrifting)" : "Jasa Online";
-        var nJasaH = 0, nThriftH = 0, nCampH = 0;
-        verifiedOrders.forEach(function (o) { var k = orderKindOf(o); if (k === "thrifting") nThriftH++; else if (k === "campuran") nCampH++; else nJasaH++; });
-        var hkJ = $("hkCountJasa"), hkT = $("hkCountThrift"), hkC = $("hkCountCampuran");
-        if (hkJ) hkJ.textContent = nJasaH;
-        if (hkT) hkT.textContent = nThriftH;
-        if (hkC) hkC.textContent = nCampH;
-        var tabJ = $("hktabJasa"), tabT = $("hktabThrift"), tabC = $("hktabCampuran");
-        if (tabJ) tabJ.classList.toggle("active", historyKind === "jasa");
-        if (tabT) tabT.classList.toggle("active", historyKind === "thrifting");
-        if (tabC) tabC.classList.toggle("active", historyKind === "campuran");
-        /* Hitung per kelompok status DI DALAM jenis aktif, tandai chip
-           aktif, dan perbarui keterangan */
+        /* Tanpa pemisah jenis: semua pesanan terverifikasi (Jasa Online,
+           Thrifting, maupun 1 Paket) tampil bersama di Riwayat; filter
+           status berlaku untuk semuanya sekaligus. */
+        /* Jumlah BARANG dalam satu pesanan = total satuan (qty) semua
+           barang di dalamnya — dipakai keterangan di bawah chip tahap. */
+        function orderItemQty(o) {
+          var n = 0;
+          (o.items || []).forEach(function (it) { n += (it && it.qty) || 0; });
+          return n;
+        }
+        /* Hitung per kelompok status: jumlah PESANAN (untuk lencana chip)
+           dan jumlah BARANG (untuk keterangan di bawah chip), lalu tandai
+           chip aktif dan perbarui keterangan */
         var counts = { semua: 0, belum: 0, proses: 0, selesai: 0, dibatalkan: 0 };
+        var itemCounts = { semua: 0, belum: 0, proses: 0, selesai: 0, dibatalkan: 0 };
         verifiedOrders.forEach(function (o) {
-          if (orderKindOf(o) !== historyKind) return;
+          var g = historyGroupOf(o.status);
+          var q = orderItemQty(o);
           counts.semua++;
-          counts[historyGroupOf(o.status)]++;
+          counts[g]++;
+          itemCounts.semua += q;
+          itemCounts[g] += q;
         });
         document.querySelectorAll("[data-hfilter]").forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-hfilter") === historyFilter);
@@ -9440,13 +9436,13 @@
         });
         var hintEl = $("historyFilterHint");
         if (hintEl) {
+          var itemSuffix = { belum: " belum diproses", proses: " sedang diproses", selesai: " sudah selesai", dibatalkan: " dibatalkan" };
           hintEl.textContent = historyFilter === "semua"
-            ? "Menampilkan semua pesanan " + kindLabel + " (" + counts.semua + "). Ketuk tab status di atas untuk menampilkan satu tahapan saja."
-            : "Menampilkan pesanan " + kindLabel + ": " + HISTORY_FILTER_LABELS[historyFilter] + " (" + (counts[historyFilter] || 0) + " pesanan).";
+            ? "Menampilkan semua pesanan (" + counts.semua + " pesanan · " + itemCounts.semua + " barang). Ketuk tab status di atas untuk menampilkan satu tahapan saja."
+            : "Menampilkan pesanan: " + HISTORY_FILTER_LABELS[historyFilter] + " (" + (counts[historyFilter] || 0) + " pesanan · " + (itemCounts[historyFilter] || 0) + " barang" + (itemSuffix[historyFilter] || "") + ").";
         }
         var shown = 0;
         verifiedOrders.forEach(function (o) {
-          if (orderKindOf(o) !== historyKind) return;
           if (historyFilter !== "semua" && historyGroupOf(o.status) !== historyFilter) return;
           shown++;
           var card = document.createElement("div"); card.className = "order-card";
@@ -9547,15 +9543,9 @@
           var showFEmpty = verifiedOrders.length > 0 && shown === 0;
           fEmpty.classList.toggle("hidden", !showFEmpty);
           if (showFEmpty) {
-            if (counts.semua === 0) {
-              $("historyFilterEmptyText").textContent = historyKind === "thrifting"
-                ? "Belum ada pesanan Thrifting. Pesanan barang fisik (Thrifting) kamu akan muncul di tab ini setelah checkout."
-                : historyKind === "campuran"
-                  ? "Belum ada pesanan 1 Paket. Pesanan yang berisi Jasa Online + Thrifting sekaligus (satu nomor pesanan) akan muncul di tab ini setelah checkout."
-                  : "Belum ada pesanan Jasa Online. Pesanan jasa online kamu akan muncul di tab ini setelah checkout.";
-            } else {
-              $("historyFilterEmptyText").textContent = "Belum ada pesanan " + kindLabel + " " + (historyFilter === "belum" ? "Belum Proses" : historyFilter === "proses" ? "yang sedang Proses" : historyFilter === "selesai" ? "yang Selesai" : "yang Dibatalkan") + ". Ketuk tab Semua untuk melihat semua pesanan " + kindLabel + ".";
-            }
+            $("historyFilterEmptyText").textContent = historyFilter === "semua"
+              ? "Belum ada pesanan."
+              : "Belum ada pesanan " + (historyFilter === "belum" ? "Belum Proses" : historyFilter === "proses" ? "yang sedang Proses" : historyFilter === "selesai" ? "yang Selesai" : "yang Dibatalkan") + ". Ketuk tab Semua untuk melihat semua pesanan.";
           }
         }
       }
@@ -9565,11 +9555,6 @@
           renderHistory();
         });
       });
-      var hkTabJ = $("hktabJasa"), hkTabT = $("hktabThrift"), hkTabC = $("hktabCampuran");
-      if (hkTabJ) hkTabJ.addEventListener("click", function () { historyKind = "jasa"; renderHistory(); });
-      if (hkTabT) hkTabT.addEventListener("click", function () { historyKind = "thrifting"; renderHistory(); });
-      if (hkTabC) hkTabC.addEventListener("click", function () { historyKind = "campuran"; renderHistory(); });
-
       /* ================= DETAIL PESANAN (pembeli) =================
          Pembeli mengetuk pesanan di Riwayat (tombol "Lihat Detail" atau kepala
          kartu) untuk membuka halaman ini, seperti detail pesanan di toko besar.
