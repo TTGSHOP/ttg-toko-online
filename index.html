@@ -1001,7 +1001,7 @@
       .order-sum .os-tot span { display: block; font-size: .76rem; font-weight: 600; color: var(--ink-soft); }
       .order-sum .os-tot b { font-size: 1rem; font-weight: 800; color: var(--brand-dark); }
       .order-sum .os-chev { margin-left: auto; flex: none; font-size: .82rem; font-weight: 800; color: var(--brand); }
-      /* Link "Lihat File Hasil" per barang (semua jasa online — Undangan /
+      /* Tombol "Cetak File" per barang (semua jasa online — Undangan /
          Pamflet / Edit Foto maupun jasa WhatsApp: CV, PPT, Olah Data,
          Transkrip, Toko Online): tampil di bawah baris barangnya hanya bila
          status barang itu Selesai dan pemilik sudah melampirkan file hasil
@@ -1010,8 +1010,8 @@
       .oi-hasil-link {
         display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
         background: var(--brand-soft); border: 1.5px solid var(--brand); color: var(--brand-dark);
-        font-weight: 800; font-size: .82rem; padding: 6px 12px; border-radius: 999px;
-        text-decoration: none; min-height: 34px; overflow-wrap: anywhere;
+        font-family: inherit; font-weight: 800; font-size: .82rem; padding: 6px 12px; border-radius: 999px;
+        text-decoration: none; min-height: 34px; overflow-wrap: anywhere; cursor: pointer;
       }
       .oi-hasil-link:active { background: #d3ddf0; transform: scale(.97); }
       /* Tombol "Detail" kecil di ujung kanan tiap baris barang (kartu Riwayat
@@ -3709,30 +3709,75 @@
         if (!it || it.fisik) return false;
         return WA_SERVICE_CATS.indexOf(itemCatOf(it)) >= 0;
       }
-      /* Baris "Lihat File Hasil" di bawah barang: dibaca dari
+      /* Baris "Cetak File" di bawah barang: dibaca dari
          items[].hasil = {name, data, url} yang dilampirkan pemilik.
          Tampil HANYA bila barangnya jasa online — Undangan / Pamflet /
          Edit Foto maupun jasa WhatsApp (CV, PPT, Olah Data, Transkrip,
          Toko Online) — status barang itu "Selesai", dan file/tautannya
          benar-benar ada — barang tanpa file tidak menampilkan apa-apa,
          dan barang thrifting (fisik) tidak pernah menampilkannya.
-         data = data URL base64 file unggahan → diunduh (atribut download);
-         url = tautan (mis. link undangan) → dibuka di tab baru. */
+         data = data URL base64 file unggahan → tombol membuka file itu
+         dalam tampilan cetak (tab baru) dan memanggil print browser bila
+         didukung; dari tampilan itu file tetap bisa diunduh/disimpan.
+         url = tautan (mis. link undangan) → dibuka di tab baru seperti
+         sebelumnya. */
+      var hasilPrintSeq = 0;
+      var hasilPrintMap = {};
       function itemHasilHtml(it, o) {
         var h = it && it.hasil;
         if (!h || typeof h !== "object") return "";
         if (!isFileResultItem(it) && !isWaServiceItem(it)) return "";
         if (itemStatusOf(it, o || null) !== "Selesai") return "";
-        var label = "Lihat File Hasil" + (h.name ? " — " + esc(h.name) : "");
-        var icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6"/><path d="M9 14.5 12 17.5l3-3"/></svg>';
+        var label = "Cetak File" + (h.name ? " — " + esc(h.name) : "");
+        var icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
         if (h.data) {
-          return '<div class="oi-hasil"><a class="oi-hasil-link" href="' + esc(h.data) + '" download="' + esc(h.name || "file-hasil") + '">' + icon + label + "</a></div>";
+          var hpId = "hp" + (++hasilPrintSeq);
+          hasilPrintMap[hpId] = { data: h.data, name: h.name || "file-hasil" };
+          return '<div class="oi-hasil"><button type="button" class="oi-hasil-link" data-cetak-hasil="' + hpId + '">' + icon + label + "</button></div>";
         }
         if (h.url) {
           return '<div class="oi-hasil"><a class="oi-hasil-link" href="' + esc(h.url) + '" target="_blank" rel="noopener">' + icon + label + "</a></div>";
         }
         return "";
       }
+      /* Buka file hasil (data URL base64 gambar/PDF) dalam tampilan cetak:
+         data diubah jadi Blob lalu dibuka di tab baru sebagai tampilan
+         file browser (dari sana file tetap bisa diunduh/disimpan), lalu
+         dialog print browser dipanggil bila didukung. Bila tab baru
+         terblokir, jatuh kembali ke unduhan langsung seperti sebelumnya. */
+      function openHasilPrint(ent) {
+        if (!ent || !ent.data) return;
+        var w = null;
+        try {
+          var parts = String(ent.data).split(",");
+          var mime = (parts[0].match(/data:([^;]+)/) || [])[1] || "application/octet-stream";
+          var bin = atob(parts.slice(1).join(","));
+          var bytes = new Uint8Array(bin.length);
+          for (var bi = 0; bi < bin.length; bi++) bytes[bi] = bin.charCodeAt(bi);
+          var blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+          w = window.open(blobUrl, "_blank");
+          if (w) {
+            setTimeout(function () { try { w.focus(); w.print(); } catch (err) {} }, 700);
+          }
+        } catch (err) { w = null; }
+        if (!w) {
+          var da = document.createElement("a");
+          da.href = ent.data;
+          da.download = ent.name || "file-hasil";
+          document.body.appendChild(da);
+          da.click();
+          da.remove();
+        }
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var btn = (t && t.closest) ? t.closest("[data-cetak-hasil]") : null;
+        if (!btn) return;
+        var ent = hasilPrintMap[btn.getAttribute("data-cetak-hasil")];
+        if (!ent) return;
+        e.preventDefault();
+        openHasilPrint(ent);
+      });
       /* Satu baris item pesanan dengan thumbnail produk di samping nama × qty dan harga.
          Dipakai kartu Riwayat, halaman Detail Pesanan & layar Ringkasan Pesanan.
          Dengan opts.detail (Riwayat & Detail Pesanan), barisnya mendapat
@@ -3774,12 +3819,12 @@
          barangnya saat tombol "Detail" di baris itu diketuk. Isinya:
          status barang itu; lalu sesuai jenis barangnya —
          • Undangan / Pamflet / Edit Foto: blok data rapih dari inv_form
-           + tombol Lihat File Hasil bila statusnya Selesai & file ada;
+           + tombol Cetak File bila statusnya Selesai & file ada;
          • Thrifting: nama kurir + ongkir pesanan SELALU tampil (dibaca
            dari kurir pesanan & o.ongkir, walau resi belum ada); nomor resi
            + tombol Salin Resi & Lacak Paket hanya bila resi sudah ada;
          • Jasa WhatsApp (CV, PPT, Olah Data, Transkrip, Toko Online):
-           tombol Lihat File Hasil bila statusnya Selesai & file ada,
+           tombol Cetak File bila statusnya Selesai & file ada,
            lalu di bawahnya keterangan hasil dikirim via WhatsApp.
          Blok data & resi kini TINGGAL di sini (tidak lagi ditampilkan
          terpisah di bawah daftar barang) supaya tidak dobel. */
