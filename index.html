@@ -3937,8 +3937,9 @@
            dari kurir pesanan & o.ongkir, walau resi belum ada); nomor resi
            + tombol Salin Resi & Lacak Paket hanya bila resi sudah ada;
          • Jasa WhatsApp (CV, PPT, Olah Data, Transkrip, Toko Online):
-           tombol Cetak File bila statusnya Selesai & file ada,
-           lalu di bawahnya keterangan hasil dikirim via WhatsApp.
+           tombol Cetak File bila statusnya Selesai & file ada
+           (khusus Toko Online: keterangan link & login pemilik
+           dikirim lewat WhatsApp).
          Barang jasa yang statusnya Selesai & file hasilnya ada juga
          mendapat blok Minta Revisi per barang (lihat itemRevisionHtml):
          tombolnya membuka modal revisi lalu WhatsApp penjual, dengan
@@ -3979,9 +3980,9 @@
         } else if (isWaServiceItem(it)) {
           var waHasilHtml = itemHasilHtml(it, o);
           if (waHasilHtml) parts.push(waHasilHtml);
-          parts.push('<div class="oid-line">' + (itemCatOf(it) === "Toko Online"
-            ? "Link toko &amp; login pemilik dikirim lewat WhatsApp ke nomor HP kamu — tidak ada file yang perlu diunduh dari sini."
-            : "File akan dikirim ketika selesai dikerjakan — penjual mengirimnya lewat WhatsApp ke nomor yang kamu pakai di pesanan ini.") + "</div>");
+          if (itemCatOf(it) === "Toko Online") {
+            parts.push('<div class="oid-line">Link toko &amp; login pemilik dikirim lewat WhatsApp ke nomor HP kamu — tidak ada file yang perlu diunduh dari sini.</div>');
+          }
         }
         /* Minta Revisi PER BARANG: tampil tepat di bawah file hasil barang
            ini, hanya bila barangnya Selesai & file hasilnya benar-benar ada
@@ -5363,33 +5364,86 @@
          Transkrip, PPT, Edit Foto, Toko Online — bisa direvisi MINIMAL 3x,
          dan hitungannya PER BARANG: tiap barang punya jatah & sisa revisi
          sendiri-sendiri, BUKAN berbagi satu jatah per pesanan. Keadaan
-         revisi barang disimpan di perangkat (kunci localStorage di bawah,
-         ditambah cermin di itemnya sendiri: revLeft / revRequests /
-         revPending) supaya tidak ikut terhapus saat daftar barang pesanan
-         diperbarui dari server. */
+         revisi barang DICERMINKAN KE SERVER: cermin revLeft / revRequests /
+         revPending / revHasilFp ditulis ke item pesanan di server lewat
+         RPC store_buyer_request_item_revision (lihat
+         __sbRequestItemRevision), ditambah catatan di revision_requests +
+         revision_pending pesanan — supaya permintaan revisi pembeli
+         terlihat di aplikasi pemilik, bukan hanya tersimpan di perangkat
+         pembeli. Salinan di perangkat (localStorage di bawah) hanya
+         cadangan tampilan sebelum data server tiba.
+         STATUS MENUNGGU mengikuti data server: cermin di item (yang
+         datang dari server) didahulukan daripada salinan perangkat; dan
+         begitu pemilik mengirim ulang file hasil barang ini — sidik file
+         hasilnya berubah dari saat revisi diminta, atau cermin
+         revPending-nya sudah kosong di server — status menunggu dianggap
+         selesai, jadi tombol Minta Revisi bisa dipakai lagi untuk
+         revisi berikutnya. */
       var REV_PER_ITEM_LS_KEY = STORE_LS_PREFIX + "rev-per-item";
       function revItemKey(o, it) { return ((o && o.no) || "") + "|" + ((it && it.name) || ""); }
       function revItemStoreRead() {
         try { var r = JSON.parse(window.localStorage.getItem(REV_PER_ITEM_LS_KEY) || "{}"); return (r && typeof r === "object") ? r : {}; }
         catch (e) { return {}; }
       }
+      /* Sidik file hasil barang saat ini: nama file + panjang datanya +
+         potongan awal/akhir. Dipakai untuk mengenali pemilik sudah
+         mengirim file hasil BARU untuk barang ini (tanda revisi yang
+         sedang menunggu sudah dikerjakan & dikirim ulang). */
+      function hasilFingerprint(it) {
+        var h = it && it.hasil;
+        if (!h || typeof h !== "object") return "";
+        var d = String(h.data || h.url || "");
+        if (!d && !h.name) return "";
+        return String(h.name || "") + "|" + d.length + "|" + (d ? d.slice(0, 24) + "~" + d.slice(-24) : "");
+      }
       function itemRevState(o, it) {
-        var rec = revItemStoreRead()[revItemKey(o, it)];
-        if (rec && typeof rec.left === "number" && isFinite(rec.left)) {
-          return { left: Math.max(0, Math.min(99, rec.left)), requests: Array.isArray(rec.requests) ? rec.requests : [], pending: rec.pending || "" };
-        }
+        var st = null, fromItem = false;
         if (it && typeof it.revLeft === "number" && isFinite(it.revLeft)) {
-          return { left: Math.max(0, Math.min(99, it.revLeft)), requests: Array.isArray(it.revRequests) ? it.revRequests : [], pending: it.revPending || "" };
+          st = { left: Math.max(0, Math.min(99, it.revLeft)), requests: Array.isArray(it.revRequests) ? it.revRequests : [], pending: it.revPending || "", hasilFp: it.revHasilFp || "" };
+          fromItem = true;
         }
-        return { left: 3, requests: [], pending: "" };
+        if (!st) {
+          var rec = revItemStoreRead()[revItemKey(o, it)];
+          if (rec && typeof rec.left === "number" && isFinite(rec.left)) {
+            st = { left: Math.max(0, Math.min(99, rec.left)), requests: Array.isArray(rec.requests) ? rec.requests : [], pending: rec.pending || "", hasilFp: rec.hasilFp || "" };
+          }
+        }
+        if (!st) st = { left: 3, requests: [], pending: "", hasilFp: "" };
+        if (st.pending) {
+          /* Status menunggu mengikuti data server:
+             (1) file hasil barang ini di server sudah BERBEDA dari saat
+                 revisi diminta -> pemilik sudah mengirim ulang hasil
+                 revisinya -> menunggu selesai;
+             (2) status menunggu hanya ada di salinan perangkat sementara
+                 pesanan ini sudah termuat dari server dan itemnya di
+                 server tidak mengenal menunggu itu -> menunggu selesai.
+             Dalam kedua hal permintaan terakhir ditandai sudah
+             dikerjakan dan hasilnya disimpan lagi sebagai keadaan baru. */
+          var resolved = false;
+          var fpNow = hasilFingerprint(it);
+          if (st.hasilFp && fpNow && fpNow !== st.hasilFp) resolved = true;
+          else if (!fromItem && o && o._synced) resolved = true;
+          if (resolved) {
+            var reqs2 = (st.requests || []).slice();
+            if (reqs2.length) {
+              var lastSrc = reqs2[reqs2.length - 1], last2 = {}, kk;
+              for (kk in lastSrc) if (Object.prototype.hasOwnProperty.call(lastSrc, kk)) last2[kk] = lastSrc[kk];
+              last2.done = true;
+              reqs2[reqs2.length - 1] = last2;
+            }
+            st = { left: st.left, requests: reqs2, pending: "", hasilFp: "" };
+            saveItemRevState(o, it, st);
+          }
+        }
+        return st;
       }
       function saveItemRevState(o, it, st) {
         try {
           var all = revItemStoreRead();
-          all[revItemKey(o, it)] = { left: st.left, requests: st.requests || [], pending: st.pending || "" };
+          all[revItemKey(o, it)] = { left: st.left, requests: st.requests || [], pending: st.pending || "", hasilFp: st.hasilFp || "" };
           window.localStorage.setItem(REV_PER_ITEM_LS_KEY, JSON.stringify(all));
         } catch (e) {}
-        if (it) { it.revLeft = st.left; it.revRequests = st.requests || []; it.revPending = st.pending || ""; }
+        if (it) { it.revLeft = st.left; it.revRequests = st.requests || []; it.revPending = st.pending || ""; it.revHasilFp = st.hasilFp || ""; }
       }
       function itemRevisionCountText(o, it) {
         var left = itemRevState(o, it).left;
@@ -9973,15 +10027,30 @@
           stR.requests.push({ text: txt, time: nowLabel(), done: false });
           stR.left = stR.left - 1;
           stR.pending = txt;
+          /* Sidik file hasil SAAT revisi ini diminta: nanti, begitu
+             pemilik mengirim ulang file hasil barang ini (sidiknya
+             berubah), status menunggu revisi ini dianggap selesai
+             mengikuti data server — lihat itemRevState. */
+          stR.hasilFp = hasilFingerprint(itRev);
           saveItemRevState(o, itRev, stR);
           if (!Array.isArray(o.revisionRequests)) o.revisionRequests = [];
           o.revisionRequests.push({ text: txt, time: nowLabel(), done: false, item: itRev.name || "" });
           o.revisionPending = txt;
           var itemNameDone = itRev.name || "";
           var itemLeftTxt = itemRevisionCountText(o, itRev);
+          var rIdxDone = (typeof revisionItemIdx === "number") ? revisionItemIdx
+            : (Array.isArray(o.items) ? o.items.indexOf(itRev) : -1);
           closeRevision();
           renderHistory();
           if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
+          /* Catat permintaan ini ke SERVER saat itu juga — bukan menunggu
+             sinkron berkala, yang bisa kalah cepat dari pembeli beralih ke
+             WhatsApp: cermin revisi barang ditulis ke item pesanan di
+             server + revision_requests/revision_pending pesanan, supaya
+             langsung terlihat di aplikasi pemilik. */
+          if (window.__sbRequestItemRevision) {
+            window.__sbRequestItemRevision(o, itRev, rIdxDone, function () {});
+          }
           toast("Permintaan revisi untuk barang \"" + itemNameDone + "\" di pesanan " + (o.no || "") + " terkirim — " + itemLeftTxt + " untuk barang ini. Kamu diarahkan ke WhatsApp penjual untuk lanjut diskusi revisinya.");
           openRevisionWhatsApp(o, txt, itRev);
           return;
@@ -10681,6 +10750,47 @@
           .catch(function (err) { done({ ok: false, reason: "error", message: (err && err.message) || "" }); });
       };
 
+      /* Catat permintaan revisi PER BARANG pembeli ke server — dipanggil
+         LANGSUNG oleh toko saat pembeli menekan "Kirim Revisi" di panel
+         Detail barang, BUKAN menunggu diff-sync berkala (yang bisa kalah
+         cepat dari pembeli beralih ke WhatsApp, sehingga dulu permintaan
+         revisi hanya tersimpan di perangkat pembeli dan tidak pernah
+         sampai ke server). RPC store_buyer_request_item_revision menulis
+         cermin revisi ke item pesanan di server (revLeft / revRequests /
+         revPending / revHasilFp) dan menambahkan catatannya ke
+         revision_requests + revision_pending pesanan, supaya permintaan
+         ini terlihat di aplikasi pemilik. Setelah sukses, snapshot
+         disamakan supaya diff-sync tidak mengirim ulang permintaan yang
+         sama, lalu pesanan dimuat ulang dari server sebagai sumber
+         kebenaran. Bila panggilan ini gagal (mis. jaringan putus),
+         keadaan lokal tetap tersimpan dan diff-sync mencobanya lagi
+         lewat cabang revisi per barang di syncBuyerOrder. */
+      window.__sbRequestItemRevision = function (o, it, idx, done) {
+        if (!sb) { if (done) done({ ok: false, unavailable: true }); return; }
+        if (!o || !o.no || !it) { if (done) done({ ok: false, reason: "error", message: "Data revisi tidak lengkap." }); return; }
+        var reqs = Array.isArray(it.revRequests) ? it.revRequests : [];
+        var lastReq = reqs.length ? reqs[reqs.length - 1] : null;
+        sb.rpc("store_buyer_request_item_revision", {
+          p_token: o._token || buyerToken,
+          p_order_no: o.no,
+          p_item_index: (typeof idx === "number" ? idx : -1),
+          p_item_name: it.name || "",
+          p_text: it.revPending || "",
+          p_time: lastReq ? (lastReq.time || "") : "",
+          p_rev_left: (typeof it.revLeft === "number" ? it.revLeft : 3),
+          p_rev_requests: reqs,
+          p_hasil_fp: it.revHasilFp || ""
+        }).then(function (res) {
+          if (res.error) { if (done) done({ ok: false, reason: "error", message: res.error.message || "" }); return; }
+          o._synced = true;
+          snap.orders[o.no] = JSON.stringify(orderToRow(o));
+          loadOrders().then(function () { try { refreshUI(); } catch (e) {} });
+          if (done) done({ ok: true });
+        }).catch(function (err) {
+          if (done) done({ ok: false, reason: "error", message: (err && err.message) || "" });
+        });
+      };
+
       /* ================= SINKRONISASI PERUBAHAN KE SUPABASE ================= */
       function rpc(name, args) { return sb.rpc(name, args); }
       function syncBuyerOrder(o, oldRow) {
@@ -10698,7 +10808,34 @@
         if (o.refundReq === "Diminta" && (!old.refund || old.refund.req !== "Diminta")) {
           calls.push(rpc("store_buyer_request_refund", { p_token: buyerToken, p_order_no: o.no }));
         }
-        if (o.revisionPending && (!old.refund || !old.refund.__x || old.refund.__x.revisionPending !== o.revisionPending)) {
+        /* Revisi PER BARANG yang sedang menunggu dicatat lewat RPC khusus
+           barang (menulis cermin revLeft / revRequests / revPending ke
+           item pesanan di server + revision_requests / revision_pending
+           pesanan). Cabang ini juga jadi jalur COBA ULANG bila pencatatan
+           langsung saat pembeli menekan Kirim Revisi gagal. RPC lama
+           tingkat pesanan hanya dipakai bila tidak ada barang yang
+           membawa status menunggu revisinya sendiri. */
+        var revItemIdx = -1;
+        if (Array.isArray(o.items)) {
+          for (var rvi = 0; rvi < o.items.length; rvi++) {
+            var rvIt = o.items[rvi];
+            if (!rvIt || !rvIt.revPending) continue;
+            var oldRvIt = (old && Array.isArray(old.items)) ? old.items[rvi] : null;
+            if (!oldRvIt || oldRvIt.revPending !== rvIt.revPending || oldRvIt.revLeft !== rvIt.revLeft) { revItemIdx = rvi; break; }
+          }
+        }
+        if (revItemIdx >= 0) {
+          var rvItem = o.items[revItemIdx];
+          var rvReqs = Array.isArray(rvItem.revRequests) ? rvItem.revRequests : [];
+          var rvLast = rvReqs.length ? rvReqs[rvReqs.length - 1] : null;
+          calls.push(rpc("store_buyer_request_item_revision", {
+            p_token: buyerToken, p_order_no: o.no, p_item_index: revItemIdx,
+            p_item_name: rvItem.name || "", p_text: rvItem.revPending,
+            p_time: rvLast ? (rvLast.time || "") : "",
+            p_rev_left: (typeof rvItem.revLeft === "number" ? rvItem.revLeft : 3),
+            p_rev_requests: rvReqs, p_hasil_fp: rvItem.revHasilFp || ""
+          }));
+        } else if (o.revisionPending && (!old.refund || !old.refund.__x || old.refund.__x.revisionPending !== o.revisionPending)) {
           calls.push(rpc("store_buyer_request_revision", { p_token: buyerToken, p_order_no: o.no, p_text: o.revisionPending }));
         }
         if (!calls.length) return Promise.resolve();
