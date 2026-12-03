@@ -1113,8 +1113,14 @@
       }
       .sp-card-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
       .sp-card-no { font-weight: 800; font-size: .98rem; letter-spacing: .01em; }
-      .sp-card-top .pay-chip { margin-left: auto; flex: none; }
-      .sp-card-meta { margin-top: 7px; font-size: .9rem; color: var(--ink-soft); display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+      /* Footer kartu Menunggu Verifikasi: baris total & tanda status
+         pembayaran duduk berdampingan di bagian paling bawah kartu. */
+      .sp-card-foot {
+        margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px;
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+      .sp-card-foot .pay-chip { margin-left: auto; flex: none; }
+      .sp-card-meta { font-size: .9rem; color: var(--ink-soft); display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
       .sp-card-meta b { color: var(--brand-dark); font-size: 1.02rem; }
       .sp-card-actions { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
       /* Tombol Detail + daftar barang di kartu Menunggu Verifikasi:
@@ -3874,7 +3880,7 @@
         var isF = !!(it.fisik || (pIt && isFisikProd(pIt)));
         var kindChip = '<span class="oi-kind ' + (isF ? "thrift" : "jasa") + '">' + (isF ? "Thrifting" : "Jasa Online") + "</span>";
         var stChip = "";
-        if (typeof itemStatusOf === "function") {
+        if (!(opts && opts.noStatus) && typeof itemStatusOf === "function") {
           var ist = itemStatusOf(it, o || null);
           if (ist) stChip = '<span class="oi-status ' + ist.toLowerCase() + '">' + esc(ist) + "</span>";
         }
@@ -4605,13 +4611,19 @@
         var card = document.createElement("div"); card.className = "sp-card";
         var top = document.createElement("div"); top.className = "sp-card-top";
         var no = document.createElement("span"); no.className = "sp-card-no"; no.textContent = o.no || "—";
-        var chip = document.createElement("span");
-        chip.className = "pay-chip " + payChipClass(ps); chip.textContent = ps;
-        top.appendChild(no); top.appendChild(chip);
+        top.appendChild(no);
         card.appendChild(top);
+        /* Footer kartu: baris "N barang · Total RpX" dan tanda status
+           pembayaran (chip) ditaruh bersama di AKHIR kartu — chip tidak
+           lagi tampil di kepala kartu. Footer ini ditambahkan paling
+           terakhir di bawah (setelah tombol Detail, catatan bukti, dan
+           tombol aksi), jadi total & status selalu menutup kartu. */
+        var foot = document.createElement("div"); foot.className = "sp-card-foot";
         var meta = document.createElement("div"); meta.className = "sp-card-meta";
         meta.innerHTML = "<span>" + orderItemCount(o) + " barang</span><span aria-hidden=\"true\">·</span><span>Total <b>" + esc(rp(o.total)) + "</b></span>";
-        card.appendChild(meta);
+        var chip = document.createElement("span");
+        chip.className = "pay-chip " + payChipClass(ps); chip.textContent = ps;
+        foot.appendChild(meta); foot.appendChild(chip);
         /* Tombol Detail: membuka daftar barang pesanan ini (nama, jumlah,
            dan harga tiap barang, plus baris ongkir bila ada barang fisik)
            tepat di dalam kartu — pola yang sama seperti kartu Riwayat.
@@ -4624,7 +4636,7 @@
         detBtn.innerHTML = "Detail <span class=\"oi-det-chev\">" + (detOpen ? "▴" : "▾") + "</span>";
         var detBody = document.createElement("div");
         detBody.className = "sp-items order-items" + (detOpen ? "" : " hidden");
-        var detHtml = (o.items || []).map(function (it) { return orderItemRow(it, o, {}); }).join("");
+        var detHtml = (o.items || []).map(function (it) { return orderItemRow(it, o, { noStatus: true }); }).join("");
         if (orderHasFisik(o)) {
           detHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
         }
@@ -4680,6 +4692,7 @@
           acts.appendChild(del); hasActs = true;
         }
         if (hasActs) card.appendChild(acts);
+        card.appendChild(foot);
         return card;
       }
       /* Hapus Pesanan dari tab Menunggu Verifikasi: HANYA untuk pesanan
