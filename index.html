@@ -573,28 +573,6 @@
         display: inline-flex; align-items: center; justify-content: center;
       }
       .hist-filter .chip.active .hf-count { background: rgba(255,255,255,.25); color: #fff; }
-      /* ---------- Bagian "Menunggu Pembayaran" di Riwayat ----------
-         Wadah terpisah BERBINGKAI AMBER di atas daftar Riwayat utama,
-         khusus pesanan yang pembayarannya BELUM terverifikasi (Belum
-         Bayar / Menunggu Verifikasi). Beda jelas dari kartu Riwayat
-         terverifikasi di bawahnya: latar amber lembut mengelilingi
-         seluruh bagian, kepala kartunya pun bernada amber. Bagian ini
-         kosong (tidak digambar) bila tidak ada pesanan menunggu. */
-      .pending-sec {
-        margin: 0 0 20px; background: #fffaf0; border: 1.5px solid var(--amber);
-        border-radius: 16px; padding: 14px 12px 2px;
-      }
-      .pending-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 2px; }
-      .pending-head h3 { margin: 0; font-size: 1.05rem; font-weight: 800; color: #7a4d00; letter-spacing: -.01em; }
-      .pending-count {
-        background: var(--amber); color: #fff; font-size: .74rem; font-weight: 800;
-        min-width: 22px; height: 22px; border-radius: 999px; padding: 0 7px;
-        display: inline-flex; align-items: center; justify-content: center;
-      }
-      .pending-sub { font-size: .86rem; color: #5f4a1e; line-height: 1.55; margin: 5px 2px 12px; }
-      .pending-card { border-color: #e0c078; }
-      .pending-card .order-top { background: #fdf3d7; cursor: pointer; }
-      .pending-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
       .grid {
         display: grid; gap: 10px;
         grid-template-columns: repeat(2, 1fr);
@@ -1101,6 +1079,20 @@
       .staged-proof .sp-note { font-size: .86rem; line-height: 1.55; color: #4a3520; margin-top: 9px; font-weight: 600; }
       .staged-proof .sp-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
       .staged-proof .sp-actions .btn.send { flex: 1 1 140px; min-height: 46px; font-size: .98rem; }
+      /* ---------- Kartu pesanan belum terverifikasi (halaman Belanja) ---------- */
+      .shop-pending { margin-top: 14px; }
+      .shop-pending-head { font-weight: 800; color: #7a4d00; font-size: 1.02rem; }
+      .shop-pending-sub { font-size: .86rem; color: var(--ink-soft); margin-top: 2px; line-height: 1.5; }
+      .sp-card {
+        margin-top: 10px; background: var(--surface); border: 1.5px solid var(--amber);
+        border-radius: 14px; padding: 13px 15px;
+      }
+      .sp-card-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+      .sp-card-no { font-weight: 800; font-size: .98rem; letter-spacing: .01em; }
+      .sp-card-top .pay-chip { margin-left: auto; flex: none; }
+      .sp-card-meta { margin-top: 7px; font-size: .9rem; color: var(--ink-soft); display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+      .sp-card-meta b { color: var(--brand-dark); font-size: 1.02rem; }
+      .sp-card-actions { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
       /* ---------- Notifikasi "Lanjutkan proses pembayaran" ---------- */
       .pay-notif {
         display: flex; gap: 11px; align-items: flex-start; width: 100%; text-align: left;
@@ -2423,6 +2415,12 @@
       </button>
       <!-- ============ BELANJA ============ -->
       <section id="viewShop">
+        <!-- ============ PESANAN BELUM TERVERIFIKASI ============ -->
+        <div class="shop-pending hidden" id="shopPendingWrap">
+          <div class="shop-pending-head">Menunggu Pembayaran</div>
+          <p class="shop-pending-sub">Pesananmu di bawah ini belum terverifikasi pembayarannya. Kirim bukti pembayaranmu, atau hapus pesanannya bila tidak jadi.</p>
+          <div id="shopPendingList"></div>
+        </div>
         <div class="mode-strip" role="note">
           <b>Kami melayani Jasa Online &amp; Thrifting</b>
           <span class="mode-pill">Jasa Online — dikerjakan &amp; dikirim online</span>
@@ -2698,7 +2696,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
             Upload Bukti Pembayaran
           </div>
-          <p class="hint" style="margin-top:6px">Sudah transfer sesuai total di atas? Pilih foto/screenshot buktinya di sini, lalu ketuk tombol <b>Kirim</b> — bukti baru benar-benar terkirim ke penjual setelah kamu mengetuk <b>Kirim</b>, dan saat itulah status pesananmu berubah jadi <b>Menunggu Verifikasi</b>. Bukti diperiksa penjual di Panel Penjual, jadi kamu <b>tidak perlu mengirim bukti lewat WhatsApp</b>. Belum transfer? Bayar dulu paling lambat 1×24 jam sejak pesanan dibuat, lalu kirim buktinya di sini — atau nanti lewat tombol Upload Bukti Pembayaran di pesananmu di tab Riwayat.</p>
+          <p class="hint" style="margin-top:6px">Sudah transfer sesuai total di atas? Pilih foto/screenshot buktinya di sini, lalu ketuk tombol <b>Kirim</b> — bukti baru benar-benar terkirim ke penjual setelah kamu mengetuk <b>Kirim</b>, dan saat itulah status pesananmu berubah jadi <b>Menunggu Verifikasi</b>. Bukti diperiksa penjual di Panel Penjual, jadi kamu <b>tidak perlu mengirim bukti lewat WhatsApp</b>. Belum transfer? Bayar dulu paling lambat 1×24 jam sejak pesanan dibuat, lalu kirim buktinya di sini — atau nanti lewat tombol Upload Bukti Pembayaran di kartu pesananmu di halaman Belanja.</p>
           <div class="pu-row" id="summaryProofEmpty">
             <button class="btn ghost small" type="button" id="summaryProofBtn">Pilih Foto Bukti</button>
             <span class="pu-status">Belum ada bukti dilampirkan</span>
@@ -2739,7 +2737,6 @@
         <h2 class="section-title">Riwayat Pesanan</h2>
         <p class="section-sub" style="margin-bottom:10px">Semua pesananmu tercatat di sini, lengkap dengan Nomor Pesanannya.</p>
         <div style="margin:0 0 16px"><button type="button" class="btn ghost small" id="historyFaqBtn">Lihat FAQ — cara bayar, resi, refund &amp; batal</button></div>
-        <div id="historyPending"></div>
         <div class="order-kind-tabs hist-kind-tabs" role="group" aria-label="Jenis pesanan di Riwayat">
           <button type="button" id="hktabJasa" class="ok-jasa active">Jasa Online <span class="ok-count" id="hkCountJasa">0</span></button>
           <button type="button" id="hktabThrift" class="ok-thrift">Thrifting <span class="ok-count" id="hkCountThrift">0</span></button>
@@ -2784,7 +2781,7 @@
           <details class="faq-item">
             <summary>Bagaimana cara mengirim bukti pembayaran?</summary>
             <div class="faq-a">
-              <p>Klik <b>Buat Pesanan</b> dulu — pesananmu tercatat, lalu kamu masuk ke layar <b>Ringkasan Pesanan</b> yang menampilkan isi pesanan, total, dan metode pembayaranmu. Di layar itulah kamu <b>mengirim bukti pembayaranmu</b> setelah transfer: pilih foto buktinya, lalu ketuk tombol <b>Kirim</b> — bukti baru terkirim dan status berubah jadi <b>Menunggu Verifikasi</b> setelah kamu mengetuk Kirim. Kalau kamu meninggalkan layar ringkasan sebelum mengirim bukti, kamu kembali ke Keranjang dan muncul notifikasi <b>Lanjutkan proses pembayaran</b> di toko — ketuk notifikasi itu untuk melanjutkan. Di halaman Riwayat, pesananmu cukup tercatat dengan status buktinya — gambar buktinya sendiri hanya diperiksa penjual di Panel Penjual.</p>
+              <p>Klik <b>Buat Pesanan</b> dulu — pesananmu tercatat, lalu kamu masuk ke layar <b>Ringkasan Pesanan</b> yang menampilkan isi pesanan, total, dan metode pembayaranmu. Di layar itulah kamu <b>mengirim bukti pembayaranmu</b> setelah transfer: pilih foto buktinya, lalu ketuk tombol <b>Kirim</b> — bukti baru terkirim dan status berubah jadi <b>Menunggu Verifikasi</b> setelah kamu mengetuk Kirim. Kalau kamu meninggalkan layar ringkasan sebelum mengirim bukti, kamu kembali ke Keranjang dan muncul notifikasi <b>Lanjutkan proses pembayaran</b> di toko — ketuk notifikasi itu untuk melanjutkan. Pesananmu yang belum terverifikasi ada di kartu di halaman Belanja, dan baru muncul di Riwayat setelah pembayaranmu diverifikasi — gambar buktinya sendiri hanya diperiksa penjual di Panel Penjual.</p>
               <p>Kalau layar ringkasan sudah tertutup dan buktimu belum ter-upload, buka pesananmu di halaman <b>Riwayat</b> atau <b>Detail Pesanan</b> dan pakai tombol <b>Upload Bukti Pembayaran</b> di sana.</p>
               <p>Kamu tidak perlu mengirim bukti pembayaran lewat chat — tombol Chat Penjual (pilih Live Chat di dalam toko atau WhatsApp) hanya untuk bertanya dan mengirim file/data pesananmu.</p>
             </div>
@@ -4305,44 +4302,6 @@
           : "Pesanan " + (o.no || "") + " (" + rp(o.total) + ") akan dibatalkan dan tidak jadi diproses. Karena pesanan ini belum dibayar, tidak ada dana yang dikembalikan dan status pembayaran tetap Belum Bayar. Stok barangnya dikembalikan. Lanjutkan?";
         askConfirm("Batalkan pesanan ini?", text, function () { buyerCancelOrder(o); }, "Ya, Batalkan Pesanan");
       }
-      /* ================= HAPUS PESANAN — BAGIAN "MENUNGGU PEMBAYARAN" =================
-         Tombol "Hapus Pesanan" di kartu bagian Menunggu Pembayaran (tab
-         Riwayat): pembeli menghapus pesanannya sendiri yang pembayarannya
-         BELUM terverifikasi (Belum Bayar / Menunggu Verifikasi), setelah
-         konfirmasi. Menghapus = membatalkan seperti pembatalan biasa:
-         status -> "Dibatalkan", alasan tercatat "Dibatalkan pembeli",
-         stok thrifting dikembalikan lewat restoreStock(), dan status
-         pembayaran Menunggu Verifikasi -> "Dikembalikan" (Belum Bayar
-         tetap). Setelah itu pesanan hilang dari tampilan pembeli (bagian
-         Menunggu Pembayaran hanya menampilkan pesanan yang belum
-         Dibatalkan, dan daftar Riwayat utama hanya yang Sudah Bayar);
-         pemilik tetap melihatnya sebagai Dibatalkan di Panel Penjual.
-         Perubahan status tersinkron ke server lewat jalur yang sama
-         dengan pembatalan pembeli biasa (store_buyer_cancel). */
-      function deletePendingOrder(o) {
-        if (!o || o.status === "Dibatalkan") return;
-        var ps = payStatusOf(o);
-        var refunded = ps === "Menunggu Verifikasi";
-        o.status = "Dibatalkan";
-        o.cancelReason = "Dibatalkan pembeli";
-        if (o.refundReq === "Diminta") o.refundReq = "Disetujui";
-        if (refunded) o.payStatus = "Dikembalikan";
-        restoreStock(o);
-        clearStagedProof(o.no);
-        renderHistory(); renderGrid(); renderCart();
-        if (typeof detailOrder !== "undefined" && detailOrder === o && typeof currentView !== "undefined" && currentView === "orderdetail") showView("history");
-        toast(refunded
-          ? "Pesanan " + (o.no || "") + " dihapus dan dibatalkan — status pembayaran: Dikembalikan. Pengembalian dana diproses manual maksimal 1×24 jam."
-          : "Pesanan " + (o.no || "") + " dihapus dan dibatalkan.");
-      }
-      function askDeletePendingOrder(o) {
-        if (!o || o.status === "Dibatalkan") return;
-        var ps = payStatusOf(o);
-        var text = ps === "Menunggu Verifikasi"
-          ? "Pesanan " + (o.no || "") + " (" + rp(o.total) + ") akan dihapus dari daftarmu dan dibatalkan — statusnya menjadi Dibatalkan dengan alasan \u201CDibatalkan pembeli\u201D. Karena bukti pembayaranmu sudah terkirim, status pembayaran berubah menjadi Dikembalikan dan penjual mengembalikan danamu secara manual maksimal 1×24 jam. Stok barangnya dikembalikan. Lanjutkan?"
-          : "Pesanan " + (o.no || "") + " (" + rp(o.total) + ") akan dihapus dari daftarmu dan dibatalkan — statusnya menjadi Dibatalkan dengan alasan \u201CDibatalkan pembeli\u201D. Karena pesanan ini belum dibayar, tidak ada dana yang dikembalikan. Stok barangnya dikembalikan. Lanjutkan?";
-        askConfirm("Hapus pesanan ini?", text, function () { deletePendingOrder(o); }, "Ya, Hapus Pesanan");
-      }
       /* ================= FOTO BUKTI TERPILIH — TERSIMPAN PER PESANAN =================
          Foto bukti yang sudah DIPILIH pembeli tapi BELUM dikirim disimpan
          di localStorage per nomor pesanan (kunci "ttg:v1:bukti-terpilih:<no>"),
@@ -4472,6 +4431,127 @@
             : "Foto bukti sudah dipilih — belum terkirim. Ketuk tombol Kirim untuk mengirimnya ke penjual.");
         };
         r.readAsDataURL(f);
+      }
+      /* ================= KARTU PESANAN BELUM TERVERIFIKASI (BELANJA) =================
+         Di bagian atas halaman Belanja (di bawah header, di atas katalog)
+         tampil satu kartu untuk tiap pesanan pembeli yang pembayarannya
+         BELUM terverifikasi — pay_status "Belum Bayar" atau "Menunggu
+         Verifikasi". Datanya dari daftar pesanan yang sama seperti
+         Riwayat: dimuat dari server lewat RPC store_get_my_orders +
+         buyer_token perangkat ini (lapisan sinkronisasi Supabase), jadi
+         kartu tetap ada walau aplikasi ditutup lalu dibuka lagi. Kartu
+         hilang begitu pesanan terverifikasi ("Sudah Bayar") — pesanan
+         itu lalu tampil di tab Riwayat. Tab Riwayat sendiri tidak
+         berubah: di sana tetap hanya pesanan terverifikasi yang tampil.
+         Digambar ulang setiap renderHistory() berjalan (pemuatan server,
+         kirim bukti, pembatalan, penyegaran berkala), jadi isinya selalu
+         mengikuti data pesanan terbaru. */
+      function shopPendingOrders() {
+        return orders.filter(function (o) {
+          if (!o || o.status === "Dibatalkan") return false;
+          var ps = payStatusOf(o);
+          return ps === "Belum Bayar" || ps === "Menunggu Verifikasi";
+        });
+      }
+      function orderItemCount(o) {
+        var n = 0;
+        (o.items || []).forEach(function (it) { n += (it && it.qty) || 0; });
+        return n;
+      }
+      function renderShopPending() {
+        var wrap = $("shopPendingWrap"), list = $("shopPendingList");
+        if (!wrap || !list) return;
+        var pend = shopPendingOrders();
+        list.innerHTML = "";
+        wrap.classList.toggle("hidden", !pend.length);
+        pend.forEach(function (o) { list.appendChild(buildShopPendingCard(o)); });
+      }
+      function buildShopPendingCard(o) {
+        var ps = payStatusOf(o);
+        var card = document.createElement("div"); card.className = "sp-card";
+        var top = document.createElement("div"); top.className = "sp-card-top";
+        var no = document.createElement("span"); no.className = "sp-card-no"; no.textContent = o.no || "—";
+        var chip = document.createElement("span");
+        chip.className = "pay-chip " + payChipClass(ps); chip.textContent = ps;
+        top.appendChild(no); top.appendChild(chip);
+        card.appendChild(top);
+        var meta = document.createElement("div"); meta.className = "sp-card-meta";
+        meta.innerHTML = "<span>" + orderItemCount(o) + " barang</span><span aria-hidden=\"true\">·</span><span>Total <b>" + esc(rp(o.total)) + "</b></span>";
+        card.appendChild(meta);
+        if (o.proof) {
+          var pn = document.createElement("div");
+          var rejected = ps !== "Sudah Bayar" && ps !== "Menunggu Verifikasi";
+          pn.className = "proof-attached-note" + (rejected ? " warn" : "");
+          pn.textContent = ps === "Menunggu Verifikasi"
+            ? "✓ Bukti pembayaran sudah dilampirkan — menunggu verifikasi penjual."
+            : "Bukti pembayaran ditolak penjual — silakan upload ulang bukti yang benar pakai tombol di bawah.";
+          card.appendChild(pn);
+        }
+        /* Foto bukti yang sudah dipilih tapi BELUM dikirim tampil di sini
+           sebagai pratinjau + tombol Kirim / Ganti Foto / Hapus — persis
+           mekanisme tersimpan per pesanan yang sama seperti di kotak
+           pembayaran (buildStagedProofBox): foto tidak hilang saat
+           halaman di-refresh dan baru terkirim saat pembeli mengetuk
+           Kirim. Selama pratinjau ini ada, tombol upload biasa di bawah
+           disembunyikan — Ganti Foto ada di pratinjau ini. */
+        var stagedBox = null;
+        if (ps !== "Sudah Bayar" && (!o.proof || ps === "Belum Bayar")) {
+          stagedBox = buildStagedProofBox(o);
+          if (stagedBox) card.appendChild(stagedBox);
+        }
+        var acts = document.createElement("div"); acts.className = "sp-card-actions";
+        var hasActs = false;
+        if (!stagedBox && (!o.proof || ps === "Belum Bayar")) {
+          var up = document.createElement("button");
+          up.type = "button"; up.className = "btn small";
+          up.textContent = "Upload Bukti Pembayaran";
+          var fin = document.createElement("input");
+          fin.type = "file"; fin.accept = "image/*"; fin.className = "hidden";
+          fin.setAttribute("aria-label", "Pilih foto bukti pembayaran");
+          fin.addEventListener("change", function () { handleProofPick(o, fin); });
+          up.addEventListener("click", function () { fin.click(); });
+          acts.appendChild(up); acts.appendChild(fin); hasActs = true;
+        }
+        if (canBuyerCancel(o)) {
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "btn danger small";
+          del.textContent = "Hapus Pesanan";
+          del.addEventListener("click", function () { askShopDeleteOrder(o); });
+          acts.appendChild(del); hasActs = true;
+        }
+        if (hasActs) card.appendChild(acts);
+        return card;
+      }
+      /* Hapus Pesanan dari kartu Belanja: dialog konfirmasi dulu, lalu
+         pesanan dibatalkan lewat jalur yang sama seperti pembatalan
+         pembeli lainnya — status jadi "Dibatalkan" dengan alasan
+         "Dibatalkan pembeli", stok thrifting dikembalikan lewat
+         restoreStock(), pesanan "Menunggu Verifikasi" jadi payStatus
+         "Dikembalikan", dan foto bukti yang belum terkirim dibersihkan.
+         Perubahan tersinkron ke server lewat jalur sinkron standar:
+         renderHistory() di bawah memicu schedulePersist() ->
+         __sbScheduleSync -> RPC store_buyer_cancel. */
+      function askShopDeleteOrder(o) {
+        if (!canBuyerCancel(o)) return;
+        var ps = payStatusOf(o);
+        var text = ps === "Menunggu Verifikasi"
+          ? "Pesanan " + (o.no || "") + " (" + rp(o.total) + ") akan dihapus dan dibatalkan, tidak jadi diproses. Karena pembayaranmu berstatus Menunggu Verifikasi, status pembayaran berubah menjadi Dikembalikan — penjual mengembalikan danamu secara manual maksimal 1×24 jam. Stok barangnya dikembalikan. Lanjutkan?"
+          : "Pesanan " + (o.no || "") + " (" + rp(o.total) + ") akan dihapus dan dibatalkan, tidak jadi diproses. Karena pesanan ini belum dibayar, tidak ada dana yang dikembalikan dan status pembayaran tetap Belum Bayar. Stok barangnya dikembalikan. Lanjutkan?";
+        askConfirm("Hapus pesanan ini?", text, function () { shopDeleteOrder(o); }, "Ya, Hapus Pesanan");
+      }
+      function shopDeleteOrder(o) {
+        if (!canBuyerCancel(o)) return;
+        var ps = payStatusOf(o);
+        var refunded = ps === "Menunggu Verifikasi";
+        o.status = "Dibatalkan";
+        o.cancelReason = "Dibatalkan pembeli";
+        if (refunded) o.payStatus = "Dikembalikan";
+        restoreStock(o);
+        clearStagedProof(o.no);
+        renderShopPending(); renderHistory(); renderGrid(); renderCart();
+        toast(refunded
+          ? "Pesanan " + (o.no || "") + " dihapus — status pembayaran: Dikembalikan. Pengembalian dana diproses manual maksimal 1×24 jam."
+          : "Pesanan " + (o.no || "") + " dihapus.");
       }
       /* ================= DRAF ISIAN FORM — TIDAK HILANG SAAT REFRESH =================
          Semua isian formulir pembeli disimpan OTOMATIS di perangkat ini
@@ -5291,7 +5371,7 @@
           pendingViewRestore = null;
           viewRestoreDone = true;
           restoringView = true;
-          if (o) openOrderDetail(o, { fromPending: payStatusOf(o) !== "Sudah Bayar" && o.status !== "Dibatalkan" }); else showView("history");
+          if (o) openOrderDetail(o); else showView("history");
           restoringView = false;
           return;
         }
@@ -9041,119 +9121,21 @@
         box.innerHTML = html;
         return box.firstChild;
       }
-      /* ================= BAGIAN "MENUNGGU PEMBAYARAN" (RIWAYAT) =================
-         Pesanan yang pembayarannya BELUM terverifikasi (Belum Bayar /
-         Menunggu Verifikasi) dan belum Dibatalkan TIDAK hilang dari
-         Riwayat: mereka tampil di bagian terpisah "Menunggu Pembayaran"
-         di ATAS daftar Riwayat utama. Daftar utama, tab jenis, penghitung
-         & filter status di bawahnya tetap hanya berisi pesanan Sudah
-         Bayar (lihat renderHistory). Pesanan dibaca dari daftar pesanan
-         yang sama yang dimuat dari server (store_get_my_orders), jadi
-         bagian ini tetap ada walau aplikasi ditutup lalu dibuka lagi.
-         Tiap kartu di bagian ini selalu terbuka (tidak dilipat) dan
-         memuat: kotak pembayaran (status bayar, batas waktu, catatan &
-         foto bukti, foto terpilih + tombol Kirim — lewat buildPayBox
-         tanpa tombol upload/batal bawaannya), tombol "Upload Bukti
-         Pembayaran" tersendiri, tombol "Hapus Pesanan", dan tombol
-         "Lihat Detail" yang membuka halaman Detail Pesanan pesanan itu. */
-      function pendingOrdersOf() {
-        return orders.filter(function (o) {
-          if (!o || o.status === "Dibatalkan") return false;
-          var ps = payStatusOf(o);
-          return ps === "Belum Bayar" || ps === "Menunggu Verifikasi";
-        });
-      }
-      function renderPendingSection() {
-        var wrap = $("historyPending");
-        if (!wrap) return;
-        wrap.innerHTML = "";
-        var pend = pendingOrdersOf();
-        if (!pend.length) return;
-        var sec = document.createElement("div"); sec.className = "pending-sec";
-        var head = document.createElement("div"); head.className = "pending-head";
-        head.innerHTML = "<h3>Menunggu Pembayaran</h3>" + '<span class="pending-count">' + pend.length + "</span>";
-        sec.appendChild(head);
-        var sub = document.createElement("p"); sub.className = "pending-sub";
-        sub.textContent = "Pesanan di bagian ini belum terverifikasi penjual, jadi belum masuk daftar Riwayat di bawah. Selesaikan pembayaranmu lewat tombol Upload Bukti Pembayaran, atau hapus pesanan yang tidak jadi kamu bayar. Bagian ini tetap ada di sini sampai pembayaranmu terverifikasi atau pesananmu kamu hapus.";
-        sec.appendChild(sub);
-        pend.forEach(function (o) {
-          var card = document.createElement("div"); card.className = "order-card pending-card";
-          var itemsHtml = o.items.map(function (it, ii) { return orderItemRow(it, o, { detail: true, idx: ii }); }).join("");
-          if (orderHasFisik(o)) {
-            itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
-            itemsHtml += '<div><span>' + esc(orderWeightLabel(o)) + '</span><span class="amt"></span></div>';
-          }
-          card.innerHTML =
-            '<div class="order-top"><div>' +
-            '<div class="who" style="letter-spacing:.01em">' + esc(o.no || "—") + '</div>' +
-            '<div class="when">' + esc(o.time) + ' · a.n. ' + esc(o.name) + '</div>' +
-            orderKindBadge(o) +
-            '<button type="button" class="copy-btn inv-copy" style="margin-top:6px">' + INV_COPY_SVG + ' Salin Invoice</button></div>' +
-            '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
-            '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
-            '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
-            orderPhoneLineHtml(o) +
-            (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) : "") + '</div></div>';
-          card.querySelector(".inv-copy").addEventListener("click", function () { copyInvoiceNo(o); });
-          /* Ketuk kepala kartu → buka halaman Detail Pesanan pesanan ini
-             (gerbang Detail Pesanan dibuka khusus dari bagian ini). */
-          card.querySelector(".order-top").addEventListener("click", function (e) {
-            if (e.target.closest("button")) return;
-            openOrderDetail(o, { fromPending: true });
-          });
-          wireItemDetails(card, o);
-          var ob = card.querySelector(".order-body");
-          ob.appendChild(buildPayBox(o, { noUpload: true, noCancel: true }));
-          /* Baris aksi khusus bagian ini: Upload Bukti Pembayaran (selalu
-             tampil selama belum ada foto terpilih yang menunggu dikirim —
-             sesudah foto dipilih, kotak foto terpilih di atas yang memuat
-             tombol Kirim / Ganti Foto / Hapus) + Hapus Pesanan. */
-          var acts = document.createElement("div"); acts.className = "pending-actions";
-          if (!getStagedProof(o.no)) {
-            var up = document.createElement("button");
-            up.type = "button"; up.className = "btn small";
-            up.textContent = o.proof ? "Upload Ulang Bukti Pembayaran" : "Upload Bukti Pembayaran";
-            var fin = document.createElement("input");
-            fin.type = "file"; fin.accept = "image/*"; fin.className = "hidden";
-            fin.setAttribute("aria-label", "Pilih foto bukti pembayaran");
-            fin.addEventListener("change", function () { handleProofPick(o, fin); });
-            up.addEventListener("click", function () { fin.click(); });
-            acts.appendChild(up); acts.appendChild(fin);
-          }
-          var del = document.createElement("button");
-          del.type = "button"; del.className = "btn danger small"; del.textContent = "Hapus Pesanan";
-          del.addEventListener("click", function () { askDeletePendingOrder(o); });
-          acts.appendChild(del);
-          ob.appendChild(acts);
-          var foot = document.createElement("div"); foot.className = "order-foot";
-          var tot = document.createElement("div"); tot.className = "tot";
-          tot.innerHTML = "<span>Total pembayaran</span><b style='color:var(--brand-dark)'>" + rp(o.total) + "</b>";
-          foot.appendChild(tot);
-          var dtb = document.createElement("button");
-          dtb.type = "button"; dtb.className = "btn small";
-          dtb.textContent = "Lihat Detail";
-          dtb.addEventListener("click", function () { openOrderDetail(o, { fromPending: true }); });
-          foot.appendChild(dtb);
-          ob.appendChild(foot);
-          sec.appendChild(card);
-        });
-        wrap.appendChild(sec);
-      }
       function renderHistory() {
         schedulePersist();
         var list = $("historyList"); list.innerHTML = "";
-        renderPendingSection();
-        /* GERBANG VERIFIKASI RIWAYAT: daftar Riwayat utama hanya
-           menampilkan pesanan yang pembayarannya sudah diverifikasi
-           pemilik (pay_status "Sudah Bayar"). Pesanan "Belum Bayar" /
-           "Menunggu Verifikasi" tidak tampil di daftar utama ini —
-           daftar pesanan, penghitung tab jenis, penghitung filter
-           status, dan keterangannya semua dihitung dari pesanan
-           terverifikasi saja. Pesanan belum terverifikasi tampil di
-           bagian terpisah "Menunggu Pembayaran" di atas daftar ini
-           (renderPendingSection, dipanggil di awal fungsi ini).
-           Ringkasan Pesanan (setelah checkout, tempat upload bukti
-           bayar) tidak terpengaruh gerbang ini. */
+        /* GERBANG VERIFIKASI RIWAYAT: tab Riwayat hanya menampilkan
+           pesanan yang pembayarannya sudah diverifikasi pemilik
+           (pay_status "Sudah Bayar"). Pesanan "Belum Bayar" /
+           "Menunggu Verifikasi" tidak tampil di tab Riwayat sama
+           sekali — tidak ada bagian, kartu, tombol, atau penghitung
+           untuk mereka di sini; daftar pesanan, penghitung tab jenis,
+           penghitung filter status, dan keterangannya semua dihitung
+           dari pesanan terverifikasi saja. Pesanan belum terverifikasi
+           tetap tersimpan di server (tidak dihapus) dan tetap bisa
+           diselesaikan pembayarannya lewat Ringkasan Pesanan (setelah
+           checkout, tempat upload bukti bayar), yang tidak terpengaruh
+           gerbang ini. */
         var verifiedOrders = orders.filter(function (o) { return payStatusOf(o) === "Sudah Bayar"; });
         /* Pemisah jenis pesanan: pembeli memilih jenis dulu (Jasa Online /
            Thrifting), lalu hitungan & filter status di bawahnya hanya
@@ -9280,6 +9262,9 @@
           list.appendChild(card);
         });
         $("historyEmpty").classList.toggle("hidden", orders.length > 0);
+        /* Kartu pesanan belum terverifikasi di halaman Belanja digambar
+           ulang dari data yang sama setiap daftar pesanan berubah. */
+        renderShopPending();
         /* Pembeli punya pesanan tapi belum ada yang terverifikasi:
            tampilkan pesan gerbang verifikasi, bukan daftar kosong biasa. */
         var uvEmpty = $("historyUnverified");
@@ -9323,13 +9308,9 @@
         /* Halaman Detail Pesanan adalah bagian dari Riwayat — gerbang
            verifikasi yang sama berlaku: hanya pesanan yang
            pembayarannya sudah diverifikasi (Sudah Bayar) yang boleh
-           dibuka dari daftar Riwayat utama. PENGECUALIAN: pesanan belum
-           terverifikasi boleh dibuka dari bagian "Menunggu Pembayaran"
-           (opts.fromPending) — dari sanalah pembeli membuka detail
-           pesanannya untuk upload bukti / memeriksanya. Pesanan belum
-           terverifikasi dari jalur lain tetap diarahkan kembali ke
+           dibuka. Pesanan belum terverifikasi diarahkan kembali ke
            Riwayat. */
-        if (!o || (payStatusOf(o) !== "Sudah Bayar" && !(opts && opts.fromPending))) { showView("history"); return; }
+        if (!o || payStatusOf(o) !== "Sudah Bayar") { showView("history"); return; }
         detailOrder = o;
         renderOrderDetail();
         showView("orderdetail");
