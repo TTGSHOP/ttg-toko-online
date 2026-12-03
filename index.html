@@ -866,9 +866,22 @@
         min-height: 32px; display: inline-flex; align-items: center; gap: 6px;
       }
       .copy-btn:active { background: var(--brand-soft); }
-      @media (max-width: 480px) {
-        nav.tabs { padding: 0 8px; flex-wrap: wrap; }
-        nav.tabs button { padding: 10px 8px; font-size: .9rem; }
+      @media (max-width: 640px) {
+        /* Lima tab utama (Belanja, Keranjang, Menunggu Verifikasi, Riwayat, FAQ)
+           selalu sebaris lurus di HP: lebar dibagi rata, font & jarak diperkecil
+           supaya tidak ada tab yang turun ke baris kedua. Label panjang
+           "Menunggu Verifikasi" boleh membungkus dua baris DI DALAM tombolnya
+           sendiri. "Tentang Kami" tetap di baris sendiri seperti sebelumnya. */
+        nav.tabs { padding: 0 6px; flex-wrap: wrap; gap: 0; }
+        nav.tabs button {
+          flex: 1 1 18%; min-width: 0; padding: 10px 2px; font-size: .78rem;
+          text-align: center; white-space: nowrap;
+        }
+        nav.tabs button#tabPending { white-space: normal; line-height: 1.2; }
+        nav.tabs button#tabAbout { flex: 0 0 auto; text-align: left; padding: 10px 8px; white-space: nowrap; }
+      }
+      @media (max-width: 380px) {
+        nav.tabs button { font-size: .72rem; }
       }
       /* ---------- Metode pembayaran ---------- */
       .pay-opts { display: flex; flex-direction: column; gap: 8px; }
@@ -2409,7 +2422,7 @@
       <nav class="tabs" aria-label="Navigasi utama">
         <button type="button" id="tabShop" class="active">Belanja</button>
         <button type="button" id="tabCart">Keranjang</button>
-        <button type="button" id="tabPending">Menunggu Pembayaran<span class="tab-badge hidden" id="pendingCount">0</span></button>
+        <button type="button" id="tabPending">Menunggu Verifikasi<span class="tab-badge hidden" id="pendingCount">0</span></button>
         <button type="button" id="tabHistory">Riwayat</button>
         <button type="button" id="tabFaq">FAQ</button>
         <button type="button" id="tabAbout">Tentang Kami</button>
@@ -2692,12 +2705,12 @@
 
       <!-- ============ MENUNGGU PEMBAYARAN ============ -->
       <section id="viewPending" class="hidden">
-        <h2 class="section-title">Menunggu Pembayaran</h2>
-        <p class="section-sub">Pesananmu di bawah ini belum terverifikasi pembayarannya. Kirim bukti pembayaranmu, atau hapus pesanannya bila tidak jadi. Pesananmu baru muncul di Riwayat setelah pembayaranmu diverifikasi.</p>
+        <h2 class="section-title">Menunggu Verifikasi</h2>
+        <p class="section-sub">Pesananmu di bawah ini belum terverifikasi pembayarannya. Kirim bukti pembayaranmu, atau hapus pesanannya bila tidak jadi — tombol hapus hanya untuk pesanan <b>Belum Bayar</b>. Pesanan yang buktinya sudah dikirim (<b>Menunggu Verifikasi</b>) tidak bisa dihapus — tinggal menunggu verifikasi penjual. Pesananmu baru muncul di Riwayat setelah pembayaranmu diverifikasi.</p>
         <div id="pendingList"></div>
         <div class="empty hidden" id="pendingEmpty">
           <div class="big">🧾</div>
-          Belum ada pesanan yang menunggu pembayaran.
+          Belum ada pesanan yang menunggu verifikasi.
         </div>
       </section>
 
@@ -2829,8 +2842,8 @@
           <details class="faq-item">
             <summary>Bisakah saya membatalkan pesanan?</summary>
             <div class="faq-a">
-              <p>Bisa, selama pesananmu masih berstatus <b>Baru</b> dan pembayarannya <b>belum terverifikasi</b> (Belum Bayar atau Menunggu Verifikasi) — ketuk tombol <b>Batalkan Pesanan</b> di kartu pesanan atau di halaman Detail Pesanan, tanpa menunggu penjual.</p>
-              <p>Bila pembayaranmu sudah terverifikasi (<b>Sudah Bayar</b>), tombol batal tidak muncul — pesanan yang sudah dibayar tidak dibatalkan, melainkan diajukan lewat tombol <b>Minta Refund</b> di halaman Detail Pesanan. Tombol batal juga hilang begitu pesanan Diproses, Dikirim, Selesai, atau Dibatalkan. Bila bukti pembayaran sudah dikirim (Menunggu Verifikasi), status pembayaran berubah menjadi <b>Dikembalikan</b> dan dana dikembalikan manual maksimal 1×24 jam; bila belum dibayar, status pembayaran tetap Belum Bayar.</p>
+              <p>Bisa, hanya selama pesananmu masih berstatus <b>Baru</b> dan pembayarannya <b>Belum Bayar</b> (bukti pembayaran belum dikirim) — ketuk tombol <b>Batalkan Pesanan</b> di kartu pesanan atau di halaman Detail Pesanan, tanpa menunggu penjual.</p>
+              <p>Bila bukti pembayaran sudah dikirim (<b>Menunggu Verifikasi</b>), tombol batal/hapus tidak muncul — kamu sudah membayar dan tinggal menunggu verifikasi penjual; bila buktinya tidak valid, penjual yang akan menolaknya. Bila pembayaranmu sudah terverifikasi (<b>Sudah Bayar</b>), tombol batal juga tidak muncul — pesanan yang sudah dibayar tidak dibatalkan, melainkan diajukan lewat tombol <b>Minta Refund</b> di halaman Detail Pesanan. Tombol batal juga hilang begitu pesanan Diproses, Dikirim, Selesai, atau Dibatalkan.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -2875,7 +2888,7 @@
       <section id="viewOrderDetail" class="hidden">
         <button type="button" class="back-link" id="orderDetailBack">‹ Kembali ke Riwayat</button>
         <h2 class="section-title" style="margin-top:6px">Detail Pesanan</h2>
-        <p class="section-sub">Rincian lengkap pesananmu. Selama pesanan masih berstatus <b>Baru</b> dan pembayaranmu <b>belum terverifikasi</b> (Belum Bayar atau Menunggu Verifikasi), kamu bisa membatalkannya sendiri lewat tombol <b>Batalkan Pesanan</b> di kotak Pembayaran di bawah — tidak perlu menunggu penjual membatalkan. Bila pembayaranmu sudah terverifikasi (<b>Sudah Bayar</b>), pesanan tidak bisa dibatalkan — ajukan pengembalian dana dari halaman ini lewat tombol <b>Minta Refund</b> di bagian Pengembalian Dana di bawah. Khusus pesanan <b>Thrifting</b> yang sudah <b>Dikirim</b>: kalau paketmu sudah sampai, ketuk tombol <b>Pesanan Diterima</b> di halaman ini untuk menandai pesanan <b>Selesai</b>.</p>
+        <p class="section-sub">Rincian lengkap pesananmu. Selama pesanan masih berstatus <b>Baru</b> dan pembayaranmu <b>Belum Bayar</b> (bukti pembayaran belum dikirim), kamu bisa membatalkannya sendiri lewat tombol <b>Batalkan Pesanan</b> di kotak Pembayaran di bawah — tidak perlu menunggu penjual membatalkan. Bila bukti pembayaran sudah dikirim (<b>Menunggu Verifikasi</b>), pesanan tidak bisa dibatalkan sendiri — kamu sudah membayar dan tinggal menunggu verifikasi penjual. Bila pembayaranmu sudah terverifikasi (<b>Sudah Bayar</b>), pesanan juga tidak bisa dibatalkan — ajukan pengembalian dana dari halaman ini lewat tombol <b>Minta Refund</b> di bagian Pengembalian Dana di bawah. Khusus pesanan <b>Thrifting</b> yang sudah <b>Dikirim</b>: kalau paketmu sudah sampai, ketuk tombol <b>Pesanan Diterima</b> di halaman ini untuk menandai pesanan <b>Selesai</b>.</p>
         <div id="orderDetailBody"></div>
       </section>
 
@@ -2896,7 +2909,7 @@
       </button>
       <button type="button" id="bnavPending">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        Menunggu Pembayaran
+        Menunggu Verifikasi
         <span class="bnav-badge hidden" id="bnavPendingCount">0</span>
       </button>
       <button type="button" id="bnavHistory">
@@ -4218,24 +4231,28 @@
         (o.items || []).forEach(function (it) { var p = prod(it.pid); if (p) p.stock += it.qty; });
       }
       /* ================= PEMBATALAN OLEH PEMBELI =================
-         Tombol "Batalkan Pesanan" untuk pembeli HANYA muncul bila pesanan
-         masih berstatus "Baru" DAN pembayarannya BELUM terverifikasi —
-         yaitu "Belum Bayar" atau "Menunggu Verifikasi" — di Riwayat &
-         halaman Detail Pesanan (keduanya memakai buildPayBox).
-         Bila pembayaran sudah terverifikasi ("Sudah Bayar"), tombol batal
-         TIDAK muncul: pesanan yang sudah dibayar tidak dibatalkan,
-         melainkan di-refund — pembeli memakai tombol "Minta Refund" di
-         Detail Pesanan (buildRefundBox). Setelah pesanan Diproses /
-         Dikirim / Selesai / Dibatalkan, tombol batal juga tidak muncul.
+         Tombol "Batalkan Pesanan" / "Hapus Pesanan" untuk pembeli HANYA
+         muncul bila pesanan masih berstatus "Baru" DAN pembayarannya
+         "Belum Bayar" (bukti pembayaran belum dikirim) — di Riwayat,
+         halaman Detail Pesanan (keduanya memakai buildPayBox), dan tab
+         Menunggu Verifikasi (buildPendingCard).
+         Bila bukti sudah dikirim ("Menunggu Verifikasi"), tombol batal /
+         hapus TIDAK muncul: pembeli sudah membayar dan tinggal menunggu
+         verifikasi pemilik — bila buktinya tidak valid, pemilik yang
+         menolaknya. Bila pembayaran sudah terverifikasi ("Sudah Bayar"),
+         tombol batal juga TIDAK muncul: pesanan yang sudah dibayar tidak
+         dibatalkan, melainkan di-refund — pembeli memakai tombol
+         "Minta Refund" di Detail Pesanan (buildRefundBox). Setelah
+         pesanan Diproses / Dikirim / Selesai / Dibatalkan, tombol batal
+         juga tidak muncul.
          Setelah dikonfirmasi: status -> "Dibatalkan", alasan tercatat
          "Dibatalkan oleh pembeli" (terlihat di Panel Penjual), stok
          thrifting dikembalikan lewat restoreStock() seperti pembatalan
-         biasa, dan status pembayaran: Menunggu Verifikasi ->
-         "Dikembalikan" (pengembalian dana manual maksimal 1×24 jam);
-         Belum Bayar -> tetap "Belum Bayar".
+         biasa, dan status pembayaran tetap "Belum Bayar" (belum ada dana
+         yang perlu dikembalikan).
          Pembatalan oleh penjual lewat Panel Penjual tidak berubah. */
       function canBuyerCancel(o) {
-        return !!o && o.status === "Baru" && payStatusOf(o) !== "Sudah Bayar";
+        return !!o && o.status === "Baru" && payStatusOf(o) === "Belum Bayar";
       }
       /* ================= ALUR STATUS PESANAN (TERKUNCI SELANGKAH) =================
          Status hanya boleh MAJU selangkah demi selangkah — tidak bisa
@@ -4551,14 +4568,15 @@
         if (hasActs) card.appendChild(acts);
         return card;
       }
-      /* Hapus Pesanan dari tab Menunggu Pembayaran: dialog konfirmasi dulu, lalu
-         pesanan dibatalkan lewat jalur yang sama seperti pembatalan
-         pembeli lainnya — status jadi "Dibatalkan" dengan alasan
-         "Dibatalkan pembeli", stok thrifting dikembalikan lewat
-         restoreStock(), pesanan "Menunggu Verifikasi" jadi payStatus
-         "Dikembalikan", dan foto bukti yang belum terkirim dibersihkan.
-         Perubahan tersinkron ke server lewat jalur sinkron standar:
-         renderHistory() di bawah memicu schedulePersist() ->
+      /* Hapus Pesanan dari tab Menunggu Verifikasi: HANYA untuk pesanan
+         "Belum Bayar" (canBuyerCancel) — pesanan "Menunggu Verifikasi"
+         tidak punya tombol ini karena pembeli sudah membayar. Dialog
+         konfirmasi dulu, lalu pesanan dibatalkan lewat jalur yang sama
+         seperti pembatalan pembeli lainnya — status jadi "Dibatalkan"
+         dengan alasan "Dibatalkan pembeli", stok thrifting dikembalikan
+         lewat restoreStock(), dan foto bukti yang belum terkirim
+         dibersihkan. Perubahan tersinkron ke server lewat jalur sinkron
+         standar: renderHistory() di bawah memicu schedulePersist() ->
          __sbScheduleSync -> RPC store_buyer_cancel. */
       function askShopDeleteOrder(o) {
         if (!canBuyerCancel(o)) return;
@@ -4869,10 +4887,11 @@
         }
         if (canBuyerCancel(o) && !(opts && opts.noCancel)) {
           /* Batalkan Pesanan oleh pembeli: tampil hanya selama pesanan masih
-             "Baru" DAN pembayarannya belum terverifikasi (Belum Bayar /
-             Menunggu Verifikasi). Bila Sudah Bayar, tombol ini tidak muncul —
-             pembeli memakai "Minta Refund" di Detail Pesanan. Muncul di
-             Riwayat & Detail Pesanan karena keduanya memakai kotak ini. */
+             "Baru" DAN pembayarannya "Belum Bayar" (bukti belum dikirim).
+             Bila Menunggu Verifikasi atau Sudah Bayar, tombol ini tidak
+             muncul — untuk Sudah Bayar pembeli memakai "Minta Refund" di
+             Detail Pesanan. Muncul di Riwayat & Detail Pesanan karena
+             keduanya memakai kotak ini. */
           var bc = document.createElement("button");
           bc.type = "button"; bc.className = "btn danger small"; bc.textContent = "Batalkan Pesanan";
           bc.addEventListener("click", function () { askBuyerCancel(o); });
@@ -4892,11 +4911,10 @@
            dibatalkan + payStatus "Dikembalikan") atau menolak ("Ditolak").
          - Pembeli juga bisa membatalkan sendiri pesanan yang masih "Baru" lewat
            tombol "Batalkan Pesanan" di Riwayat & Detail Pesanan (askBuyerCancel /
-           buyerCancelOrder) — HANYA bila pembayaran belum terverifikasi
-           (Belum Bayar / Menunggu Verifikasi); bila Sudah Bayar tombol batal
+           buyerCancelOrder) — HANYA bila pembayaran "Belum Bayar" (bukti belum
+           dikirim); bila Menunggu Verifikasi atau Sudah Bayar tombol batal
            tidak muncul dan jalurnya adalah "Minta Refund" di atas. Alasan
-           tercatat "Dibatalkan oleh pembeli"; Menunggu Verifikasi ->
-           payStatus "Dikembalikan", Belum Bayar tetap. */
+           tercatat "Dibatalkan oleh pembeli"; payStatus tetap "Belum Bayar". */
       var REFUND_RULE_TEXT = "Pengembalian dana hanya dapat diajukan selama pesanan belum diproses. Pesanan yang sudah dibuat atau dikirim tidak dapat dikembalikan dananya.";
       var REFUND_24_TEXT = "Apabila pesanan dibatalkan oleh penjual, pengembalian dana akan diproses maksimal 1×24 jam.";
       function hasRefundData(o) { return !!(o && (o.refundBank || o.refundNo || o.refundName)); }
