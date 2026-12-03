@@ -281,7 +281,7 @@
       .land-main { position: relative; border-radius: 16px; overflow: hidden; background: #145c3a; min-height: 196px; }
       .land-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .land-main-overlay { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(10, 38, 24, .88) 55%); color: #fff; }
-      .land-main-overlay h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; }
+      .land-main-overlay h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
       .land-main-overlay p { margin: 0 0 10px; font-size: .82rem; line-height: 1.45; color: rgba(255,255,255,.92); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .land-cta { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--brand-dark); font-weight: 800; font-size: .82rem; padding: 7px 14px; border-radius: 999px; text-decoration: none; min-height: 34px; }
       .land-cta:active { transform: scale(.97); }
@@ -310,8 +310,13 @@
       @media (max-width: 560px) {
         .land-hero { gap: 8px; margin-top: 10px; }
         .land-main { min-height: 174px; border-radius: 14px; }
-        .land-main-overlay { padding: 28px 10px 10px; }
-        .land-main-overlay h1 { font-size: .97rem; }
+        .land-main-overlay { padding: 28px 12px 12px; }
+        /* Judul hero dikecilkan + padding samping ditambah di HP: kolom kiri
+           hanya ~46% lebar layar, jadi pada .97rem kata "hari" menempel ke
+           tepi kanan kartu dan "ini?" jatuh sendiri. Pada .9rem judul membungkus
+           rapi jadi dua baris seimbang ("Butuh jasa apa" / "hari ini?")
+           sepenuhnya di dalam kartu, tanpa kata terpotong di tepi. */
+        .land-main-overlay h1 { font-size: .9rem; line-height: 1.28; }
         .land-main-overlay p { font-size: .68rem; margin-bottom: 8px; }
         .land-cta { font-size: .7rem; padding: 5px 11px; min-height: 30px; }
         .land-side { gap: 8px; }
@@ -355,7 +360,7 @@
       }
       .fisik-hero-body { padding: 18px 20px 16px; display: flex; flex-direction: column; }
       .fisik-hero-kicker { font-size: .74rem; font-weight: 800; letter-spacing: .1em; color: #a3540a; }
-      .fisik-hero-body h2 { font-size: 1.45rem; line-height: 1.2; margin: 5px 0 6px; letter-spacing: -.01em; color: #40260a; }
+      .fisik-hero-body h2 { font-size: 1.45rem; line-height: 1.2; margin: 5px 0 6px; letter-spacing: -.01em; color: #40260a; overflow-wrap: break-word; text-wrap: balance; }
       .fisik-hero-sub { margin: 0 0 10px; font-size: .92rem; line-height: 1.55; color: #5f4a2e; }
       .fisik-feats { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; }
       .fisik-feats li { position: relative; padding-left: 19px; font-size: .86rem; font-weight: 600; color: #4a3520; line-height: 1.4; }
@@ -373,7 +378,11 @@
         .fisik-hero { grid-template-columns: 1fr; }
         .fisik-hero-img { min-height: 0; aspect-ratio: 16 / 9; }
         .fisik-hero-body { padding: 14px 16px 14px; }
-        .fisik-hero-body h2 { font-size: 1.22rem; }
+        /* Judul thrifting dikecilkan di HP (1.22rem → 1.13rem) + line-height
+           dilonggarkan: judul membungkus jadi dua baris seimbang sepenuhnya
+           di dalam kartu, tidak lagi memenuhi kartu sampai terpotong di tepi
+           kanan. */
+        .fisik-hero-body h2 { font-size: 1.13rem; line-height: 1.25; }
         .fisik-feats { grid-template-columns: 1fr; }
       }
       /* Penanda barang FISIK (Topi & Jaket): hangat/amber, membedakan dari jasa */
@@ -1825,21 +1834,41 @@
         display: inline-flex; align-items: center; justify-content: center;
       }
       /* ---------- Layar sambutan (sekali setiap aplikasi dibuka) ---------- */
+      /* Latar krem yang SAMA dengan latar utama toko (gradasi krem → biru
+         muda pucat + pola geometris emas samar), ditambah cahaya emas lembut
+         tepat di belakang plakat logo, supaya layar sambutan menyatu dengan
+         tema toko: plakat navy berbingkai emas jadi pusat komposisi, judul
+         navy, aksen emas, dan tagline tinta lembut di atas krem. */
       .welcome-splash {
         position: fixed; inset: 0; z-index: 200;
-        background: linear-gradient(155deg, #145c3a 0%, #1d7a4f 58%, #22a35a 100%);
+        background-color: #f5f0e1;
+        background-image:
+          radial-gradient(ellipse 78% 46% at 50% 44%, rgba(201, 162, 39, .16), rgba(201, 162, 39, 0) 70%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 5 L51 28 L28 51 L5 28 Z' fill='none' stroke='%23b9892e' stroke-opacity='0.09'/%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%23b9892e' fill-opacity='0.09'/%3E%3C/svg%3E"),
+          linear-gradient(168deg, #fdf8ec 0%, #f8f3e4 38%, #eef3ec 68%, #e6f0f7 100%);
+        background-repeat: no-repeat, repeat, no-repeat;
+        background-size: 100% 100%, 56px 56px, cover;
+        background-position: center center, 0 0, center center;
         display: flex; align-items: center; justify-content: center;
         padding: 24px; text-align: center;
         transition: opacity .5s ease, visibility 0s linear .5s;
       }
       .welcome-splash.ws-hide { opacity: 0; visibility: hidden; pointer-events: none; }
       .welcome-splash.ws-gone { display: none; }
-      .ws-inner { max-width: 420px; }
+      /* Seluruh isi sambutan disusun sebagai satu kolom yang terpusat tegas:
+         wadahnya selebar layar (dibatasi 420px) dan tiap elemen di dalamnya
+         diratakan ke tengah, jadi logo, judul, dan tagline selalu tepat di
+         tengah layar — horizontal maupun vertikal — di lebar berapa pun. */
+      .ws-inner {
+        width: 100%; max-width: 420px; margin: auto;
+        display: flex; flex-direction: column; align-items: center;
+      }
       .ws-logo {
+        display: block; margin-left: auto; margin-right: auto;
         width: min(320px, 80vw); height: auto; max-height: 48vh; object-fit: contain;
         background: #0d1b38; border: 2px solid #c9a227; border-radius: 18px;
         padding: 20px 24px;
-        box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+        box-shadow: 0 16px 36px rgba(13, 27, 56, .26), 0 3px 10px rgba(185, 137, 46, .18);
         animation: ttgWsPop .7s cubic-bezier(.34, 1.56, .64, 1) both;
       }
       /* Logo hasil upload pemilik (settings.storeLogo) bisa berupa gambar
@@ -1852,19 +1881,38 @@
         padding: 10px;
       }
       .ws-title {
-        margin-top: 20px; color: #fff; font-weight: 800;
+        margin-top: 22px; color: #0d1b38; font-weight: 800; text-align: center;
         font-size: clamp(1.55rem, 6.4vw, 2.15rem); line-height: 1.25;
         animation: ttgWsUp .6s ease .18s both;
       }
-      .ws-title .ws-brand { color: #ffc531; }
+      /* Emas digelapkan dari #ffc531 supaya tetap terbaca jelas di atas krem,
+         senada dengan bingkai emas plakat logo dan pola emas di latar. */
+      .ws-title .ws-brand { color: #a87c1a; }
+      /* Pemisah ornamen: garis emas memudar + belah ketupat kecil di tengah —
+         menggemakan motif geometris emas pada latar toko, mengikat judul dan
+         tagline jadi satu komposisi. */
+      .ws-divider {
+        margin-top: 15px; width: 132px;
+        display: flex; align-items: center; justify-content: center;
+        animation: ttgWsUp .6s ease .26s both;
+      }
+      .ws-divider::before, .ws-divider::after {
+        content: ""; flex: 1; height: 1.5px;
+      }
+      .ws-divider::before { background: linear-gradient(90deg, rgba(201, 162, 39, 0), #c9a227); }
+      .ws-divider::after { background: linear-gradient(90deg, #c9a227, rgba(201, 162, 39, 0)); }
+      .ws-divider span {
+        flex: none; width: 7px; height: 7px; margin: 0 9px;
+        background: #c9a227; transform: rotate(45deg);
+      }
       .ws-sub {
-        margin-top: 10px; color: rgba(255, 255, 255, .9); font-size: .98rem; line-height: 1.55;
+        margin-top: 13px; color: #37463c; font-size: .98rem; line-height: 1.55; text-align: center;
         animation: ttgWsUp .6s ease .34s both;
       }
       @keyframes ttgWsPop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
       @keyframes ttgWsUp { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
-        .shop-sticker, .chat-fab, .ws-logo, .ws-title, .ws-sub { animation: none !important; }
+        .shop-sticker, .chat-fab, .ws-logo, .ws-title, .ws-divider, .ws-sub { animation: none !important; }
       }
     </style>
   </head>
@@ -1874,6 +1922,7 @@
       <div class="ws-inner">
         <img class="ws-logo" id="welcomeLogoImg" src="assets/img-24a1d2627039.png" alt="Logo TTG" />
         <div class="ws-title">Selamat Datang di <span class="ws-brand">TTG Shop</span></div>
+        <div class="ws-divider" aria-hidden="true"><span></span></div>
         <div class="ws-sub">Jasa online &amp; thrifting pilihan — selamat berbelanja!</div>
       </div>
     </div>
