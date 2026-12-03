@@ -1001,9 +1001,11 @@
       .order-sum .os-tot span { display: block; font-size: .76rem; font-weight: 600; color: var(--ink-soft); }
       .order-sum .os-tot b { font-size: 1rem; font-weight: 800; color: var(--brand-dark); }
       .order-sum .os-chev { margin-left: auto; flex: none; font-size: .82rem; font-weight: 800; color: var(--brand); }
-      /* Link "Lihat File Hasil" per barang (Undangan / Pamflet / Edit Foto):
-         tampil di bawah baris barangnya hanya bila status barang itu Selesai
-         dan pemilik sudah melampirkan file hasil di items[].hasil */
+      /* Link "Lihat File Hasil" per barang (semua jasa online — Undangan /
+         Pamflet / Edit Foto maupun jasa WhatsApp: CV, PPT, Olah Data,
+         Transkrip, Toko Online): tampil di bawah baris barangnya hanya bila
+         status barang itu Selesai dan pemilik sudah melampirkan file hasil
+         di items[].hasil. Barang thrifting tidak pernah menampilkannya. */
       .order-items .oi-hasil { display: block; padding: 2px 0 8px 54px; }
       .oi-hasil-link {
         display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
@@ -3682,10 +3684,12 @@
         var p = (it && it.pid) ? prod(it.pid) : null;
         return absImg(p && p.img);
       }
-      /* Jasa yang hasilnya berupa FILE per produk — file hasilnya dilampirkan
-         pemilik per barang dan ditampilkan ke pembeli per barang juga.
-         Jasa yang lewat WhatsApp (CV, PPT, Olah Data, Transkrip, Toko
-         Online) TIDAK termasuk: hasil mereka tidak tampil di sini. */
+      /* Jasa yang data pesanannya diisi lewat form di toko (Undangan /
+         Pamflet / Edit Foto) — blok data rapih dari form itu tampil di
+         panel detail barangnya. Tombol file hasil per barang sendiri
+         berlaku untuk SEMUA jasa online: kategori di bawah ini maupun
+         jasa WhatsApp (CV, PPT, Olah Data, Transkrip, Toko Online) —
+         lihat itemHasilHtml. */
       var FILE_RESULT_CATS = ["Undangan", "Pamflet", "Edit Foto"];
       function isFileResultItem(it) {
         if (!it || it.fisik) return false;
@@ -3707,15 +3711,17 @@
       }
       /* Baris "Lihat File Hasil" di bawah barang: dibaca dari
          items[].hasil = {name, data, url} yang dilampirkan pemilik.
-         Tampil HANYA bila barangnya jasa file (Undangan / Pamflet /
-         Edit Foto), status barang itu "Selesai", dan file/tautannya
-         benar-benar ada — barang tanpa file tidak menampilkan apa-apa.
+         Tampil HANYA bila barangnya jasa online — Undangan / Pamflet /
+         Edit Foto maupun jasa WhatsApp (CV, PPT, Olah Data, Transkrip,
+         Toko Online) — status barang itu "Selesai", dan file/tautannya
+         benar-benar ada — barang tanpa file tidak menampilkan apa-apa,
+         dan barang thrifting (fisik) tidak pernah menampilkannya.
          data = data URL base64 file unggahan → diunduh (atribut download);
          url = tautan (mis. link undangan) → dibuka di tab baru. */
       function itemHasilHtml(it, o) {
         var h = it && it.hasil;
         if (!h || typeof h !== "object") return "";
-        if (!isFileResultItem(it)) return "";
+        if (!isFileResultItem(it) && !isWaServiceItem(it)) return "";
         if (itemStatusOf(it, o || null) !== "Selesai") return "";
         var label = "Lihat File Hasil" + (h.name ? " — " + esc(h.name) : "");
         var icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6"/><path d="M9 14.5 12 17.5l3-3"/></svg>';
@@ -3773,7 +3779,8 @@
            dari kurir pesanan & o.ongkir, walau resi belum ada); nomor resi
            + tombol Salin Resi & Lacak Paket hanya bila resi sudah ada;
          • Jasa WhatsApp (CV, PPT, Olah Data, Transkrip, Toko Online):
-           keterangan hasil dikirim via WhatsApp.
+           tombol Lihat File Hasil bila statusnya Selesai & file ada,
+           lalu di bawahnya keterangan hasil dikirim via WhatsApp.
          Blok data & resi kini TINGGAL di sini (tidak lagi ditampilkan
          terpisah di bawah daftar barang) supaya tidak dobel. */
       function itemDetailPanelHtml(it, o, idx) {
@@ -3804,6 +3811,8 @@
           var hasilHtml = itemHasilHtml(it, o);
           if (hasilHtml) parts.push(hasilHtml);
         } else if (isWaServiceItem(it)) {
+          var waHasilHtml = itemHasilHtml(it, o);
+          if (waHasilHtml) parts.push(waHasilHtml);
           parts.push('<div class="oid-line">' + (itemCatOf(it) === "Toko Online"
             ? "Link toko &amp; login pemilik dikirim lewat WhatsApp ke nomor HP kamu — tidak ada file yang perlu diunduh dari sini."
             : "Hasil jasa ini dikirim lewat WhatsApp — penjual mengirimnya ke nomor WhatsApp yang kamu pakai di pesanan ini.") + "</div>");
