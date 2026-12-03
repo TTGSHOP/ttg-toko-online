@@ -720,6 +720,34 @@
       .order-kind-tabs button:active { transform: scale(.98); }
       .order-kind-tabs button.ok-jasa.active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(10, 28, 63, .30); }
       .order-kind-tabs button.ok-thrift.active { background: #a3540a; border-color: #a3540a; color: #fff; box-shadow: 0 4px 12px rgba(163, 84, 10, .3); }
+      .order-kind-tabs button.ok-campuran.active { background: #177245; border-color: #177245; color: #fff; box-shadow: 0 4px 12px rgba(23, 114, 69, .3); }
+      /* Lencana jenis pesanan di kepala kartu pesanan */
+      .kind-badge {
+        display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+        font-size: .72rem; font-weight: 800; letter-spacing: .02em;
+        padding: 3px 9px; border-radius: 999px; border: 1.5px solid transparent;
+      }
+      .kind-badge.kb-jasa { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+      .kind-badge.kb-thrift { background: #fdf3dd; color: #8a5a00; border-color: #b97a12; }
+      .kind-badge.kb-campuran { background: #e3f4ea; color: #14663c; border-color: #177245; }
+      /* Label jenis per barang di dalam pesanan (Jasa Online / Thrifting) */
+      .oi-kind {
+        display: inline-block; margin-left: 7px; vertical-align: 1px;
+        font-size: .66rem; font-weight: 800; letter-spacing: .02em; white-space: nowrap;
+        padding: 2px 7px; border-radius: 999px;
+      }
+      .oi-kind.jasa { background: var(--blue-soft); color: var(--blue); }
+      .oi-kind.thrift { background: #fdf3dd; color: #8a5a00; }
+      /* Label status proses per produk (Belum / Diproses / Selesai) —
+         dibaca dari status per item yang disimpan di pesanan */
+      .oi-status {
+        display: inline-block; margin-left: 7px; vertical-align: 1px;
+        font-size: .66rem; font-weight: 800; letter-spacing: .02em; white-space: nowrap;
+        padding: 2px 7px; border-radius: 999px; border: 1.5px solid transparent;
+      }
+      .oi-status.belum { background: #fde8e4; color: #d92d20; border-color: #f3b8ae; }
+      .oi-status.diproses { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+      .oi-status.selesai { background: var(--brand-soft); color: var(--brand-dark); border-color: var(--brand); }
       .order-kind-tabs .ok-count {
         background: var(--surface-2); color: var(--ink-soft); font-size: .72rem; font-weight: 800;
         min-width: 20px; height: 20px; border-radius: 999px; padding: 0 6px;
@@ -765,7 +793,7 @@
       }
       .ongkir-notice .on-ic { flex: none; color: #8a5a00; margin-top: 2px; }
       .ongkir-notice b { color: #7a4d00; }
-      /* Notis keranjang campuran: jasa + thrifting dibuat jadi 2 pesanan terpisah */
+      /* Notis keranjang campuran: jasa + thrifting jadi 1 paket, satu nomor pesanan */
       .mixed-notice {
         display: flex; gap: 10px; align-items: flex-start;
         background: var(--blue-soft); border: 2px solid var(--blue); border-radius: 12px;
@@ -2421,7 +2449,7 @@
           <div class="total-row grand"><span>Total Keseluruhan</span><span id="cartTotal">Rp0</span></div>
           <div class="mixed-notice hidden" id="mixedNotice" role="note">
             <span class="mn-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></span>
-            <span><b>Keranjangmu berisi Jasa Online + Thrifting sekaligus.</b> Saat checkout, keduanya dibuat jadi <b>2 pesanan terpisah</b> dengan nomor pesanan masing-masing: pesanan <b>Jasa Online</b> (tanpa ongkir — hasilnya dikirim online; khusus Toko Online, link &amp; login dikirim lewat WhatsApp) dan pesanan <b>Thrifting</b> (pakai ongkir &amp; nomor resi). Jasa tidak digabung dan tidak dianggap pesanan thrifting.</span>
+            <span><b>Keranjangmu berisi Jasa Online + Thrifting sekaligus.</b> Tenang — saat checkout keduanya jadi <b>1 paket</b> dalam <b>satu pesanan dengan satu nomor pesanan</b>. Tiap barang di dalamnya tetap ada keterangan jenisnya: <b>Jasa Online</b> (tanpa ongkir — hasilnya dikirim online; khusus Toko Online, link &amp; login dikirim lewat WhatsApp) dan <b>Thrifting</b> (bagian ini yang kena ongkir &amp; pakai nomor resi). Satu pembayaran &amp; satu bukti bayar untuk seluruh paket.</span>
           </div>
           <hr class="divider" />
           <form id="checkoutForm" novalidate>
@@ -2626,6 +2654,7 @@
         <div class="order-kind-tabs hist-kind-tabs" role="group" aria-label="Jenis pesanan di Riwayat">
           <button type="button" id="hktabJasa" class="ok-jasa active">Jasa Online <span class="ok-count" id="hkCountJasa">0</span></button>
           <button type="button" id="hktabThrift" class="ok-thrift">Thrifting <span class="ok-count" id="hkCountThrift">0</span></button>
+          <button type="button" id="hktabCampuran" class="ok-campuran">1 Paket <span class="ok-count" id="hkCountCampuran">0</span></button>
         </div>
         <div class="hist-filter" role="group" aria-label="Filter status pesanan">
           <button type="button" class="chip active" data-hfilter="semua">Semua <span class="hf-count" data-hcount="semua">0</span></button>
@@ -3350,7 +3379,7 @@
       var detailPid = null, detailQty = 1;
       var confirmCb = null;
       var historyFilter = "semua"; /* filter status aktif di Riwayat: semua | belum | proses | selesai | dibatalkan */
-      var historyKind = "jasa"; /* tab jenis aktif di Riwayat: "jasa" | "thrifting" — filter status berlaku di dalam jenis ini */
+      var historyKind = "jasa"; /* tab jenis aktif di Riwayat: "jasa" | "thrifting" | "campuran" (1 paket) — filter status berlaku di dalam jenis ini */
       var shipChoice = "jne"; /* kurir pilihan pembeli untuk pengiriman barang thrifting */
       var shipZone = "jabodetabek"; /* zona lokasi tujuan pilihan pembeli — menentukan tarif kurir */
       var SHIP_ZONES = [
@@ -3590,12 +3619,43 @@
       }
       /* Satu baris item pesanan dengan thumbnail produk di samping nama × qty dan harga.
          Dipakai kartu Riwayat & halaman Detail Pesanan. */
-      function orderItemRow(it) {
+      function orderItemRow(it, o) {
         var src = orderItemImg(it);
         var thumb = src
           ? '<img class="oi-thumb" src="' + esc(src) + '" alt="" loading="lazy" />'
           : '<span class="oi-thumb oi-thumb-empty" aria-hidden="true"></span>';
-        return '<div class="oi-row">' + thumb + '<span class="oi-name">' + esc(it.name) + " × " + it.qty + '</span><span class="amt">' + itemPriceLabel(it) + "</span></div>";
+        /* Keterangan jenis per barang — selalu tampil, supaya di dalam satu
+           paket campuran langsung jelas mana barang Jasa Online dan mana
+           barang Thrifting. Di sebelahnya, label status proses produk itu
+           (Belum / Diproses / Selesai) dari status per item di pesanan. */
+        var pIt = prod(it.pid);
+        var isF = !!(it.fisik || (pIt && isFisikProd(pIt)));
+        var kindChip = '<span class="oi-kind ' + (isF ? "thrift" : "jasa") + '">' + (isF ? "Thrifting" : "Jasa Online") + "</span>";
+        var stChip = "";
+        if (typeof itemStatusOf === "function") {
+          var ist = itemStatusOf(it, o || null);
+          if (ist) stChip = '<span class="oi-status ' + ist.toLowerCase() + '">' + esc(ist) + "</span>";
+        }
+        return '<div class="oi-row">' + thumb + '<span class="oi-name">' + esc(it.name) + " × " + it.qty + kindChip + stChip + '</span><span class="amt">' + itemPriceLabel(it) + "</span></div>";
+      }
+      /* Status proses PER PRODUK: dibaca dari status per item yang disimpan
+         di pesanan (items[].istatus — diubah pemilik dari aplikasi pemilik;
+         kunci item_status / status juga diterima). Nilainya dinormalkan ke
+         "Belum" | "Diproses" | "Selesai". Bila item belum punya status
+         sendiri, diturunkan dari status pesanannya (Baru → Belum,
+         Diproses/Dikirim → Diproses, Selesai → Selesai); pesanan Dibatalkan
+         tidak menampilkan label (mengembalikan ""). */
+      function itemStatusOf(it, o) {
+        var raw = "";
+        if (it) raw = it.istatus || it.item_status || it.status || "";
+        raw = String(raw || "").trim();
+        if (!raw && o) raw = String(o.status || "").trim();
+        if (!raw) return o ? "" : "Belum";
+        var low = raw.toLowerCase();
+        if (low === "selesai" || low === "done" || low === "complete" || low === "completed") return "Selesai";
+        if (low === "diproses" || low === "proses" || low === "dikirim" || low === "processing" || low === "shipped") return "Diproses";
+        if (low === "dibatalkan" || low === "batal" || low === "cancelled" || low === "canceled") return o ? "" : "Belum";
+        return "Belum"; /* "Baru", "Belum", dan nilai lain yang belum dikenal = belum diproses */
       }
       function prod(pid) { for (var i = 0; i < products.length; i++) if (products[i].id === pid) return products[i]; return null; }
       function esc(s) {
@@ -4549,7 +4609,7 @@
       function revisionRequestsOf(o) { return (o && Array.isArray(o.revisionRequests)) ? o.revisionRequests : []; }
       var revisionOrder = null;
       function openRevision(o) {
-        if (!o || orderHasFisik(o)) return;
+        if (!o || !orderHasJasa(o)) return;
         if (o.status !== "Selesai") { toast("Revisi hanya bisa diminta setelah pesanan Selesai."); return; }
         if (revisionIsExhausted(o)) { toast("Revisi untuk pesanan ini sudah habis."); return; }
         revisionOrder = o;
@@ -4647,15 +4707,21 @@
         return box;
       }
       function buildDeliveryBox(o) {
-        /* Kirim File Hasil HANYA untuk pesanan jasa online — pesanan thrifting
-           (barang fisik) tidak punya file hasil, jadi kotaknya tidak ditampilkan sama sekali. */
-        if (orderHasFisik(o)) return null;
+        /* Kirim File Hasil untuk BAGIAN JASA ONLINE pesanan ini — pesanan
+           thrifting murni (tanpa barang jasa sama sekali) tidak punya file
+           hasil, jadi kotaknya tidak ditampilkan. Pesanan 1 paket (campuran)
+           tetap menampilkan kotak ini untuk bagian jasanya, di samping
+           keterangan ongkir & resi bagian thrifting-nya. */
+        if (!orderHasJasa(o)) return null;
         if (o.status === "Dibatalkan") return null;
         /* Khusus pesanan TOKO ONLINE: tidak ada kotak File Hasil / terima
            link di toko — diganti keterangan pengiriman lewat WhatsApp.
            Jasa lain (CV, Undangan, dll) tetap pakai File Hasil
-           seperti biasa di bawah ini. */
-        if (orderHasTokoOnline(o)) return buildWaDeliveryBox(o);
+           seperti biasa di bawah ini. Bila pesanan berisi jasa Toko Online
+           DAN jasa lain sekaligus (mis. dalam 1 paket campuran), kotak File
+           Hasil tetap dibuat untuk jasa lainnya, dan kotak WhatsApp-nya
+           ditambahkan terpisah oleh pemanggil (Riwayat / Detail). */
+        if (orderHasTokoOnline(o) && !orderHasNonTokoOnlineJasa(o)) return buildWaDeliveryBox(o);
         var d = o.delivery || null;
         if (!d) {
           /* --- Sisi pembeli, file hasil BELUM dikirim penjual ---
@@ -6314,15 +6380,31 @@
           return !isFisikProd(prod(it.pid));
         });
       }
-      /* Jenis pesanan: "jasa" atau "thrifting". Label kind yang tersimpan
-         di pesanan didahulukan; bila belum ada (pesanan lama), ditentukan
-         dari isinya — ada barang fisik berarti thrifting, selain itu jasa.
-         Logika yang sama dipakai pemisahan pesanan campuran, pemetaan
-         pesanan ke server, dan tab Riwayat. */
+      /* Jenis pesanan: "jasa", "thrifting", atau "campuran" (1 paket berisi
+         jasa + thrifting sekaligus dalam SATU pesanan / satu nomor TB).
+         Isi pesanan didahulukan: bila ada barang fisik DAN barang jasa,
+         pesanan itu campuran — apa pun label kind yang tersimpan. Bila
+         isinya satu jenis saja, label kind yang tersimpan dipakai; bila
+         belum ada (pesanan lama), ditentukan dari isinya — ada barang
+         fisik berarti thrifting, selain itu jasa. Logika yang sama dipakai
+         pelabelan pesanan, pemetaan pesanan ke server, dan tab Riwayat. */
       function orderKindOf(o) {
         if (!o) return "jasa";
+        if (orderHasFisik(o) && orderHasJasa(o)) return "campuran";
         if (o.kind === "thrifting" || o.kind === "jasa") return o.kind;
         return orderHasFisik(o) ? "thrifting" : "jasa";
+      }
+      function orderKindLabel(o) {
+        var k = orderKindOf(o);
+        if (k === "campuran") return "1 Paket — Jasa Online + Thrifting";
+        return k === "thrifting" ? "Thrifting" : "Jasa Online";
+      }
+      /* Lencana jenis pesanan untuk kepala kartu pesanan (Ringkasan,
+         Riwayat, Detail) — pesanan campuran bertuliskan "1 Paket". */
+      function orderKindBadge(o) {
+        var k = orderKindOf(o);
+        var cls = k === "campuran" ? "kb-campuran" : k === "thrifting" ? "kb-thrift" : "kb-jasa";
+        return '<span class="kind-badge ' + cls + '">' + esc(orderKindLabel(o)) + "</span>";
       }
       /* ---------- Khusus jasa TOKO ONLINE (kategori "Toko Online") ----------
          Pesanan yang berisi jasa Pembuatan Toko Online TIDAK memakai kotak
@@ -6343,6 +6425,19 @@
       function cartHasTokoOnline() {
         for (var k in cart) { if (isTokoOnlineProduct(prod(k))) return true; }
         return false;
+      }
+      /* True bila pesanan berisi jasa SELAIN Pembuatan Toko Online
+         (CV, Undangan, dll) — jasa-jasa itu tetap memakai File Hasil. */
+      function orderHasNonTokoOnlineJasa(o) {
+        return (o && o.items || []).some(function (it) {
+          if (it.fisik) return false;
+          var p = prod(it.pid);
+          if (p && isFisikProd(p)) return false;
+          if (isTokoOnlineProduct(p)) return false;
+          if (it.cat === "Toko Online") return false;
+          if (/toko online/i.test(it.name || (p && p.name) || "")) return false;
+          return true;
+        });
       }
       /* Ambil nomor HP/WhatsApp dari teks (isi kolom Nomor WhatsApp, atau
          teks bebas seperti alamat pesanan lama). Mengembalikan nomor dalam
@@ -6371,53 +6466,20 @@
         }
         return extractPhone(o.addr || "");
       }
-      /* ---------- Pisahkan pesanan CAMPURAN (jasa + thrifting dalam satu pesanan) ----------
-         Satu pesanan TIDAK BOLEH berisi jasa sekaligus thrifting: jasa bukan
-         barang kiriman — tidak kena ongkir, tidak pakai resi, dan hasilnya
-         dikirim sebagai file berkunci sandi. Fungsi ini memecah pesanan lama
-         yang terlanjur campuran (mis. dari cadangan lama) menjadi dua pesanan
-         terpisah: satu Jasa Online dan satu Thrifting, masing-masing dengan
-         nomor pesanannya sendiri. Pesanan murni (satu jenis saja) tidak diubah,
-         hanya diberi label jenis (kind) yang tegas. */
-      function splitMixedOrders() {
+      /* ---------- Label jenis pesanan (Jasa Online / Thrifting / 1 Paket) ----------
+         Pesanan campuran (jasa + thrifting) TIDAK lagi dipecah: sejak aturan
+         1 paket, satu checkout = satu pesanan dengan satu nomor TB, berisi
+         semua barang — tiap barang berlabel jenisnya sendiri (Jasa Online /
+         Thrifting). Fungsi ini hanya memastikan label kind tiap pesanan
+         tegas sesuai isinya: campuran → "campuran", hanya fisik →
+         "thrifting", selain itu "jasa". Isi, nomor, dan total pesanan
+         TIDAK diubah sama sekali. */
+      function labelOrderKinds() {
         var changed = false;
         for (var i = 0; i < orders.length; i++) {
           var o = orders[i];
-          if (!orderHasFisik(o) || !orderHasJasa(o)) {
-            var k = orderHasFisik(o) ? "thrifting" : "jasa";
-            if (o.kind !== k) { o.kind = k; changed = true; }
-            continue;
-          }
-          var jasaItems = [], thriftItems = [], jasaSub = 0, thriftSub = 0;
-          (o.items || []).forEach(function (it) {
-            var p = prod(it.pid);
-            var isF = it.fisik || isFisikProd(p);
-            if (isF) { thriftItems.push(it); thriftSub += (it.price || 0) * (it.qty || 0); }
-            else { jasaItems.push(it); jasaSub += (it.price || 0) * (it.qty || 0); }
-          });
-          /* Bagian thrifting meneruskan pesanan aslinya (nomor, resi, ongkir,
-             alamat kirim tetap) — item jasanya dikeluarkan. */
-          var jasaOrder = {
-            id: o.id + "-jasa", no: "", name: o.name, addr: o.addr, addrParts: null, phone: o.phone || "", note: o.note || "",
-            items: jasaItems, total: jasaSub, ongkir: 0,
-            shipWeightKg: 0, shipName: "", shipZone: "",
-            payment: o.payment, status: o.status === "Dikirim" ? "Diproses" : o.status, time: o.time,
-            created: o.created, payStatus: o.payStatus, proof: o.proof || "", proofName: o.proofName || "",
-            refundBank: o.refundBank || "", refundNo: o.refundNo || "", refundName: o.refundName || "",
-            refundReq: o.refundReq || "", cancelReason: o.cancelReason || "", kind: "jasa",
-            revisionLeft: (typeof o.revisionLeft === "number" ? o.revisionLeft : 3),
-            revisionExhausted: !!o.revisionExhausted,
-            revisionRequests: o.revisionRequests || [], revisionPending: o.revisionPending || ""
-          };
-          if (o.delivery) { jasaOrder.delivery = o.delivery; delete o.delivery; }
-          if (o.stockRestored) jasaOrder.stockRestored = true;
-          o.items = thriftItems;
-          o.total = thriftSub + (o.ongkir || 0);
-          o.kind = "thrifting";
-          orders.splice(i, 0, jasaOrder);
-          jasaOrder.no = nextOrderNo();
-          changed = true;
-          i++; /* lewati pesanan thrifting yang baru dipisah */
+          var k = orderKindOf(o);
+          if (o.kind !== k) { o.kind = k; changed = true; }
         }
         return changed;
       }
@@ -7381,7 +7443,7 @@
           wEl.textContent = kgW + " kg" + (Math.abs(rawW - kgW) > 0.001 ? " (dari " + fmtKg(rawW) + " kg, dibulatkan ke atas)" : "");
         }
         var awBox = $("addrWarnBox"); if (awBox) awBox.classList.toggle("hidden", !hasF);
-        /* Notis keranjang campuran: jasa + thrifting jadi 2 pesanan terpisah */
+        /* Notis keranjang campuran: jasa + thrifting jadi 1 paket, satu pesanan */
         var mxBox = $("mixedNotice"); if (mxBox) mxBox.classList.toggle("hidden", !(hasF && cartHasJasa()));
         /* Notis khusus Toko Online di form checkout: link & login dikirim
            ke nomor WhatsApp pembeli — tampil hanya bila keranjang berisi
@@ -7530,8 +7592,8 @@
          klik "Buat Pesanan" dulu — pesanan tercatat — lalu tampil layar
          Ringkasan Pesanan (isi pesanan, total, metode pembayaran) dan di
          layar itulah pembeli meng-upload bukti pembayarannya. Bukti yang
-         di-upload menempel ke semua pesanan yang baru dibuat (checkout
-         campuran jasa + thrifting = 2 pesanan, dibayar satu transfer).
+         di-upload menempel ke pesanan yang baru dibuat (checkout campuran
+         jasa + thrifting = 1 paket dalam satu pesanan, dibayar satu transfer).
          Di Riwayat pembeli gambar buktinya tidak ditampilkan — hanya
          catatan statusnya; gambarnya hanya terlihat di Panel Penjual. */
       var summaryOrders = [];
@@ -7556,7 +7618,7 @@
         summaryOrders.forEach(function (o) {
           grand += o.total || 0;
           var card = document.createElement("div"); card.className = "order-card";
-          var itemsHtml = o.items.map(orderItemRow).join("");
+          var itemsHtml = o.items.map(function (it) { return orderItemRow(it, o); }).join("");
           if (orderHasFisik(o)) {
             itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
           }
@@ -7564,7 +7626,8 @@
           card.innerHTML =
             '<div class="order-top"><div>' +
             '<div class="who" style="letter-spacing:.01em">' + esc(o.no || "—") + '</div>' +
-            '<div class="when">' + esc(o.time) + ' · a.n. ' + esc(o.name) + '</div></div>' +
+            '<div class="when">' + esc(o.time) + ' · a.n. ' + esc(o.name) + '</div>' +
+            orderKindBadge(o) + '</div>' +
             '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
             '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
             '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
@@ -7589,7 +7652,7 @@
         if (summaryOrders.length > 1) {
           var gt = document.createElement("div"); gt.className = "co-recap";
           gt.innerHTML = '<div class="total-row grand" style="margin:4px 0 10px"><span>Total Keseluruhan (' + summaryOrders.length + ' pesanan)</span><span>' + rp(grand) + '</span></div>' +
-            '<p class="hint" style="margin:0 0 10px">Kedua pesanan dibayar dalam satu transfer sebesar total ini — satu bukti pembayaran yang kamu upload di bawah berlaku untuk keduanya.</p>';
+            '<p class="hint" style="margin:0 0 10px">Semua pesanan di atas dibayar dalam satu transfer sebesar total ini — satu bukti pembayaran yang kamu upload di bawah berlaku untuk semuanya.</p>';
           list.appendChild(gt);
         }
         renderSummaryProof();
@@ -7659,8 +7722,8 @@
         var btn = $("summaryProofSend");
         /* Bukti dikirim ke server DULU lewat RPC store_buyer_upload_proof
            (window.__sbUploadProof) untuk SEMUA pesanan di ringkasan ini —
-           termasuk kedua pesanan hasil pecahan keranjang campuran
-           jasa + thrifting. Status "Menunggu Verifikasi" & foto bukti baru
+           checkout campuran jasa + thrifting pun hanya SATU pesanan
+           (1 paket, satu nomor TB). Status "Menunggu Verifikasi" & foto bukti baru
            ditempelkan ke pesanan SETELAH server mengembalikan sukses;
            kalau gagal, pembeli melihat pesan error yang jelas dan foto
            yang dipilih tetap tersimpan di sini untuk dicoba lagi. */
@@ -8247,7 +8310,7 @@
         keys.forEach(function (pid) {
           var p = prod(pid); if (!p) return;
           var sub = p.price * cart[pid]; total += sub;
-          items.push({ pid: pid, name: p.name, cat: p.cat || "", price: p.price, qty: cart[pid], fisik: isFisikProd(p), weight: isFisikProd(p) ? productWeight(p) : 0 });
+          items.push({ pid: pid, name: p.name, cat: p.cat || "", price: p.price, qty: cart[pid], fisik: isFisikProd(p), weight: isFisikProd(p) ? productWeight(p) : 0, istatus: "Belum" });
           lines.push("• " + p.name + " x" + cart[pid] + " = " + (isAsk(p) ? "Tanya Harga" : rp(sub)));
         });
         var hasFisikOrder = items.some(function (it) { return it.fisik; });
@@ -8358,67 +8421,43 @@
           }
           phoneCheckConfirmed = false; /* penanda dipakai habis — checkout berikutnya memeriksa lagi */
         }
-        /* ===== SATU PESANAN = SATU JENIS =====
-           Keranjang campuran (jasa + thrifting) TIDAK digabung jadi satu
-           pesanan: item jasa dibuatkan pesanan Jasa Online sendiri (tanpa
-           ongkir, tanpa resi, hasilnya file berkunci sandi) dan item
-           thrifting dibuatkan pesanan Thrifting sendiri (pakai ongkir &
-           resi). Masing-masing dapat nomor pesanan sendiri dan dikelola
-           terpisah di Riwayat & Panel Penjual. Pesanan dibuat TANPA bukti
-           pembayaran dulu (status Belum Bayar) — pembeli meng-upload
-           buktinya di layar Ringkasan Pesanan setelah ini, dan satu bukti
-           yang sama menempel ke kedua pesanan karena dibayar satu transfer. */
+        /* ===== SATU CHECKOUT = SATU PESANAN = SATU NOMOR TB (1 PAKET) =====
+           Keranjang campuran (jasa + thrifting) dibuat jadi SATU pesanan
+           dengan SATU nomor TB berisi semua barang — itu namanya 1 paket.
+           Tiap barang di dalamnya berlabel jenisnya sendiri (Jasa Online /
+           Thrifting): bagian jasa tanpa ongkir (hasilnya dikirim online /
+           via WhatsApp), bagian thrifting yang kena ongkir & pakai resi.
+           Total pesanan = subtotal semua barang + ongkir bagian thrifting,
+           dibayar satu kali dengan satu bukti pembayaran. Pesanan dibuat
+           TANPA bukti dulu (status Belum Bayar) — pembeli meng-upload
+           buktinya di layar Ringkasan Pesanan setelah ini. */
         var jasaItems = items.filter(function (it) { return !it.fisik; });
         var thriftItems = items.filter(function (it) { return it.fisik; });
-        var isSplit = jasaItems.length > 0 && thriftItems.length > 0;
+        var isPaket = jasaItems.length > 0 && thriftItems.length > 0;
         function subtotalOf(list) {
           var s = 0;
           list.forEach(function (it) { s += (it.price || 0) * (it.qty || 0); });
           return s;
         }
-        var createdNos = { jasa: "", thrifting: "" };
         var createdOrders = [];
         var nowTs = Date.now(), nowLbl = nowLabel();
-        /* Nomor pesanan batch checkout ini: pesanan baru dimasukkan ke daftar
-           `orders` SETELAH server menyetujuinya (alur RPC di bawah), jadi
-           nomor lanjutan dihitung dari nomor yang sudah dipakai dalam batch
-           ini juga — pesanan jasa & thrifting tidak boleh bernomor sama. */
-        var batchNos = {};
-        function freshBatchNo() {
-          var no = nextOrderNo(), guard = 0;
-          while (batchNos[no] && guard < 60) {
-            guard++;
-            var m = /^(.*-)(\d+)$/.exec(no);
-            if (!m) break;
-            var n = parseInt(m[2], 10) + 1;
-            no = m[1] + (n < 10 ? "00" : n < 100 ? "0" : "") + n;
-          }
-          batchNos[no] = 1;
-          return no;
-        }
-        function createOrder(partItems, partTotal, partOngkir, isThrift) {
-          var no = freshBatchNo();
-          var ord = {
-            id: "o" + nowTs + (isThrift ? "-t" : "-j"), no: no, name: name,
-            addr: addr, addrParts: isThrift ? addrParts : null, phone: checkoutPhone || buyerWa, note: isThrift ? note + thriftNoteSuffix : note + invNoteSuffix,
-            items: partItems, total: partTotal, ongkir: partOngkir,
-            shipWeightKg: isThrift ? cartWeightKg() : 0,
-            shipName: isThrift && shipSel ? shipSel.name : "", shipZone: isThrift && shipSel ? shipZoneName(shipZone) : "",
-            payment: payment,
-            status: "Baru", time: nowLbl,
-            created: nowTs,
-            payStatus: "Belum Bayar",
-            proof: "", proofName: "",
-            refundBank: refundBank, refundNo: refundNo, refundName: refundName,
-            refundReq: "", cancelReason: "", kind: isThrift ? "thrifting" : "jasa",
-            revisionLeft: isThrift ? 0 : 3, revisionExhausted: false, revisionRequests: [], revisionPending: ""
-          };
-          createdOrders.push(ord);
-          return no;
-        }
-        if (thriftItems.length) createdNos.thrifting = createOrder(thriftItems, subtotalOf(thriftItems) + ongkirOrder, ongkirOrder, true);
-        if (jasaItems.length) createdNos.jasa = createOrder(jasaItems, subtotalOf(jasaItems), 0, false);
-        var orderNo = createdNos.jasa || createdNos.thrifting;
+        var orderNo = nextOrderNo();
+        var theOrder = {
+          id: "o" + nowTs, no: orderNo, name: name,
+          addr: addr, addrParts: thriftItems.length ? addrParts : null, phone: checkoutPhone || buyerWa, note: note + invNoteSuffix + thriftNoteSuffix,
+          items: items, total: subtotalOf(items) + ongkirOrder, ongkir: ongkirOrder,
+          shipWeightKg: thriftItems.length ? cartWeightKg() : 0,
+          shipName: thriftItems.length && shipSel ? shipSel.name : "", shipZone: thriftItems.length && shipSel ? shipZoneName(shipZone) : "",
+          payment: payment,
+          status: "Baru", time: nowLbl,
+          created: nowTs,
+          payStatus: "Belum Bayar",
+          proof: "", proofName: "",
+          refundBank: refundBank, refundNo: refundNo, refundName: refundName,
+          refundReq: "", cancelReason: "", kind: isPaket ? "campuran" : (thriftItems.length ? "thrifting" : "jasa"),
+          revisionLeft: jasaItems.length ? 3 : 0, revisionExhausted: false, revisionRequests: [], revisionPending: ""
+        };
+        createdOrders.push(theOrder);
         /* Pesanan dianggap JADI setelah server menyetujuinya: memasukkan
            pesanan ke daftar lokal, mengurangi stok tampilan, mengosongkan
            keranjang, dan membuka layar Ringkasan Pesanan semuanya terjadi
@@ -8428,10 +8467,10 @@
           items.forEach(function (it) { var p = prod(it.pid); if (p) p.stock = Math.max(0, p.stock - it.qty); });
           cart = {};
           /* Tab Riwayat dibuka pada jenis pesanan yang baru dibuat */
-          historyKind = jasaItems.length ? "jasa" : "thrifting";
+          historyKind = isPaket ? "campuran" : (jasaItems.length ? "jasa" : "thrifting");
           renderCart(); renderGrid(); renderHistory();
-          if (isSplit) {
-            toast("Keranjangmu berisi jasa + thrifting, jadi dibuat 2 pesanan terpisah: Jasa Online " + createdNos.jasa + " & Thrifting " + createdNos.thrifting + ". Upload bukti pembayaranmu di layar Ringkasan Pesanan ini ya — satu bukti berlaku untuk kedua pesanan.");
+          if (isPaket) {
+            toast("Pesanan " + orderNo + " tercatat sebagai 1 paket (Jasa Online + Thrifting dalam satu nomor pesanan). Upload bukti pembayaranmu di layar Ringkasan Pesanan ini ya — satu bukti untuk seluruh paket.");
           } else {
             toast("Pesanan " + orderNo + " tercatat. Upload bukti pembayaranmu di layar Ringkasan Pesanan ini setelah transfer ya.");
           }
@@ -8450,8 +8489,9 @@
           saveCheckoutDraftNow();
         }
         /* ===== PEMBUATAN PESANAN LEWAT RPC store_place_order =====
-           Seluruh pesanan checkout ini (1 pesanan, atau 2 pesanan bila
-           campuran jasa + thrifting) dikirim ke server dalam SATU panggilan
+           Pesanan checkout ini — selalu SATU pesanan (keranjang campuran
+           jasa + thrifting pun jadi 1 paket, tidak dipecah) — dikirim ke
+           server dalam SATU panggilan
            RPC store_place_order lewat lapisan Supabase (__sbPlaceOrders):
            server mencatat pesanan (status "Baru", bayar "Belum Bayar") dan
            mengurangi stok thrifting secara atomik. Bila server menolak
@@ -8473,11 +8513,7 @@
               /* Nomor pesanan bisa diganti lapisan Supabase bila nomor awal
                  bentrok dengan pesanan pembeli lain — samakan ringkasannya
                  dengan nomor final yang tersimpan di server. */
-              createdNos = { jasa: "", thrifting: "" };
-              createdOrders.forEach(function (o) {
-                if (o.kind === "thrifting") createdNos.thrifting = o.no; else createdNos.jasa = o.no;
-              });
-              orderNo = createdNos.jasa || createdNos.thrifting;
+              if (createdOrders[0]) orderNo = createdOrders[0].no;
               finishCheckout();
               return;
             }
@@ -8530,15 +8566,17 @@
         /* Pemisah jenis pesanan: pembeli memilih jenis dulu (Jasa Online /
            Thrifting), lalu hitungan & filter status di bawahnya hanya
            berlaku di dalam jenis yang dipilih — keduanya tidak tercampur. */
-        var kindLabel = historyKind === "thrifting" ? "Thrifting" : "Jasa Online";
-        var nJasaH = 0, nThriftH = 0;
-        orders.forEach(function (o) { if (orderKindOf(o) === "thrifting") nThriftH++; else nJasaH++; });
-        var hkJ = $("hkCountJasa"), hkT = $("hkCountThrift");
+        var kindLabel = historyKind === "thrifting" ? "Thrifting" : historyKind === "campuran" ? "1 Paket (Jasa Online + Thrifting)" : "Jasa Online";
+        var nJasaH = 0, nThriftH = 0, nCampH = 0;
+        orders.forEach(function (o) { var k = orderKindOf(o); if (k === "thrifting") nThriftH++; else if (k === "campuran") nCampH++; else nJasaH++; });
+        var hkJ = $("hkCountJasa"), hkT = $("hkCountThrift"), hkC = $("hkCountCampuran");
         if (hkJ) hkJ.textContent = nJasaH;
         if (hkT) hkT.textContent = nThriftH;
-        var tabJ = $("hktabJasa"), tabT = $("hktabThrift");
+        if (hkC) hkC.textContent = nCampH;
+        var tabJ = $("hktabJasa"), tabT = $("hktabThrift"), tabC = $("hktabCampuran");
         if (tabJ) tabJ.classList.toggle("active", historyKind === "jasa");
         if (tabT) tabT.classList.toggle("active", historyKind === "thrifting");
+        if (tabC) tabC.classList.toggle("active", historyKind === "campuran");
         /* Hitung per kelompok status DI DALAM jenis aktif, tandai chip
            aktif, dan perbarui keterangan */
         var counts = { semua: 0, belum: 0, proses: 0, selesai: 0, dibatalkan: 0 };
@@ -8565,7 +8603,7 @@
           if (historyFilter !== "semua" && historyGroupOf(o.status) !== historyFilter) return;
           shown++;
           var card = document.createElement("div"); card.className = "order-card";
-          var itemsHtml = o.items.map(orderItemRow).join("");
+          var itemsHtml = o.items.map(function (it) { return orderItemRow(it, o); }).join("");
           if (orderHasFisik(o)) {
             itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
             itemsHtml += '<div><span>' + esc(orderWeightLabel(o)) + '</span><span class="amt"></span></div>';
@@ -8574,6 +8612,7 @@
             '<div class="order-top tap"><div>' +
             '<div class="who" style="letter-spacing:.01em">' + esc(o.no || "—") + '</div>' +
             '<div class="when">' + esc(o.time) + ' · a.n. ' + esc(o.name) + '</div>' +
+            orderKindBadge(o) +
             '<button type="button" class="copy-btn inv-copy" style="margin-top:6px">' + INV_COPY_SVG + ' Salin Invoice</button></div>' +
             '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
             '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
@@ -8592,6 +8631,12 @@
              ke halaman Detail Pesanan (lihat renderOrderDetail). */
           var dboxH = buildDeliveryBox(o);
           if (dboxH) card.querySelector(".order-body").appendChild(dboxH);
+          /* Pesanan berisi jasa Toko Online DAN jasa lain: kotak File Hasil
+             di atas untuk jasa lainnya, kotak WhatsApp ini khusus bagian
+             Toko Online-nya — keduanya tampil berdampingan. */
+          if (orderHasTokoOnline(o) && orderHasNonTokoOnlineJasa(o)) {
+            card.querySelector(".order-body").appendChild(buildWaDeliveryBox(o));
+          }
           if (o.resi && orderHasFisik(o)) {
             var rbox = document.createElement("div"); rbox.className = "resi-box";
             rbox.innerHTML =
@@ -8650,7 +8695,9 @@
             if (counts.semua === 0) {
               $("historyFilterEmptyText").textContent = historyKind === "thrifting"
                 ? "Belum ada pesanan Thrifting. Pesanan barang fisik (Thrifting) kamu akan muncul di tab ini setelah checkout."
-                : "Belum ada pesanan Jasa Online. Pesanan jasa online kamu akan muncul di tab ini setelah checkout.";
+                : historyKind === "campuran"
+                  ? "Belum ada pesanan 1 Paket. Pesanan yang berisi Jasa Online + Thrifting sekaligus (satu nomor pesanan) akan muncul di tab ini setelah checkout."
+                  : "Belum ada pesanan Jasa Online. Pesanan jasa online kamu akan muncul di tab ini setelah checkout.";
             } else {
               $("historyFilterEmptyText").textContent = "Belum ada pesanan " + kindLabel + " " + (historyFilter === "belum" ? "Belum Proses" : historyFilter === "proses" ? "yang sedang Proses" : historyFilter === "selesai" ? "yang Selesai" : "yang Dibatalkan") + ". Ketuk tab Semua untuk melihat semua pesanan " + kindLabel + ".";
             }
@@ -8663,9 +8710,10 @@
           renderHistory();
         });
       });
-      var hkTabJ = $("hktabJasa"), hkTabT = $("hktabThrift");
+      var hkTabJ = $("hktabJasa"), hkTabT = $("hktabThrift"), hkTabC = $("hktabCampuran");
       if (hkTabJ) hkTabJ.addEventListener("click", function () { historyKind = "jasa"; renderHistory(); });
       if (hkTabT) hkTabT.addEventListener("click", function () { historyKind = "thrifting"; renderHistory(); });
+      if (hkTabC) hkTabC.addEventListener("click", function () { historyKind = "campuran"; renderHistory(); });
 
       /* ================= DETAIL PESANAN (pembeli) =================
          Pembeli mengetuk pesanan di Riwayat (tombol "Lihat Detail" atau kepala
@@ -8683,7 +8731,7 @@
         var o = detailOrder; if (!o) return;
         var body = $("orderDetailBody"); body.innerHTML = "";
         var card = document.createElement("div"); card.className = "order-card";
-        var itemsHtml = o.items.map(orderItemRow).join("");
+        var itemsHtml = o.items.map(function (it) { return orderItemRow(it, o); }).join("");
         if (orderHasFisik(o)) {
           itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
           itemsHtml += '<div><span>' + esc(orderWeightLabel(o)) + '</span><span class="amt"></span></div>';
@@ -8692,6 +8740,7 @@
           '<div class="order-top"><div>' +
           '<div class="who" style="letter-spacing:.01em">' + esc(o.no || "—") + '</div>' +
           '<div class="when">' + esc(o.time) + ' · a.n. ' + esc(o.name) + '</div>' +
+          orderKindBadge(o) +
           '<button type="button" class="copy-btn inv-copy" style="margin-top:6px">' + INV_COPY_SVG + ' Salin Invoice</button></div>' +
           '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
           '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
@@ -8703,6 +8752,11 @@
         ob.appendChild(buildPayBox(o));
         var dboxD = buildDeliveryBox(o);
         if (dboxD) ob.appendChild(dboxD);
+        /* Sama seperti di Riwayat: jasa Toko Online + jasa lain dalam satu
+           pesanan → kotak WhatsApp tampil di samping kotak File Hasil. */
+        if (orderHasTokoOnline(o) && orderHasNonTokoOnlineJasa(o)) {
+          ob.appendChild(buildWaDeliveryBox(o));
+        }
         if (o.resi && orderHasFisik(o)) {
           var rboxD = document.createElement("div"); rboxD.className = "resi-box";
           rboxD.innerHTML =
@@ -8892,7 +8946,9 @@
       var invoiceOrder = null;
       function buildInvoiceHTML(o) {
         var rows = o.items.map(function (it) {
-          return "<tr><td>" + esc(it.name) + " × " + it.qty + '</td><td class="amt">' + itemPriceLabel(it) + "</td></tr>";
+          var pIv = prod(it.pid);
+          var kIv = (it.fisik || (pIv && isFisikProd(pIv))) ? "Thrifting" : "Jasa Online";
+          return "<tr><td>" + esc(it.name) + " × " + it.qty + ' <span style="color:#666;font-size:.85em">(' + kIv + ")</span></td><td class=\"amt\">" + itemPriceLabel(it) + "</td></tr>";
         }).join("");
         if (orderHasFisik(o)) {
           rows += "<tr><td>Ongkir — " + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</td><td class="amt">' + ongkirLabel(o) + "</td></tr>";
@@ -8925,7 +8981,11 @@
         if (o.note) lines.push("Catatan: " + o.note);
         lines.push("");
         lines.push("Rincian:");
-        o.items.forEach(function (it) { lines.push("• " + it.name + " × " + it.qty + " = " + itemPriceLabel(it)); });
+        o.items.forEach(function (it) {
+          var pIv2 = prod(it.pid);
+          var kIv2 = (it.fisik || (pIv2 && isFisikProd(pIv2))) ? "Thrifting" : "Jasa Online";
+          lines.push("• " + it.name + " (" + kIv2 + ") × " + it.qty + " = " + itemPriceLabel(it));
+        });
         if (orderHasFisik(o)) lines.push("• Ongkir — " + (o.shipName || "paket kiriman") + (o.shipZone ? " ke " + o.shipZone : "") + " = " + ongkirLabel(o));
         lines.push("");
         lines.push("Total pembayaran: " + rp(o.total));
@@ -8998,7 +9058,7 @@
       /* ================= INIT ================= */
       loadPersistedStore(); /* muat data tersimpan di perangkat (keranjang, pesanan, produk, pengaturan, chat) — bila belum ada simpanan, data yang sudah ada di halaman ini dipakai apa adanya, tidak di-reset */
       restoreCheckoutDraft(); /* muat draf isian form (checkout, konsinyasi, chat) yang tersimpan di perangkat — isian pembeli tampil lagi setelah refresh, tidak dikosongkan */
-      splitMixedOrders(); /* pecah pesanan campuran lama (jasa + thrifting) jadi dua pesanan terpisah */
+      labelOrderKinds(); /* pastikan label jenis tiap pesanan tegas (jasa / thrifting / campuran = 1 paket) — pesanan TIDAK dipecah */
       $("storeName").textContent = settings.storeName;
       applyStoreBranding(); /* header langsung memakai nama, deskripsi & logo tersimpan */
       renderChips(); renderGrid(); renderCart(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
@@ -9187,7 +9247,7 @@
           id: o._dbid,
           order_no: o.no, buyer_name: o.name || "",
           buyer_phone: o.phone || (o.addrParts && o.addrParts.hp) || "",
-          kind: o.kind || (orderHasFisik(o) ? "thrifting" : "jasa"),
+          kind: (typeof orderKindOf === "function") ? orderKindOf(o) : (o.kind || (orderHasFisik(o) ? "thrifting" : "jasa")),
           items: o.items || [], subtotal: total - ongkir, ongkir: ongkir, total: total,
           status: o.status || "Baru", pay_status: payStatusOf(o), pay_method: o.payment || "",
           proof: o.proof || "", proof_name: o.proofName || "",
@@ -9307,7 +9367,7 @@
           var o = orders[i];
           if (o.no && snap.orders[o.no] && !seen[o.no]) orders.splice(i, 1);
         }
-        if (typeof splitMixedOrders === "function") splitMixedOrders();
+        if (typeof labelOrderKinds === "function") labelOrderKinds();
       }
       function loadChat() {
         /* Live Chat kini per-pembeli lewat RPC store_chat_get_my_thread —
@@ -9363,9 +9423,9 @@
       }
 
       /* ================= CHECKOUT LEWAT RPC store_place_order =================
-         Seluruh pesanan satu checkout (1 pesanan, atau 2 pesanan bila
-         keranjang campuran jasa + thrifting yang dipecah) dikirim dalam SATU
-         panggilan supabase.rpc('store_place_order', { p_orders: [...] }).
+         Seluruh pesanan satu checkout — selalu 1 pesanan, keranjang campuran
+         jasa + thrifting pun jadi 1 paket dan TIDAK dipecah — dikirim dalam
+         SATU panggilan supabase.rpc('store_place_order', { p_orders: [...] }).
          Server memasukkan pesanan (status 'Baru', pay_status 'Belum Bayar'
          diset server-side) dan mengurangi stok store_products HANYA untuk
          item thrifting, secara atomik: bila stok thrifting tidak cukup, RPC
@@ -9383,6 +9443,16 @@
           items: (o.items || []).map(function (it) {
             var p = (typeof prod === "function") ? prod(it.pid) : null;
             var io = { product_id: it.pid, name: it.name || "", qty: it.qty || 0, price: it.price || 0, img: (p && p.img) || it.img || "" };
+            /* Jenis barang (fisik = Thrifting, bukan fisik = Jasa Online) dan
+               status proses per produk ikut disimpan apa adanya, supaya
+               pesanan 1 paket (campuran) tetap terbaca benar sepulang dari
+               server: tiap barang berlabel jenisnya, dan label status
+               Belum/Diproses/Selesai per produk tidak hilang. */
+            io.fisik = !!it.fisik;
+            if (typeof it.weight === "number") io.weight = it.weight;
+            io.istatus = it.istatus || it.item_status || it.status || "Belum";
+            if (it.item_status) io.item_status = it.item_status;
+            if (it.status) io.status = it.status;
             /* Data Form Undangan/Pamflet (hanya ada pada item jasa Undangan
                atau Pamflet yang formulirnya diisi pembeli saat checkout):
                ikut tersimpan apa adanya di items pesanan di server. */
@@ -9471,8 +9541,7 @@
       /* Upload bukti pembayaran pembeli — dipanggil LANGSUNG oleh toko
          (tombol "Kirim" di Ringkasan Pesanan & tombol upload di Riwayat /
          Detail Pesanan), BUKAN menunggu diff-sync berkala. Untuk SETIAP
-         pesanan dalam daftar (termasuk kedua pesanan hasil pecahan
-         keranjang campuran jasa + thrifting) RPC store_buyer_upload_proof
+         pesanan dalam daftar RPC store_buyer_upload_proof
          dipanggil dengan token pembeli + nomor pesanan + data foto + nama
          file. Data lokal & snapshot BARU diperbarui setelah server
          mengembalikan sukses, supaya status "Menunggu Verifikasi" tidak
@@ -9546,8 +9615,8 @@
           var js = JSON.stringify(row);
           var old = snap.orders[o.no];
           if (!old || !o._synced) {
-            /* Pesanan baru di luar checkout (mis. hasil pemisahan pesanan
-               campuran lama). Pesanan dari checkout TIDAK lewat sini:
+            /* Pesanan baru di luar checkout (mis. pesanan lokal lama yang
+               belum pernah tersinkron). Pesanan dari checkout TIDAK lewat sini:
                checkout memakai RPC store_place_order dan pesanannya tiba
                di sini sudah bertanda _synced + snapshot-nya sama. */
             if (!o._dbid) o._dbid = row.id;
