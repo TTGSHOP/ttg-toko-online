@@ -2552,6 +2552,8 @@
             <button class="btn wa" type="submit" style="margin-top:14px">
               Buat Pesanan
             </button>
+            <p class="hint" style="margin-top:10px">Isian form ini tersimpan otomatis di perangkatmu — tidak hilang walau halaman di-refresh. Isian hanya terhapus bila kamu sendiri yang menghapusnya lewat tombol di bawah ini.</p>
+            <button class="btn ghost" type="button" id="clearDraftBtn" style="width:100%;margin-top:6px">Hapus Semua Isian Form</button>
             <button class="chat-wa-btn" type="button" id="chatSellerBtn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               Chat Penjual — untuk Bertanya / Kirim File
@@ -3724,6 +3726,10 @@
            sinkronisasinya dijalankan lapisan __sb (skrip Supabase) yang
            dipicu dari sini setiap ada perubahan. */
         try { storeWriteRaw(STORE_LS_KEYS.cart, JSON.stringify(cart)); } catch (e) {}
+        /* Draf isian form (checkout, konsinyasi, chat) ikut disimpan pada
+           pemicu yang sama — termasuk simpan terakhir sebelum refresh —
+           supaya isian pembeli tidak hilang (lihat blok DRAF ISIAN FORM). */
+        if (typeof saveCheckoutDraftNow === "function") saveCheckoutDraftNow();
         if (window.__sbScheduleSync) window.__sbScheduleSync();
       }
       function schedulePersist() {
@@ -4052,6 +4058,199 @@
         };
         r.readAsDataURL(f);
       }
+      /* ================= DRAF ISIAN FORM — TIDAK HILANG SAAT REFRESH =================
+         Semua isian formulir pembeli disimpan OTOMATIS di perangkat ini
+         (localStorage, kunci "ttg:v1:draf-form") setiap kali berubah, dan
+         dimuat lagi saat halaman dibuka / di-refresh:
+           • Form checkout: nama, nomor WhatsApp, alamat lengkap, alamat
+             terstruktur (provinsi, kota/kabupaten, kecamatan, desa,
+             kode pos, nomor HP, detail alamat), catatan, metode
+             pembayaran, data pengembalian dana, pilihan kurir, dan data
+             per produk Undangan/Pamflet (kolom isian, pilihan cover &
+             lagu + request-nya, dan foto lampirannya).
+           • Form pendaftaran konsinyasi: nama, nomor WhatsApp, jenis
+             barang, dan foto barang yang dipilih.
+           • Form awal Live Chat: nama & perihal.
+         Draf TIDAK PERNAH dihapus otomatis — tidak saat refresh, tidak
+         saat pindah tab, dan tidak sesudah pesanan berhasil dibuat.
+         Isian hanya hilang bila pembeli sendiri yang menghapusnya:
+         mengosongkan kolomnya, atau mengetuk tombol "Hapus Semua Isian
+         Form" di panel checkout. Bila penyimpanan perangkat hampir penuh
+         (foto lampiran besar), draf tetap disimpan TANPA foto-foto
+         lampirannya saja — semua isian teksnya tetap utuh. */
+      var CHECKOUT_DRAFT_KEY = STORE_LS_PREFIX + "draf-form";
+      var checkoutDraftTimer = null;
+      var draftPendingKec = null; /* kecamatan tersimpan yang diterapkan setelah dropdown kecamatan selesai dibangun */
+      function draftFieldVal(id) { var el = $(id); return el ? el.value : ""; }
+      function collectCheckoutDraft() {
+        var d = { v: 1 };
+        try {
+          d.name = draftFieldVal("buyerName");
+          d.phone = draftFieldVal("buyerPhone");
+          d.addr = draftFieldVal("buyerAddr");
+          d.note = draftFieldVal("buyerNote");
+          d.addrDesa = draftFieldVal("addrDesa");
+          d.addrPos = draftFieldVal("addrPos");
+          d.addrHp = draftFieldVal("addrHp");
+          d.addrDetail = draftFieldVal("addrDetail");
+          d.addrKec = draftFieldVal("addrKec");
+          d.refundBank = draftFieldVal("refundBank");
+          d.refundNo = draftFieldVal("refundNo");
+          d.refundName = draftFieldVal("refundName");
+          d.prov = addrProvSel; d.city = addrCitySel; d.kecSel = addrKecSel;
+          d.ship = shipChoice;
+          var payEl = document.querySelector('input[name="payMethod"]:checked');
+          d.pay = payEl ? payEl.value : "";
+          if (typeof invFormState !== "undefined") {
+            d.inv = JSON.parse(JSON.stringify(invFormState));
+            d.invTab = invActiveTab || "";
+          }
+          d.kons = {
+            name: draftFieldVal("konsName"), wa: draftFieldVal("konsWa"), jenis: draftFieldVal("konsJenis"),
+            photo: (typeof konsPhoto !== "undefined" && konsPhoto) ? { name: konsPhoto.name || "", data: konsPhoto.data || "" } : null
+          };
+          d.chat = { name: draftFieldVal("liveChatName"), topic: draftFieldVal("liveChatTopic") };
+        } catch (e) {}
+        return d;
+      }
+      function saveCheckoutDraftNow() {
+        if (!storeLsAvailable) return;
+        var d = collectCheckoutDraft();
+        var str;
+        try { str = JSON.stringify(d); } catch (e) { return; }
+        if (storeWriteRaw(CHECKOUT_DRAFT_KEY, str)) return;
+        /* Penyimpanan hampir penuh: simpan ulang TANPA foto lampiran
+           (foto undangan/pamflet & foto konsinyasi) — isian teks tetap utuh. */
+        try {
+          if (d.inv) Object.keys(d.inv).forEach(function (pid) { if (d.inv[pid]) d.inv[pid].photos = []; });
+          if (d.kons && d.kons.photo) d.kons.photo = { name: d.kons.photo.name, data: "" };
+          storeWriteRaw(CHECKOUT_DRAFT_KEY, JSON.stringify(d));
+        } catch (e) {}
+      }
+      function scheduleSaveCheckoutDraft() {
+        if (checkoutDraftTimer) clearTimeout(checkoutDraftTimer);
+        checkoutDraftTimer = setTimeout(function () { checkoutDraftTimer = null; saveCheckoutDraftNow(); }, 250);
+      }
+      function draftSetVal(id, v) { var el = $(id); if (el && typeof v === "string") el.value = v; }
+      function restoreCheckoutDraft() {
+        var raw = storeReadRaw(CHECKOUT_DRAFT_KEY);
+        if (!raw) return;
+        var d = null;
+        try { d = JSON.parse(raw); } catch (e) {}
+        if (!d || typeof d !== "object") return;
+        draftSetVal("buyerName", d.name);
+        draftSetVal("buyerPhone", d.phone);
+        draftSetVal("buyerAddr", d.addr);
+        draftSetVal("buyerNote", d.note);
+        draftSetVal("addrDesa", d.addrDesa);
+        draftSetVal("addrPos", d.addrPos);
+        draftSetVal("addrHp", d.addrHp);
+        draftSetVal("addrDetail", d.addrDetail);
+        draftSetVal("addrKec", d.addrKec);
+        draftSetVal("refundBank", d.refundBank);
+        draftSetVal("refundNo", d.refundNo);
+        draftSetVal("refundName", d.refundName);
+        if (typeof d.prov === "string" && d.prov) addrProvSel = d.prov;
+        if (typeof d.city === "string" && d.city) addrCitySel = d.city;
+        /* Kecamatan diterapkan setelah dropdown-nya dibangun renderCart
+           pertama (membangun ulang dropdown mengosongkan pilihan), jadi
+           nilainya ditahan dulu di draftPendingKec — lihat INIT. */
+        if (typeof d.kecSel === "string") draftPendingKec = d.kecSel;
+        if (typeof d.ship === "string" && d.ship) shipChoice = d.ship;
+        if (d.pay) {
+          document.querySelectorAll('input[name="payMethod"]').forEach(function (r) { r.checked = (r.value === d.pay); });
+        }
+        if (d.inv && typeof d.inv === "object" && typeof invFormState !== "undefined") {
+          var clean = {};
+          Object.keys(d.inv).forEach(function (pid) {
+            var s = d.inv[pid];
+            if (!s || typeof s !== "object") return;
+            clean[pid] = {
+              vals: (s.vals && typeof s.vals === "object") ? s.vals : {},
+              cover: typeof s.cover === "string" ? s.cover : "",
+              coverReq: typeof s.coverReq === "string" ? s.coverReq : "",
+              song: typeof s.song === "string" ? s.song : "",
+              songReq: typeof s.songReq === "string" ? s.songReq : "",
+              photos: Array.isArray(s.photos) ? s.photos.filter(function (ph) { return ph && typeof ph.data === "string" && ph.data; }) : []
+            };
+          });
+          invFormState = clean;
+          invRenderSig = "";
+          if (typeof d.invTab === "string") invActiveTab = d.invTab;
+        }
+        if (d.kons && typeof d.kons === "object") {
+          draftSetVal("konsName", d.kons.name);
+          draftSetVal("konsWa", d.kons.wa);
+          draftSetVal("konsJenis", d.kons.jenis);
+          if (d.kons.photo && typeof konsPhoto !== "undefined") {
+            konsPhoto = { name: d.kons.photo.name || "", data: d.kons.photo.data || "" };
+            var wrap = $("konsFotoPrevWrap"), img = $("konsFotoPrev"), nm = $("konsFotoName");
+            if (wrap && img && nm && (konsPhoto.data || konsPhoto.name)) {
+              if (konsPhoto.data) img.src = konsPhoto.data; else img.removeAttribute("src");
+              nm.textContent = konsPhoto.data ? konsPhoto.name : (konsPhoto.name + " — foto tersimpan sebagai nama file saja; lampirkan lagi bila perlu.");
+              wrap.classList.remove("hidden");
+            }
+          }
+        }
+        if (d.chat && typeof d.chat === "object") {
+          draftSetVal("liveChatName", d.chat.name);
+          draftSetVal("liveChatTopic", d.chat.topic);
+        }
+      }
+      /* Hapus SEMUA isian form secara manual (tombol "Hapus Semua Isian
+         Form" di panel checkout, setelah pembeli mengonfirmasi): kolom
+         checkout, data undangan/pamflet, form konsinyasi & chat dikosongkan
+         dan drafnya dihapus dari perangkat. Keranjang, pesanan & Riwayat
+         TIDAK ikut terhapus. */
+      function clearCheckoutDraft() {
+        try { window.localStorage.removeItem(CHECKOUT_DRAFT_KEY); } catch (e) {}
+        ["buyerName", "buyerPhone", "buyerAddr", "buyerNote", "refundNo", "refundName",
+         "addrKec", "addrDesa", "addrPos", "addrHp", "addrDetail",
+         "konsName", "konsWa", "konsJenis", "liveChatName", "liveChatTopic"].forEach(function (id) {
+          var el = $(id); if (el) el.value = "";
+        });
+        var rb = $("refundBank"); if (rb) rb.value = "";
+        document.querySelectorAll('input[name="payMethod"]').forEach(function (r) { r.checked = (r.value === "Transfer Bank"); });
+        if (typeof invFormState !== "undefined") { invFormState = {}; invRenderSig = ""; invActiveTab = ""; }
+        if (typeof konsPhoto !== "undefined") {
+          konsPhoto = null;
+          var kw = $("konsFotoPrevWrap"); if (kw) kw.classList.add("hidden");
+          var kf = $("konsFoto"); if (kf) kf.value = "";
+        }
+        addrProvSel = "Jawa Barat"; addrCitySel = "Kabupaten Bogor"; addrKecSel = ""; draftPendingKec = null;
+        var opts = shipOptions();
+        if (opts.length) shipChoice = opts[0].id;
+        renderCart(); renderPayDetail();
+        toast("Semua isian form sudah dihapus. Keranjang & pesananmu tidak ikut terhapus.");
+      }
+      /* Setiap ketikan / perubahan di form checkout langsung menjadwalkan
+         penyimpanan draf (termasuk kolom dinamis Undangan/Pamflet & kotak
+         WhatsApp di dalam form yang sama). Pilihan kalender & foto yang
+         tidak memicu peristiwa form tetap tersimpan lewat persistStoreNow
+         (berkala + sebelum refresh). */
+      (function () {
+        var cf = $("checkoutForm");
+        if (cf) {
+          cf.addEventListener("input", scheduleSaveCheckoutDraft);
+          cf.addEventListener("change", scheduleSaveCheckoutDraft);
+        }
+        var kf2 = $("konsForm");
+        if (kf2) {
+          kf2.addEventListener("input", scheduleSaveCheckoutDraft);
+          kf2.addEventListener("change", scheduleSaveCheckoutDraft);
+        }
+        ["liveChatName", "liveChatTopic"].forEach(function (id) {
+          var el = $(id);
+          if (el) el.addEventListener("input", scheduleSaveCheckoutDraft);
+        });
+        var cdb = $("clearDraftBtn");
+        if (cdb) cdb.addEventListener("click", function () {
+          askConfirm("Hapus semua isian form?",
+            "Nama, alamat, nomor HP, catatan, data undangan/pamflet, dan isian form lain yang sudah kamu isi akan dikosongkan semua. Keranjang, pesanan & Riwayat TIDAK ikut terhapus.",
+            function () { clearCheckoutDraft(); }, "Ya, Hapus Isian");
+        });
+      })();
+
       /* Kotak pembayaran di kartu pesanan — dipakai Riwayat (pembeli) & Panel Penjual */
       function buildPayBox(o) {
         var box = document.createElement("div"); box.className = "pay-box";
@@ -6926,7 +7125,11 @@
       }
       function renderInvForms() {
         var wrap = $("invFormWrap"); if (!wrap) return;
-        Object.keys(invFormState).forEach(function (pid) { if (!cart[pid]) delete invFormState[pid]; });
+        /* Data isian Undangan/Pamflet TIDAK dihapus otomatis walau
+           barangnya keluar dari keranjang — isian adalah draf pembeli
+           (lihat blok DRAF ISIAN FORM): tetap tersimpan dan tampil lagi
+           bila barangnya dimasukkan lagi, sampai pembeli sendiri yang
+           menghapusnya. */
         var pids = Object.keys(cart).filter(function (pid) { return !!invSpecFor(prod(pid)); });
         /* Lebih dari satu jasa Undangan di keranjang → form ditampilkan
            sebagai TAB: satu tab per produk undangan (label = nama produk),
@@ -7899,6 +8102,7 @@
           img.src = konsPhoto.data;
           nm.textContent = f.name;
           wrap.classList.remove("hidden");
+          scheduleSaveCheckoutDraft(); /* foto konsinyasi ikut tersimpan di draf — tidak hilang saat refresh */
         };
         r.readAsDataURL(f);
       });
@@ -8227,13 +8431,13 @@
           summaryStagedProof = null;
           hidePayNotif();
           showView("ordersummary");
-          $("buyerName").value = ""; $("buyerAddr").value = ""; $("buyerNote").value = "";
-          if ($("buyerPhone")) $("buyerPhone").value = "";
-          if ($("refundBank")) $("refundBank").value = "";
-          if ($("refundNo")) $("refundNo").value = "";
-          if ($("refundName")) $("refundName").value = "";
-          ["addrKec","addrDesa","addrPos","addrHp","addrDetail"].forEach(function (fid) { var el = $(fid); if (el) el.value = ""; });
-          addrKecSel = ""; syncKecamatan();
+          /* Isian form checkout TIDAK dikosongkan otomatis setelah pesanan
+             dibuat — nama, alamat, nomor HP & data lainnya tetap tersimpan
+             sebagai draf (lihat blok DRAF ISIAN FORM) supaya pembeli tidak
+             perlu mengisi ulang untuk pesanan berikutnya. Pembeli sendiri
+             yang menghapusnya bila mau, lewat tombol "Hapus Semua Isian
+             Form" di panel checkout. */
+          saveCheckoutDraftNow();
         }
         /* ===== PEMBUATAN PESANAN LEWAT RPC store_place_order =====
            Seluruh pesanan checkout ini (1 pesanan, atau 2 pesanan bila
@@ -8783,10 +8987,19 @@
 
       /* ================= INIT ================= */
       loadPersistedStore(); /* muat data tersimpan di perangkat (keranjang, pesanan, produk, pengaturan, chat) — bila belum ada simpanan, data yang sudah ada di halaman ini dipakai apa adanya, tidak di-reset */
+      restoreCheckoutDraft(); /* muat draf isian form (checkout, konsinyasi, chat) yang tersimpan di perangkat — isian pembeli tampil lagi setelah refresh, tidak dikosongkan */
       splitMixedOrders(); /* pecah pesanan campuran lama (jasa + thrifting) jadi dua pesanan terpisah */
       $("storeName").textContent = settings.storeName;
       applyStoreBranding(); /* header langsung memakai nama, deskripsi & logo tersimpan */
       renderChips(); renderGrid(); renderCart(); renderHistory(); renderPayDetail(); updateChatBtn(); renderChat();
+      /* Kecamatan tersimpan diterapkan SEKARANG: renderCart pertama di atas
+         sudah membangun dropdown kecamatannya (membangun ulang dropdown
+         mengosongkan pilihan, jadi pilihan dari draf baru dipasang setelah
+         dropdown-nya jadi). */
+      if (draftPendingKec !== null) {
+        addrKecSel = draftPendingKec; draftPendingKec = null;
+        syncKecamatan();
+      }
       restorePersistedView(); /* buka kembali tab/menu terakhir sebelum refresh (Belanja / Keranjang / Riwayat / FAQ / Tentang Kami langsung; Detail Pesanan & Ringkasan Pesanan diselesaikan setelah pesanan termuat dari server) — kecuali bila aplikasi dibuka dari awal dan layar sambutan tampil: langsung Belanja */
       /* Banner Thrifting di tampilan depan: tombol & foto menyaring katalog ke kategori "Thrifting" */
       function showFisikCatalog() {
