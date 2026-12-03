@@ -1012,6 +1012,33 @@
         text-decoration: none; min-height: 34px; overflow-wrap: anywhere;
       }
       .oi-hasil-link:active { background: #d3ddf0; transform: scale(.97); }
+      /* Tombol "Detail" kecil di ujung kanan tiap baris barang (kartu Riwayat
+         yang diperluas & halaman Detail Pesanan): diklik membuka panel
+         detail khusus barang itu tepat di bawah barisnya, diklik lagi
+         menutupnya. Panel berisi status barang + keterangan sesuai jenis
+         barangnya (blok data Undangan/Pamflet, File Hasil, resi thrifting,
+         atau keterangan pengiriman via WhatsApp). */
+      .oi-det-btn {
+        flex: none; margin-left: 2px; display: inline-flex; align-items: center; gap: 3px;
+        background: var(--surface); color: var(--brand-dark); border: 1.5px solid var(--brand);
+        font-family: inherit; font-size: .72rem; font-weight: 800; letter-spacing: .01em;
+        padding: 4px 9px; border-radius: 999px; cursor: pointer; min-height: 28px; white-space: nowrap;
+      }
+      .oi-det-btn:active { background: var(--brand-soft); transform: scale(.96); }
+      .order-items .oi-detail {
+        display: block; margin: 2px 0 9px 54px; padding: 10px 12px;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        font-size: .85rem; line-height: 1.55;
+      }
+      .order-items .oi-detail.is-collapsed { display: none; }
+      .order-items .oi-detail div { display: block; }
+      .order-items .oi-detail .oid-status { display: flex; align-items: center; gap: 7px; font-weight: 700; flex-wrap: wrap; }
+      .order-items .oi-detail .oid-status .oi-status { margin-left: 0; }
+      .order-items .oi-detail .oid-line { margin-top: 6px; }
+      .order-items .oi-detail .oid-actions { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+      .order-items .oi-detail .oid-actions a.copy-btn { text-decoration: none; background: var(--surface); color: var(--blue); border-color: var(--blue); }
+      .order-items .oi-detail .inv-data-box { margin-top: 9px; background: var(--surface); }
+      .order-items .oi-detail .oi-hasil { padding: 9px 0 0; }
       /* ---------- Upload bukti (layar Ringkasan Pesanan) ---------- */
       .proof-up {
         margin-top: 12px; border: 1.5px dashed var(--brand); border-radius: 12px;
@@ -3666,6 +3693,18 @@
         var cat = it.cat || (pIt2 && pIt2.cat) || "";
         return FILE_RESULT_CATS.indexOf(cat) >= 0;
       }
+      /* Jasa yang hasilnya dikirim lewat WhatsApp (bukan file di toko):
+         CV, PPT, Olah Data, Transkrip, dan Toko Online. */
+      var WA_SERVICE_CATS = ["CV", "PPT", "Olah Data", "Transkrip", "Toko Online"];
+      function itemCatOf(it) {
+        if (!it) return "";
+        var pIt3 = prod(it.pid);
+        return it.cat || (pIt3 && pIt3.cat) || "";
+      }
+      function isWaServiceItem(it) {
+        if (!it || it.fisik) return false;
+        return WA_SERVICE_CATS.indexOf(itemCatOf(it)) >= 0;
+      }
       /* Baris "Lihat File Hasil" di bawah barang: dibaca dari
          items[].hasil = {name, data, url} yang dilampirkan pemilik.
          Tampil HANYA bila barangnya jasa file (Undangan / Pamflet /
@@ -3689,8 +3728,12 @@
         return "";
       }
       /* Satu baris item pesanan dengan thumbnail produk di samping nama × qty dan harga.
-         Dipakai kartu Riwayat & halaman Detail Pesanan. */
-      function orderItemRow(it, o) {
+         Dipakai kartu Riwayat, halaman Detail Pesanan & layar Ringkasan Pesanan.
+         Dengan opts.detail (Riwayat & Detail Pesanan), barisnya mendapat
+         tombol "Detail" kecil di ujung kanan + panel detail khusus barang
+         itu tepat di bawah barisnya (lihat itemDetailPanelHtml); tanpa
+         opts.detail (Ringkasan Pesanan) tampilannya seperti sebelumnya. */
+      function orderItemRow(it, o, opts) {
         var src = orderItemImg(it);
         var thumb = src
           ? '<img class="oi-thumb" src="' + esc(src) + '" alt="" loading="lazy" />'
@@ -3707,7 +3750,88 @@
           var ist = itemStatusOf(it, o || null);
           if (ist) stChip = '<span class="oi-status ' + ist.toLowerCase() + '">' + esc(ist) + "</span>";
         }
-        return '<div class="oi-row">' + thumb + '<span class="oi-name">' + esc(it.name) + " × " + it.qty + kindChip + stChip + '</span><span class="amt">' + itemPriceLabel(it) + "</span></div>" + itemHasilHtml(it, o);
+        var rowHtml = '<div class="oi-row">' + thumb + '<span class="oi-name">' + esc(it.name) + " × " + it.qty + kindChip + stChip + '</span><span class="amt">' + itemPriceLabel(it) + "</span>";
+        if (opts && opts.detail) {
+          var idx = opts.idx || 0;
+          var open = !!itemDetailOpen[itemDetailKey(o, idx)];
+          rowHtml += '<button type="button" class="oi-det-btn" data-oi-det="' + idx + '" aria-expanded="' + (open ? "true" : "false") + '">Detail <span class="oi-det-chev">' + (open ? "▴" : "▾") + "</span></button>";
+          return rowHtml + "</div>" + itemDetailPanelHtml(it, o, idx);
+        }
+        return rowHtml + "</div>" + itemHasilHtml(it, o);
+      }
+      /* Keadaan panel detail per barang yang sedang terbuka, diingat selama
+         halaman dibuka (kunci: nomor pesanan + urutan barang) supaya panel
+         tidak menutup sendiri saat kartu digambar ulang. */
+      var itemDetailOpen = {};
+      function itemDetailKey(o, idx) { return ((o && o.no) || "") + "#" + idx; }
+      /* Panel detail khusus SATU barang — tampil tepat di bawah baris
+         barangnya saat tombol "Detail" di baris itu diketuk. Isinya:
+         status barang itu; lalu sesuai jenis barangnya —
+         • Undangan / Pamflet / Edit Foto: blok data rapih dari inv_form
+           + tombol Lihat File Hasil bila statusnya Selesai & file ada;
+         • Thrifting: nomor resi + tombol Salin Resi & Lacak Paket bila
+           resi pesanan sudah ada;
+         • Jasa WhatsApp (CV, PPT, Olah Data, Transkrip, Toko Online):
+           keterangan hasil dikirim via WhatsApp.
+         Blok data & resi kini TINGGAL di sini (tidak lagi ditampilkan
+         terpisah di bawah daftar barang) supaya tidak dobel. */
+      function itemDetailPanelHtml(it, o, idx) {
+        var open = !!itemDetailOpen[itemDetailKey(o, idx)];
+        var ist = (typeof itemStatusOf === "function") ? itemStatusOf(it, o || null) : "";
+        var parts = [];
+        parts.push('<div class="oid-status"><span>Status barang:</span>' +
+          (ist ? '<span class="oi-status ' + ist.toLowerCase() + '">' + esc(ist) + "</span>"
+               : "<span>" + esc((o && o.status) || "-") + "</span>") + "</div>");
+        var pIt = prod(it.pid);
+        var isF = !!(it.fisik || (pIt && isFisikProd(pIt)));
+        if (isF) {
+          if (o && o.resi) {
+            parts.push('<div class="oid-line">No. Resi: <b>' + esc(o.resi) + "</b>" + (o.shipName ? ' · Kurir: <b>' + esc(o.shipName) + "</b>" : "") + "</div>");
+            parts.push('<div class="oid-actions"><button type="button" class="copy-btn" data-oi-copy-resi>Salin Resi</button>' +
+              '<a class="copy-btn" target="_blank" rel="noopener" href="' + esc(trackUrlFor(o)) + '">Lacak Paket</a></div>');
+          }
+        } else if (isFileResultItem(it)) {
+          var invHtml = (typeof invDataBoxHtml === "function") ? invDataBoxHtml(it) : "";
+          if (invHtml) parts.push(invHtml);
+          var hasilHtml = itemHasilHtml(it, o);
+          if (hasilHtml) parts.push(hasilHtml);
+        } else if (isWaServiceItem(it)) {
+          parts.push('<div class="oid-line">' + (itemCatOf(it) === "Toko Online"
+            ? "Link toko &amp; login pemilik dikirim lewat WhatsApp ke nomor HP kamu — tidak ada file yang perlu diunduh dari sini."
+            : "Hasil jasa ini dikirim lewat WhatsApp — penjual mengirimnya ke nomor WhatsApp yang kamu pakai di pesanan ini.") + "</div>");
+        }
+        return '<div class="oi-detail' + (open ? "" : " is-collapsed") + '" data-oi-panel="' + idx + '">' + parts.join("") + "</div>";
+      }
+      /* Pasang aksi tombol "Detail" per barang + tombol "Salin Resi" di
+         dalam satu kartu pesanan (Riwayat / Detail Pesanan) setelah kartu
+         selesai digambar. */
+      function wireItemDetails(scope, o) {
+        if (!scope) return;
+        scope.querySelectorAll("[data-oi-det]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = btn.getAttribute("data-oi-det");
+            var panel = scope.querySelector('[data-oi-panel="' + idx + '"]');
+            if (!panel) return;
+            var nowCollapsed = panel.classList.toggle("is-collapsed");
+            btn.setAttribute("aria-expanded", nowCollapsed ? "false" : "true");
+            var chv = btn.querySelector(".oi-det-chev");
+            if (chv) chv.textContent = nowCollapsed ? "▾" : "▴";
+            itemDetailOpen[itemDetailKey(o, idx)] = !nowCollapsed;
+          });
+        });
+        scope.querySelectorAll("[data-oi-copy-resi]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!o || !o.resi) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(o.resi).then(
+                function () { toast("Nomor resi disalin: " + o.resi); },
+                function () { toast("Nomor resi: " + o.resi); }
+              );
+            } else {
+              toast("Nomor resi: " + o.resi);
+            }
+          });
+        });
       }
       /* Status proses PER PRODUK: dibaca dari status per item yang disimpan
          di pesanan (items[].pstatus — kunci yang ditulis aplikasi pemilik
@@ -8764,18 +8888,25 @@
         if (nPhotos > 0) lines.push({ label: "Foto", value: nPhotos + " foto" });
         return lines;
       }
-      function buildInvDataBox(it) {
+      /* Versi string dari blok data rapih — dipakai panel detail per barang
+         (itemDetailPanelHtml) yang digambar sebagai string HTML. */
+      function invDataBoxHtml(it) {
         var inv = it && it.inv_form;
-        if (!inv || !Array.isArray(inv.fields)) return null;
+        if (!inv || !Array.isArray(inv.fields)) return "";
         var lines = invDataLines(inv);
-        if (!lines.length) return null;
-        var box = document.createElement("div"); box.className = "inv-data-box";
-        var html = '<div class="idb-title">' + esc(invDataTitle(inv, it)) + "</div>";
+        if (!lines.length) return "";
+        var html = '<div class="inv-data-box"><div class="idb-title">' + esc(invDataTitle(inv, it)) + "</div>";
         lines.forEach(function (ln) {
           html += '<div class="idb-line"><b>' + esc(ln.label) + ":</b> " + esc(ln.value) + "</div>";
         });
+        return html + "</div>";
+      }
+      function buildInvDataBox(it) {
+        var html = invDataBoxHtml(it);
+        if (!html) return null;
+        var box = document.createElement("div");
         box.innerHTML = html;
-        return box;
+        return box.firstChild;
       }
       function renderHistory() {
         schedulePersist();
@@ -8821,7 +8952,7 @@
           shown++;
           var card = document.createElement("div"); card.className = "order-card";
           var expanded = !!historyExpanded[o.no || ""];
-          var itemsHtml = o.items.map(function (it) { return orderItemRow(it, o); }).join("");
+          var itemsHtml = o.items.map(function (it, ii) { return orderItemRow(it, o, { detail: true, idx: ii }); }).join("");
           if (orderHasFisik(o)) {
             itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
             itemsHtml += '<div><span>' + esc(orderWeightLabel(o)) + '</span><span class="amt"></span></div>';
@@ -8838,7 +8969,7 @@
                .order-body di bawahnya, tersembunyi sampai kartu diketuk. */
             '<div class="order-sum"><div class="os-tot"><span>Total pembayaran</span><b>' + rp(o.total) + '</b></div>' +
             '<span class="pay-chip ' + payChipClass(payStatusOf(o)) + '">' + esc(payStatusOf(o)) + '</span>' +
-            '<span class="os-chev">' + (expanded ? "Tutup Detail ▴" : "Lihat Detail ▾") + '</span></div>' +
+            '<span class="os-chev">' + (expanded ? "▴" : "Lihat Detail ▾") + '</span></div>' +
             '<div class="order-body' + (expanded ? "" : " is-collapsed") + '"><div class="order-items">' + itemsHtml + '</div>' +
             '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
             orderPhoneLineHtml(o) +
@@ -8854,21 +8985,18 @@
             var nowCollapsed = bd.classList.toggle("is-collapsed");
             historyExpanded[o.no || ""] = !nowCollapsed;
             var chv = card.querySelector(".os-chev");
-            if (chv) chv.textContent = nowCollapsed ? "Lihat Detail ▾" : "Tutup Detail ▴";
+            if (chv) chv.textContent = nowCollapsed ? "Lihat Detail ▾" : "▴";
           }
           card.querySelector(".order-top").addEventListener("click", function (e) {
             if (e.target.closest("button")) return;
             toggleHistoryCard();
           });
           card.querySelector(".order-sum").addEventListener("click", function () { toggleHistoryCard(); });
-          /* Blok data Undangan/Pamflet yang rapih per produk — sama seperti
-             di halaman Detail Pesanan: tampil di bawah daftar barang (dan
-             alamat), sebelum kotak pembayaran, supaya keterangannya langsung
-             kelihatan di kartu pesanan yang diperluas ini. */
-          o.items.forEach(function (it) {
-            var ibH = buildInvDataBox(it);
-            if (ibH) card.querySelector(".order-body").appendChild(ibH);
-          });
+          /* Blok data Undangan/Pamflet per produk TIDAK lagi ditampilkan
+             terpisah di bawah daftar barang — sudah pindah ke dalam panel
+             detail per barangnya masing-masing (tombol "Detail" di ujung
+             kanan tiap baris barang), supaya tidak tampil dobel. */
+          wireItemDetails(card, o);
           card.querySelector(".order-body").appendChild(buildPayBox(o));
           /* Kotak refund TIDAK lagi ditampilkan di kartu Riwayat — sudah pindah
              ke halaman Detail Pesanan (lihat renderOrderDetail). */
@@ -8880,32 +9008,10 @@
           if (orderHasTokoOnline(o) && orderHasNonTokoOnlineJasa(o)) {
             card.querySelector(".order-body").appendChild(buildWaDeliveryBox(o));
           }
-          if (o.resi && orderHasFisik(o)) {
-            var rbox = document.createElement("div"); rbox.className = "resi-box";
-            rbox.innerHTML =
-              '<div>Paketmu sudah dikirim</div>' +
-              '<div class="resi-num">No. Resi: <b>' + esc(o.resi) + '</b>' + (o.shipName ? ' · Kurir: <b>' + esc(o.shipName) + "</b>" : "") + '</div>';
-            var racts = document.createElement("div"); racts.className = "resi-actions";
-            var cpr = document.createElement("button");
-            cpr.type = "button"; cpr.className = "copy-btn"; cpr.textContent = "Salin Resi";
-            cpr.addEventListener("click", function () {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(o.resi).then(
-                  function () { toast("Nomor resi disalin: " + o.resi); },
-                  function () { toast("Nomor resi: " + o.resi); }
-                );
-              } else {
-                toast("Nomor resi: " + o.resi);
-              }
-            });
-            var trk = document.createElement("a");
-            trk.className = "copy-btn"; trk.target = "_blank"; trk.rel = "noopener";
-            trk.href = trackUrlFor(o);
-            trk.textContent = "Lacak Paket";
-            racts.appendChild(cpr); racts.appendChild(trk);
-            rbox.appendChild(racts);
-            card.querySelector(".order-body").appendChild(rbox);
-          }
+          /* Kotak resi terpisah TIDAK lagi ditampilkan di kartu ini — nomor
+             resi + tombol Salin Resi & Lacak Paket sudah pindah ke dalam
+             panel detail per barang thrifting-nya (tombol "Detail" di ujung
+             kanan baris barang), supaya tidak tampil dobel. */
           var rcvH = buildReceivedBox(o);
           if (rcvH) card.querySelector(".order-body").appendChild(rcvH);
           var foot = document.createElement("div"); foot.className = "order-foot";
@@ -8974,7 +9080,7 @@
         var o = detailOrder; if (!o) return;
         var body = $("orderDetailBody"); body.innerHTML = "";
         var card = document.createElement("div"); card.className = "order-card";
-        var itemsHtml = o.items.map(function (it) { return orderItemRow(it, o); }).join("");
+        var itemsHtml = o.items.map(function (it, ii) { return orderItemRow(it, o, { detail: true, idx: ii }); }).join("");
         if (orderHasFisik(o)) {
           itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
           itemsHtml += '<div><span>' + esc(orderWeightLabel(o)) + '</span><span class="amt"></span></div>';
@@ -8992,13 +9098,11 @@
           (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) : "") + '</div></div>';
         card.querySelector(".inv-copy").addEventListener("click", function () { copyInvoiceNo(o); });
         var ob = card.querySelector(".order-body");
-        /* Blok data Undangan/Pamflet yang rapih per produk — dibaca dari
-           items[].inv_form, tampil di bawah alamat sebagai keterangan
-           pesanan (menggantikan teks mentah catatan yang sudah dihapus). */
-        o.items.forEach(function (it) {
-          var ib = buildInvDataBox(it);
-          if (ib) ob.appendChild(ib);
-        });
+        /* Blok data Undangan/Pamflet per produk TIDAK lagi ditampilkan
+           terpisah di bawah alamat — sudah pindah ke dalam panel detail
+           per barangnya masing-masing (tombol "Detail" di ujung kanan tiap
+           baris barang), supaya tidak tampil dobel. */
+        wireItemDetails(card, o);
         ob.appendChild(buildPayBox(o));
         var dboxD = buildDeliveryBox(o);
         if (dboxD) ob.appendChild(dboxD);
@@ -9007,32 +9111,10 @@
         if (orderHasTokoOnline(o) && orderHasNonTokoOnlineJasa(o)) {
           ob.appendChild(buildWaDeliveryBox(o));
         }
-        if (o.resi && orderHasFisik(o)) {
-          var rboxD = document.createElement("div"); rboxD.className = "resi-box";
-          rboxD.innerHTML =
-            '<div>Paketmu sudah dikirim</div>' +
-            '<div class="resi-num">No. Resi: <b>' + esc(o.resi) + '</b>' + (o.shipName ? ' · Kurir: <b>' + esc(o.shipName) + "</b>" : "") + '</div>';
-          var ractsD = document.createElement("div"); ractsD.className = "resi-actions";
-          var cprD = document.createElement("button");
-          cprD.type = "button"; cprD.className = "copy-btn"; cprD.textContent = "Salin Resi";
-          cprD.addEventListener("click", function () {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(o.resi).then(
-                function () { toast("Nomor resi disalin: " + o.resi); },
-                function () { toast("Nomor resi: " + o.resi); }
-              );
-            } else {
-              toast("Nomor resi: " + o.resi);
-            }
-          });
-          var trkD = document.createElement("a");
-          trkD.className = "copy-btn"; trkD.target = "_blank"; trkD.rel = "noopener";
-          trkD.href = trackUrlFor(o);
-          trkD.textContent = "Lacak Paket";
-          ractsD.appendChild(cprD); ractsD.appendChild(trkD);
-          rboxD.appendChild(ractsD);
-          ob.appendChild(rboxD);
-        }
+        /* Kotak resi terpisah TIDAK lagi ditampilkan di halaman ini — nomor
+           resi + tombol Salin Resi & Lacak Paket sudah pindah ke dalam
+           panel detail per barang thrifting-nya (tombol "Detail" di ujung
+           kanan baris barang), supaya tidak tampil dobel. */
         var rcvD = buildReceivedBox(o);
         if (rcvD) ob.appendChild(rcvD);
         /* Bagian Pengembalian Dana — tombol Minta Refund & aturan refund
