@@ -3650,15 +3650,18 @@
         return '<div class="oi-row">' + thumb + '<span class="oi-name">' + esc(it.name) + " × " + it.qty + kindChip + stChip + '</span><span class="amt">' + itemPriceLabel(it) + "</span></div>";
       }
       /* Status proses PER PRODUK: dibaca dari status per item yang disimpan
-         di pesanan (items[].istatus — diubah pemilik dari aplikasi pemilik;
-         kunci item_status / status juga diterima). Nilainya dinormalkan ke
+         di pesanan (items[].pstatus — kunci yang ditulis aplikasi pemilik
+         saat pemilik mengubah status per produk; items[].istatus ditulis
+         toko pembeli saat checkout, dan kunci item_status / status juga
+         diterima). Urutan bacanya: pstatus diutamakan, lalu istatus, lalu
+         item_status / status. Nilainya dinormalkan ke
          "Belum" | "Diproses" | "Selesai". Bila item belum punya status
          sendiri, diturunkan dari status pesanannya (Baru → Belum,
          Diproses/Dikirim → Diproses, Selesai → Selesai); pesanan Dibatalkan
          tidak menampilkan label (mengembalikan ""). */
       function itemStatusOf(it, o) {
         var raw = "";
-        if (it) raw = it.istatus || it.item_status || it.status || "";
+        if (it) raw = it.pstatus || it.istatus || it.item_status || it.status || "";
         raw = String(raw || "").trim();
         if (!raw && o) raw = String(o.status || "").trim();
         if (!raw) return o ? "" : "Belum";
@@ -8577,8 +8580,8 @@
          di ujungnya, jadi tidak didobel). Blok alamat TIDAK lagi memuat
          baris "Catatan:" — catatan pesanan berisi teks mentah data
          Undangan/Pamflet yang tampilnya berantakan; datanya sendiri kini
-         tampil rapih per produk di halaman Detail Pesanan (lihat
-         buildInvDataBox di bawah). */
+         tampil rapih per produk di halaman Detail Pesanan dan di kartu
+         pesanan tab Riwayat (lihat buildInvDataBox di bawah). */
       function orderPhoneLineHtml(o) {
         var ph = orderPhone(o);
         if (!ph) return "";
@@ -8587,9 +8590,10 @@
         if (phCore && addrDigits.indexOf(phCore) >= 0) return "";
         return '<br /><span>HP:</span> ' + esc(ph);
       }
-      /* ================= BLOK DATA UNDANGAN / PAMFLET (DETAIL PESANAN) =================
+      /* ================= BLOK DATA UNDANGAN / PAMFLET (DETAIL PESANAN & RIWAYAT) =================
          Data isian Undangan/Pamflet dibaca dari items[].inv_form tiap produk
-         dan ditampilkan sebagai blok rapih di halaman Detail Pesanan —
+         dan ditampilkan sebagai blok rapih di halaman Detail Pesanan dan di
+         kartu pesanan yang diperluas di tab Riwayat —
          menggantikan teks mentah "— DATA UNDANGAN: ... —" / "— DATA
          PAMFLET: ... —" yang dulu tampil menyatu di bagian Catatan.
          NILAI isian pembeli tidak diubah, dikurangi, atau diurut ulang:
@@ -8760,6 +8764,14 @@
           card.querySelector(".order-top").addEventListener("click", function (e) {
             if (e.target.closest("button")) return;
             openOrderDetail(o);
+          });
+          /* Blok data Undangan/Pamflet yang rapih per produk — sama seperti
+             di halaman Detail Pesanan: tampil di bawah daftar barang (dan
+             alamat), sebelum kotak pembayaran, supaya keterangannya langsung
+             kelihatan di kartu pesanan yang diperluas ini. */
+          o.items.forEach(function (it) {
+            var ibH = buildInvDataBox(it);
+            if (ibH) card.querySelector(".order-body").appendChild(ibH);
           });
           card.querySelector(".order-body").appendChild(buildPayBox(o));
           /* Kotak refund TIDAK lagi ditampilkan di kartu Riwayat — sudah pindah
