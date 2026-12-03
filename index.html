@@ -1311,6 +1311,71 @@
       .inv-cal-day.today { box-shadow: inset 0 0 0 2px var(--brand); }
       .inv-cal-day.sel { background: var(--brand); color: #fff; font-weight: 800; }
 
+      /* ---------- Keranjang & checkout RAPAT — kolom berdampingan ----------
+         Kolom form di tiap bagian produk tampil BERDAMPINGAN (2 kolom di HP,
+         3 kolom di layar lebar), bukan satu kolom memanjang ke bawah, supaya
+         halaman keranjang/checkout tidak panjang. Kolom tetap cukup lebar
+         untuk ditekan & diisi di HP; kolom teks panjang (textarea) selebar
+         penuh. Isi kolom, harga & alur checkout tidak berubah. */
+      .inv-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; align-items: start; }
+      @media (min-width: 720px) { .inv-fields { grid-template-columns: repeat(3, 1fr); } }
+      .inv-cell { min-width: 0; }
+      .inv-cell.full { grid-column: 1 / -1; }
+      .inv-cell label.f { margin: 9px 0 4px; font-size: .86rem; line-height: 1.3; }
+      .inv-cell .hint { font-size: .78rem; margin-top: 3px; line-height: 1.4; }
+      .inv-cell input.in, .inv-cell select.in { padding: 9px 10px; }
+      .inv-cell button.in.inv-date-field { min-height: 44px; padding: 9px 10px; }
+      /* Kalender tanggal kini tampil mengambang di tengah layar (lebar tetap),
+         supaya tetap lega dipakai walau kolom tanggalnya sempit berdampingan. */
+      .inv-cal {
+        position: fixed; left: 50%; right: auto; top: 50%;
+        transform: translate(-50%, -50%); width: min(320px, 92vw); z-index: 200;
+      }
+      .inv-box { margin-top: 10px; padding-bottom: 12px; }
+      .inv-box > label.f { margin-top: 10px; }
+      .inv-sub { margin: 4px 0 0; }
+      .wt-row { margin-top: 6px; }
+      .wa-box { margin-top: 10px; padding-bottom: 12px; }
+      .wa-row { margin-top: 6px; padding: 7px 11px; }
+      .inv-tabs { margin-top: 10px; }
+      /* Form utama checkout: pasangan kolom (Nama + Nomor WhatsApp, data
+         refund) juga berdampingan. */
+      .co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; align-items: start; }
+      .co-grid .full { grid-column: 1 / -1; }
+      .co-cell { min-width: 0; }
+      .co-cell label.f { margin-top: 0; }
+      @media (min-width: 720px) {
+        .co-grid.cols3 { grid-template-columns: repeat(3, 1fr); }
+      }
+      @media (max-width: 719px) {
+        .co-grid.cols3 .co-cell:last-child { grid-column: 1 / -1; }
+      }
+      /* Pilihan cover & lagu: dua kolom di layar lebar, tetap rapat. */
+      @media (min-width: 640px) {
+        .inv-box .pay-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      }
+      .inv-box .pay-opt { padding: 8px 11px; }
+      /* Baris item keranjang & panel checkout lebih rapat */
+      .cart-item { padding: 9px 10px; margin-bottom: 7px; gap: 7px 10px; }
+      .cart-item img { width: 52px; height: 52px; }
+      .cart-item .sub { margin-top: 1px; }
+      #viewCart .section-title { margin-top: 16px; }
+      #viewCart .section-sub { margin-bottom: 10px; }
+      #checkoutPanel { padding: 14px; margin-top: 12px; }
+      #checkoutPanel label.f { margin-top: 10px; }
+      #checkoutPanel .divider { margin: 12px 0; }
+      #checkoutPanel .co-recap { margin-top: 12px; }
+      /* Susunan LANDSCAPE di layar lebar: daftar barang di kolom kiri,
+         panel ringkasan + form checkout di kolom kanan — berdampingan
+         ke samping, jadi halaman tidak memanjang ke bawah. Di HP tegak
+         susunan tetap menumpuk seperti biasa, dengan kolom form 2 kolom. */
+      @media (min-width: 900px) {
+        #viewCart { display: grid; grid-template-columns: minmax(290px, 5fr) 7fr; column-gap: 16px; align-items: start; }
+        #viewCart .section-title, #viewCart .section-sub, #viewCart #cartEmpty { grid-column: 1 / -1; }
+        #viewCart #checkoutPanel { margin-top: 0; }
+        #viewCart #cartList { position: sticky; top: 118px; }
+      }
+
       /* ---------- Pilihan foto produk ---------- */
       .img-pick { display: flex; gap: 8px; flex-wrap: wrap; }
       .img-pick .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 140px; }
@@ -2262,11 +2327,17 @@
           </div>
           <hr class="divider" />
           <form id="checkoutForm" novalidate>
-            <label class="f" for="buyerName">Nama kamu</label>
-            <input class="in" id="buyerName" type="text" placeholder="Contoh: Budi Santoso" required />
-            <label class="f" for="buyerPhone">Nomor WhatsApp</label>
-            <input class="in" id="buyerPhone" type="tel" inputmode="tel" placeholder="Contoh: 0812xxxxxxx" autocomplete="tel" />
-            <p class="hint">Nomor WhatsApp aktif kamu — penjual menghubungimu ke nomor ini. Khusus jasa Pembuatan Toko Online, link toko &amp; login pemilik dikirim ke nomor ini.</p>
+            <div class="co-grid">
+              <div class="co-cell">
+                <label class="f" for="buyerName">Nama kamu</label>
+                <input class="in" id="buyerName" type="text" placeholder="Contoh: Budi Santoso" required />
+              </div>
+              <div class="co-cell">
+                <label class="f" for="buyerPhone">Nomor WhatsApp</label>
+                <input class="in" id="buyerPhone" type="tel" inputmode="tel" placeholder="Contoh: 0812xxxxxxx" autocomplete="tel" />
+              </div>
+              <p class="hint full" style="margin-top:2px">Nomor WhatsApp aktif kamu — penjual menghubungimu ke nomor ini. Khusus jasa Pembuatan Toko Online, link toko &amp; login pemilik dikirim ke nomor ini.</p>
+            </div>
             <div id="addrSimpleWrap">
               <label class="f" for="buyerAddr">Alamat lengkap</label>
               <textarea class="in" id="buyerAddr" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota/kabupaten, provinsi, kode pos"></textarea>
@@ -2349,23 +2420,31 @@
                 Data Pengembalian Dana <span style="font-weight:600;color:var(--ink-soft);font-size:.82rem">(opsional)</span>
               </div>
               <p class="hint" style="margin-top:5px">Isi data ini hanya untuk berjaga-jaga: apabila pesananmu dibatalkan oleh penjual, dana dikembalikan ke rekening / e-wallet ini. Boleh dikosongkan kalau tidak mau mengisi.</p>
-              <label class="f" for="refundBank">Bank / E-Wallet</label>
-              <select class="in" id="refundBank" aria-label="Bank atau e-wallet untuk pengembalian dana">
-                <option value="">— Pilih bank / e-wallet —</option>
-                <option value="DANA">DANA</option>
-                <option value="Mandiri">Bank Mandiri</option>
-                <option value="BCA">Bank BCA</option>
-                <option value="BRI">Bank BRI</option>
-                <option value="BNI">Bank BNI</option>
-                <option value="OVO">OVO</option>
-                <option value="GoPay">GoPay</option>
-                <option value="ShopeePay">ShopeePay</option>
-                <option value="Lainnya">Lainnya</option>
-              </select>
-              <label class="f" for="refundNo">Nomor Rekening / Nomor DANA</label>
-              <input class="in" id="refundNo" type="text" inputmode="numeric" placeholder="Contoh: 1370012345678 / 0812xxxxxxx" autocomplete="off" />
-              <label class="f" for="refundName">Nama Pemilik Rekening</label>
-              <input class="in" id="refundName" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name" />
+              <div class="co-grid cols3">
+                <div class="co-cell">
+                  <label class="f" for="refundBank">Bank / E-Wallet</label>
+                  <select class="in" id="refundBank" aria-label="Bank atau e-wallet untuk pengembalian dana">
+                    <option value="">— Pilih bank / e-wallet —</option>
+                    <option value="DANA">DANA</option>
+                    <option value="Mandiri">Bank Mandiri</option>
+                    <option value="BCA">Bank BCA</option>
+                    <option value="BRI">Bank BRI</option>
+                    <option value="BNI">Bank BNI</option>
+                    <option value="OVO">OVO</option>
+                    <option value="GoPay">GoPay</option>
+                    <option value="ShopeePay">ShopeePay</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="co-cell">
+                  <label class="f" for="refundNo">Nomor Rekening / Nomor DANA</label>
+                  <input class="in" id="refundNo" type="text" inputmode="numeric" placeholder="Contoh: 1370012345678 / 0812xxxxxxx" autocomplete="off" />
+                </div>
+                <div class="co-cell">
+                  <label class="f" for="refundName">Nama Pemilik Rekening</label>
+                  <input class="in" id="refundName" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name" />
+                </div>
+              </div>
               <div class="refund-note" role="note">Apabila pesanan dibatalkan oleh penjual, pengembalian dana akan diproses maksimal 1×24 jam.</div>
             </div>
             <p class="hint">Buat pesanan sekali klik — tercatat di Riwayat dengan nomor pesanan, upload bukti bayar di Ringkasan, tanya atau kirim file lewat Chat Penjual, batas bayar 1×24 jam.</p>
@@ -6561,11 +6640,22 @@
         var sub = document.createElement("p"); sub.className = "inv-sub";
         sub.textContent = spec.subText || "";
         box.appendChild(sub);
+        /* Kolom-kolom isian disusun BERDAMPINGAN dalam kisi .inv-fields
+           (2 kolom di HP, 3 kolom di layar lebar) — bukan satu kolom
+           memanjang ke bawah. Tiap kolom dibungkus .inv-cell; kolom teks
+           panjang (textarea) selebar penuh (.full). Isi, urutan & id kolom
+           tidak berubah. */
+        var fieldsWrap = document.createElement("div"); fieldsWrap.className = "inv-fields";
+        box.appendChild(fieldsWrap);
+        var hasDateField = false;
         spec.fields.forEach(function (f) {
+          var cell = document.createElement("div");
+          cell.className = "inv-cell" + (f.kind === "textarea" ? " full" : "");
           var lab = document.createElement("label"); lab.className = "f"; lab.textContent = f.label; lab.htmlFor = "inv-" + p.id + "-" + f.key;
-          box.appendChild(lab);
+          cell.appendChild(lab);
           if (f.kind === "date") {
-            box.appendChild(buildInvDateField(p, f, st));
+            hasDateField = true;
+            cell.appendChild(buildInvDateField(p, f, st));
           } else if (f.kind === "select") {
             var sel = document.createElement("select");
             sel.className = "in"; sel.id = "inv-" + p.id + "-" + f.key;
@@ -6576,7 +6666,7 @@
             if (!st.vals[f.key]) st.vals[f.key] = (f.options || [])[0] || "";
             sel.value = st.vals[f.key];
             sel.addEventListener("change", function () { st.vals[f.key] = sel.value; });
-            box.appendChild(sel);
+            cell.appendChild(sel);
           } else {
             var inp;
             if (f.kind === "textarea") { inp = document.createElement("textarea"); inp.rows = 2; }
@@ -6585,15 +6675,16 @@
             if (f.placeholder) inp.placeholder = f.placeholder;
             inp.value = st.vals[f.key] || "";
             inp.addEventListener("input", function () { st.vals[f.key] = inp.value; });
-            box.appendChild(inp);
+            cell.appendChild(inp);
           }
-          if (f.kind === "date") {
-            var dhp = document.createElement("p"); dhp.className = "hint";
-            dhp.textContent = "Ketuk kolom ini untuk membuka kalender, lalu pilih tanggalnya — bulan & tahun bisa kamu ganti di bagian atas kalender.";
-            box.appendChild(dhp);
-          }
-          if (f.hint) { var hp = document.createElement("p"); hp.className = "hint"; hp.textContent = f.hint; box.appendChild(hp); }
+          if (f.hint) { var hp = document.createElement("p"); hp.className = "hint"; hp.textContent = f.hint; cell.appendChild(hp); }
+          fieldsWrap.appendChild(cell);
         });
+        if (hasDateField) {
+          var dhp = document.createElement("p"); dhp.className = "hint";
+          dhp.textContent = "Ketuk kolom tanggal untuk membuka kalender, lalu pilih tanggalnya — bulan & tahun bisa kamu ganti di bagian atas kalender.";
+          box.appendChild(dhp);
+        }
         /* ---- Foto (lampiran) ---- */
         var flab = document.createElement("label"); flab.className = "f"; flab.textContent = spec.photoLabel; box.appendChild(flab);
         var grid = document.createElement("div"); grid.className = "inv-photos"; box.appendChild(grid);
@@ -6884,8 +6975,12 @@
         var sub = document.createElement("p"); sub.className = "inv-sub";
         sub.textContent = "Isi ukuran & warna yang kamu mau untuk barang ini — penjual menyiapkan barang sesuai isianmu ini.";
         box.appendChild(sub);
+        /* Ukuran | Warna | Kondisi berdampingan dalam satu kisi rapat */
+        var tfields = document.createElement("div"); tfields.className = "inv-fields";
+        box.appendChild(tfields);
+        var ucell = document.createElement("div"); ucell.className = "inv-cell";
         var ulab = document.createElement("label"); ulab.className = "f"; ulab.textContent = "Ukuran"; ulab.htmlFor = "thr-" + p.id + "-ukuran";
-        box.appendChild(ulab);
+        ucell.appendChild(ulab);
         var usel = document.createElement("select");
         usel.className = "in"; usel.id = "thr-" + p.id + "-ukuran";
         thriftSizeOptions(p).forEach(function (op) {
@@ -6894,19 +6989,24 @@
         });
         usel.value = st.ukuran;
         usel.addEventListener("change", function () { st.ukuran = usel.value; });
-        box.appendChild(usel);
+        ucell.appendChild(usel);
+        tfields.appendChild(ucell);
+        var wcell = document.createElement("div"); wcell.className = "inv-cell";
         var wlab = document.createElement("label"); wlab.className = "f"; wlab.textContent = "Warna"; wlab.htmlFor = "thr-" + p.id + "-warna";
-        box.appendChild(wlab);
+        wcell.appendChild(wlab);
         var win = document.createElement("input");
         win.type = "text"; win.className = "in"; win.id = "thr-" + p.id + "-warna";
         win.placeholder = "Contoh: hitam — atau tulis \u201Csesuai foto\u201D";
         win.value = st.warna || "";
         win.addEventListener("input", function () { st.warna = win.value; });
-        box.appendChild(win);
+        wcell.appendChild(win);
+        tfields.appendChild(wcell);
+        var kcell = document.createElement("div"); kcell.className = "inv-cell";
         var klab = document.createElement("label"); klab.className = "f"; klab.textContent = "Kondisi";
-        box.appendChild(klab);
+        kcell.appendChild(klab);
         var kfix = document.createElement("div"); kfix.className = "inv-fixed"; kfix.textContent = "✓ Kondisi Baik";
-        box.appendChild(kfix);
+        kcell.appendChild(kfix);
+        tfields.appendChild(kcell);
         return box;
       }
       function renderThriftForms() {
