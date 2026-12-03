@@ -975,6 +975,12 @@
       .proof-thumb-btn:active { transform: scale(.97); }
       .proof-thumb-btn img { width: 62px; height: 82px; object-fit: cover; display: block; }
       .proof-thumb-hint { font-size: .8rem; color: var(--ink-soft); line-height: 1.45; }
+      /* Thumbnail bukti pembayaran INLINE di baris pembayaran — tepat di
+         sebelah chip status bayar (SUDAH BAYAR / MENUNGGU VERIFIKASI),
+         menggantikan baris thumbnail besar + kotak catatan di bawahnya.
+         Ketuk untuk melihat ukuran penuh (openProofView). */
+      .proof-thumb-btn.inline { border-radius: 8px; flex: none; }
+      .proof-thumb-btn.inline img { width: 38px; height: 38px; object-fit: cover; }
       .proof-view-img { width: 100%; max-height: 74vh; object-fit: contain; border-radius: 12px; background: var(--surface-2); display: block; }
       .proof-view-name { margin-top: 10px; font-weight: 700; font-size: .9rem; word-break: break-all; }
       .pay-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
@@ -5020,8 +5026,29 @@
         var ps = payStatusOf(o);
         var line = document.createElement("div"); line.className = "pay-line";
         line.innerHTML = '<span class="lbl">Pembayaran:</span>' +
-          '<span class="pay-chip ' + payChipClass(ps) + '">' + esc(ps) + '</span>' +
-          (o.payment ? '<span style="color:var(--ink-soft);font-size:.87rem">via ' + esc(o.payment) + '</span>' : "");
+          '<span class="pay-chip ' + payChipClass(ps) + '">' + esc(ps) + '</span>';
+        /* Foto lampiran bukti pembayaran: thumbnail kecil TEPAT di sebelah
+           chip status bayar, di baris pembayaran paling atas — bisa diklik
+           untuk melihat ukuran penuh (openProofView). Tidak lagi tampil
+           sebagai baris thumbnail besar di bawah kotak catatan. */
+        if (o.proof) {
+          var ipbtn = document.createElement("button");
+          ipbtn.type = "button"; ipbtn.className = "proof-thumb-btn inline";
+          ipbtn.setAttribute("aria-label", "Lihat foto bukti pembayaran ukuran penuh");
+          ipbtn.title = "Foto bukti pembayaran — ketuk untuk melihat ukuran penuh";
+          var ipimg = document.createElement("img");
+          ipimg.src = o.proof; ipimg.alt = "Foto bukti pembayaran";
+          ipimg.loading = "lazy";
+          ipbtn.appendChild(ipimg);
+          (function (ord) { ipbtn.addEventListener("click", function () { openProofView(ord); }); })(o);
+          line.appendChild(ipbtn);
+        }
+        if (o.payment) {
+          var via = document.createElement("span");
+          via.style.cssText = "color:var(--ink-soft);font-size:.87rem";
+          via.textContent = "via " + o.payment;
+          line.appendChild(via);
+        }
         box.appendChild(line);
         if (o.status === "Dibatalkan") {
           var cx = document.createElement("p"); cx.className = "hint"; cx.style.marginTop = "7px";
@@ -5047,34 +5074,22 @@
           box.appendChild(dl);
         }
         if (o.proof) {
-          /* Sisi pembeli (Riwayat & Detail Pesanan): catatan status bahwa
-             bukti sudah dilampirkan, PLUS thumbnail FOTO buktinya di bawah
-             catatan itu — pembeli bisa melihat kembali struk yang ia upload
-             dan mengetuknya untuk ukuran penuh (openProofView). Datanya
-             o.proof yang sama dengan yang dipakai penjual untuk verifikasi.
-             Berlaku untuk Menunggu Verifikasi maupun Sudah Bayar. */
-          var pn = document.createElement("div");
+          /* Kotak hijau "Bukti pembayaran sudah dilampirkan — sudah
+             diverifikasi penjual / menunggu verifikasi penjual" TIDAK lagi
+             ditampilkan: statusnya sudah terbaca jelas dari chip di baris
+             pembayaran di atas (SUDAH BAYAR / MENUNGGU VERIFIKASI), dan
+             foto buktinya kini tampil sebagai thumbnail kecil di sebelah
+             chip itu (dibuat di baris pembayaran di atas, bisa diklik
+             untuk ukuran penuh). Satu-satunya catatan yang dipertahankan
+             adalah peringatan bila bukti DITOLAK penjual — info itu tidak
+             terwakili oleh chip mana pun. */
           var rejected = ps !== "Sudah Bayar" && ps !== "Menunggu Verifikasi";
-          pn.className = "proof-attached-note" + (rejected ? " warn" : "");
-          pn.textContent = ps === "Sudah Bayar"
-            ? "✓ Bukti pembayaran sudah dilampirkan — sudah diverifikasi penjual."
-            : ps === "Menunggu Verifikasi"
-              ? "✓ Bukti pembayaran sudah dilampirkan — menunggu verifikasi penjual."
-              : "Bukti pembayaran ditolak penjual — silakan upload ulang bukti yang benar pakai tombol di bawah.";
-          box.appendChild(pn);
-          var prow = document.createElement("div"); prow.className = "proof-thumb-row";
-          var pbtn = document.createElement("button");
-          pbtn.type = "button"; pbtn.className = "proof-thumb-btn";
-          pbtn.setAttribute("aria-label", "Lihat foto bukti pembayaran ukuran penuh");
-          var pimg = document.createElement("img");
-          pimg.src = o.proof; pimg.alt = "Foto bukti pembayaran";
-          pimg.loading = "lazy";
-          pbtn.appendChild(pimg);
-          pbtn.addEventListener("click", function () { openProofView(o); });
-          var phint = document.createElement("span"); phint.className = "proof-thumb-hint";
-          phint.textContent = "Foto bukti pembayaranmu — ketuk untuk melihat ukuran penuh.";
-          prow.appendChild(pbtn); prow.appendChild(phint);
-          box.appendChild(prow);
+          if (rejected) {
+            var pn = document.createElement("div");
+            pn.className = "proof-attached-note warn";
+            pn.textContent = "Bukti pembayaran ditolak penjual — silakan upload ulang bukti yang benar pakai tombol di bawah.";
+            box.appendChild(pn);
+          }
         }
         /* Foto bukti yang sudah dipilih tapi belum dikirim (tersimpan per
            pesanan, selamat dari refresh): tampilkan pratinjau + nama file +
@@ -5417,25 +5432,13 @@
         if (orderHasTokoOnline(o) && !orderHasNonTokoOnlineJasa(o)) return buildWaDeliveryBox(o);
         var d = o.delivery || null;
         if (!d) {
-          /* --- Sisi pembeli, file hasil BELUM dikirim penjual ---
-             Tampilkan kotak placeholder (bukan null) supaya pembeli tahu
-             file-nya belum tersedia dan apa langkah berikutnya. Hanya untuk
-             pesanan jasa online yang belum Dibatalkan & belum ada file —
-             pesanan thrifting & Dibatalkan sudah disaring di atas. */
-          var pbox = document.createElement("div"); pbox.className = "deliv-box pending";
-          var phead = document.createElement("div"); phead.className = "deliv-head";
-          phead.innerHTML = '<span class="dic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>' +
-            "File Hasil — Belum Tersedia";
-          pbox.appendChild(phead);
-          var ptxt = document.createElement("p"); ptxt.className = "deliv-pending-text";
-          ptxt.textContent = payStatusOf(o) === "Sudah Bayar"
-            ? "File hasil akan tersedia untuk diunduh setelah pesanan selesai dikerjakan."
-            : "Selesaikan pembayaran terlebih dahulu. Setelah pembayaran terverifikasi, file hasil beserta kode unduhannya akan tersedia di sini.";
-          pbox.appendChild(ptxt);
-          var prev = document.createElement("p"); prev.className = "deliv-rev";
-          prev.textContent = REVISION_NOTE_TEXT;
-          pbox.appendChild(prev);
-          return pbox;
+          /* File hasil BELUM dikirim penjual: kotak "File Hasil — Belum
+             Tersedia" TIDAK lagi ditampilkan di detail pesanan (Riwayat &
+             Detail Pesanan) — file hasil tiap barang sudah ada di panel
+             Detail tiap barangnya masing-masing, jadi kotak pesanan ini
+             tidak perlu lagi. Kotak File Hasil hanya dibuat bila file
+             hasil pesanan benar-benar sudah ada (di bawah ini). */
+          return null;
         }
         var box = document.createElement("div"); box.className = "deliv-box";
         var head = document.createElement("div"); head.className = "deliv-head";
