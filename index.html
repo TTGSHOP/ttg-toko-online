@@ -285,11 +285,12 @@
       }
       nav.tabs {
         max-width: 1080px; margin: 0 auto; padding: 0 16px;
-        display: flex; gap: 6px;
+        display: flex; gap: 6px; flex-wrap: nowrap; align-items: stretch;
       }
       nav.tabs button {
         background: none; border: none; padding: 10px 14px; font-weight: 600; font-size: .95rem;
         color: rgba(226, 234, 248, .80); border-bottom: 3px solid transparent; min-height: 44px;
+        white-space: nowrap; display: inline-flex; align-items: center; justify-content: center;
       }
       nav.tabs button.active { color: #f5d97e; border-bottom-color: var(--gold); }
 
@@ -867,21 +868,28 @@
       }
       .copy-btn:active { background: var(--brand-soft); }
       @media (max-width: 640px) {
-        /* Lima tab utama (Belanja, Keranjang, Menunggu Verifikasi, Riwayat, FAQ)
-           selalu sebaris lurus di HP: lebar dibagi rata, font & jarak diperkecil
-           supaya tidak ada tab yang turun ke baris kedua. Label panjang
-           "Menunggu Verifikasi" boleh membungkus dua baris DI DALAM tombolnya
-           sendiri. "Tentang Kami" tetap di baris sendiri seperti sebelumnya. */
-        nav.tabs { padding: 0 6px; flex-wrap: wrap; gap: 0; }
+        /* KEENAM tab (Belanja, Keranjang, Menunggu Verifikasi, Riwayat, FAQ,
+           Tentang Kami) selalu SEBARIS LURUS di HP — tidak ada yang turun ke
+           baris kedua dan tidak ada label yang membungkus dua baris. Lebar
+           dibagi proporsional (tab berlabel panjang dapat jatah lebih besar),
+           font & jarak diperkecil, semua label nowrap dan rata tengah pada
+           garis yang sama. */
+        nav.tabs { padding: 0 4px; flex-wrap: nowrap; gap: 0; }
         nav.tabs button {
-          flex: 1 1 18%; min-width: 0; padding: 10px 2px; font-size: .78rem;
-          text-align: center; white-space: nowrap;
+          flex: 1 1 0; min-width: 0; padding: 10px 1px; font-size: .72rem;
+          text-align: center; white-space: nowrap; line-height: 1.15;
+          letter-spacing: -.01em;
         }
-        nav.tabs button#tabPending { white-space: normal; line-height: 1.2; }
-        nav.tabs button#tabAbout { flex: 0 0 auto; text-align: left; padding: 10px 8px; white-space: nowrap; }
+        nav.tabs button#tabPending { flex-grow: 2.6; white-space: nowrap; }
+        nav.tabs button#tabAbout { flex-grow: 1.3; text-align: center; white-space: nowrap; }
+        nav.tabs button .tab-count { margin-left: 3px; }
       }
-      @media (max-width: 380px) {
-        nav.tabs button { font-size: .72rem; }
+      @media (max-width: 400px) {
+        nav.tabs button { font-size: .68rem; }
+      }
+      @media (max-width: 360px) {
+        nav.tabs button { font-size: .63rem; letter-spacing: -.02em; }
+        nav.tabs button .tab-count { margin-left: 2px; }
       }
       /* ---------- Metode pembayaran ---------- */
       .pay-opts { display: flex; flex-direction: column; gap: 8px; }
@@ -1092,12 +1100,10 @@
       .staged-proof .sp-note { font-size: .86rem; line-height: 1.55; color: #4a3520; margin-top: 9px; font-weight: 600; }
       .staged-proof .sp-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
       .staged-proof .sp-actions .btn.send { flex: 1 1 140px; min-height: 46px; font-size: .98rem; }
-      /* ---------- Tab Menunggu Pembayaran: lencana jumlah & kartu pesanan ---------- */
-      nav.tabs button .tab-badge {
-        background: linear-gradient(180deg, #f0d47a, var(--gold)); color: #241a02; font-size: .7rem; font-weight: 800;
-        min-width: 19px; height: 19px; border-radius: 999px; padding: 0 5px; margin-left: 6px;
-        display: inline-flex; align-items: center; justify-content: center; vertical-align: 2px;
-      }
+      /* ---------- Tab Menunggu Verifikasi: angka jumlah & kartu pesanan ---------- */
+      /* Angka jumlah ditulis polos dalam kurung nempel label —
+         "Menunggu Verifikasi (1)" — bukan lencana lingkaran terpisah. */
+      nav.tabs button .tab-count { font-weight: 800; margin-left: 4px; }
       #viewPending .sp-card:first-child { margin-top: 2px; }
       .sp-card {
         margin-top: 10px; background: var(--surface); border: 1.5px solid var(--amber);
@@ -2220,10 +2226,16 @@
         box-shadow: 0 -4px 18px rgba(10, 25, 50, .25);
       }
       nav.bottomnav button {
-        flex: 1; background: none; border: none; min-height: 62px;
+        flex: 1; min-width: 0; background: none; border: none; min-height: 62px;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
         font-size: .8rem; font-weight: 600; color: rgba(226, 234, 248, .75); position: relative;
-        padding: 8px 4px;
+        padding: 8px 4px; white-space: nowrap;
+      }
+      /* Label panjang "Menunggu Verifikasi" di navigasi bawah tetap SATU baris,
+         sejajar dengan label lain — fontnya diperkecil khusus tombol ini. */
+      nav.bottomnav button#bnavPending { font-size: .64rem; letter-spacing: -.02em; padding: 8px 1px; }
+      @media (max-width: 360px) {
+        nav.bottomnav button#bnavPending { font-size: .6rem; }
       }
       nav.bottomnav button.active { color: #f5d97e; font-weight: 800; }
       nav.bottomnav button:active { background: rgba(255, 255, 255, .08); }
@@ -2233,6 +2245,9 @@
         min-width: 19px; height: 19px; border-radius: 999px; padding: 0 5px;
         display: inline-flex; align-items: center; justify-content: center;
       }
+      /* Angka jumlah Menunggu Verifikasi di navigasi bawah: teks polos dalam
+         kurung nempel label — "Menunggu Verifikasi (1)" — bukan lencana. */
+      nav.bottomnav .bnav-count { font-weight: 800; margin-left: 3px; }
       /* ---------- Live Chat melayang + stiker Selamat Berbelanja ---------- */
       .chat-fab-wrap {
         position: fixed; right: 14px; z-index: 56;
@@ -2422,7 +2437,7 @@
       <nav class="tabs" aria-label="Navigasi utama">
         <button type="button" id="tabShop" class="active">Belanja</button>
         <button type="button" id="tabCart">Keranjang</button>
-        <button type="button" id="tabPending">Menunggu Verifikasi<span class="tab-badge hidden" id="pendingCount">0</span></button>
+        <button type="button" id="tabPending">Menunggu Verifikasi<span class="tab-count hidden" id="pendingCount"></span></button>
         <button type="button" id="tabHistory">Riwayat</button>
         <button type="button" id="tabFaq">FAQ</button>
         <button type="button" id="tabAbout">Tentang Kami</button>
@@ -2909,8 +2924,7 @@
       </button>
       <button type="button" id="bnavPending">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        Menunggu Verifikasi
-        <span class="bnav-badge hidden" id="bnavPendingCount">0</span>
+        <span class="bnav-lbl">Menunggu Verifikasi<span class="bnav-count hidden" id="bnavPendingCount"></span></span>
       </button>
       <button type="button" id="bnavHistory">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
@@ -4502,10 +4516,13 @@
       function renderPending() {
         var list = $("pendingList");
         var pend = shopPendingOrders();
-        /* Lencana jumlah pesanan yang menunggu, di tab atas & bawah */
+        /* Jumlah pesanan yang menunggu, ditulis langsung setelah label
+           dalam kurung — "Menunggu Verifikasi (1)" — di tab atas & bawah;
+           tanpa angka sama sekali bila tidak ada yang menunggu. */
         var badgeTop = $("pendingCount"), badgeBottom = $("bnavPendingCount");
-        if (badgeTop) { badgeTop.textContent = pend.length; badgeTop.classList.toggle("hidden", !pend.length); }
-        if (badgeBottom) { badgeBottom.textContent = pend.length; badgeBottom.classList.toggle("hidden", !pend.length); }
+        var countText = pend.length ? "(" + pend.length + ")" : "";
+        if (badgeTop) { badgeTop.textContent = countText; badgeTop.classList.toggle("hidden", !pend.length); }
+        if (badgeBottom) { badgeBottom.textContent = countText; badgeBottom.classList.toggle("hidden", !pend.length); }
         var empty = $("pendingEmpty");
         if (empty) empty.classList.toggle("hidden", pend.length > 0);
         if (!list) return;
