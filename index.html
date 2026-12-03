@@ -1076,6 +1076,30 @@
       .order-items .oi-detail .oid-actions a.copy-btn { text-decoration: none; background: var(--surface); color: var(--blue); border-color: var(--blue); }
       .order-items .oi-detail .inv-data-box { margin-top: 9px; background: var(--surface); }
       .order-items .oi-detail .oi-hasil { padding: 9px 0 0; }
+      /* Tombol "Minta Revisi" di panel Detail tiap barang: untuk SEMUA
+         kategori jasa (CV, Undangan, Pamflet, Olah Data, Transkrip, PPT,
+         Edit Foto, Toko Online), hanya bila barangnya Selesai DAN sudah ada
+         file hasilnya. Diketuk membuka modal revisi (pembeli menulis
+         permintaannya), lalu pesan WhatsApp ke penjual terbuka otomatis —
+         sudah terisi nomor pesanan, nama barang, nama pembeli & isi
+         permintaan revisinya. Hitungan revisinya PER BARANG: tiap barang
+         jasa punya jatah minimal 3x sendiri-sendiri (bukan berbagi satu
+         jatah per pesanan); sisa revisi barang itu tampil di sini dan
+         tombolnya nonaktif/hilang bila jatah barang itu habis. */
+      .order-items .oi-detail .oid-rev {
+        margin-top: 10px; background: var(--surface); border: 1.5px solid var(--amber);
+        border-radius: 9px; padding: 10px 11px;
+      }
+      .order-items .oi-detail .oid-rev-count { font-weight: 800; color: #7a4d00; }
+      .order-items .oi-detail .oid-rev-count.habis { color: var(--danger); }
+      .oid-rev-btn {
+        display: inline-flex; align-items: center; gap: 7px; margin-top: 8px;
+        background: var(--wa); border: 1.5px solid #178a46; color: #fff;
+        font-family: inherit; font-weight: 800; font-size: .86rem;
+        padding: 8px 15px; border-radius: 999px; cursor: pointer; min-height: 38px;
+      }
+      .oid-rev-btn:active { background: #178a46; transform: scale(.97); }
+      .order-items .oi-detail .oid-rev-note { margin-top: 7px; font-size: .8rem; color: var(--ink-soft); line-height: 1.5; }
       /* ---------- Upload bukti (layar Ringkasan Pesanan) ---------- */
       .proof-up {
         margin-top: 12px; border: 1.5px dashed var(--brand); border-radius: 12px;
@@ -3068,7 +3092,7 @@
             <button class="btn" type="submit">Kirim Revisi &amp; Lanjut ke WhatsApp</button>
           </div>
         </form>
-        <p class="hint" style="margin-top:10px">Sekali terkirim, sisa revisimu berkurang 1 dan pesanan kembali berstatus <b>Diproses</b> selama revisi dikerjakan. Kamu langsung diarahkan ke WhatsApp penjual dengan pesan otomatis berisi nomor pesanan &amp; isi revisimu, supaya bisa langsung lanjut diskusi di sana.</p>
+        <p class="hint" style="margin-top:10px">Sekali terkirim, sisa revisimu berkurang 1 dan permintaanmu tercatat di toko. Kamu langsung diarahkan ke WhatsApp penjual dengan pesan otomatis berisi nomor pesanan, nama barang, namamu, dan isi revisimu, supaya penjual langsung tahu yang harus diperbaiki dan bisa langsung lanjut diskusi di sana.</p>
       </div>
     </div>
 
@@ -3915,6 +3939,12 @@
          • Jasa WhatsApp (CV, PPT, Olah Data, Transkrip, Toko Online):
            tombol Cetak File bila statusnya Selesai & file ada,
            lalu di bawahnya keterangan hasil dikirim via WhatsApp.
+         Barang jasa yang statusnya Selesai & file hasilnya ada juga
+         mendapat blok Minta Revisi per barang (lihat itemRevisionHtml):
+         tombolnya membuka modal revisi lalu WhatsApp penjual, dengan
+         hitungan revisi PER BARANG — tiap barang jasa punya jatah
+         minimal 3x sendiri, tampil sisa revisinya, dan tombolnya
+         hilang bila jatah barang itu habis.
          Blok data & resi kini TINGGAL di sini (tidak lagi ditampilkan
          terpisah di bawah daftar barang) supaya tidak dobel. */
       function itemDetailPanelHtml(it, o, idx) {
@@ -3953,6 +3983,12 @@
             ? "Link toko &amp; login pemilik dikirim lewat WhatsApp ke nomor HP kamu — tidak ada file yang perlu diunduh dari sini."
             : "File akan dikirim ketika selesai dikerjakan — penjual mengirimnya lewat WhatsApp ke nomor yang kamu pakai di pesanan ini.") + "</div>");
         }
+        /* Minta Revisi PER BARANG: tampil tepat di bawah file hasil barang
+           ini, hanya bila barangnya Selesai & file hasilnya benar-benar ada
+           (itemRevisionHtml yang memutuskan; barang thrifting tidak pernah
+           menampilkannya). */
+        var revHtml = (typeof itemRevisionHtml === "function") ? itemRevisionHtml(it, o, idx) : "";
+        if (revHtml) parts.push(revHtml);
         return '<div class="oi-detail' + (open ? "" : " is-collapsed") + '" data-oi-panel="' + idx + '">' + parts.join("") + "</div>";
       }
       /* Pasang aksi tombol "Detail" per barang + tombol "Salin Resi" di
@@ -3970,6 +4006,13 @@
             var chv = btn.querySelector(".oi-det-chev");
             if (chv) chv.textContent = nowCollapsed ? "▾" : "▴";
             itemDetailOpen[itemDetailKey(o, idx)] = !nowCollapsed;
+          });
+        });
+        scope.querySelectorAll("[data-oi-revisi]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var rIdx = parseInt(btn.getAttribute("data-oi-revisi"), 10);
+            var rIt = (o && Array.isArray(o.items)) ? o.items[rIdx] : null;
+            if (rIt) openRevision(o, rIt, rIdx);
           });
         });
         scope.querySelectorAll("[data-oi-copy-resi]").forEach(function (btn) {
@@ -5315,32 +5358,137 @@
         return "Sisa revisi: " + revisionLeftOf(o) + "x";
       }
       function revisionRequestsOf(o) { return (o && Array.isArray(o.revisionRequests)) ? o.revisionRequests : []; }
+      /* ================= REVISI PER BARANG (semua kategori jasa) =================
+         Tiap barang JASA — semua kategori: CV, Undangan, Pamflet, Olah Data,
+         Transkrip, PPT, Edit Foto, Toko Online — bisa direvisi MINIMAL 3x,
+         dan hitungannya PER BARANG: tiap barang punya jatah & sisa revisi
+         sendiri-sendiri, BUKAN berbagi satu jatah per pesanan. Keadaan
+         revisi barang disimpan di perangkat (kunci localStorage di bawah,
+         ditambah cermin di itemnya sendiri: revLeft / revRequests /
+         revPending) supaya tidak ikut terhapus saat daftar barang pesanan
+         diperbarui dari server. */
+      var REV_PER_ITEM_LS_KEY = STORE_LS_PREFIX + "rev-per-item";
+      function revItemKey(o, it) { return ((o && o.no) || "") + "|" + ((it && it.name) || ""); }
+      function revItemStoreRead() {
+        try { var r = JSON.parse(window.localStorage.getItem(REV_PER_ITEM_LS_KEY) || "{}"); return (r && typeof r === "object") ? r : {}; }
+        catch (e) { return {}; }
+      }
+      function itemRevState(o, it) {
+        var rec = revItemStoreRead()[revItemKey(o, it)];
+        if (rec && typeof rec.left === "number" && isFinite(rec.left)) {
+          return { left: Math.max(0, Math.min(99, rec.left)), requests: Array.isArray(rec.requests) ? rec.requests : [], pending: rec.pending || "" };
+        }
+        if (it && typeof it.revLeft === "number" && isFinite(it.revLeft)) {
+          return { left: Math.max(0, Math.min(99, it.revLeft)), requests: Array.isArray(it.revRequests) ? it.revRequests : [], pending: it.revPending || "" };
+        }
+        return { left: 3, requests: [], pending: "" };
+      }
+      function saveItemRevState(o, it, st) {
+        try {
+          var all = revItemStoreRead();
+          all[revItemKey(o, it)] = { left: st.left, requests: st.requests || [], pending: st.pending || "" };
+          window.localStorage.setItem(REV_PER_ITEM_LS_KEY, JSON.stringify(all));
+        } catch (e) {}
+        if (it) { it.revLeft = st.left; it.revRequests = st.requests || []; it.revPending = st.pending || ""; }
+      }
+      function itemRevisionCountText(o, it) {
+        var left = itemRevState(o, it).left;
+        return left <= 0 ? "Revisi sudah habis" : "Sisa revisi: " + left + "x";
+      }
+      /* Barang berhak tombol Minta Revisi per barang bila: barang JASA
+         (bukan thrifting/fisik — berlaku untuk SEMUA kategori jasa, bukan
+         hanya satu jenis), status barang itu "Selesai", dan file hasilnya
+         benar-benar ada di items[].hasil (data file / tautan). */
+      function itemHasFileResult(it, o) {
+        if (!it || it.fisik) return false;
+        var pItR = prod(it.pid);
+        if (pItR && isFisikProd(pItR)) return false;
+        var h = it.hasil;
+        if (!h || typeof h !== "object" || !(h.data || h.url)) return false;
+        return itemStatusOf(it, o || null) === "Selesai";
+      }
+      /* Blok Minta Revisi di panel Detail SATU barang (string HTML, dipakai
+         itemDetailPanelHtml). Menampilkan sisa revisi BARANG itu; tombolnya
+         hilang & diganti keterangan habis bila jatah barang itu habis, dan
+         selama revisi barang itu sedang dikerjakan tombolnya tidak tampil. */
+      function itemRevisionHtml(it, o, idx) {
+        if (!itemHasFileResult(it, o)) return "";
+        var st = itemRevState(o, it);
+        var html = '<div class="oid-rev">';
+        html += '<div class="oid-rev-count' + (st.left <= 0 ? " habis" : "") + '">' + esc(itemRevisionCountText(o, it)) + "</div>";
+        if (st.pending) {
+          html += '<div class="oid-rev-note"><b>Revisi sedang dikerjakan.</b> Penjual sedang memperbaiki barang ini — hasil revisinya akan muncul di sini.</div>';
+        } else if (st.left <= 0) {
+          html += '<div class="oid-rev-note">Batas revisi 3× untuk barang ini sudah habis, jadi tombol Minta Revisi tidak tersedia lagi.</div>';
+        } else {
+          html += '<button type="button" class="oid-rev-btn" data-oi-revisi="' + idx + '">Minta Revisi</button>';
+          html += '<div class="oid-rev-note">Ketuk, tulis apa yang perlu diperbaiki — kamu langsung diarahkan ke WhatsApp penjual dengan pesan yang sudah terisi nomor pesanan, nama barang ini, namamu, dan permintaan revisimu, supaya penjual langsung tahu.</div>';
+        }
+        if (st.requests && st.requests.length) {
+          var lastR = st.requests[st.requests.length - 1];
+          html += '<div class="rev-req-item"><span class="rev-req-when">Permintaan revisi terakhirmu untuk barang ini' + (lastR.time ? " · " + esc(lastR.time) : "") + (lastR.done ? " · Sudah dikerjakan" : "") + '</span>' + esc(lastR.text || "") + "</div>";
+        }
+        html += "</div>";
+        return html;
+      }
       var revisionOrder = null;
-      function openRevision(o) {
+      var revisionItem = null;
+      var revisionItemIdx = null;
+      /* Buka modal revisi. Tanpa argumen barang (it): revisi tingkat pesanan
+         seperti sebelumnya (dari kotak File Hasil pesanan). Dengan barang:
+         revisi PER BARANG dari panel Detail barang itu — syaratnya barang
+         itu Selesai & ada file hasilnya (status PESANAN tidak ikut dicek,
+         karena dalam satu pesanan tahap tiap barang bisa berbeda), dan
+         jatah revisi yang dipakai adalah jatah barang itu sendiri. */
+      function openRevision(o, it, idx) {
         if (!o || !orderHasJasa(o)) return;
-        if (o.status !== "Selesai") { toast("Revisi hanya bisa diminta setelah pesanan Selesai."); return; }
-        if (revisionIsExhausted(o)) { toast("Revisi untuk pesanan ini sudah habis."); return; }
+        revisionItem = it || null;
+        revisionItemIdx = (typeof idx === "number") ? idx : null;
+        if (revisionItem) {
+          if (!itemHasFileResult(revisionItem, o)) { toast("Revisi hanya bisa diminta untuk barang yang sudah Selesai dan ada file hasilnya."); revisionItem = null; return; }
+          var stI = itemRevState(o, revisionItem);
+          if (stI.pending) { toast("Revisi barang ini sedang dikerjakan penjual."); revisionItem = null; return; }
+          if (stI.left <= 0) { toast("Revisi untuk barang ini sudah habis."); revisionItem = null; return; }
+        } else {
+          if (o.status !== "Selesai") { toast("Revisi hanya bisa diminta setelah pesanan Selesai."); return; }
+          if (revisionIsExhausted(o)) { toast("Revisi untuk pesanan ini sudah habis."); return; }
+        }
         revisionOrder = o;
         $("revisionInput").value = "";
         $("revisionErr").textContent = "";
-        $("revisionText").textContent = "Pesanan " + (o.no || "") + " — tulis apa yang salah atau perlu diperbaiki dari file hasil ini. Permintaanmu tercatat di toko, terlihat penjual di Panel Penjual, dan langsung diteruskan ke WhatsApp penjual.";
-        $("revisionCountInfo").textContent = revisionCountText(o) + " — memakai revisi ini mengurangi sisa revisimu 1.";
+        if (revisionItem) {
+          $("revisionText").textContent = "Pesanan " + (o.no || "") + " — Barang: " + (revisionItem.name || "") + ". Tulis apa yang salah atau perlu diperbaiki dari file hasil barang ini. Permintaanmu tercatat di toko dan langsung diteruskan ke WhatsApp penjual.";
+          $("revisionCountInfo").textContent = itemRevisionCountText(o, revisionItem) + " untuk barang ini — memakai revisi ini mengurangi sisa revisi barang ini 1 (barang lain di pesanan ini tidak ikut berkurang).";
+        } else {
+          $("revisionText").textContent = "Pesanan " + (o.no || "") + " — tulis apa yang salah atau perlu diperbaiki dari file hasil ini. Permintaanmu tercatat di toko, terlihat penjual di Panel Penjual, dan langsung diteruskan ke WhatsApp penjual.";
+          $("revisionCountInfo").textContent = revisionCountText(o) + " — memakai revisi ini mengurangi sisa revisimu 1.";
+        }
         $("revisionOverlay").classList.add("open");
         setTimeout(function () { $("revisionInput").focus(); }, 60);
       }
-      function closeRevision() { $("revisionOverlay").classList.remove("open"); revisionOrder = null; }
+      function closeRevision() { $("revisionOverlay").classList.remove("open"); revisionOrder = null; revisionItem = null; revisionItemIdx = null; }
       /* Tautan WhatsApp penjual (nomor dari Pengaturan toko) dengan pesan
-         otomatis berisi nomor pesanan + isi permintaan revisi pembeli. */
-      function revisionWaURL(o, reqText) {
-        var sisaTxt = revisionIsExhausted(o) ? "Revisi sudah habis (ini revisi terakhir saya)" : revisionCountText(o);
+         otomatis berisi nomor pesanan, nama barang (bila revisi per barang),
+         nama pembeli, dan isi permintaan revisi pembeli — supaya pemilik
+         langsung tahu pesanan, barang, dan pembeli mana yang minta revisi. */
+      function revisionWaURL(o, reqText, it) {
+        var sisaTxt;
+        if (it) {
+          var leftI = itemRevState(o, it).left;
+          sisaTxt = leftI <= 0 ? "Sisa revisi barang ini: habis (ini revisi terakhir saya untuk barang ini)" : "Sisa revisi barang ini: " + leftI + "x";
+        } else {
+          sisaTxt = revisionIsExhausted(o) ? "Revisi sudah habis (ini revisi terakhir saya)" : revisionCountText(o);
+        }
         var msg = "Halo " + settings.storeName + ", saya mau minta revisi untuk pesanan saya.\n\n" +
           "Nomor pesanan: " + (o.no || "-") + "\n" +
-          "Yang perlu direvisi:\n" + reqText + "\n\n" +
+          (it ? "Nama barang: " + (it.name || "-") + "\n" : "") +
+          "Nama pembeli: " + (o.name || "-") + "\n" +
+          "Permintaan revisi:\n" + reqText + "\n\n" +
           sisaTxt + ". Terima kasih.";
         return "https://wa.me/" + String(settings.wa || "").replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(msg);
       }
-      function openRevisionWhatsApp(o, reqText) {
-        var url = revisionWaURL(o, reqText);
+      function openRevisionWhatsApp(o, reqText, it) {
+        var url = revisionWaURL(o, reqText, it);
         var a = document.createElement("a");
         a.href = url; a.target = "_blank"; a.rel = "noopener";
         document.body.appendChild(a); a.click(); a.remove();
@@ -9809,6 +9957,33 @@
         if (!txt) {
           $("revisionErr").textContent = "Tulis dulu apa yang salah / perlu diperbaiki, supaya penjual tahu yang harus direvisi.";
           $("revisionInput").focus();
+          return;
+        }
+        var itRev = revisionItem;
+        if (itRev) {
+          /* === Revisi PER BARANG: yang berkurang hanya jatah barang ini;
+             barang lain dalam pesanan yang sama tidak ikut berkurang dan
+             status pesanan tidak diubah dari sini. Permintaan juga dicatat
+             di tingkat pesanan (revisionRequests + revisionPending, dengan
+             nama barangnya) supaya penjual melihatnya di Panel Penjual dan
+             sinkronisasi revisi yang sudah ada tetap berjalan. === */
+          var stR = itemRevState(o, itRev);
+          if (stR.pending) { $("revisionErr").textContent = "Revisi barang ini sedang dikerjakan penjual."; return; }
+          if (stR.left <= 0) { $("revisionErr").textContent = "Revisi untuk barang ini sudah habis."; return; }
+          stR.requests.push({ text: txt, time: nowLabel(), done: false });
+          stR.left = stR.left - 1;
+          stR.pending = txt;
+          saveItemRevState(o, itRev, stR);
+          if (!Array.isArray(o.revisionRequests)) o.revisionRequests = [];
+          o.revisionRequests.push({ text: txt, time: nowLabel(), done: false, item: itRev.name || "" });
+          o.revisionPending = txt;
+          var itemNameDone = itRev.name || "";
+          var itemLeftTxt = itemRevisionCountText(o, itRev);
+          closeRevision();
+          renderHistory();
+          if (typeof renderOrderDetail === "function" && detailOrder === o) renderOrderDetail();
+          toast("Permintaan revisi untuk barang \"" + itemNameDone + "\" di pesanan " + (o.no || "") + " terkirim — " + itemLeftTxt + " untuk barang ini. Kamu diarahkan ke WhatsApp penjual untuk lanjut diskusi revisinya.");
+          openRevisionWhatsApp(o, txt, itRev);
           return;
         }
         if (revisionIsExhausted(o)) { $("revisionErr").textContent = "Revisi pesanan ini sudah habis."; return; }
