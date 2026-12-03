@@ -1242,6 +1242,15 @@
       }
       .wa-row .wa-nm { font-weight: 700; font-size: .93rem; line-height: 1.4; min-width: 0; }
       .wa-row .wt-chip { flex: none; }
+      /* Kolom nomor HP di dalam kotak "Dialihkan ke WhatsApp": pembeli
+         jasa file (CV, PPT, Olah Data, Transkrip, Toko Online) wajib
+         mencantumkan nomornya DI SINI karena penjual menghubunginya
+         lewat WhatsApp ke nomor ini. Kolomnya terhubung dua arah dengan
+         kolom Nomor WhatsApp utama di atas (dan Nomor HP alamat) —
+         ketik di salah satu, yang lain ikut terisi. */
+      .wa-phone { margin-top: 12px; }
+      .wa-phone label.f { margin-top: 0; }
+      .wa-phone .hint { margin-top: 4px; }
       /* Tab per produk undangan — hanya tampil bila keranjang berisi LEBIH
          DARI SATU jasa Undangan: satu tab per produk (label = nama produk),
          hanya form tab aktif yang terlihat supaya pembeli tidak mengisi
@@ -2395,7 +2404,7 @@
           <div class="sum-row"><span>Subtotal Barang</span><span id="cartSubtotal">Rp0</span></div>
           <div class="sum-row hidden" id="weightRow"><span>Berat total paket (barang fisik)</span><span id="cartWeight">0 kg</span></div>
           <div class="sum-row" id="ongkirRow"><span id="ongkirLabel">Ongkir</span><span id="cartOngkir">Rp0</span></div>
-          <p class="hint hidden" id="ongkirNote" style="margin:2px 0 6px">Keranjangmu berisi barang fisik (Thrifting): ongkir paket kiriman hanya untuk barang fisik — jasa tidak kena ongkir. Ongkir dihitung <b>per kg</b>: tarif kurir per 1 kg dikalikan berat total paketmu (berat tiap barang × jumlahnya, dibulatkan ke atas ke kg penuh, minimal 1 kg — sesuai cara hitung kurir). Harga pengiriman mengikuti <b>provinsi &amp; kota/kabupaten tujuan</b> yang kamu pilih di form alamat di bawah: zona pengirimannya terdeteksi otomatis dari pilihan itu, lalu kamu tinggal memilih kurirnya — total bayar langsung mengikuti tarif kurir, zona tujuan, dan berat paketmu. Kalau tarif kurir pilihanmu masih “Dikonfirmasi penjual”, besarnya dikonfirmasi penjual sebelum kamu membayar. Setelah paket dikirim, nomor resinya muncul di pesananmu di tab Riwayat.</p>
+          <p class="hint hidden" id="ongkirNote" style="margin:2px 0 6px">Ongkir hanya untuk barang fisik (Thrifting), dihitung per kg (minimal 1 kg). Tarif ikut kota tujuan dan kurir yang kamu pilih. Nomor resi muncul di tab Riwayat setelah paket dikirim.</p>
           <div class="total-row grand"><span>Total Keseluruhan</span><span id="cartTotal">Rp0</span></div>
           <div class="mixed-notice hidden" id="mixedNotice" role="note">
             <span class="mn-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></span>
@@ -7000,10 +7009,16 @@
 
       /* ================= BAGIAN "DIALIHKAN KE WHATSAPP" (CHECKOUT) =================
          Jasa CV, PPT, Olah Data, Transkrip & Toko Online TIDAK memakai
-         form isian di checkout: pengerjaannya lewat WhatsApp karena berupa
-         file dan cukup lama. Di checkout jasanya tampil dalam satu kotak
-         keterangan — tanpa kolom isian — berisi nama jasa + keterangan
-         waktu pengerjaannya (dari pengaturan toko, lihat workTimeFor). */
+         form isian data di checkout: pengerjaannya lewat WhatsApp karena
+         berupa file dan cukup lama. Di checkout jasanya tampil dalam satu
+         kotak berisi nama jasa + keterangan waktu pengerjaannya (dari
+         pengaturan toko, lihat workTimeFor) — PLUS satu kolom isian:
+         nomor HP/WhatsApp pembeli. Kolom itu WAJIB karena penjual
+         mengerjakan jasanya lewat WhatsApp ke nomor tersebut; isinya
+         terhubung dua arah dengan kolom Nomor WhatsApp utama di atas
+         (dan Nomor HP alamat), dan checkout menolak jalan selama nomor
+         ini kosong bila keranjang berisi jasa-jasa ini (lihat handler
+         submit: blok WA_PHONE). */
       var WA_REDIRECT_CATS = { "CV": 1, "PPT": 1, "Olah Data": 1, "Transkrip": 1, "Toko Online": 1 };
       var waRenderSig = "";
       function renderWaForms() {
@@ -7023,7 +7038,7 @@
         head.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.11.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.94-4.45 9.94-9.93C21.98 6.45 17.52 2 12.04 2z"/></svg><span>Dialihkan ke WhatsApp</span>';
         box.appendChild(head);
         var sub = document.createElement("p"); sub.className = "inv-sub";
-        sub.textContent = "Dialihkan ke WhatsApp — berupa file, pengerjaan cukup lama. Jasa di bawah ini tidak memakai kolom isian di sini: setelah pesanan dibuat, penjual menghubungimu lewat WhatsApp untuk menerima bahan/file dan mengerjakannya.";
+        sub.textContent = "Dialihkan ke WhatsApp — berupa file, pengerjaan cukup lama. Jasa di bawah ini tidak memakai kolom isian data di sini, tapi nomor HP kamu WAJIB dicantumkan di bawah: setelah pesanan dibuat, penjual menghubungimu lewat WhatsApp ke nomor itu untuk menerima bahan/file dan mengerjakannya.";
         box.appendChild(sub);
         pids.forEach(function (pid) {
           var p = prod(pid);
@@ -7037,8 +7052,41 @@
           }
           box.appendChild(row);
         });
+        /* Kolom nomor HP pembeli — WAJIB untuk jasa-jasa ini karena
+           pengerjaannya lewat WhatsApp. Terhubung dua arah dengan kolom
+           Nomor WhatsApp utama (buyerPhone): nilai awal diambil dari
+           sana, dan mengetik di sini ikut mengisi kolom utama itu (dan
+           sebaliknya lewat listener di bawah) supaya nomor yang
+           tersimpan di pesanan selalu satu & sama. */
+        var phWrap = document.createElement("div"); phWrap.className = "wa-phone";
+        var phLabel = document.createElement("label"); phLabel.className = "f";
+        phLabel.setAttribute("for", "waPhone");
+        phLabel.textContent = "Nomor HP / WhatsApp kamu (wajib)";
+        var phInput = document.createElement("input"); phInput.className = "in";
+        phInput.id = "waPhone"; phInput.type = "tel"; phInput.inputMode = "tel";
+        phInput.placeholder = "Contoh: 0812xxxxxxx"; phInput.autocomplete = "tel";
+        var bpMain = $("buyerPhone");
+        phInput.value = bpMain ? bpMain.value : "";
+        phInput.addEventListener("input", function () {
+          var bp = $("buyerPhone");
+          if (bp && bp.value !== phInput.value) bp.value = phInput.value;
+        });
+        var phHint = document.createElement("p"); phHint.className = "hint";
+        phHint.textContent = "Cantumkan nomor HP yang aktif di WhatsApp — penjual menghubungimu ke nomor ini untuk menerima bahan/file dan mengirim hasil pengerjaan.";
+        phWrap.appendChild(phLabel); phWrap.appendChild(phInput); phWrap.appendChild(phHint);
+        box.appendChild(phWrap);
         wrap.appendChild(box);
       }
+      /* Kolom Nomor WhatsApp utama berubah (diketik langsung di sana,
+         atau tersalin dari Nomor HP alamat) → kolom nomor HP di kotak
+         WhatsApp ikut berubah, selama kotak & kolomnya sedang tampil. */
+      (function () {
+        var bp = $("buyerPhone"); if (!bp) return;
+        bp.addEventListener("input", function () {
+          var wp = $("waPhone");
+          if (wp && wp.value !== bp.value) wp.value = bp.value;
+        });
+      })();
 
       /* ================= THRIFTING DI CHECKOUT =================
          Barang thrifting TIDAK memakai form isian per barang: barang
@@ -8059,6 +8107,24 @@
           var pp = prod(it.pid);
           return isTokoOnlineProduct(pp) || it.cat === "Toko Online";
         });
+        /* ===== NOMOR HP WAJIB — JASA DIALIHKAN KE WHATSAPP (WA_PHONE) =====
+           Keranjang berisi jasa yang pengerjaannya lewat WhatsApp (CV,
+           PPT, Olah Data, Transkrip, Toko Online): pembeli WAJIB
+           mencantumkan nomor HP/WhatsApp-nya di kolom nomor HP di kotak
+           "Dialihkan ke WhatsApp" (terhubung dengan kolom Nomor WhatsApp
+           utama di atas). Tanpa nomor, penjual tidak bisa menghubunginya
+           untuk menerima bahan/file — jadi pesanan tidak dibuat dan
+           pembeli diarahkan mengisi kolom itu dulu. */
+        var hasWaRedirectOrder = items.some(function (it) {
+          var pp = prod(it.pid);
+          return pp && !it.fisik && !!WA_REDIRECT_CATS[pp.cat];
+        });
+        if (hasWaRedirectOrder && !extractPhone(buyerWa)) {
+          toast("Cantumkan dulu nomor HP / WhatsApp kamu di kotak \u201CDialihkan ke WhatsApp\u201D ya — penjual menghubungimu ke nomor itu untuk menerima bahan/file dan mengerjakan pesananmu.");
+          var wpEl = $("waPhone") || $("buyerPhone");
+          if (wpEl) { wpEl.focus(); wpEl.scrollIntoView({ block: "center", behavior: "smooth" }); }
+          return;
+        }
         var checkoutPhone = extractPhone(buyerWa) || (hasFisikOrder && addrParts ? extractPhone(addrParts.hp) : "");
         if (hasTokoOnlineOrder) {
           var buyerPhone = checkoutPhone;
