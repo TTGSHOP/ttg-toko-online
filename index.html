@@ -78,7 +78,7 @@
           var __ev = JSON.parse(__evRaw);
           if (__ev && typeof __ev.view === "string") {
             window.__ttgEarlyView = __ev;
-            if (__ev.view === "cart" || __ev.view === "history" || __ev.view === "faq" || __ev.view === "about") {
+            if (__ev.view === "cart" || __ev.view === "pending" || __ev.view === "history" || __ev.view === "faq" || __ev.view === "about") {
               document.documentElement.setAttribute("data-ttg-view", __ev.view);
             } else if (__ev.view === "orderdetail" || __ev.view === "ordersummary") {
               document.documentElement.setAttribute("data-ttg-view", "hold");
@@ -1079,10 +1079,13 @@
       .staged-proof .sp-note { font-size: .86rem; line-height: 1.55; color: #4a3520; margin-top: 9px; font-weight: 600; }
       .staged-proof .sp-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
       .staged-proof .sp-actions .btn.send { flex: 1 1 140px; min-height: 46px; font-size: .98rem; }
-      /* ---------- Kartu pesanan belum terverifikasi (halaman Belanja) ---------- */
-      .shop-pending { margin-top: 14px; }
-      .shop-pending-head { font-weight: 800; color: #7a4d00; font-size: 1.02rem; }
-      .shop-pending-sub { font-size: .86rem; color: var(--ink-soft); margin-top: 2px; line-height: 1.5; }
+      /* ---------- Tab Menunggu Pembayaran: lencana jumlah & kartu pesanan ---------- */
+      nav.tabs button .tab-badge {
+        background: linear-gradient(180deg, #f0d47a, var(--gold)); color: #241a02; font-size: .7rem; font-weight: 800;
+        min-width: 19px; height: 19px; border-radius: 999px; padding: 0 5px; margin-left: 6px;
+        display: inline-flex; align-items: center; justify-content: center; vertical-align: 2px;
+      }
+      #viewPending .sp-card:first-child { margin-top: 2px; }
       .sp-card {
         margin-top: 10px; background: var(--surface); border: 1.5px solid var(--amber);
         border-radius: 14px; padding: 13px 15px;
@@ -2158,24 +2161,30 @@
          pemasangan tampilannya, jadi tidak ada gambar peralihan dan
          aturan ini tidak mengganggu navigasi setelahnya. */
       html[data-ttg-view="cart"] #viewShop,
+      html[data-ttg-view="pending"] #viewShop,
       html[data-ttg-view="history"] #viewShop,
       html[data-ttg-view="faq"] #viewShop,
       html[data-ttg-view="about"] #viewShop { display: none !important; }
       html[data-ttg-view="cart"] #viewCart { display: block !important; }
+      html[data-ttg-view="pending"] #viewPending { display: block !important; }
       html[data-ttg-view="history"] #viewHistory { display: block !important; }
       html[data-ttg-view="faq"] #viewFaq { display: block !important; }
       html[data-ttg-view="about"] #viewAbout { display: block !important; }
       html[data-ttg-view="cart"] #tabShop,
+      html[data-ttg-view="pending"] #tabShop,
       html[data-ttg-view="history"] #tabShop,
       html[data-ttg-view="faq"] #tabShop,
       html[data-ttg-view="about"] #tabShop { color: rgba(226, 234, 248, .80); border-bottom-color: transparent; }
       html[data-ttg-view="cart"] #tabCart,
+      html[data-ttg-view="pending"] #tabPending,
       html[data-ttg-view="history"] #tabHistory,
       html[data-ttg-view="faq"] #tabFaq,
       html[data-ttg-view="about"] #tabAbout { color: #f5d97e; border-bottom-color: var(--gold); }
       html[data-ttg-view="cart"] #bnavShop,
+      html[data-ttg-view="pending"] #bnavShop,
       html[data-ttg-view="history"] #bnavShop { color: rgba(226, 234, 248, .75); font-weight: 600; }
       html[data-ttg-view="cart"] #bnavCart,
+      html[data-ttg-view="pending"] #bnavPending,
       html[data-ttg-view="history"] #bnavHistory { color: #f5d97e; font-weight: 800; }
       html.ttg-view-hold body { visibility: hidden; }
       html.ttg-view-hold body::after {
@@ -2400,6 +2409,7 @@
       <nav class="tabs" aria-label="Navigasi utama">
         <button type="button" id="tabShop" class="active">Belanja</button>
         <button type="button" id="tabCart">Keranjang</button>
+        <button type="button" id="tabPending">Menunggu Pembayaran<span class="tab-badge hidden" id="pendingCount">0</span></button>
         <button type="button" id="tabHistory">Riwayat</button>
         <button type="button" id="tabFaq">FAQ</button>
         <button type="button" id="tabAbout">Tentang Kami</button>
@@ -2415,12 +2425,6 @@
       </button>
       <!-- ============ BELANJA ============ -->
       <section id="viewShop">
-        <!-- ============ PESANAN BELUM TERVERIFIKASI ============ -->
-        <div class="shop-pending hidden" id="shopPendingWrap">
-          <div class="shop-pending-head">Menunggu Pembayaran</div>
-          <p class="shop-pending-sub">Pesananmu di bawah ini belum terverifikasi pembayarannya. Kirim bukti pembayaranmu, atau hapus pesanannya bila tidak jadi.</p>
-          <div id="shopPendingList"></div>
-        </div>
         <div class="mode-strip" role="note">
           <b>Kami melayani Jasa Online &amp; Thrifting</b>
           <span class="mode-pill">Jasa Online — dikerjakan &amp; dikirim online</span>
@@ -2686,6 +2690,17 @@
         </div>
       </section>
 
+      <!-- ============ MENUNGGU PEMBAYARAN ============ -->
+      <section id="viewPending" class="hidden">
+        <h2 class="section-title">Menunggu Pembayaran</h2>
+        <p class="section-sub">Pesananmu di bawah ini belum terverifikasi pembayarannya. Kirim bukti pembayaranmu, atau hapus pesanannya bila tidak jadi. Pesananmu baru muncul di Riwayat setelah pembayaranmu diverifikasi.</p>
+        <div id="pendingList"></div>
+        <div class="empty hidden" id="pendingEmpty">
+          <div class="big">🧾</div>
+          Belum ada pesanan yang menunggu pembayaran.
+        </div>
+      </section>
+
       <!-- ============ RINGKASAN PESANAN (SETELAH BUAT PESANAN) ============ -->
       <section id="viewOrderSummary" class="hidden">
         <h2 class="section-title">Ringkasan Pesanan</h2>
@@ -2696,7 +2711,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
             Upload Bukti Pembayaran
           </div>
-          <p class="hint" style="margin-top:6px">Sudah transfer sesuai total di atas? Pilih foto/screenshot buktinya di sini, lalu ketuk tombol <b>Kirim</b> — bukti baru benar-benar terkirim ke penjual setelah kamu mengetuk <b>Kirim</b>, dan saat itulah status pesananmu berubah jadi <b>Menunggu Verifikasi</b>. Bukti diperiksa penjual di Panel Penjual, jadi kamu <b>tidak perlu mengirim bukti lewat WhatsApp</b>. Belum transfer? Bayar dulu paling lambat 1×24 jam sejak pesanan dibuat, lalu kirim buktinya di sini — atau nanti lewat tombol Upload Bukti Pembayaran di kartu pesananmu di halaman Belanja.</p>
+          <p class="hint" style="margin-top:6px">Sudah transfer sesuai total di atas? Pilih foto/screenshot buktinya di sini, lalu ketuk tombol <b>Kirim</b> — bukti baru benar-benar terkirim ke penjual setelah kamu mengetuk <b>Kirim</b>, dan saat itulah status pesananmu berubah jadi <b>Menunggu Verifikasi</b>. Bukti diperiksa penjual di Panel Penjual, jadi kamu <b>tidak perlu mengirim bukti lewat WhatsApp</b>. Belum transfer? Bayar dulu paling lambat 1×24 jam sejak pesanan dibuat, lalu kirim buktinya di sini — atau nanti lewat tombol Upload Bukti Pembayaran di kartu pesananmu di tab Menunggu Pembayaran.</p>
           <div class="pu-row" id="summaryProofEmpty">
             <button class="btn ghost small" type="button" id="summaryProofBtn">Pilih Foto Bukti</button>
             <span class="pu-status">Belum ada bukti dilampirkan</span>
@@ -2781,7 +2796,7 @@
           <details class="faq-item">
             <summary>Bagaimana cara mengirim bukti pembayaran?</summary>
             <div class="faq-a">
-              <p>Klik <b>Buat Pesanan</b> dulu — pesananmu tercatat, lalu kamu masuk ke layar <b>Ringkasan Pesanan</b> yang menampilkan isi pesanan, total, dan metode pembayaranmu. Di layar itulah kamu <b>mengirim bukti pembayaranmu</b> setelah transfer: pilih foto buktinya, lalu ketuk tombol <b>Kirim</b> — bukti baru terkirim dan status berubah jadi <b>Menunggu Verifikasi</b> setelah kamu mengetuk Kirim. Kalau kamu meninggalkan layar ringkasan sebelum mengirim bukti, kamu kembali ke Keranjang dan muncul notifikasi <b>Lanjutkan proses pembayaran</b> di toko — ketuk notifikasi itu untuk melanjutkan. Pesananmu yang belum terverifikasi ada di kartu di halaman Belanja, dan baru muncul di Riwayat setelah pembayaranmu diverifikasi — gambar buktinya sendiri hanya diperiksa penjual di Panel Penjual.</p>
+              <p>Klik <b>Buat Pesanan</b> dulu — pesananmu tercatat, lalu kamu masuk ke layar <b>Ringkasan Pesanan</b> yang menampilkan isi pesanan, total, dan metode pembayaranmu. Di layar itulah kamu <b>mengirim bukti pembayaranmu</b> setelah transfer: pilih foto buktinya, lalu ketuk tombol <b>Kirim</b> — bukti baru terkirim dan status berubah jadi <b>Menunggu Verifikasi</b> setelah kamu mengetuk Kirim. Kalau kamu meninggalkan layar ringkasan sebelum mengirim bukti, kamu kembali ke Keranjang dan muncul notifikasi <b>Lanjutkan proses pembayaran</b> di toko — ketuk notifikasi itu untuk melanjutkan. Pesananmu yang belum terverifikasi ada di tab Menunggu Pembayaran, dan baru muncul di Riwayat setelah pembayaranmu diverifikasi — gambar buktinya sendiri hanya diperiksa penjual di Panel Penjual.</p>
               <p>Kalau layar ringkasan sudah tertutup dan buktimu belum ter-upload, buka pesananmu di halaman <b>Riwayat</b> atau <b>Detail Pesanan</b> dan pakai tombol <b>Upload Bukti Pembayaran</b> di sana.</p>
               <p>Kamu tidak perlu mengirim bukti pembayaran lewat chat — tombol Chat Penjual (pilih Live Chat di dalam toko atau WhatsApp) hanya untuk bertanya dan mengirim file/data pesananmu.</p>
             </div>
@@ -2878,6 +2893,11 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         Keranjang
         <span class="bnav-badge hidden" id="bnavCartCount">0</span>
+      </button>
+      <button type="button" id="bnavPending">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Menunggu Pembayaran
+        <span class="bnav-badge hidden" id="bnavPendingCount">0</span>
       </button>
       <button type="button" id="bnavHistory">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
@@ -4432,20 +4452,24 @@
         };
         r.readAsDataURL(f);
       }
-      /* ================= KARTU PESANAN BELUM TERVERIFIKASI (BELANJA) =================
-         Di bagian atas halaman Belanja (di bawah header, di atas katalog)
-         tampil satu kartu untuk tiap pesanan pembeli yang pembayarannya
-         BELUM terverifikasi — pay_status "Belum Bayar" atau "Menunggu
-         Verifikasi". Datanya dari daftar pesanan yang sama seperti
+      /* ================= TAB MENUNGGU PEMBAYARAN =================
+         Tab khusus (di antara Keranjang dan Riwayat, di navigasi utama
+         maupun navigasi bawah) berisi satu kartu untuk tiap pesanan
+         pembeli yang pembayarannya BELUM terverifikasi — pay_status
+         "Belum Bayar" atau "Menunggu Verifikasi", status bukan
+         "Dibatalkan". Datanya dari daftar pesanan yang sama seperti
          Riwayat: dimuat dari server lewat RPC store_get_my_orders +
          buyer_token perangkat ini (lapisan sinkronisasi Supabase), jadi
-         kartu tetap ada walau aplikasi ditutup lalu dibuka lagi. Kartu
-         hilang begitu pesanan terverifikasi ("Sudah Bayar") — pesanan
-         itu lalu tampil di tab Riwayat. Tab Riwayat sendiri tidak
-         berubah: di sana tetap hanya pesanan terverifikasi yang tampil.
-         Digambar ulang setiap renderHistory() berjalan (pemuatan server,
-         kirim bukti, pembatalan, penyegaran berkala), jadi isinya selalu
-         mengikuti data pesanan terbaru. */
+         isinya tetap ada walau aplikasi ditutup lalu dibuka lagi.
+         Pesanan hilang dari tab ini begitu terverifikasi ("Sudah
+         Bayar") — pesanan itu lalu tampil di tab Riwayat. Tab Riwayat
+         sendiri tidak berubah: di sana tetap hanya pesanan
+         terverifikasi yang tampil. Tab ini adalah SATU-SATUNYA tempat
+         pesanan belum terverifikasi tampil (kartu di halaman Belanja
+         sudah dihapus). Digambar ulang setiap renderHistory() berjalan
+         (pemuatan server, kirim bukti, pembatalan, penyegaran berkala),
+         jadi isinya — dan lencana jumlah di tabnya — selalu mengikuti
+         data pesanan terbaru. */
       function shopPendingOrders() {
         return orders.filter(function (o) {
           if (!o || o.status === "Dibatalkan") return false;
@@ -4458,15 +4482,20 @@
         (o.items || []).forEach(function (it) { n += (it && it.qty) || 0; });
         return n;
       }
-      function renderShopPending() {
-        var wrap = $("shopPendingWrap"), list = $("shopPendingList");
-        if (!wrap || !list) return;
+      function renderPending() {
+        var list = $("pendingList");
         var pend = shopPendingOrders();
+        /* Lencana jumlah pesanan yang menunggu, di tab atas & bawah */
+        var badgeTop = $("pendingCount"), badgeBottom = $("bnavPendingCount");
+        if (badgeTop) { badgeTop.textContent = pend.length; badgeTop.classList.toggle("hidden", !pend.length); }
+        if (badgeBottom) { badgeBottom.textContent = pend.length; badgeBottom.classList.toggle("hidden", !pend.length); }
+        var empty = $("pendingEmpty");
+        if (empty) empty.classList.toggle("hidden", pend.length > 0);
+        if (!list) return;
         list.innerHTML = "";
-        wrap.classList.toggle("hidden", !pend.length);
-        pend.forEach(function (o) { list.appendChild(buildShopPendingCard(o)); });
+        pend.forEach(function (o) { list.appendChild(buildPendingCard(o)); });
       }
-      function buildShopPendingCard(o) {
+      function buildPendingCard(o) {
         var ps = payStatusOf(o);
         var card = document.createElement("div"); card.className = "sp-card";
         var top = document.createElement("div"); top.className = "sp-card-top";
@@ -4522,7 +4551,7 @@
         if (hasActs) card.appendChild(acts);
         return card;
       }
-      /* Hapus Pesanan dari kartu Belanja: dialog konfirmasi dulu, lalu
+      /* Hapus Pesanan dari tab Menunggu Pembayaran: dialog konfirmasi dulu, lalu
          pesanan dibatalkan lewat jalur yang sama seperti pembatalan
          pembeli lainnya — status jadi "Dibatalkan" dengan alasan
          "Dibatalkan pembeli", stok thrifting dikembalikan lewat
@@ -4548,7 +4577,7 @@
         if (refunded) o.payStatus = "Dikembalikan";
         restoreStock(o);
         clearStagedProof(o.no);
-        renderShopPending(); renderHistory(); renderGrid(); renderCart();
+        renderPending(); renderHistory(); renderGrid(); renderCart();
         toast(refunded
           ? "Pesanan " + (o.no || "") + " dihapus — status pembayaran: Dikembalikan. Pengembalian dana diproses manual maksimal 1×24 jam."
           : "Pesanan " + (o.no || "") + " dihapus.");
@@ -5329,7 +5358,7 @@
         var saved = readPersistedView();
         if (!saved) { viewRestoreDone = true; clearEarlyViewPreset(); return; }
         var v = saved.view;
-        if (v === "shop" || v === "cart" || v === "history" || v === "about") {
+        if (v === "shop" || v === "cart" || v === "pending" || v === "history" || v === "about") {
           viewRestoreDone = true;
           restoringView = true;
           showView(v);
@@ -5431,10 +5460,12 @@
         persistViewState();
         if (!restoringView && pendingViewRestore) { pendingViewRestore = null; viewRestoreDone = true; }
         if (name === "cart") renderCart();
+        if (name === "pending") renderPending();
         if (name === "history") renderHistory();
         if (name === "ordersummary") renderSummary();
         $("viewShop").classList.toggle("hidden", name !== "shop");
         $("viewCart").classList.toggle("hidden", name !== "cart");
+        $("viewPending").classList.toggle("hidden", name !== "pending");
         $("viewOrderSummary").classList.toggle("hidden", name !== "ordersummary");
         $("viewHistory").classList.toggle("hidden", name !== "history");
         $("viewFaq").classList.toggle("hidden", name !== "faq");
@@ -5442,11 +5473,13 @@
         $("viewOrderDetail").classList.toggle("hidden", name !== "orderdetail");
         $("tabShop").classList.toggle("active", name === "shop");
         $("tabCart").classList.toggle("active", name === "cart");
+        $("tabPending").classList.toggle("active", name === "pending");
         $("tabHistory").classList.toggle("active", name === "history");
         $("tabFaq").classList.toggle("active", name === "faq");
         $("tabAbout").classList.toggle("active", name === "about");
         $("bnavShop").classList.toggle("active", name === "shop");
         $("bnavCart").classList.toggle("active", name === "cart");
+        $("bnavPending").classList.toggle("active", name === "pending");
         $("bnavHistory").classList.toggle("active", name === "history");
         window.scrollTo({ top: 0 });
         if (bouncedToCart) {
@@ -5460,6 +5493,7 @@
       }
       $("tabShop").addEventListener("click", function () { showView("shop"); });
       $("tabCart").addEventListener("click", function () { showView("cart"); });
+      $("tabPending").addEventListener("click", function () { showView("pending"); });
       $("tabHistory").addEventListener("click", function () { showView("history"); });
       /* FAQ: tombol Kembali mengantar ke halaman asal dibukanya FAQ */
       var faqBackTarget = "shop";
@@ -5473,6 +5507,7 @@
       $("faqToShop").addEventListener("click", function () { showView("shop"); });
       $("bnavShop").addEventListener("click", function () { showView("shop"); });
       $("bnavCart").addEventListener("click", function () { showView("cart"); });
+      $("bnavPending").addEventListener("click", function () { showView("pending"); });
       $("bnavHistory").addEventListener("click", function () { showView("history"); });
       $("cartBtn").addEventListener("click", function () { showView("cart"); });
 
@@ -9262,9 +9297,9 @@
           list.appendChild(card);
         });
         $("historyEmpty").classList.toggle("hidden", orders.length > 0);
-        /* Kartu pesanan belum terverifikasi di halaman Belanja digambar
+        /* Tab Menunggu Pembayaran (kartu + lencana jumlahnya) digambar
            ulang dari data yang sama setiap daftar pesanan berubah. */
-        renderShopPending();
+        renderPending();
         /* Pembeli punya pesanan tapi belum ada yang terverifikasi:
            tampilkan pesan gerbang verifikasi, bukan daftar kosong biasa. */
         var uvEmpty = $("historyUnverified");
