@@ -986,6 +986,32 @@
       }
       .back-link:active { transform: scale(.97); }
       .order-top.tap { cursor: pointer; }
+      /* Kartu Riwayat tampil RINGKAS dulu: nomor pesanan (di kepala kartu),
+         total & status bayar (di baris ringkas .order-sum), dan status
+         pesanan. Isi lengkapnya (.order-body: daftar barang, blok data
+         rapih, kotak pembayaran, dst.) tersembunyi sampai kartu diketuk;
+         ketuk lagi menutupnya. */
+      .order-body.is-collapsed { display: none; }
+      .order-sum {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 10px 16px 12px; cursor: pointer;
+      }
+      .order-sum:active { background: var(--surface-2); }
+      .order-sum .os-tot { line-height: 1.3; }
+      .order-sum .os-tot span { display: block; font-size: .76rem; font-weight: 600; color: var(--ink-soft); }
+      .order-sum .os-tot b { font-size: 1rem; font-weight: 800; color: var(--brand-dark); }
+      .order-sum .os-chev { margin-left: auto; flex: none; font-size: .82rem; font-weight: 800; color: var(--brand); }
+      /* Link "Lihat File Hasil" per barang (Undangan / Pamflet / Edit Foto):
+         tampil di bawah baris barangnya hanya bila status barang itu Selesai
+         dan pemilik sudah melampirkan file hasil di items[].hasil */
+      .order-items .oi-hasil { display: block; padding: 2px 0 8px 54px; }
+      .oi-hasil-link {
+        display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+        background: var(--brand-soft); border: 1.5px solid var(--brand); color: var(--brand-dark);
+        font-weight: 800; font-size: .82rem; padding: 6px 12px; border-radius: 999px;
+        text-decoration: none; min-height: 34px; overflow-wrap: anywhere;
+      }
+      .oi-hasil-link:active { background: #d3ddf0; transform: scale(.97); }
       /* ---------- Upload bukti (layar Ringkasan Pesanan) ---------- */
       .proof-up {
         margin-top: 12px; border: 1.5px dashed var(--brand); border-radius: 12px;
@@ -3390,6 +3416,7 @@
       var detailPid = null, detailQty = 1;
       var confirmCb = null;
       var historyFilter = "semua"; /* filter status aktif di Riwayat: semua | belum | proses | selesai | dibatalkan */
+      var historyExpanded = {}; /* nomor pesanan -> true bila kartu Riwayat sedang dibuka detailnya (bertahan saat daftar digambar ulang) */
       var historyKind = "jasa"; /* tab jenis aktif di Riwayat: "jasa" | "thrifting" | "campuran" (1 paket) — filter status berlaku di dalam jenis ini */
       var shipChoice = "jne"; /* kurir pilihan pembeli untuk pengiriman barang thrifting */
       var shipZone = "jabodetabek"; /* zona lokasi tujuan pilihan pembeli — menentukan tarif kurir */
@@ -3628,6 +3655,39 @@
         var p = (it && it.pid) ? prod(it.pid) : null;
         return absImg(p && p.img);
       }
+      /* Jasa yang hasilnya berupa FILE per produk — file hasilnya dilampirkan
+         pemilik per barang dan ditampilkan ke pembeli per barang juga.
+         Jasa yang lewat WhatsApp (CV, PPT, Olah Data, Transkrip, Toko
+         Online) TIDAK termasuk: hasil mereka tidak tampil di sini. */
+      var FILE_RESULT_CATS = ["Undangan", "Pamflet", "Edit Foto"];
+      function isFileResultItem(it) {
+        if (!it || it.fisik) return false;
+        var pIt2 = prod(it.pid);
+        var cat = it.cat || (pIt2 && pIt2.cat) || "";
+        return FILE_RESULT_CATS.indexOf(cat) >= 0;
+      }
+      /* Baris "Lihat File Hasil" di bawah barang: dibaca dari
+         items[].hasil = {name, data, url} yang dilampirkan pemilik.
+         Tampil HANYA bila barangnya jasa file (Undangan / Pamflet /
+         Edit Foto), status barang itu "Selesai", dan file/tautannya
+         benar-benar ada — barang tanpa file tidak menampilkan apa-apa.
+         data = data URL base64 file unggahan → diunduh (atribut download);
+         url = tautan (mis. link undangan) → dibuka di tab baru. */
+      function itemHasilHtml(it, o) {
+        var h = it && it.hasil;
+        if (!h || typeof h !== "object") return "";
+        if (!isFileResultItem(it)) return "";
+        if (itemStatusOf(it, o || null) !== "Selesai") return "";
+        var label = "Lihat File Hasil" + (h.name ? " — " + esc(h.name) : "");
+        var icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6"/><path d="M9 14.5 12 17.5l3-3"/></svg>';
+        if (h.data) {
+          return '<div class="oi-hasil"><a class="oi-hasil-link" href="' + esc(h.data) + '" download="' + esc(h.name || "file-hasil") + '">' + icon + label + "</a></div>";
+        }
+        if (h.url) {
+          return '<div class="oi-hasil"><a class="oi-hasil-link" href="' + esc(h.url) + '" target="_blank" rel="noopener">' + icon + label + "</a></div>";
+        }
+        return "";
+      }
       /* Satu baris item pesanan dengan thumbnail produk di samping nama × qty dan harga.
          Dipakai kartu Riwayat & halaman Detail Pesanan. */
       function orderItemRow(it, o) {
@@ -3647,7 +3707,7 @@
           var ist = itemStatusOf(it, o || null);
           if (ist) stChip = '<span class="oi-status ' + ist.toLowerCase() + '">' + esc(ist) + "</span>";
         }
-        return '<div class="oi-row">' + thumb + '<span class="oi-name">' + esc(it.name) + " × " + it.qty + kindChip + stChip + '</span><span class="amt">' + itemPriceLabel(it) + "</span></div>";
+        return '<div class="oi-row">' + thumb + '<span class="oi-name">' + esc(it.name) + " × " + it.qty + kindChip + stChip + '</span><span class="amt">' + itemPriceLabel(it) + "</span></div>" + itemHasilHtml(it, o);
       }
       /* Status proses PER PRODUK: dibaca dari status per item yang disimpan
          di pesanan (items[].pstatus — kunci yang ditulis aplikasi pemilik
@@ -3882,6 +3942,24 @@
 
       /* ================= PEMBAYARAN: STATUS, BUKTI, BATAS WAKTU ================= */
       function payStatusOf(o) { return o.payStatus || "Belum Bayar"; }
+      /* Tautan "Lacak Paket" untuk pesanan thrifting yang sudah ada nomor
+         resinya — kurirnya mengikuti yang tercatat di pesanan (o.shipName:
+         JNE REG / J&T Reguler / SiCepat REG / AnterAja Regular).
+         - J&T: halaman Trace & Track RESMI J&T menerima nomor resi lewat
+           parameter billcode, jadi resi langsung terisi di sana.
+         - JNE / SiCepat / AnterAja: halaman resmi mereka tidak menerima
+           nomor resi lewat tautan, jadi dipakai pelacak umum cekresi.com
+           (mendukung keempat kurir ini) dengan nomor resi sudah terisi.
+         Tanpa nomor resi, fungsi ini mengembalikan "" (tombol tidak dibuat). */
+      function trackUrlFor(o) {
+        var resi = String((o && o.resi) || "").trim();
+        if (!resi) return "";
+        var ship = String((o && o.shipName) || "").toLowerCase();
+        if (ship.indexOf("j&t") >= 0 || ship.indexOf("jnt") >= 0) {
+          return "https://www.jet.co.id/track?billcode=" + encodeURIComponent(resi);
+        }
+        return "https://cekresi.com/?resi=" + encodeURIComponent(resi);
+      }
       function payChipClass(ps) {
         if (ps === "Dikembalikan") return "pay-dikembalikan";
         return ps === "Sudah Bayar" ? "pay-lunas" : (ps === "Menunggu Verifikasi" ? "pay-menunggu" : "pay-belum");
@@ -8742,6 +8820,7 @@
           if (historyFilter !== "semua" && historyGroupOf(o.status) !== historyFilter) return;
           shown++;
           var card = document.createElement("div"); card.className = "order-card";
+          var expanded = !!historyExpanded[o.no || ""];
           var itemsHtml = o.items.map(function (it) { return orderItemRow(it, o); }).join("");
           if (orderHasFisik(o)) {
             itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
@@ -8754,17 +8833,34 @@
             orderKindBadge(o) +
             '<button type="button" class="copy-btn inv-copy" style="margin-top:6px">' + INV_COPY_SVG + ' Salin Invoice</button></div>' +
             '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
-            '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
+            /* Baris ringkas yang selalu terlihat: total + status bayar +
+               penanda buka/tutup detail. Detail lengkapnya ada di
+               .order-body di bawahnya, tersembunyi sampai kartu diketuk. */
+            '<div class="order-sum"><div class="os-tot"><span>Total pembayaran</span><b>' + rp(o.total) + '</b></div>' +
+            '<span class="pay-chip ' + payChipClass(payStatusOf(o)) + '">' + esc(payStatusOf(o)) + '</span>' +
+            '<span class="os-chev">' + (expanded ? "Tutup Detail ▴" : "Lihat Detail ▾") + '</span></div>' +
+            '<div class="order-body' + (expanded ? "" : " is-collapsed") + '"><div class="order-items">' + itemsHtml + '</div>' +
             '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
             orderPhoneLineHtml(o) +
             (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) : "") + '</div></div>';
           card.querySelector(".inv-copy").addEventListener("click", function () { copyInvoiceNo(o); });
-          /* Ketuk kepala kartu pesanan → buka halaman Detail Pesanan
-             (tombol Minta Refund & aturan refund sekarang tinggal di sana) */
+          /* Ketuk kepala kartu / baris ringkas → buka detail pesanan di
+             tempat (daftar barang, blok data rapih, kotak pembayaran);
+             ketuk lagi menutupnya. Halaman Detail Pesanan tetap bisa
+             dibuka lewat tombol "Lihat Detail" di kaki kartu yang
+             diperluas (di sanalah tombol Minta Refund tinggal). */
+          function toggleHistoryCard() {
+            var bd = card.querySelector(".order-body");
+            var nowCollapsed = bd.classList.toggle("is-collapsed");
+            historyExpanded[o.no || ""] = !nowCollapsed;
+            var chv = card.querySelector(".os-chev");
+            if (chv) chv.textContent = nowCollapsed ? "Lihat Detail ▾" : "Tutup Detail ▴";
+          }
           card.querySelector(".order-top").addEventListener("click", function (e) {
             if (e.target.closest("button")) return;
-            openOrderDetail(o);
+            toggleHistoryCard();
           });
+          card.querySelector(".order-sum").addEventListener("click", function () { toggleHistoryCard(); });
           /* Blok data Undangan/Pamflet yang rapih per produk — sama seperti
              di halaman Detail Pesanan: tampil di bawah daftar barang (dan
              alamat), sebelum kotak pembayaran, supaya keterangannya langsung
@@ -8788,7 +8884,7 @@
             var rbox = document.createElement("div"); rbox.className = "resi-box";
             rbox.innerHTML =
               '<div>Paketmu sudah dikirim</div>' +
-              '<div class="resi-num">No. Resi: <b>' + esc(o.resi) + '</b></div>';
+              '<div class="resi-num">No. Resi: <b>' + esc(o.resi) + '</b>' + (o.shipName ? ' · Kurir: <b>' + esc(o.shipName) + "</b>" : "") + '</div>';
             var racts = document.createElement("div"); racts.className = "resi-actions";
             var cpr = document.createElement("button");
             cpr.type = "button"; cpr.className = "copy-btn"; cpr.textContent = "Salin Resi";
@@ -8804,7 +8900,7 @@
             });
             var trk = document.createElement("a");
             trk.className = "copy-btn"; trk.target = "_blank"; trk.rel = "noopener";
-            trk.href = "https://cekresi.com/?resi=" + encodeURIComponent(o.resi);
+            trk.href = trackUrlFor(o);
             trk.textContent = "Lacak Paket";
             racts.appendChild(cpr); racts.appendChild(trk);
             rbox.appendChild(racts);
@@ -8915,7 +9011,7 @@
           var rboxD = document.createElement("div"); rboxD.className = "resi-box";
           rboxD.innerHTML =
             '<div>Paketmu sudah dikirim</div>' +
-            '<div class="resi-num">No. Resi: <b>' + esc(o.resi) + '</b></div>';
+            '<div class="resi-num">No. Resi: <b>' + esc(o.resi) + '</b>' + (o.shipName ? ' · Kurir: <b>' + esc(o.shipName) + "</b>" : "") + '</div>';
           var ractsD = document.createElement("div"); ractsD.className = "resi-actions";
           var cprD = document.createElement("button");
           cprD.type = "button"; cprD.className = "copy-btn"; cprD.textContent = "Salin Resi";
@@ -8931,7 +9027,7 @@
           });
           var trkD = document.createElement("a");
           trkD.className = "copy-btn"; trkD.target = "_blank"; trkD.rel = "noopener";
-          trkD.href = "https://cekresi.com/?resi=" + encodeURIComponent(o.resi);
+          trkD.href = trackUrlFor(o);
           trkD.textContent = "Lacak Paket";
           ractsD.appendChild(cprD); ractsD.appendChild(trkD);
           rboxD.appendChild(ractsD);
