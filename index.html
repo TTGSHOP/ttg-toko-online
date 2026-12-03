@@ -870,25 +870,27 @@
       @media (max-width: 640px) {
         /* KEENAM tab (Belanja, Keranjang, Menunggu Verifikasi, Riwayat, FAQ,
            Tentang Kami) selalu SEBARIS LURUS di HP — tidak ada yang turun ke
-           baris kedua dan tidak ada label yang membungkus dua baris. Lebar
-           dibagi proporsional (tab berlabel panjang dapat jatah lebih besar),
-           font & jarak diperkecil, semua label nowrap dan rata tengah pada
-           garis yang sama. */
-        nav.tabs { padding: 0 4px; flex-wrap: nowrap; gap: 0; }
+           baris kedua dan tidak ada label yang membungkus dua baris. Tombol
+           selebar tulisannya sendiri (tidak dipaksa memenuhi baris), dan
+           sisa ruang baris dibagi RATA sebagai jarak antar tab lewat
+           justify-content: space-between — jaraknya lega dan sama rata,
+           tidak ada lagi label yang berdempetan (dulu Keranjang menempel ke
+           Menunggu Verifikasi karena tombol dipaksa memenuhi baris). Font
+           sedikit diperkecil supaya keenam label tetap muat sebaris. */
+        nav.tabs { padding: 0 8px; flex-wrap: nowrap; gap: 8px; justify-content: space-between; }
         nav.tabs button {
-          flex: 1 1 0; min-width: 0; padding: 10px 1px; font-size: .72rem;
+          flex: 0 1 auto; min-width: 0; padding: 10px 2px; font-size: .67rem;
           text-align: center; white-space: nowrap; line-height: 1.15;
           letter-spacing: -.01em;
         }
-        nav.tabs button#tabPending { flex-grow: 2.6; white-space: nowrap; }
-        nav.tabs button#tabAbout { flex-grow: 1.3; text-align: center; white-space: nowrap; }
         nav.tabs button .tab-count { margin-left: 3px; }
       }
       @media (max-width: 400px) {
-        nav.tabs button { font-size: .68rem; }
+        nav.tabs button { font-size: .64rem; }
       }
       @media (max-width: 360px) {
-        nav.tabs button { font-size: .63rem; letter-spacing: -.02em; }
+        nav.tabs { padding: 0 6px; }
+        nav.tabs button { font-size: .615rem; letter-spacing: -.02em; }
         nav.tabs button .tab-count { margin-left: 2px; }
       }
       /* ---------- Metode pembayaran ---------- */
@@ -1115,6 +1117,11 @@
       .sp-card-meta { margin-top: 7px; font-size: .9rem; color: var(--ink-soft); display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
       .sp-card-meta b { color: var(--brand-dark); font-size: 1.02rem; }
       .sp-card-actions { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
+      /* Tombol Detail + daftar barang di kartu Menunggu Verifikasi:
+         daftarnya (nama, jumlah, harga tiap barang + ongkir bila ada)
+         tersembunyi sampai tombol Detail diketuk — pola kartu Riwayat. */
+      .sp-detail { margin-top: 10px; }
+      .sp-items { margin-top: 9px; border-top: 1px dashed var(--line); padding-top: 8px; }
       /* ---------- Notifikasi "Lanjutkan proses pembayaran" ---------- */
       .pay-notif {
         display: flex; gap: 11px; align-items: flex-start; width: 100%; text-align: left;
@@ -2721,7 +2728,6 @@
       <!-- ============ MENUNGGU PEMBAYARAN ============ -->
       <section id="viewPending" class="hidden">
         <h2 class="section-title">Menunggu Verifikasi</h2>
-        <p class="section-sub">Pesananmu di bawah ini belum terverifikasi pembayarannya. Kirim bukti pembayaranmu, atau hapus pesanannya bila tidak jadi — tombol hapus hanya untuk pesanan <b>Belum Bayar</b>. Pesanan yang buktinya sudah dikirim (<b>Menunggu Verifikasi</b>) tidak bisa dihapus — tinggal menunggu verifikasi penjual. Pesananmu baru muncul di Riwayat setelah pembayaranmu diverifikasi.</p>
         <div id="pendingList"></div>
         <div class="empty hidden" id="pendingEmpty">
           <div class="big">🧾</div>
@@ -4513,6 +4519,10 @@
         (o.items || []).forEach(function (it) { n += (it && it.qty) || 0; });
         return n;
       }
+      /* Keadaan daftar barang kartu Menunggu Verifikasi yang sedang
+         terbuka, diingat per nomor pesanan selama halaman dibuka supaya
+         daftar tidak menutup sendiri saat kartu digambar ulang. */
+      var pendingExpanded = {};
       function renderPending() {
         var list = $("pendingList");
         var pend = shopPendingOrders();
@@ -4529,6 +4539,67 @@
         list.innerHTML = "";
         pend.forEach(function (o) { list.appendChild(buildPendingCard(o)); });
       }
+      /* ================= CACHE TAB MENUNGGU VERIFIKASI =================
+         Daftar pesanan belum terverifikasi TERAKHIR yang berhasil dimuat
+         dari server disimpan di perangkat ini (localStorage, kunci
+         "ttg:v1:menunggu-verifikasi"). Saat aplikasi dibuka / di-refresh,
+         daftar tersimpan itu langsung ditampilkan — kartu pesanannya dan
+         angka jumlah di tabnya — TANPA menunggu jawaban server; begitu
+         server menjawab, tampilannya diperbarui dengan data terbaru
+         (server tetap sumber kebenaran). Cache ditulis HANYA oleh lapisan
+         Supabase setiap pemuatan pesanan dari server BERHASIL
+         (savePendingCache), dan dibaca sekali saat toko dibuka
+         (loadPendingCache, sebelum gambar pertama). Bila belum pernah
+         ada cache, tab tampil seperti biasa (kosong sampai server
+         menjawab). Pesanan dari cache ditandai _fromCache: begitu server
+         menjawab, pesanan cache yang tidak ada di jawaban server dibuang
+         oleh mergeOrders di lapisan Supabase, dan yang ada diperbarui
+         isinya dari server. */
+      var PENDING_CACHE_KEY = STORE_LS_PREFIX + "menunggu-verifikasi";
+      function savePendingCache() {
+        if (!storeLsAvailable) return;
+        try {
+          var pend = shopPendingOrders();
+          var str = JSON.stringify(pend);
+          if (str.length > 600000) str = JSON.stringify(pend.map(pendingCacheLightCopy));
+          storeWriteRaw(PENDING_CACHE_KEY, str);
+        } catch (e) {}
+      }
+      /* Salinan ringkas untuk cache bila daftarnya besar: foto bukti yang
+         panjang (data URL) cukup jadi penanda "tersimpan" — kartu hanya
+         perlu tahu buktinya ADA; isi foto aslinya datang dari server.
+         Data formulir Undangan/Pamflet per barang (yang bisa memuat foto
+         lampiran besar) tidak ikut disimpan — daftar barang untuk tombol
+         Detail (nama, jumlah, harga) tetap lengkap. */
+      function pendingCacheLightCopy(o) {
+        var c = {}, k;
+        for (k in o) if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k];
+        if (typeof c.proof === "string" && c.proof.length > 512) c.proof = "tersimpan";
+        c.items = (o.items || []).map(function (it) {
+          if (!it || typeof it !== "object") return it;
+          var n = {}, j;
+          for (j in it) if (Object.prototype.hasOwnProperty.call(it, j)) n[j] = it[j];
+          if (n.inv_form) n.inv_form = null;
+          return n;
+        });
+        return c;
+      }
+      function loadPendingCache() {
+        if (!storeLsAvailable) return;
+        var raw = storeReadRaw(PENDING_CACHE_KEY);
+        if (!raw) return;
+        storePersistLast[PENDING_CACHE_KEY] = raw;
+        var arr = null;
+        try { arr = JSON.parse(raw); } catch (e) {}
+        if (!Array.isArray(arr)) return;
+        arr.forEach(function (co) {
+          if (!co || !co.no) return;
+          var dup = orders.some(function (o) { return o.no === co.no; });
+          if (dup) return;
+          co._fromCache = true;
+          orders.push(co);
+        });
+      }
       function buildPendingCard(o) {
         var ps = payStatusOf(o);
         var card = document.createElement("div"); card.className = "sp-card";
@@ -4541,6 +4612,32 @@
         var meta = document.createElement("div"); meta.className = "sp-card-meta";
         meta.innerHTML = "<span>" + orderItemCount(o) + " barang</span><span aria-hidden=\"true\">·</span><span>Total <b>" + esc(rp(o.total)) + "</b></span>";
         card.appendChild(meta);
+        /* Tombol Detail: membuka daftar barang pesanan ini (nama, jumlah,
+           dan harga tiap barang, plus baris ongkir bila ada barang fisik)
+           tepat di dalam kartu — pola yang sama seperti kartu Riwayat.
+           Daftarnya tersembunyi sampai tombolnya diketuk. */
+        var detWrap = document.createElement("div"); detWrap.className = "sp-detail";
+        var detOpen = !!pendingExpanded[o.no || ""];
+        var detBtn = document.createElement("button");
+        detBtn.type = "button"; detBtn.className = "oi-det-btn";
+        detBtn.setAttribute("aria-expanded", detOpen ? "true" : "false");
+        detBtn.innerHTML = "Detail <span class=\"oi-det-chev\">" + (detOpen ? "▴" : "▾") + "</span>";
+        var detBody = document.createElement("div");
+        detBody.className = "sp-items order-items" + (detOpen ? "" : " hidden");
+        var detHtml = (o.items || []).map(function (it) { return orderItemRow(it, o, {}); }).join("");
+        if (orderHasFisik(o)) {
+          detHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
+        }
+        detBody.innerHTML = detHtml;
+        detBtn.addEventListener("click", function () {
+          var nowHidden = detBody.classList.toggle("hidden");
+          pendingExpanded[o.no || ""] = !nowHidden;
+          detBtn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
+          var chv = detBtn.querySelector(".oi-det-chev");
+          if (chv) chv.textContent = nowHidden ? "▾" : "▴";
+        });
+        detWrap.appendChild(detBtn); detWrap.appendChild(detBody);
+        card.appendChild(detWrap);
         if (o.proof) {
           var pn = document.createElement("div");
           var rejected = ps !== "Sudah Bayar" && ps !== "Menunggu Verifikasi";
@@ -9698,6 +9795,7 @@
 
       /* ================= INIT ================= */
       loadPersistedStore(); /* muat data tersimpan di perangkat (keranjang, pesanan, produk, pengaturan, chat) — bila belum ada simpanan, data yang sudah ada di halaman ini dipakai apa adanya, tidak di-reset */
+      loadPendingCache(); /* tampilkan dulu daftar Menunggu Verifikasi terakhir yang tersimpan di perangkat (kartu + angka jumlah di tab langsung muncul saat refresh) — diperbarui begitu jawaban server tiba */
       restoreCheckoutDraft(); /* muat draf isian form (checkout, konsinyasi, chat) yang tersimpan di perangkat — isian pembeli tampil lagi setelah refresh, tidak dikosongkan */
       labelOrderKinds(); /* pastikan label jenis tiap pesanan tegas (jasa / thrifting / campuran = 1 paket) — pesanan TIDAK dipecah */
       $("storeName").textContent = settings.storeName;
@@ -9997,16 +10095,22 @@
             var keepId = ex.id;
             for (var k in so) if (Object.prototype.hasOwnProperty.call(so, k)) ex[k] = so[k];
             ex.id = keepId === undefined ? so.id : keepId;
+            /* Pesanan ini tadinya tampil dari cache perangkat — sekarang
+               isinya sudah data server, tanda cachenya dilepas. */
+            if (ex._fromCache) delete ex._fromCache;
             if (typeof detailOrder !== "undefined" && detailOrder === ex) { /* referensi tetap */ }
           } else {
             orders.push(so);
           }
         });
         /* Buang pesanan yang dulu tersinkron tapi sudah tidak ada di server
-           (jangan buang yang belum pernah tersinkron / sedang dibuat). */
+           (jangan buang yang belum pernah tersinkron / sedang dibuat).
+           Pesanan dari cache perangkat (_fromCache) yang tidak ada di
+           jawaban server juga dibuang: server adalah sumber kebenaran,
+           jadi tampilan awal dari cache selalu dikoreksi jawaban ini. */
         for (var i = orders.length - 1; i >= 0; i--) {
           var o = orders[i];
-          if (o.no && snap.orders[o.no] && !seen[o.no]) orders.splice(i, 1);
+          if (o.no && !seen[o.no] && (snap.orders[o.no] || o._fromCache)) orders.splice(i, 1);
         }
         if (typeof labelOrderKinds === "function") labelOrderKinds();
       }
@@ -10025,6 +10129,11 @@
             if (res.error || !res.data) return;
             var rows = Array.isArray(res.data) ? res.data : [res.data];
             mergeOrders(rows.filter(function (r) { return r && r.order_no; }).map(rowToOrder));
+            /* Pemuatan dari server BERHASIL: simpan daftar pesanan belum
+               terverifikasi terbaru ini ke perangkat, supaya saat aplikasi
+               dibuka / di-refresh berikutnya tab Menunggu Verifikasi
+               langsung tampil dari simpanan itu tanpa menunggu server. */
+            try { if (typeof savePendingCache === "function") savePendingCache(); } catch (e) {}
           });
       }
       function loadProductsSettings() {
