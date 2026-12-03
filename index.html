@@ -9255,11 +9255,58 @@
         if (status === "Dibatalkan") return "dibatalkan";
         return "belum";
       }
+      /* Kelompok tahap PER BARANG — perpindahan tahap di Riwayat berjalan
+         per barang, BUKAN per pesanan: begitu pemilik menandai satu barang
+         "Diproses" (items[].pstatus dari panel pemilik), barang itu
+         otomatis masuk kelompok Proses; begitu ditandai "Selesai", barang
+         itu otomatis masuk kelompok Selesai — tidak menunggu status
+         pesanan utuhnya berubah. Satu pesanan bisa muncul di beberapa
+         chip tahap sekaligus bila barang-barangnya berada di tahap yang
+         berbeda. Pesanan Dibatalkan: semua barangnya ikut kelompok
+         Dibatalkan. */
+      function itemHistoryGroupOf(it, o) {
+        if (o && o.status === "Dibatalkan") return "dibatalkan";
+        var st = (typeof itemStatusOf === "function") ? itemStatusOf(it, o || null) : "";
+        if (st === "Selesai") return "selesai";
+        if (st === "Diproses") return "proses";
+        return "belum";
+      }
+      /* Kumpulan kelompok tahap yang ada di dalam satu pesanan (dari
+         status tiap barangnya). Pesanan tanpa barang jatuh ke kelompok
+         status pesanannya. */
+      function orderItemGroups(o) {
+        var set = {};
+        var items = (o && o.items) || [];
+        items.forEach(function (it) { set[itemHistoryGroupOf(it, o)] = true; });
+        if (!items.length) set[historyGroupOf(o ? o.status : "")] = true;
+        return set;
+      }
+      /* Status pesanan EFEKTIF untuk lencana di kartu Riwayat & Detail
+         Pesanan, diturunkan dari status barang-barangnya bila status
+         pesanan utuhnya tertinggal: semua barang Selesai → "Selesai";
+         ada barang Diproses/Selesai → "Diproses". Status final
+         (Selesai/Dibatalkan) dan "Dikirim" dari pesanan utuh selalu
+         dipertahankan apa adanya. */
+      function effectiveOrderStatus(o) {
+        if (!o) return "";
+        if (o.status === "Selesai" || o.status === "Dibatalkan" || o.status === "Dikirim") return o.status;
+        var items = o.items || [];
+        if (!items.length || typeof itemStatusOf !== "function") return o.status;
+        var allDone = true, anyActive = false;
+        items.forEach(function (it) {
+          var st = itemStatusOf(it, o);
+          if (st !== "Selesai") allDone = false;
+          if (st === "Diproses" || st === "Selesai") anyActive = true;
+        });
+        if (allDone) return "Selesai";
+        if (anyActive) return "Diproses";
+        return o.status;
+      }
       var HISTORY_FILTER_LABELS = {
         semua: "Semua",
-        belum: "Belum Proses — pesanan baru yang belum dikerjakan",
-        proses: "Proses — pesanan yang sedang dikerjakan / dikirim",
-        selesai: "Selesai — pesanan yang sudah selesai",
+        belum: "Belum Proses — barang yang belum dikerjakan",
+        proses: "Proses — barang yang sedang dikerjakan / dikirim",
+        selesai: "Selesai — barang yang sudah selesai",
         dibatalkan: "Dibatalkan — pesanan yang dibatalkan"
       };
       /* Baris nomor HP pembeli untuk blok alamat di kartu Riwayat & halaman
@@ -9426,12 +9473,21 @@
         var counts = { semua: 0, belum: 0, proses: 0, selesai: 0, dibatalkan: 0 };
         var itemCounts = { semua: 0, belum: 0, proses: 0, selesai: 0, dibatalkan: 0 };
         verifiedOrders.forEach(function (o) {
-          var g = historyGroupOf(o.status);
           var q = orderItemQty(o);
           counts.semua++;
-          counts[g]++;
           itemCounts.semua += q;
-          itemCounts[g] += q;
+          /* Hitungan per tahap dihitung PER BARANG: jumlah barang (qty)
+             mengikuti tahap barangnya masing-masing, dan jumlah pesanan
+             di satu chip menghitung pesanan yang punya minimal satu
+             barang di tahap itu — jadi satu pesanan bisa terhitung di
+             beberapa chip sekaligus. */
+          var seenG = {};
+          (o.items || []).forEach(function (it) {
+            var g = itemHistoryGroupOf(it, o);
+            itemCounts[g] += (it && it.qty) || 0;
+            if (!seenG[g]) { seenG[g] = true; counts[g]++; }
+          });
+          if (!o.items || !o.items.length) counts[historyGroupOf(o.status)]++;
         });
         document.querySelectorAll("[data-hfilter]").forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-hfilter") === historyFilter);
@@ -9448,12 +9504,26 @@
         }
         var shown = 0;
         verifiedOrders.forEach(function (o) {
-          if (historyFilter !== "semua" && historyGroupOf(o.status) !== historyFilter) return;
+          /* Filter tahap berlaku PER BARANG: pesanan tampil di satu chip
+             tahap bila ada barangnya yang berada di tahap itu, dan di
+             dalam kartunya hanya barang di tahap itulah yang ditampilkan
+             — barang yang sudah dipindah pemilik ke Proses/Selesai tidak
+             lagi tercampur di chip Belum, begitu juga sebaliknya. */
+          if (historyFilter !== "semua" && !orderItemGroups(o)[historyFilter]) return;
           shown++;
           var card = document.createElement("div"); card.className = "order-card";
           var expanded = !!historyExpanded[o.no || ""];
-          var itemsHtml = o.items.map(function (it, ii) { return orderItemRow(it, o, { detail: true, idx: ii }); }).join("");
-          if (orderHasFisik(o)) {
+          var itemsHtml = o.items.map(function (it, ii) {
+            if (historyFilter !== "semua" && itemHistoryGroupOf(it, o) !== historyFilter) return "";
+            return orderItemRow(it, o, { detail: true, idx: ii });
+          }).join("");
+          var fisikShown = historyFilter === "semua"
+            ? orderHasFisik(o)
+            : (o.items || []).some(function (it) {
+                var pF = prod(it.pid);
+                return !!(it.fisik || (pF && isFisikProd(pF))) && itemHistoryGroupOf(it, o) === historyFilter;
+              });
+          if (fisikShown) {
             itemsHtml += '<div><span>Ongkir — ' + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</span><span class="amt">' + ongkirLabel(o) + "</span></div>";
             itemsHtml += '<div><span>' + esc(orderWeightLabel(o)) + '</span><span class="amt"></span></div>';
           }
@@ -9463,7 +9533,7 @@
             '<div class="when">' + esc(o.time) + ' · a.n. ' + esc(o.name) + '</div>' +
             orderKindBadge(o) +
             '<button type="button" class="copy-btn inv-copy" style="margin-top:6px">' + INV_COPY_SVG + ' Salin Invoice</button></div>' +
-            '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
+            '<span class="status st-' + effectiveOrderStatus(o).toLowerCase() + '">' + esc(effectiveOrderStatus(o)) + '</span></div>' +
             /* Baris ringkas yang selalu terlihat: total + status bayar +
                penanda buka/tutup detail. Detail lengkapnya ada di
                .order-body di bawahnya, tersembunyi sampai kartu diketuk. */
@@ -9550,7 +9620,9 @@
           if (showFEmpty) {
             $("historyFilterEmptyText").textContent = historyFilter === "semua"
               ? "Belum ada pesanan."
-              : "Belum ada pesanan " + (historyFilter === "belum" ? "Belum Proses" : historyFilter === "proses" ? "yang sedang Proses" : historyFilter === "selesai" ? "yang Selesai" : "yang Dibatalkan") + ". Ketuk lagi chip yang aktif untuk melihat semua pesanan.";
+              : (historyFilter === "dibatalkan"
+                  ? "Belum ada pesanan yang Dibatalkan."
+                  : "Belum ada barang " + (historyFilter === "belum" ? "yang Belum Proses" : historyFilter === "proses" ? "yang sedang Proses" : "yang Selesai") + ".") + " Ketuk lagi chip yang aktif untuk melihat semua pesanan.";
           }
         }
       }
@@ -9596,7 +9668,7 @@
           '<div class="when">' + esc(o.time) + ' · a.n. ' + esc(o.name) + '</div>' +
           orderKindBadge(o) +
           '<button type="button" class="copy-btn inv-copy" style="margin-top:6px">' + INV_COPY_SVG + ' Salin Invoice</button></div>' +
-          '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
+          '<span class="status st-' + effectiveOrderStatus(o).toLowerCase() + '">' + esc(effectiveOrderStatus(o)) + '</span></div>' +
           '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
           '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
           orderPhoneLineHtml(o) +
