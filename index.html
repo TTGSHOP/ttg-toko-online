@@ -1368,6 +1368,19 @@
       @media (max-width: 719px) {
         .co-grid.cols3 .co-cell:last-child { grid-column: 1 / -1; }
       }
+      /* ---------- SEMUA kotak isian checkout sama tinggi & sejajar ----------
+         Satu tinggi patokan (46px) untuk semua kotak isian satu baris di
+         panel checkout — form Undangan/Pamflet, alamat pengiriman, data
+         refund, nama & nomor WA: input teks, daftar pilihan (select),
+         tombol tanggal, dan kotak nilai tetap semuanya setinggi patokan
+         ini, jadi tidak ada kotak yang lebih tinggi, lebih pendek, atau
+         menonjol dari kotak sebelahnya. Lebar kotak mengikuti kisi yang
+         sama besar (1fr), dan tiap sel adalah kolom lentur dengan kotak
+         didorong ke dasar sel — jadi kotak-kotak dalam satu baris rata
+         atas dan rata bawah, dan antar baris tersusun lurus. */
+      #checkoutPanel input.in, #checkoutPanel select.in { height: 46px; }
+      #checkoutPanel button.in.inv-date-field { height: 46px; min-height: 46px; }
+      #checkoutPanel .inv-fixed { height: 46px; display: flex; align-items: center; }
       /* Pilihan cover & lagu: dua kolom di layar lebar, tetap rapat. */
       @media (min-width: 640px) {
         .inv-box .pay-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
@@ -2315,7 +2328,7 @@
               <li>Dikemas rapi &amp; dikirim langsung dari toko kami</li>
               <li>Pengiriman bisa ke mana saja di seluruh Indonesia</li>
               <li>Ongkir paket kiriman jelas di checkout + nomor resi setelah paket dikirim</li>
-              <li>Model, warna &amp; ukuran — tanyakan dulu lewat WhatsApp</li>
+              <li>Barang dikirim sesuai foto produk — tidak perlu pilih ukuran &amp; warna</li>
             </ul>
             <div class="fisik-hero-foot">
               <div class="fisik-price">Harganya bersahabat dan ramah di kantong. <span>Lihat harga tiap barang di katalog di bawah — total otomatis terhitung di keranjang &amp; checkout (+ ongkir untuk barang fisik)</span></div>
@@ -2462,7 +2475,6 @@
             </div>
             <div id="invFormWrap" class="hidden"></div>
             <div id="waFormWrap" class="hidden"></div>
-            <div id="thriftFormWrap" class="hidden"></div>
             <label class="f" for="buyerNote">Catatan (opsional)</label>
             <input class="in" id="buyerNote" type="text" placeholder="Contoh: tulis detail pesananmu, misal data diri & foto dikirim via WA" />
             <label class="f">Metode pembayaran</label>
@@ -3298,9 +3310,9 @@
           desc: "Jasa pembuatan toko online tema Marun Batik & Tradisional. Tema marun elegan untuk toko batik, kerajinan, dan produk budaya/oleh-oleh khas daerah — memberi kesan premium dan terpercaya untuk pembeli dari luar kota. TAMPILAN PERSIS SEPERTI CONTOH: toko yang kamu terima tampilannya sama persis dengan toko contoh \"Marun Batik\" yang kamu lihat di foto kartu ini dan lewat tombol \"Lihat Toko Jadinya\" \u2014 layout, warna, gaya tulisan (font), dan bagian hero/banner-nya sama. Yang diganti hanya isinya menjadi milikmu: nama toko, logo, foto, dan daftar produk/jasamu sendiri. YANG KAMU DAPAT: toko online satu halaman berisi katalog produk/jasa dengan foto, kategori, pencarian, keranjang belanja, hitung ongkir, dan checkout yang langsung membuka WhatsApp kamu dengan isi pesanan tertulis rapi. TERMASUK PANEL PENJUAL: tambah/edit/hapus produk, kelola pesanan & statusnya, nomor resi, verifikasi bukti pembayaran (rekening Mandiri & DANA), peringatan stok menipis, dan unduh cadangan data. NAMA TOKO, LIVE CHAT & CARA PENGGUNAANNYA: nama toko diganti jadi nama tokomu sendiri \u2014 bukan nama toko contoh \u2014 lengkap dengan logo dan nomor WhatsApp kamu, dan bisa diganti lagi kapan saja lewat Panel Penjual. Di dalam toko ada live chat (tombol \"Chat Penjual\") yang terhubung langsung ke WhatsApp kamu, jadi pembeli bisa bertanya atau mengirim file langsung dari halaman toko tanpa perlu menyimpan nomor dulu. Cara penggunaannya gampang: pembeli cukup buka tautan toko, pilih produk, masukkan ke keranjang, lalu checkout \u2014 pesanan langsung tercatat rapi di Panel Penjual toko kamu; sedangkan kamu mengelola semuanya dari Panel Penjual langsung di HP (tambah/edit produk & harga, atur stok, ubah status pesanan, isi nomor resi). Panduan cara pakai lengkap untuk penjual dan pembeli ikut diberikan saat serah terima, jadi toko langsung siap dipakai jualan. DIBUAT SESUAI JUALAN & KEINGINANMU: toko ini dibuat menyesuaikan dengan apa yang kamu jual dan apa yang kamu mau \u2014 bukan template pasaran yang sama untuk semua orang. Jenis produk/jasa, nama toko, isi katalog, foto, sampai tampilan (tema, warna, dan gaya) disesuaikan dengan dagangan dan seleramu: jualan makanan tampil seperti toko kuliner, jualan fashion tampil seperti butik, jualan gadget tampil seperti toko elektronik. Tinggal ceritakan kamu jualan apa dan maunya seperti apa lewat WhatsApp setelah checkout, sisanya kami yang sesuaikan. CARA PESAN: checkout jasa ini, lalu diskusi lewat WhatsApp soal nama toko, warna tema, dan daftar produk awalmu. Pengerjaan 3–5 hari kerja termasuk pemasangan daftar produk awal dan panduan cara pakainya. Harga tergantung fitur tambahan — tanya dulu lewat checkout WA, konsultasi gratis." },
         /* ===== THRIFTING — Topi & jaket thrifting pilihan; dikirim ke mana saja ===== */
         { id: "j137", name: "Topi Baseball Thrifting — Pilihan Berkualitas", cat: "Thrifting", sub: "Topi", price: 35000, stock: 1, fisik: true, thrift: true, weight: 1, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-9f1b5edf59fa.jpg",
-          desc: "PENTING — INI TOPI THRIFTING PILIHAN, KONDISI BAIK: Topi baseball ini adalah topi thrifting pilihan yang sudah diseleksi — barang fisik, bukan jasa — dengan Kondisi Baik. Karena ini barang thrifting, kondisi tiap topi bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda atau warna agak pudar — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai topinya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp35.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan topi ini ke keranjang lalu checkout seperti biasa — isi nama, alamat lengkap pengiriman, plus kolom Ukuran & Warna di bagian Detail Barang pada form checkout — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout; untuk model, warna, dan ukuran yang tersedia, penjual mengonfirmasinya lewat WhatsApp. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, topi kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." },
+          desc: "PENTING — INI TOPI THRIFTING PILIHAN, KONDISI BAIK: Topi baseball ini adalah topi thrifting pilihan yang sudah diseleksi — barang fisik, bukan jasa — dengan Kondisi Baik. Karena ini barang thrifting, kondisi tiap topi bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda atau warna agak pudar — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai topinya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp35.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan topi ini ke keranjang lalu checkout seperti biasa — isi nama dan alamat lengkap pengiriman (provinsi, kota/kabupaten, kecamatan, kode pos, dan detail alamat), lalu pilih kurirnya — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout mengikuti alamat tujuanmu; barang yang dikirim sesuai dengan foto produk ini, jadi kamu tidak perlu memilih ukuran atau warna. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, topi kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." },
         { id: "j138", name: "Jaket Bomber Thrifting — Pilihan Berkualitas", cat: "Thrifting", sub: "Jaket", price: 120000, stock: 1, fisik: true, thrift: true, weight: 1, img: "https://ttgshop.github.io/ttg-toko-online/assets/img-ccc438340c2d.jpg",
-          desc: "PENTING — INI JAKET THRIFTING PILIHAN, KONDISI BAIK: Jaket bomber ini adalah jaket thrifting pilihan yang sudah diseleksi — barang fisik, bukan jasa — dengan Kondisi Baik. Karena ini barang thrifting, kondisi tiap jaket bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda, warna agak pudar, atau hal pada resleting/kancing — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai jaketnya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp120.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan jaket ini ke keranjang lalu checkout seperti biasa — isi nama, alamat lengkap pengiriman, plus kolom Ukuran & Warna di bagian Detail Barang pada form checkout — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout; untuk warna dan ukuran yang tersedia, penjual mengonfirmasinya lewat WhatsApp. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, jaket kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." }
+          desc: "PENTING — INI JAKET THRIFTING PILIHAN, KONDISI BAIK: Jaket bomber ini adalah jaket thrifting pilihan yang sudah diseleksi — barang fisik, bukan jasa — dengan Kondisi Baik. Karena ini barang thrifting, kondisi tiap jaket bisa berbeda-beda; tanyakan dulu detail kondisi aslinya — termasuk bila ada minus seperti noda, warna agak pudar, atau hal pada resleting/kancing — dan minta foto/video detailnya lewat WhatsApp sebelum memesan, supaya kamu tahu persis barang yang akan kamu terima. Foto di kartu ini adalah foto ORANG ASLI yang memakai jaketnya langsung, bukan gambar animasi, supaya kamu bisa melihat tampilan aslinya saat dipakai. HARGA CONTOH: Rp120.000 — harga contoh yang terpasang di toko (bisa diubah/dihapus pemilik sewaktu-waktu); totalnya langsung terhitung otomatis di keranjang & checkout bersama ongkos kirimnya. PENGIRIMAN: barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, dan pengiriman bisa ke mana saja di seluruh Indonesia. CARA PESAN: masukkan jaket ini ke keranjang lalu checkout seperti biasa — isi nama dan alamat lengkap pengiriman (provinsi, kota/kabupaten, kecamatan, kode pos, dan detail alamat), lalu pilih kurirnya — pesananmu langsung tercatat di Panel Penjual. Ongkir sudah terhitung otomatis di checkout mengikuti alamat tujuanmu; barang yang dikirim sesuai dengan foto produk ini, jadi kamu tidak perlu memilih ukuran atau warna. Pembayaran mengikuti metode yang kamu pilih saat checkout (transfer Mandiri atau DANA) dan diverifikasi penjual seperti pesanan lain di toko ini; setelah pembayaran terverifikasi, jaket kami kemas dan kirim, dan nomor resinya dicatat di pesananmu." }
       ];
       var orders = [];
       var cart = {}; /* pid -> qty */
@@ -5971,8 +5983,8 @@
          "thrifting", ATAU kategorinya "Thrifting". Dulu penentunya hanya
          flag fisik hasil pemetaan data server; bila flag itu hilang di
          perjalanan (baris server tanpa kind yang pas), seluruh bagian
-         thrifting di checkout — ongkir, pilihan kurir, alamat terstruktur
-         & form Detail Barang — ikut hilang walau keranjang berisi barang
+         thrifting di checkout — ongkir, pilihan kurir, dan alamat
+         terstruktur — ikut hilang walau keranjang berisi barang
          thrifting. Kategori "Thrifting" selalu berarti barang fisik di
          toko ini, jadi kategori saja sudah cukup bukti. */
       function isFisikProd(p) {
@@ -5991,15 +6003,14 @@
       }
       /* Placeholder kolom Catatan di checkout mengikuti isi keranjang:
          hanya jasa → contoh detail pesanan jasa; hanya thrifting → contoh
-         warna/ukuran barang fisik; campuran jasa + thrifting → contoh umum.
+         catatan pengiriman paket; campuran jasa + thrifting → contoh umum.
          Keranjang kosong / belum jelas isinya → contoh jasa, karena toko ini
          utamanya jasa online (teks yang sama juga jadi placeholder bawaan
-         di HTML, jadi checkout jasa tidak pernah menampilkan contoh
-         warna/ukuran barang fisik). */
+         di HTML). */
       function cartNotePlaceholder() {
         var hasF = cartHasFisik(), hasJ = cartHasJasa();
         if (hasF && hasJ) return "Contoh: tulis permintaan khusus untuk pesananmu";
-        if (hasF) return "Contoh: warna hitam, ukuran L";
+        if (hasF) return "Contoh: titip paket di satpam, rumah pagar hitam";
         return "Contoh: tulis detail pesananmu, misal data diri & foto dikirim via WA";
       }
       /* Jenis pengiriman barang thrifting DIPILIH PEMBELI saat checkout —
@@ -6338,8 +6349,8 @@
          DESKRIPSI tiap produk (tiap jenis undangan/pamflet kolomnya
          berbeda). Jasa CV, PPT, Olah Data, Transkrip & Toko Online TIDAK
          memakai form ini — jasanya dialihkan ke WhatsApp (lihat
-         renderWaForms); thrifting memakai form Detail Barang sendiri
-         (lihat renderThriftForms).
+         renderWaForms); thrifting tidak memakai form isian per barang —
+         cukup alamat pengiriman & pilihan kurir.
          Isi form mengikuti DESKRIPSI tiap produk undangan: fitur yang
          tidak disebut di deskripsi tidak ditanyakan. Contoh yang berlaku
          saat ini: tidak ada deskripsi undangan yang menyebut barcode,
@@ -6731,6 +6742,13 @@
           cell.className = "inv-cell" + (f.kind === "textarea" ? " full" : "");
           var lab = document.createElement("label"); lab.className = "f"; lab.textContent = f.label; lab.htmlFor = "inv-" + p.id + "-" + f.key;
           cell.appendChild(lab);
+          /* Petunjuk kolom ditaruh di bawah label, DI ATAS kotak isian —
+             bukan di bawah kotak. Kotak isian didorong ke dasar sel
+             (margin-top:auto); petunjuk di bawah kotak akan mengangkat
+             kotak itu dari dasar sel sehingga tidak sejajar dengan kotak
+             sebelahnya yang tanpa petunjuk. Di zona label yang lentur ini,
+             semua kotak dalam satu baris tetap rata atas & rata bawah. */
+          if (f.hint) { var hp = document.createElement("p"); hp.className = "hint"; hp.textContent = f.hint; cell.appendChild(hp); }
           if (f.kind === "date") {
             hasDateField = true;
             cell.appendChild(buildInvDateField(p, f, st));
@@ -6755,7 +6773,6 @@
             inp.addEventListener("input", function () { st.vals[f.key] = inp.value; });
             cell.appendChild(inp);
           }
-          if (f.hint) { var hp = document.createElement("p"); hp.className = "hint"; hp.textContent = f.hint; cell.appendChild(hp); }
           fieldsWrap.appendChild(cell);
         });
         if (hasDateField) {
@@ -7023,111 +7040,14 @@
         wrap.appendChild(box);
       }
 
-      /* ================= FORM DETAIL BARANG THRIFTING (CHECKOUT) =================
-         Tiap barang thrifting di keranjang dapat bagian isian sendiri di
-         checkout: Ukuran (pilihan, mengikuti jenis barangnya), Warna
-         (isian), dan Kondisi — nilainya tetap "Kondisi Baik" (ketetapan
-         toko; kata lain untuk kondisi tidak dipakai di mana pun).
-         Alamat pengiriman & pilihan kurir tetap memakai form yang sudah
-         ada di bawahnya. Isian menempel ke item pesanan (items[].thrift_form)
-         dan ringkasannya masuk catatan pesanan Thrifting. */
-      var thriftFormState = {}; /* pid -> { ukuran, warna } */
-      var thriftRenderSig = "";
-      function thriftSizeOptions(p) {
-        var s = ((p.sub || "") + " " + (p.name || "")).toLowerCase();
-        if (/topi/.test(s)) return ["All Size (dewasa)", "Ukuran Anak", "Sesuai yang tersedia — penjual konfirmasi via WhatsApp"];
-        return ["S", "M", "L", "XL", "XXL", "Sesuai yang tersedia — penjual konfirmasi via WhatsApp"];
-      }
-      function thriftState(pid, p) {
-        if (!thriftFormState[pid]) {
-          thriftFormState[pid] = { ukuran: thriftSizeOptions(p)[0] || "", warna: "" };
-        }
-        return thriftFormState[pid];
-      }
-      function buildThriftSection(p) {
-        var st = thriftState(p.id, p);
-        var box = document.createElement("div"); box.className = "inv-box thrift-box"; box.id = "thrSec-" + p.id;
-        var head = document.createElement("div"); head.className = "inv-title";
-        head.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Detail Barang — ' + esc(p.name) + "</span>";
-        box.appendChild(head);
-        var sub = document.createElement("p"); sub.className = "inv-sub";
-        sub.textContent = "Isi ukuran & warna yang kamu mau untuk barang ini — penjual menyiapkan barang sesuai isianmu ini.";
-        box.appendChild(sub);
-        /* Ukuran | Warna | Kondisi berdampingan dalam satu kisi rapat */
-        var tfields = document.createElement("div"); tfields.className = "inv-fields";
-        box.appendChild(tfields);
-        var ucell = document.createElement("div"); ucell.className = "inv-cell";
-        var ulab = document.createElement("label"); ulab.className = "f"; ulab.textContent = "Ukuran"; ulab.htmlFor = "thr-" + p.id + "-ukuran";
-        ucell.appendChild(ulab);
-        var usel = document.createElement("select");
-        usel.className = "in"; usel.id = "thr-" + p.id + "-ukuran";
-        thriftSizeOptions(p).forEach(function (op) {
-          var o = document.createElement("option"); o.value = op; o.textContent = op;
-          usel.appendChild(o);
-        });
-        usel.value = st.ukuran;
-        usel.addEventListener("change", function () { st.ukuran = usel.value; });
-        ucell.appendChild(usel);
-        tfields.appendChild(ucell);
-        var wcell = document.createElement("div"); wcell.className = "inv-cell";
-        var wlab = document.createElement("label"); wlab.className = "f"; wlab.textContent = "Warna"; wlab.htmlFor = "thr-" + p.id + "-warna";
-        wcell.appendChild(wlab);
-        var win = document.createElement("input");
-        win.type = "text"; win.className = "in"; win.id = "thr-" + p.id + "-warna";
-        win.placeholder = "Contoh: hitam";
-        win.value = st.warna || "";
-        win.addEventListener("input", function () { st.warna = win.value; });
-        wcell.appendChild(win);
-        tfields.appendChild(wcell);
-        var kcell = document.createElement("div"); kcell.className = "inv-cell";
-        var klab = document.createElement("label"); klab.className = "f"; klab.textContent = "Kondisi";
-        kcell.appendChild(klab);
-        var kfix = document.createElement("div"); kfix.className = "inv-fixed"; kfix.textContent = "✓ Kondisi Baik";
-        kcell.appendChild(kfix);
-        tfields.appendChild(kcell);
-        return box;
-      }
-      function renderThriftForms() {
-        var wrap = $("thriftFormWrap"); if (!wrap) return;
-        Object.keys(thriftFormState).forEach(function (pid) { if (!cart[pid]) delete thriftFormState[pid]; });
-        var pids = Object.keys(cart).filter(function (pid) { return isFisikProd(prod(pid)); });
-        var sig = pids.join(",");
-        wrap.classList.toggle("hidden", !pids.length);
-        if (sig === thriftRenderSig) return;
-        thriftRenderSig = sig;
-        wrap.innerHTML = "";
-        pids.forEach(function (pid) { wrap.appendChild(buildThriftSection(prod(pid))); });
-      }
-      function thriftValidate() {
-        var pids = Object.keys(cart).filter(function (pid) { return isFisikProd(prod(pid)); });
-        for (var i = 0; i < pids.length; i++) {
-          var p = prod(pids[i]), st = thriftState(pids[i], p);
-          if (!String(st.ukuran || "").trim()) {
-            return { pid: pids[i], msg: "Detail barang belum lengkap: pilih dulu Ukuran untuk " + p.name + "." };
-          }
-          if (!String(st.warna || "").trim()) {
-            return { pid: pids[i], msg: "Detail barang belum lengkap: isi dulu Warna untuk " + p.name + " (atau tulis \u201Csesuai foto\u201D)." };
-          }
-        }
-        return null;
-      }
-      function thriftFocusErr(err) {
-        var sec = $("thrSec-" + err.pid);
-        if (sec) sec.scrollIntoView({ block: "center", behavior: "smooth" });
-        var el = $("thr-" + err.pid + "-warna");
-        if (el) setTimeout(function () { try { el.focus(); } catch (e) {} }, 350);
-      }
-      function thriftCollect(pid) {
-        var p = prod(pid), st = thriftState(pid, p);
-        return {
-          v: 1, product: p.name,
-          fields: [
-            { label: "Ukuran", value: String(st.ukuran || "") },
-            { label: "Warna", value: String(st.warna || "").trim() },
-            { label: "Kondisi", value: "Kondisi Baik" }
-          ]
-        };
-      }
+      /* ================= THRIFTING DI CHECKOUT =================
+         Barang thrifting TIDAK memakai form isian per barang: barang
+         dikirim persis sesuai foto produknya, jadi tidak ada pilihan
+         Ukuran & Warna. Checkout barang thrifting cukup memakai form
+         alamat pengiriman berstruktur (provinsi, kota/kabupaten,
+         kecamatan, desa/kelurahan, kode pos, dan detail alamat lengkap)
+         serta pilihan kurir & ongkir — semuanya sudah ada di panel
+         checkout. */
 
       function renderCart() {
         schedulePersist();
@@ -7236,13 +7156,12 @@
         if (coT) coT.textContent = totTxt;
         renderShipOptions();
         /* Bagian-bagian produk di form checkout mengikuti isi keranjang:
-           form Data Undangan/Pamflet (bila ada jasa Undangan/Pamflet),
+           form Data Undangan/Pamflet (bila ada jasa Undangan/Pamflet) dan
            kotak "Dialihkan ke WhatsApp" (bila ada jasa CV/PPT/Olah Data/
-           Transkrip/Toko Online), dan form Detail Barang (bila ada
-           barang thrifting). */
+           Transkrip/Toko Online). Barang thrifting tidak punya form
+           isian sendiri — cukup alamat pengiriman & pilihan kurir. */
         renderInvForms();
         renderWaForms();
-        renderThriftForms();
       }
 
       /* ================= DETAIL PEMBAYARAN (MANDIRI & DANA) ================= */
@@ -8092,24 +8011,10 @@
           invBlocks.push(bl.join("\n"));
         });
         if (invBlocks.length) invNoteSuffix = (note ? "\n\n" : "") + invBlocks.join("\n\n");
-        /* ===== FORM DETAIL BARANG (KHUSUS THRIFTING) =====
-           Ukuran & Warna tiap barang thrifting WAJIB terisi; Kondisi
-           selalu "Kondisi Baik". Data menempel ke item pesanan
-           (items[].thrift_form) dan ringkasannya ditambahkan ke catatan
-           pesanan Thrifting. */
+        /* Barang thrifting tidak memakai isian per barang (tanpa Ukuran
+           & Warna — barang dikirim sesuai foto produk), jadi pesanan
+           thrifting tidak membawa suffix catatan tambahan. */
         var thriftNoteSuffix = "";
-        var thriftErr = thriftValidate();
-        if (thriftErr) { toast(thriftErr.msg); thriftFocusErr(thriftErr); return; }
-        var thriftBlocks = [];
-        items.forEach(function (it) {
-          if (!it.fisik) return;
-          var tdata = thriftCollect(it.pid);
-          it.thrift_form = tdata;
-          var tbl = ["— DETAIL BARANG: " + tdata.product + " —"];
-          tdata.fields.forEach(function (fd) { tbl.push(fd.label + ": " + fd.value); });
-          thriftBlocks.push(tbl.join("\n"));
-        });
-        if (thriftBlocks.length) thriftNoteSuffix = (note ? "\n\n" : "") + thriftBlocks.join("\n\n");
         /* Alamat: barang fisik/thrifting wajib form berstruktur; jasa memakai kolom alamat biasa */
         var addr = "", addrParts = null;
         if (hasFisikOrder) {
@@ -9189,8 +9094,9 @@
                atau Pamflet yang formulirnya diisi pembeli saat checkout):
                ikut tersimpan apa adanya di items pesanan di server. */
             if (it.inv_form) io.inv_form = it.inv_form;
-            /* Data Detail Barang (hanya ada pada item thrifting: Ukuran,
-               Warna, Kondisi Baik yang diisi pembeli saat checkout). */
+            /* Data Detail Barang lama (hanya ada pada pesanan thrifting
+               lama, dari masa checkout masih memakai isian Ukuran/Warna;
+               pesanan baru tidak lagi membawanya). */
             if (it.thrift_form) io.thrift_form = it.thrift_form;
             return io;
           }),
