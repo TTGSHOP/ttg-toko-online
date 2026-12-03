@@ -2261,7 +2261,7 @@
             <span><b>Keranjangmu berisi Jasa Online + Thrifting sekaligus.</b> Saat checkout, keduanya dibuat jadi <b>2 pesanan terpisah</b> dengan nomor pesanan masing-masing: pesanan <b>Jasa Online</b> (tanpa ongkir — hasilnya dikirim online; khusus Toko Online, link &amp; login dikirim lewat WhatsApp) dan pesanan <b>Thrifting</b> (pakai ongkir &amp; nomor resi). Jasa tidak digabung dan tidak dianggap pesanan thrifting.</span>
           </div>
           <hr class="divider" />
-          <form id="checkoutForm">
+          <form id="checkoutForm" novalidate>
             <label class="f" for="buyerName">Nama kamu</label>
             <input class="in" id="buyerName" type="text" placeholder="Contoh: Budi Santoso" required />
             <label class="f" for="buyerPhone">Nomor WhatsApp</label>
@@ -7860,6 +7860,14 @@
         if (checkoutPlacing) return;
         var keys = Object.keys(cart);
         if (!keys.length) { toast("Keranjang masih kosong."); return; }
+        /* Pengecekan form Undangan/Pamflet (tab produk) berjalan PALING
+           DULU — sebelum validasi kolom utama di bawah. Form checkout
+           memakai atribut novalidate, jadi validasi bawaan browser tidak
+           pernah mendahului handler ini; bila ada tab produk yang belum
+           lengkap, tampilan langsung pindah ke tab itu dan kolom
+           kosongnya difokuskan lewat invFocusErr. */
+        var invErr = invValidate();
+        if (invErr) { toast(invErr.msg); invFocusErr(invErr); return; }
         var name = $("buyerName").value.trim();
         var note = $("buyerNote").value.trim();
         var payEl = document.querySelector('input[name="payMethod"]:checked');
@@ -7892,8 +7900,9 @@
            Jasa CV, PPT, Olah Data, Transkrip & Toko Online tidak memakai
            form ini (dialihkan ke WhatsApp). */
         var invNoteSuffix = "";
-        var invErr = invValidate();
-        if (invErr) { toast(invErr.msg); invFocusErr(invErr); return; }
+        /* invValidate() sudah dijalankan di awal handler ini (pengecekan
+           tab produk berjalan paling dulu) — di sini tinggal mengumpulkan
+           datanya ke item pesanan. */
         var invBlocks = [];
         items.forEach(function (it) {
           if (!invSpecFor(prod(it.pid))) return;
