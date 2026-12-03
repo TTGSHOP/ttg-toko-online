@@ -294,12 +294,14 @@
       nav.tabs button.active { color: #f5d97e; border-bottom-color: var(--gold); }
 
       /* ---------- Shop ---------- */
-      /* Hero landscape: hero kiri, promo kanan atas, rating & bonus kanan bawah.
-         Susunan dua kolom ini dipertahankan juga di HP tegak (dipadatkan),
-         supaya tampilannya sama seperti tampilan lebar. */
+      /* Hero landscape: hero kiri, promo kanan atas, rating & bonus kanan bawah
+         di layar lebar. Di HP tegak susunannya ditumpuk selebar layar (lihat
+         media query ≤560px di bawah): gambar hero berupa dokumen CV lanskap
+         4:3 — dipaksa masuk kolom sempit-tinggi membuat sisi kiri & kanan
+         dokumen terpotong di tengah kata dan terlihat berantakan. */
       .land-hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 10px; margin: 12px 0 4px; }
       .land-main { position: relative; border-radius: 16px; overflow: hidden; background: #0e2a5c; min-height: 196px; }
-      .land-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .land-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
       .land-main-overlay { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(6, 17, 38, .88) 55%); color: #fff; }
       .land-main-overlay h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
       .land-main-overlay p { margin: 0 0 10px; font-size: .82rem; line-height: 1.45; color: rgba(255,255,255,.92); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -328,30 +330,32 @@
         .land-promo span { font-size: .88rem; }
       }
       @media (max-width: 560px) {
-        .land-hero { gap: 8px; margin-top: 10px; }
-        .land-main { min-height: 174px; border-radius: 14px; }
-        .land-main-overlay { padding: 28px 12px 12px; }
-        /* Judul hero dikecilkan + padding samping ditambah di HP: kolom kiri
-           hanya ~46% lebar layar, jadi pada .97rem kata "hari" menempel ke
-           tepi kanan kartu dan "ini?" jatuh sendiri. Pada .9rem judul membungkus
-           rapi jadi dua baris seimbang ("Butuh jasa apa" / "hari ini?")
-           sepenuhnya di dalam kartu, tanpa kata terpotong di tepi. */
-        .land-main-overlay h1 { font-size: .9rem; line-height: 1.28; }
-        .land-main-overlay p { font-size: .68rem; margin-bottom: 8px; }
-        .land-cta { font-size: .7rem; padding: 5px 11px; min-height: 30px; }
-        .land-side { gap: 8px; }
-        .land-promo { border-radius: 14px; padding: 10px; }
-        .land-promo strong { font-size: .82rem; }
-        .land-promo span { font-size: .66rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        /* HP tegak: hero ditumpuk selebar layar. Kartu gambar diberi rasio
+           4:3 — sama persis dengan rasio gambar CV-nya — jadi dokumen tampil
+           UTUH (nama, foto, dan semua kolom terbaca), tidak lagi terpotong
+           kiri-kanan di tengah kata seperti saat dipaksa masuk kolom
+           sempit-tinggi. Di bawahnya: promo thrifting selebar layar, lalu
+           rating & bonus berdampingan. Urutan isinya sama seperti tampilan
+           lebar: hero → promo → rating & bonus. */
+        .land-hero { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+        .land-main { min-height: 0; aspect-ratio: 4 / 3; border-radius: 14px; }
+        .land-main-overlay { padding: 30px 12px 12px; }
+        .land-main-overlay h1 { font-size: 1.08rem; line-height: 1.25; }
+        .land-main-overlay p { font-size: .78rem; margin-bottom: 9px; }
+        .land-cta { font-size: .78rem; padding: 6px 13px; min-height: 32px; }
+        .land-side { gap: 10px; }
+        .land-promo { border-radius: 14px; padding: 12px; }
+        .land-promo strong { font-size: .95rem; }
+        .land-promo span { font-size: .78rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
         .land-promo.thrift span { -webkit-line-clamp: unset; display: block; }
-        /* Dua kartu mini ditumpuk selebar kolom kanan — berdampingan sempit
-           membuat judul "Gratis Konsultasi" & bintang rating terpotong di HP */
-        .land-minirow { grid-template-columns: 1fr; gap: 8px; }
-        .land-mini { border-radius: 14px; padding: 9px; }
-        .land-stars { font-size: .7rem; }
-        .land-mini-big { font-size: .85rem; margin-top: 4px; }
-        .land-mini-title { font-size: .74rem; }
-        .land-mini-sub { font-size: .62rem; }
+        /* Rating & bonus berdampingan selebar layar — sekarang ruangnya
+           cukup (tiap kartu ±setengah lebar layar), judul tidak terpotong */
+        .land-minirow { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .land-mini { border-radius: 14px; padding: 11px; }
+        .land-stars { font-size: .78rem; }
+        .land-mini-big { font-size: .95rem; margin-top: 4px; }
+        .land-mini-title { font-size: .82rem; }
+        .land-mini-sub { font-size: .7rem; }
       }
       /* ---------- Pengumuman depan: Jasa Online & Thrifting ---------- */
       .mode-strip {
