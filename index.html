@@ -3769,8 +3769,9 @@
          status barang itu; lalu sesuai jenis barangnya —
          • Undangan / Pamflet / Edit Foto: blok data rapih dari inv_form
            + tombol Lihat File Hasil bila statusnya Selesai & file ada;
-         • Thrifting: nomor resi + tombol Salin Resi & Lacak Paket bila
-           resi pesanan sudah ada;
+         • Thrifting: nama kurir + ongkir pesanan SELALU tampil (dibaca
+           dari kurir pesanan & o.ongkir, walau resi belum ada); nomor resi
+           + tombol Salin Resi & Lacak Paket hanya bila resi sudah ada;
          • Jasa WhatsApp (CV, PPT, Olah Data, Transkrip, Toko Online):
            keterangan hasil dikirim via WhatsApp.
          Blok data & resi kini TINGGAL di sini (tidak lagi ditampilkan
@@ -3785,8 +3786,15 @@
         var pIt = prod(it.pid);
         var isF = !!(it.fisik || (pIt && isFisikProd(pIt)));
         if (isF) {
+          /* Kurir + ongkir pesanan SELALU tampil di panel barang thrifting,
+             walau nomor resi belum ada: kurir dari data pesanan (kolom
+             courier / address.shipName — di objek pesanan lokal keduanya
+             sudah dipetakan ke o.shipName), ongkir dari o.ongkir. */
+          var kurirNama = (o && (o.shipName || o.courier)) || "";
+          parts.push('<div class="oid-line">Kurir: <b>' + esc(kurirNama || "—") + "</b></div>");
+          parts.push('<div class="oid-line">Ongkir: <b>' + (o ? esc(ongkirLabel(o)) : "-") + "</b></div>");
           if (o && o.resi) {
-            parts.push('<div class="oid-line">No. Resi: <b>' + esc(o.resi) + "</b>" + (o.shipName ? ' · Kurir: <b>' + esc(o.shipName) + "</b>" : "") + "</div>");
+            parts.push('<div class="oid-line">No. Resi: <b>' + esc(o.resi) + "</b></div>");
             parts.push('<div class="oid-actions"><button type="button" class="copy-btn" data-oi-copy-resi>Salin Resi</button>' +
               '<a class="copy-btn" target="_blank" rel="noopener" href="' + esc(trackUrlFor(o)) + '">Lacak Paket</a></div>');
           }
