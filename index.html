@@ -3804,6 +3804,8 @@
             parts.push('<div class="oid-line">No. Resi: <b>' + esc(o.resi) + "</b></div>");
             parts.push('<div class="oid-actions"><button type="button" class="copy-btn" data-oi-copy-resi>Salin Resi</button>' +
               '<a class="copy-btn" target="_blank" rel="noopener" href="' + esc(trackUrlFor(o)) + '">Lacak Paket</a></div>');
+          } else {
+            parts.push('<div class="oid-line">Nomor resi akan muncul otomatis setelah pesanan selesai diproses.</div>');
           }
         } else if (isFileResultItem(it)) {
           var invHtml = (typeof invDataBoxHtml === "function") ? invDataBoxHtml(it) : "";
