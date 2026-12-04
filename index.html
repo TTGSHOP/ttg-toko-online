@@ -538,6 +538,29 @@
       .kons-foto-prev { display: flex; align-items: center; gap: 11px; margin-top: 10px; }
       .kons-foto-prev img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; }
       .kons-foto-prev span { font-size: .84rem; color: var(--ink-soft); line-height: 1.45; word-break: break-all; }
+      /* Daftar Produk dinamis di form pendaftaran konsinyasi: tiap produk
+         satu kartu (jenis, merek/nama, harga, stok, foto) dan mitra bisa
+         menambah baris produk lagi dengan tombol "+ Tambah Produk". */
+      .kons-prod-label { font-weight: 700; font-size: .92rem; color: var(--ink); margin: 14px 0 5px; }
+      .kons-prod {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px 12px 14px; margin-bottom: 10px;
+      }
+      .kons-prod-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .kons-prod-head b { font-size: .95rem; }
+      .kons-prod-del {
+        background: var(--danger-soft); color: var(--danger); border: 1px solid transparent;
+        border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .8rem; min-height: 32px; flex: none;
+      }
+      .kons-prod-del:active { transform: scale(.96); }
+      .kons-prod label.f { margin-top: 10px; }
+      .kons-prod-head + label.f { margin-top: 6px; }
+      .kons-prod-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kons-add-prod {
+        width: 100%; background: var(--surface); border: 1.5px dashed var(--brand); color: var(--brand-dark);
+        border-radius: 10px; padding: 10px 12px; font-weight: 800; font-size: .92rem; min-height: 44px;
+      }
+      .kons-add-prod:active { background: var(--brand-soft); transform: scale(.98); }
       /* Penanda barang FISIK (Topi & Jaket): hangat/amber, membedakan dari jasa */
       .ship-tag {
         display: inline-block; align-self: flex-start; margin-top: 6px;
@@ -3426,11 +3449,24 @@
           <input class="in" id="konsName" type="text" placeholder="Contoh: Budi" autocomplete="name" />
           <label class="f" for="konsWa">Nomor WhatsApp</label>
           <input class="in" id="konsWa" type="tel" inputmode="tel" placeholder="Contoh: 0812xxxxxxx" autocomplete="tel" />
-          <label class="f" for="konsJenis">Jenis Barang</label>
-          <input class="in" id="konsJenis" type="text" placeholder="Contoh: Keripik singkong, batik, tas rajut…" autocomplete="off" />
-          <label class="f" for="konsFoto">Foto Barang</label>
-          <input class="in" id="konsFoto" type="file" accept="image/*" />
-          <div class="kons-foto-prev hidden" id="konsFotoPrevWrap"><img id="konsFotoPrev" alt="Pratinjau foto barang" /><span id="konsFotoName"></span></div>
+          <label class="f" for="konsKota">Kota Asal</label>
+          <input class="in" id="konsKota" type="text" placeholder="Contoh: Bandung, Jakarta, Surabaya…" autocomplete="off" />
+          <div class="kons-prod-label" id="konsProdukLabel">Daftar Produk</div>
+          <p class="hint" style="margin:0 0 8px">Barangmu kamu kirim langsung ke pembeli. Daftarkan semua produkmu di sini — tiap produk bisa beda jenis, merek, harga, dan stok.</p>
+          <div id="konsProdukList"></div>
+          <button class="kons-add-prod" id="konsAddProd" type="button">+ Tambah Produk</button>
+          <label class="f" for="konsPayType">Cara Terima Bagi Hasil</label>
+          <select class="in" id="konsPayType">
+            <option value="">Pilih cara terima…</option>
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="Bank">Bank</option>
+          </select>
+          <label class="f" for="konsPayProvider">Penyedia</label>
+          <select class="in" id="konsPayProvider" disabled>
+            <option value="">Pilih E-Wallet / Bank dulu</option>
+          </select>
+          <label class="f" for="konsPayNo">Nomor Rekening / Nomor Akun</label>
+          <input class="in" id="konsPayNo" type="text" inputmode="numeric" placeholder="Isi nomor tujuan bagi hasilmu" autocomplete="off" />
           <button class="btn" id="konsSubmitBtn" type="submit" style="width:100%;margin-top:16px;min-height:50px">Kirim Pendaftaran</button>
           <p class="hint" style="margin-top:10px">Setelah terkirim, Live Chat terbuka dan pesan pendaftaranmu bisa kamu lihat di sana — pemilik membalas lewat chat itu juga.</p>
         </form>
@@ -5195,8 +5231,9 @@
              pembayaran, data pengembalian dana, pilihan kurir, dan data
              per produk Undangan/Pamflet (kolom isian, pilihan cover &
              lagu + request-nya, dan foto lampirannya).
-           • Form pendaftaran konsinyasi: nama, nomor WhatsApp, jenis
-             barang, dan foto barang yang dipilih.
+           • Form pendaftaran konsinyasi: nama, nomor WhatsApp, kota
+             asal, daftar produk (jenis, merek/nama, harga, stok & foto
+             tiap produk), dan cara terima bagi hasil.
            • Form awal Live Chat: nama & perihal.
          Draf TIDAK PERNAH dihapus otomatis — tidak saat refresh, tidak
          saat pindah tab, dan tidak sesudah pesanan berhasil dibuat.
@@ -5233,8 +5270,9 @@
             d.invTab = invActiveTab || "";
           }
           d.kons = {
-            name: draftFieldVal("konsName"), wa: draftFieldVal("konsWa"), jenis: draftFieldVal("konsJenis"),
-            photo: (typeof konsPhoto !== "undefined" && konsPhoto) ? { name: konsPhoto.name || "", data: konsPhoto.data || "" } : null
+            name: draftFieldVal("konsName"), wa: draftFieldVal("konsWa"), kota: draftFieldVal("konsKota"),
+            products: (typeof konsCollectProducts === "function") ? konsCollectProducts() : [],
+            payType: draftFieldVal("konsPayType"), payProvider: draftFieldVal("konsPayProvider"), payNo: draftFieldVal("konsPayNo")
           };
           d.chat = { name: draftFieldVal("liveChatName"), topic: draftFieldVal("liveChatTopic") };
         } catch (e) {}
@@ -5250,7 +5288,7 @@
            (foto undangan/pamflet & foto konsinyasi) — isian teks tetap utuh. */
         try {
           if (d.inv) Object.keys(d.inv).forEach(function (pid) { if (d.inv[pid]) d.inv[pid].photos = []; });
-          if (d.kons && d.kons.photo) d.kons.photo = { name: d.kons.photo.name, data: "" };
+          if (d.kons && Array.isArray(d.kons.products)) d.kons.products.forEach(function (pr) { if (pr && pr.photo) pr.photo = { name: pr.photo.name || "", data: "" }; });
           storeWriteRaw(CHECKOUT_DRAFT_KEY, JSON.stringify(d));
         } catch (e) {}
       }
@@ -5308,16 +5346,23 @@
         if (d.kons && typeof d.kons === "object") {
           draftSetVal("konsName", d.kons.name);
           draftSetVal("konsWa", d.kons.wa);
-          draftSetVal("konsJenis", d.kons.jenis);
-          if (d.kons.photo && typeof konsPhoto !== "undefined") {
-            konsPhoto = { name: d.kons.photo.name || "", data: d.kons.photo.data || "" };
-            var wrap = $("konsFotoPrevWrap"), img = $("konsFotoPrev"), nm = $("konsFotoName");
-            if (wrap && img && nm && (konsPhoto.data || konsPhoto.name)) {
-              if (konsPhoto.data) img.src = konsPhoto.data; else img.removeAttribute("src");
-              nm.textContent = konsPhoto.data ? konsPhoto.name : (konsPhoto.name + " — foto tersimpan sebagai nama file saja; lampirkan lagi bila perlu.");
-              wrap.classList.remove("hidden");
+          draftSetVal("konsKota", d.kons.kota);
+          if (typeof konsProdSetAll === "function") {
+            var savedProds = Array.isArray(d.kons.products) ? d.kons.products : [];
+            /* Draf lama (sebelum ada Daftar Produk): jenis & foto barang
+               lama dipindah jadi produk pertama supaya tidak hilang. */
+            if (!savedProds.length && (d.kons.jenis || d.kons.photo)) {
+              savedProds = [{ jenis: d.kons.jenis || "", merek: "", harga: "", stok: "", photo: d.kons.photo || null }];
+            }
+            if (savedProds.length) konsProdSetAll(savedProds);
+          }
+          if (typeof d.kons.payType === "string" && d.kons.payType) {
+            draftSetVal("konsPayType", d.kons.payType);
+            if (typeof konsPayFillProviders === "function") {
+              konsPayFillProviders(typeof d.kons.payProvider === "string" ? d.kons.payProvider : "");
             }
           }
+          draftSetVal("konsPayNo", d.kons.payNo);
         }
         if (d.chat && typeof d.chat === "object") {
           draftSetVal("liveChatName", d.chat.name);
@@ -5333,17 +5378,15 @@
         try { window.localStorage.removeItem(CHECKOUT_DRAFT_KEY); } catch (e) {}
         ["buyerName", "buyerPhone", "buyerAddr", "buyerNote", "refundNo", "refundName",
          "addrKec", "addrDesa", "addrPos", "addrHp", "addrDetail",
-         "konsName", "konsWa", "konsJenis", "liveChatName", "liveChatTopic"].forEach(function (id) {
+         "konsName", "konsWa", "konsKota", "konsPayNo", "liveChatName", "liveChatTopic"].forEach(function (id) {
           var el = $(id); if (el) el.value = "";
         });
         var rb = $("refundBank"); if (rb) rb.value = "";
         document.querySelectorAll('input[name="payMethod"]').forEach(function (r) { r.checked = (r.value === "Transfer Bank"); });
         if (typeof invFormState !== "undefined") { invFormState = {}; invRenderSig = ""; invActiveTab = ""; }
-        if (typeof konsPhoto !== "undefined") {
-          konsPhoto = null;
-          var kw = $("konsFotoPrevWrap"); if (kw) kw.classList.add("hidden");
-          var kf = $("konsFoto"); if (kf) kf.value = "";
-        }
+        var kpt = $("konsPayType"); if (kpt) kpt.value = "";
+        if (typeof konsPayFillProviders === "function") konsPayFillProviders("");
+        if (typeof konsProdSetAll === "function") konsProdSetAll(null);
         addrProvSel = "Jawa Barat"; addrCitySel = "Kabupaten Bogor"; addrKecSel = ""; draftPendingKec = null;
         var opts = shipOptions();
         if (opts.length) shipChoice = opts[0].id;
@@ -9475,15 +9518,21 @@
       });
       /* ================= KONSINYASI — kartu ajakan di bawah thrifting =================
          Tombol emas membuka Live Chat (perihal terisi ajakan konsinyasi).
-         Tombol "Daftar Kerja Sama" membuka form singkat; saat dikirim,
+         Tombol "Daftar Kerja Sama" membuka form pendaftaran; saat dikirim,
          pendaftaran diteruskan ke pemilik LEWAT LIVE CHAT sebagai pesan
          pendaftaran konsinyasi di utas chat pembeli ini (perihal
-         "Pendaftaran Konsinyasi — titip produk di TTG"), lengkap dengan
-         foto barang sebagai lampiran bila ada & ukurannya ≤ 2 MB.
+         "Pendaftaran Konsinyasi — titip produk di TTG"), berisi nama,
+         nomor WhatsApp, kota asal (kota tempat mitra mengirim barang —
+         mitra dropship, mengirim langsung ke pembeli), daftar produk
+         lengkap (tiap produk: jenis, merek/nama, harga, stok), dan cara
+         terima bagi hasil (E-Wallet/Bank + penyedia + nomornya). Foto
+         produk ikut terkirim sebagai lampiran chat: foto pertama jadi
+         lampiran pesan pendaftaran, sisanya menyusul sebagai pesan foto
+         per produk (bila ada & ukurannya ≤ 2 MB).
          Kalau utas masih di antrian ('waiting'), pesan ditahan dulu lalu
          otomatis terkirim begitu utas jadi 'active'. */
-      var konsPhoto = null; /* {name, data} foto barang dari form konsinyasi */
-      var konsPending = null; /* {name, text, fileUrl} pendaftaran menunggu utas aktif */
+      var konsProdPhotos = []; /* foto per baris produk: {name, data} atau null, sejajar dengan baris di #konsProdukList */
+      var konsPending = null; /* {name, text, fileUrl, extras} pendaftaran menunggu utas aktif */
       var konsWaitTimer = null;
       function openKonsForm() { $("konsOverlay").classList.add("open"); }
       function closeKonsForm() { $("konsOverlay").classList.remove("open"); }
@@ -9495,39 +9544,169 @@
         if (t && !t.value.trim()) t.value = "Konsinyasi — mau titip produk di TTG";
         openLiveChat();
       });
-      $("konsFoto").addEventListener("change", function () {
-        var f = this.files && this.files[0];
-        var wrap = $("konsFotoPrevWrap"), img = $("konsFotoPrev"), nm = $("konsFotoName");
-        if (!f) { konsPhoto = null; wrap.classList.add("hidden"); return; }
+      /* ---------- Daftar Produk dinamis (bisa banyak produk) ---------- */
+      function konsProdRows() {
+        return Array.prototype.slice.call(document.querySelectorAll("#konsProdukList .kons-prod"));
+      }
+      function konsProdShowPrev(row, photo) {
+        var wrap = row.querySelector(".kp-prev"), img = wrap.querySelector("img"), nm = wrap.querySelector("span");
+        if (!photo || (!photo.data && !photo.name)) { wrap.classList.add("hidden"); return; }
+        if (photo.data) img.src = photo.data; else img.removeAttribute("src");
+        nm.textContent = photo.data ? photo.name : (photo.name + " — foto tersimpan sebagai nama file saja; lampirkan lagi bila perlu.");
+        wrap.classList.remove("hidden");
+      }
+      function konsProdRenumber() {
+        var rows = konsProdRows();
+        rows.forEach(function (row, i) {
+          row.querySelector(".kp-title").textContent = "Produk " + (i + 1);
+          row.querySelector(".kons-prod-del").style.display = rows.length > 1 ? "" : "none";
+        });
+      }
+      function konsProdAdd(data) {
+        var row = document.createElement("div");
+        row.className = "kons-prod";
+        row.innerHTML =
+          '<div class="kons-prod-head"><b class="kp-title"></b>' +
+          '<button type="button" class="kons-prod-del">Hapus</button></div>' +
+          '<label class="f">Jenis</label>' +
+          '<input class="in kp-jenis" type="text" placeholder="Contoh: Topi, Jaket…" autocomplete="off" />' +
+          '<label class="f">Merek / Nama Produk</label>' +
+          '<input class="in kp-merek" type="text" placeholder="Contoh: Nike, Adidas, merek lokal…" autocomplete="off" />' +
+          '<div class="kons-prod-2col">' +
+            '<div><label class="f">Harga (Rp)</label><input class="in kp-harga" type="number" inputmode="numeric" min="0" placeholder="Contoh: 60000" /></div>' +
+            '<div><label class="f">Stok</label><input class="in kp-stok" type="number" inputmode="numeric" min="0" placeholder="Contoh: 10" /></div>' +
+          '</div>' +
+          '<label class="f">Foto Produk</label>' +
+          '<input class="in kp-foto" type="file" accept="image/*" />' +
+          '<div class="kons-foto-prev hidden kp-prev"><img alt="Pratinjau foto produk" /><span></span></div>';
+        $("konsProdukList").appendChild(row);
+        konsProdPhotos.push(null);
+        if (data) {
+          row.querySelector(".kp-jenis").value = data.jenis || "";
+          row.querySelector(".kp-merek").value = data.merek || "";
+          row.querySelector(".kp-harga").value = data.harga || "";
+          row.querySelector(".kp-stok").value = data.stok || "";
+          if (data.photo) {
+            konsProdPhotos[konsProdPhotos.length - 1] = { name: data.photo.name || "", data: data.photo.data || "" };
+            konsProdShowPrev(row, konsProdPhotos[konsProdPhotos.length - 1]);
+          }
+        }
+        konsProdRenumber();
+        return row;
+      }
+      function konsProdSetAll(list) {
+        $("konsProdukList").innerHTML = "";
+        konsProdPhotos = [];
+        if (!list || !list.length) { konsProdAdd(null); return; }
+        list.forEach(function (d) { konsProdAdd(d); });
+      }
+      function konsCollectProducts() {
+        return konsProdRows().map(function (row, i) {
+          return {
+            jenis: row.querySelector(".kp-jenis").value.trim(),
+            merek: row.querySelector(".kp-merek").value.trim(),
+            harga: row.querySelector(".kp-harga").value.trim(),
+            stok: row.querySelector(".kp-stok").value.trim(),
+            photo: konsProdPhotos[i] || null
+          };
+        });
+      }
+      $("konsAddProd").addEventListener("click", function () {
+        var row = konsProdAdd(null);
+        var j = row.querySelector(".kp-jenis");
+        if (j) j.focus();
+        scheduleSaveCheckoutDraft();
+      });
+      $("konsProdukList").addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest(".kons-prod-del") : null;
+        if (!btn) return;
+        var row = btn.closest(".kons-prod");
+        var idx = konsProdRows().indexOf(row);
+        if (idx >= 0) konsProdPhotos.splice(idx, 1);
+        if (row) row.remove();
+        konsProdRenumber();
+        scheduleSaveCheckoutDraft();
+      });
+      $("konsProdukList").addEventListener("change", function (e) {
+        var inp = e.target;
+        if (!inp.classList || !inp.classList.contains("kp-foto")) return;
+        var row = inp.closest ? inp.closest(".kons-prod") : null;
+        if (!row) return;
+        var idx = konsProdRows().indexOf(row);
+        if (idx < 0) return;
+        var f = inp.files && inp.files[0];
+        if (!f) { konsProdPhotos[idx] = null; konsProdShowPrev(row, null); scheduleSaveCheckoutDraft(); return; }
         if (f.size > 2 * 1024 * 1024) {
-          konsPhoto = { name: f.name, data: "" };
+          konsProdPhotos[idx] = { name: f.name, data: "" };
+          var wrap = row.querySelector(".kp-prev"), img = wrap.querySelector("img"), nm = wrap.querySelector("span");
           img.removeAttribute("src");
           nm.textContent = f.name + " — foto terlalu besar (maks 2 MB), jadi namanya saja yang tercatat; kirim foto aslinya lewat chat ya.";
           wrap.classList.remove("hidden");
+          scheduleSaveCheckoutDraft();
           return;
         }
         var r = new FileReader();
         r.onload = function () {
-          konsPhoto = { name: f.name, data: String(r.result || "") };
-          img.src = konsPhoto.data;
-          nm.textContent = f.name;
-          wrap.classList.remove("hidden");
-          scheduleSaveCheckoutDraft(); /* foto konsinyasi ikut tersimpan di draf — tidak hilang saat refresh */
+          konsProdPhotos[idx] = { name: f.name, data: String(r.result || "") };
+          konsProdShowPrev(row, konsProdPhotos[idx]);
+          scheduleSaveCheckoutDraft(); /* foto produk ikut tersimpan di draf — tidak hilang saat refresh */
         };
         r.readAsDataURL(f);
       });
+      konsProdAdd(null); /* satu baris produk kosong sebagai awal */
+      /* ---------- Cara Terima Bagi Hasil: E-Wallet / Bank + penyedia ---------- */
+      var KONS_PAY_PROVIDERS = {
+        "E-Wallet": ["DANA", "GoPay", "OVO", "ShopeePay"],
+        "Bank": ["BCA", "Mandiri", "BRI", "BNI", "BSI", "BTN", "CIMB Niaga", "Danamon", "Permata", "Jenius", "Lainnya"]
+      };
+      function konsPayFillProviders(selected) {
+        var type = $("konsPayType").value;
+        var sel = $("konsPayProvider");
+        var list = KONS_PAY_PROVIDERS[type] || [];
+        sel.innerHTML = "";
+        if (!list.length) {
+          sel.disabled = true;
+          var o0 = document.createElement("option");
+          o0.value = ""; o0.textContent = "Pilih E-Wallet / Bank dulu";
+          sel.appendChild(o0);
+          return;
+        }
+        sel.disabled = false;
+        var op = document.createElement("option");
+        op.value = ""; op.textContent = type === "Bank" ? "Pilih bank…" : "Pilih e-wallet…";
+        sel.appendChild(op);
+        list.forEach(function (p) {
+          var o = document.createElement("option");
+          o.value = p; o.textContent = p;
+          sel.appendChild(o);
+        });
+        if (selected && list.indexOf(selected) >= 0) sel.value = selected;
+        $("konsPayNo").placeholder = type === "Bank" ? "Contoh: 1234567890" : "Contoh: 0812xxxxxxx (nomor akun e-wallet)";
+      }
+      $("konsPayType").addEventListener("change", function () { konsPayFillProviders(""); });
       function konsSendNow() {
         if (!konsPending || !chatThread || chatThread.status !== "active") return false;
         var p = konsPending; konsPending = null;
         var name = chatThread.buyer_name || p.name;
-        var m = { from: "buyer", name: name, text: p.text, ts: Date.now(), read: true, _cid: "local-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), _local: true };
-        if (p.fileUrl) {
-          try { var fj = JSON.parse(p.fileUrl); if (fj && fj.name) { m.fileName = fj.name; m.fileData = fj.data || ""; m.fileIsImg = !!fj.isImg; } } catch (e) {}
+        function konsPushLocal(text, fileUrl) {
+          var m = { from: "buyer", name: name, text: text, ts: Date.now(), read: true, _cid: "local-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), _local: true };
+          if (fileUrl) {
+            try { var fj = JSON.parse(fileUrl); if (fj && fj.name) { m.fileName = fj.name; m.fileData = fj.data || ""; m.fileIsImg = !!fj.isImg; } } catch (e) {}
+          }
+          chatMsgs.push(m);
         }
-        chatMsgs.push(m);
+        konsPushLocal(p.text, p.fileUrl);
+        var extras = p.extras || [];
+        extras.forEach(function (ex) { konsPushLocal(ex.text, ex.fileUrl); });
         renderChat();
         var api = sbChat();
-        if (api) api.send(chatThread.id, name, p.text, p.fileUrl).then(function () { refreshThread(); }).catch(function () { refreshThread(); });
+        if (api) {
+          var chain = api.send(chatThread.id, name, p.text, p.fileUrl);
+          extras.forEach(function (ex) {
+            chain = chain.then(function () { return api.send(chatThread.id, name, ex.text, ex.fileUrl); });
+          });
+          chain.then(function () { refreshThread(); }).catch(function () { refreshThread(); });
+        }
         return true;
       }
       function konsWaitActive() {
@@ -9545,19 +9724,51 @@
         e.preventDefault();
         var name = $("konsName").value.trim();
         var wa = $("konsWa").value.trim();
-        var jenis = $("konsJenis").value.trim();
+        var kota = $("konsKota").value.trim();
         if (!name) { toast("Isi namamu dulu ya."); $("konsName").focus(); return; }
         if (!wa) { toast("Isi nomor WhatsApp-mu dulu ya."); $("konsWa").focus(); return; }
-        if (!jenis) { toast("Isi jenis barangnya dulu ya."); $("konsJenis").focus(); return; }
+        if (!kota) { toast("Isi kota asalmu dulu ya — kota tempat kamu mengirim barang."); $("konsKota").focus(); return; }
+        var rows = konsProdRows();
+        var prods = konsCollectProducts();
+        for (var i = 0; i < prods.length; i++) {
+          var pr = prods[i], rw = rows[i], no = i + 1;
+          if (!pr.jenis) { toast("Produk " + no + ": isi jenisnya dulu ya (mis. Topi, Jaket)."); rw.querySelector(".kp-jenis").focus(); return; }
+          if (!pr.merek) { toast("Produk " + no + ": isi merek / nama produknya dulu ya."); rw.querySelector(".kp-merek").focus(); return; }
+          if (!pr.harga || Number(pr.harga) <= 0) { toast("Produk " + no + ": isi harganya dulu ya."); rw.querySelector(".kp-harga").focus(); return; }
+          if (pr.stok === "" || Number(pr.stok) < 0) { toast("Produk " + no + ": isi stoknya dulu ya."); rw.querySelector(".kp-stok").focus(); return; }
+        }
+        var payType = $("konsPayType").value;
+        var payProvider = $("konsPayProvider").value;
+        var payNo = $("konsPayNo").value.trim();
+        if (!payType) { toast("Pilih dulu cara terima bagi hasilmu: E-Wallet atau Bank."); $("konsPayType").focus(); return; }
+        if (!payProvider) { toast("Pilih dulu penyedia " + (payType === "Bank" ? "bank" : "e-wallet") + "-nya."); $("konsPayProvider").focus(); return; }
+        if (!payNo) { toast("Isi nomor " + (payType === "Bank" ? "rekening" : "akun e-wallet") + " untuk menerima bagi hasilmu dulu ya."); $("konsPayNo").focus(); return; }
         var api = sbChat();
         if (!api) { toast("Chat belum terhubung ke server — coba lagi sebentar lagi ya."); return; }
+        var prodLines = prods.map(function (p2, j) {
+          return (j + 1) + ". " + p2.jenis + " — " + p2.merek + "\n   Harga: Rp" + Number(p2.harga).toLocaleString("id-ID") + " · Stok: " + p2.stok;
+        });
+        var photoCount = 0;
+        prods.forEach(function (p3) { if (p3.photo && p3.photo.data) photoCount++; });
         var text = "PENDAFTARAN KONSINYASI — Titip Produk di TTG\n" +
           "Nama: " + name + "\n" +
           "Nomor WhatsApp: " + wa + "\n" +
-          "Jenis Barang: " + jenis + "\n" +
-          (konsPhoto ? "Foto barang terlampir." : "Foto barang: menyusul lewat chat.");
-        var fileUrl = konsPhoto ? JSON.stringify({ name: konsPhoto.name, data: konsPhoto.data || "", isImg: true }) : null;
-        konsPending = { name: name, text: text, fileUrl: fileUrl };
+          "Kota Asal: " + kota + "\n" +
+          "Daftar Produk:\n" + prodLines.join("\n") + "\n" +
+          "Cara Terima Bagi Hasil: " + payType + " " + payProvider + " — " + payNo + "\n" +
+          (photoCount ? "Foto produk terlampir (" + photoCount + " foto)." : "Foto produk: menyusul lewat chat.");
+        /* Foto pertama jadi lampiran pesan pendaftaran; foto produk
+           berikutnya dikirim sebagai pesan foto tersendiri per produk. */
+        var fileUrl = null;
+        var extras = [];
+        var firstPhotoUsed = false;
+        prods.forEach(function (p4, k) {
+          if (!p4.photo || !p4.photo.data) return;
+          var fu = JSON.stringify({ name: p4.photo.name, data: p4.photo.data, isImg: true });
+          if (!firstPhotoUsed) { fileUrl = fu; firstPhotoUsed = true; return; }
+          extras.push({ text: "Foto Produk " + (k + 1) + ": " + p4.jenis + " — " + p4.merek, fileUrl: fu });
+        });
+        konsPending = { name: name, text: text, fileUrl: fileUrl, extras: extras };
         var btn = $("konsSubmitBtn");
         btn.disabled = true; btn.textContent = "Mengirim…";
         function done() {
