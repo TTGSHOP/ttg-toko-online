@@ -2282,8 +2282,12 @@
       html[data-ttg-view="pending"] #tabShop,
       html[data-ttg-view="history"] #tabShop,
       html[data-ttg-view="faq"] #tabShop,
-      html[data-ttg-view="about"] #tabShop { color: rgba(226, 234, 248, .80); border-bottom-color: transparent; }
-      html[data-ttg-view="cart"] #tabCart,
+      html[data-ttg-view="about"] #tabShop,
+      html[data-ttg-view="cart"] #tabHome,
+      html[data-ttg-view="pending"] #tabHome,
+      html[data-ttg-view="history"] #tabHome,
+      html[data-ttg-view="faq"] #tabHome,
+      html[data-ttg-view="about"] #tabHome { color: rgba(226, 234, 248, .80); border-bottom-color: transparent; }
       html[data-ttg-view="pending"] #tabPending,
       html[data-ttg-view="history"] #tabHistory,
       html[data-ttg-view="faq"] #tabFaq,
@@ -2524,8 +2528,8 @@
         </div>
       </div>
       <nav class="tabs" aria-label="Navigasi utama">
+        <button type="button" id="tabHome" class="active">Home</button>
         <button type="button" id="tabShop" class="active">Belanja</button>
-        <button type="button" id="tabCart">Keranjang</button>
         <button type="button" id="tabPending">Menunggu Verifikasi<span class="tab-count hidden" id="pendingCount"></span></button>
         <button type="button" id="tabHistory">Riwayat</button>
         <button type="button" id="tabFaq">FAQ</button>
@@ -5980,8 +5984,8 @@
         $("viewFaq").classList.toggle("hidden", name !== "faq");
         $("viewAbout").classList.toggle("hidden", name !== "about");
         $("viewOrderDetail").classList.toggle("hidden", name !== "orderdetail");
+        $("tabHome").classList.toggle("active", name === "shop");
         $("tabShop").classList.toggle("active", name === "shop");
-        $("tabCart").classList.toggle("active", name === "cart");
         $("tabPending").classList.toggle("active", name === "pending");
         $("tabHistory").classList.toggle("active", name === "history");
         $("tabFaq").classList.toggle("active", name === "faq");
@@ -6000,8 +6004,8 @@
           showPayNotif();
         }
       }
+      $("tabHome").addEventListener("click", function () { showView("shop"); });
       $("tabShop").addEventListener("click", function () { showView("shop"); });
-      $("tabCart").addEventListener("click", function () { showView("cart"); });
       $("tabPending").addEventListener("click", function () { showView("pending"); });
       $("tabHistory").addEventListener("click", function () { showView("history"); });
       /* FAQ: tombol Kembali mengantar ke halaman asal dibukanya FAQ */
