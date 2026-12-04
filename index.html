@@ -2145,7 +2145,12 @@
          diatur lewat variabel --iv-* + kelas rasa (fv-*) per tema. */
       .inv-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff; }
       .inv-thumb .ivq-stage { position: absolute; left: 0; top: 0; width: 430px; transform-origin: 0 0; pointer-events: none; }
-      .iv-stage-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+      .iv-stage-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; overscroll-behavior: contain; }
+      /* Dialog undangan WAJIB punya tinggi pasti: isi panggungnya (#invRoot)
+         berposisi absolut, jadi tanpa tinggi eksplisit lembar dialog menyusut
+         setinggi bilah header saja — cover tidak terlihat, guliran jatuh ke
+         halaman di belakang, dan tombol "Buka Undangan" tidak terjangkau. */
+      #invSheet { height: min(92vh, 920px); padding: 0; overflow: hidden; }
       #invOrderBtn { border: none; color: #fff; font-weight: 800; font-size: .8rem; padding: 8px 14px; border-radius: 999px; min-height: 38px; flex: none; display: inline-flex; align-items: center; }
       #invOrderBtn:active { transform: scale(.96); }
       #invRoot { position: absolute; inset: 0; }
@@ -2272,8 +2277,17 @@
       .iv .iv-note { font-size: 12.5px; color: var(--iv-soft); font-style: italic; max-width: 340px; margin: 16px auto 0; }
       .iv .iv-toast { position: absolute; left: 50%; bottom: 26px; transform: translate(-50%, 16px); background: #222; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-family: "Nunito Sans", sans-serif; opacity: 0; pointer-events: none; transition: .35s ease; z-index: 9; max-width: 86%; text-align: center; }
       .iv .iv-toast.show { opacity: 1; transform: translate(-50%, 0); }
-      /* mode panggung mini (thumbnail kartu) */
-      .iv-thumbmode .iv-cover { height: 600px; flex: none; }
+      /* mode panggung mini (thumbnail kartu): cover tampil utuh setinggi
+         isinya (bukan 600px tetap yang memotong nama & tombol), disusul
+         bagian hitung mundur ringkas — keduanya diskalakan PAS ke bingkai
+         kartu oleh invScaleBox (lebar & tinggi), jadi cover, nama, dan
+         hitung mundur selalu terlihat utuh di dalam kartu. */
+      .iv-thumbmode .iv-cover { height: auto; flex: none; padding: 26px 24px 20px; }
+      .iv-thumbmode .iv-mono { width: 84px; height: 84px; font-size: 22px; margin-top: 12px; }
+      .iv-thumbmode .iv-cover-photo { width: 128px; height: 128px; margin-top: 12px; }
+      .iv-thumbmode .iv-guest { margin-top: 16px; }
+      .iv-thumbmode .iv-coverdate { margin-top: 16px; }
+      .iv-thumbmode .iv-sec { padding: 16px 24px 20px; }
       /* mode pratinjau penuh interaktif */
       .iv-full { position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 100%; max-width: 430px; overflow: hidden; box-shadow: 0 0 44px rgba(0,0,0,.35); }
       .iv-full .iv-main { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
@@ -7488,8 +7502,19 @@
         h += '</div>';
         return h;
       }
+      /* Isi miniatur kartu: cukup bagian hitung mundurnya saja (bukan seluruh
+         isi undangan) supaya cover + nama + hitung mundur muat utuh di
+         bingkai kartu. Kelas & atribut data-cd* sama seperti isi penuh,
+         jadi ivCdFill mengisinya dengan cara yang sama. */
+      function ivThumbMainHTML(t) {
+        var h = '<div class="iv-main"><section class="iv-sec">';
+        h += '<p class="iv-kicker">' + (t.cdLabel || "Menghitung Hari Bahagia") + '</p>';
+        h += '<div class="iv-cd"><div class="iv-cdb"><b data-cdd>\u2013</b><small>Hari</small></div><div class="iv-cdb"><b data-cdh>\u2013</b><small>Jam</small></div><div class="iv-cdb"><b data-cdm>\u2013</b><small>Menit</small></div><div class="iv-cdb"><b data-cds>\u2013</b><small>Detik</small></div></div>';
+        h += '<p class="iv-cddone" style="display:none;color:var(--iv-acc);font-weight:700">Hari bahagia telah tiba</p></section></div>';
+        return h;
+      }
       function invHTML(t, mode) {
-        var inner = mode === "full" ? ivMainHTML(t, mode) + ivCoverHTML(t, mode) + '<div class="iv-toast" role="status"></div>' : ivCoverHTML(t, mode) + ivMainHTML(t, mode);
+        var inner = mode === "full" ? ivMainHTML(t, mode) + ivCoverHTML(t, mode) + '<div class="iv-toast" role="status"></div>' : ivCoverHTML(t, mode) + ivThumbMainHTML(t);
         return '<div class="iv ' + t.flavor + (mode === "full" ? ' iv-full' : ' iv-thumbmode') + '" data-iso="' + t.iso + '" style="' + ivVars(t) + '">' + inner + '</div>';
       }
       function ivCdFill(root) {
@@ -7512,8 +7537,15 @@
       }
       function invScaleBox(box) {
         var stage = box.querySelector(".ivq-stage"); if (!stage) return;
-        var w = box.clientWidth; if (!w) return;
-        stage.style.transform = "scale(" + (w / INV_W) + ")";
+        var w = box.clientWidth, h = box.clientHeight; if (!w) return;
+        /* Skala PAS bingkai: panggung 430px diperkecil mengikuti lebar DAN
+           tinggi kotak, lalu ditaruh di tengah — seluruh cover + hitung
+           mundur terlihat utuh, tidak ada yang terpotong tepi bawah. */
+        var s = w / INV_W;
+        var sh = stage.offsetHeight;
+        if (h > 0 && sh > 0) s = Math.min(s, h / sh);
+        stage.style.transform = "scale(" + s + ")";
+        stage.style.left = Math.max(0, Math.round((w - INV_W * s) / 2)) + "px";
       }
       var invBusy = false;
       function hydrateInvThumbs() {
@@ -7525,6 +7557,7 @@
           var t = INV_THEMES[box.getAttribute("data-pid")];
           if (!t) return;
           box.setAttribute("data-done", "1");
+          box.style.background = t.c.bg;
           var stage = document.createElement("div");
           stage.className = "ivq-stage";
           stage.setAttribute("aria-hidden", "true");
@@ -7550,6 +7583,10 @@
         if (invRzT) clearTimeout(invRzT);
         invRzT = setTimeout(invScaleAll, 120);
       });
+      /* Tinggi cover berubah setelah font web & gambar termuat — skala
+         ulang miniatur supaya tetap pas bingkai. */
+      window.addEventListener("load", function () { invScaleAll(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { invScaleAll(); });
       /* ---------- Pratinjau penuh: undangan jadinya yang bisa dijelajahi ---------- */
       var invTimer = null, invPid = null;
       function openInvPreview(pid) {
@@ -7571,10 +7608,14 @@
         invTimer = setInterval(function () { ivCdFill(iv); }, 1000);
         wireInv(iv);
         $("invOverlay").classList.add("open");
+        /* Kunci guliran halaman di belakang: guliran di dalam dialog hanya
+           menggerakkan isi undangan (.iv-main / .iv-cover), bukan halaman. */
+        document.body.style.overflow = "hidden";
       }
       function closeInvPreview() {
         if (invTimer) { clearInterval(invTimer); invTimer = null; }
         $("invOverlay").classList.remove("open");
+        document.body.style.overflow = "";
         $("invRoot").innerHTML = "";
         invPid = null;
       }
@@ -7753,14 +7794,30 @@
       function renderHomeCarousel() {
         var wrap = $("homeCarousel"), track = $("homeCarouselTrack");
         if (!wrap || !track) return;
-        var list = products.map(function (p, i) { return { p: p, i: i }; })
+        var sorted = products.map(function (p, i) { return { p: p, i: i }; })
           .filter(function (x) { return !isFisikProd(x.p); })
           .sort(function (a, b) {
             var ca = a.p.created || 0, cb = b.p.created || 0;
             if (cb !== ca) return cb - ca;
             return b.i - a.i;
-          })
-          .slice(0, 12);
+          });
+        var list = sorted.slice(0, 12);
+        /* Kartu Undangan WAJIB tampil juga di carousel Home: urutan terbaru
+           bisa membuat ke-12 slot terisi jasa lain (Toko Online, Edit Foto,
+           PPT) sehingga tidak ada satu pun Undangan yang terlihat. Bila
+           jumlah Undangan di daftar kurang dari 3, sisipkan desain Undangan
+           berikutnya (yang punya undangan jadi live) di posisi 3, 7, dan 11
+           supaya hasil jadi Undangan ikut terlihat di Home. */
+        var invIn = list.filter(function (x) { return INV_THEMES[x.p.id]; }).length;
+        if (invIn < 3) {
+          var invPool = sorted.filter(function (x) { return INV_THEMES[x.p.id] && list.indexOf(x) === -1; });
+          var slots = [2, 6, 10], si = 0;
+          while (invIn < 3 && invPool.length && si < slots.length) {
+            list.splice(Math.min(slots[si], list.length), 0, invPool.shift());
+            invIn++; si++;
+          }
+          list = list.slice(0, 12);
+        }
         wrap.classList.toggle("hidden", list.length === 0);
         track.innerHTML = "";
         list.forEach(function (x) {
