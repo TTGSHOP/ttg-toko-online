@@ -88,6 +88,105 @@
         }
       } catch (e) {}
     </script>
+    <script>
+      /* Tema tersimpan dipasang SEJAK AWAL (di <head>, sebelum halaman
+         digambar): paket tema & font terakhir yang diterima dari server
+         disimpan di perangkat (localStorage "ttg:v1:tema" — ditulis
+         applyThemeFont() di skrip utama setiap kali pengaturan server
+         dimuat). Skrip ini membacanya lalu langsung memasang warna &
+         font yang sama ke <html>: variabel CSS dan atribut
+         data-ttg-themed yang persis sama dengan yang dipasang
+         applyThemeFont(), plus berkas font tema. Hasilnya toko LANGSUNG
+         tampil dengan tema tersimpan sejak gambar pertama — termasuk
+         layar sambutan — tanpa sempat berkedip tema bawaan (Navy Gold)
+         selagi menunggu pengaturan dari server. Begitu pengaturan
+         server selesai dimuat, applyThemeFont() menerapkan tema server
+         seperti biasa dan memperbarui simpanan ini. Bila belum ada
+         simpanan (pertama kali di perangkat ini), skrip ini tidak
+         melakukan apa pun dan tema bawaan tampil seperti semula. */
+      window.__ttgEarlyTheme = null;
+      try {
+        var __tfRaw = window.localStorage.getItem("ttg:v1:tema");
+        if (__tfRaw) {
+          var __tf = JSON.parse(__tfRaw);
+          if (__tf && typeof __tf === "object") {
+            var __tc = (__tf.colors && typeof __tf.colors === "object") ? __tf.colors : {};
+            var __tRoot = document.documentElement, __tSt = __tRoot.style, __tApplied = false;
+            var __tHex = function (h) {
+              if (typeof h !== "string") return null;
+              h = h.trim().replace(/^#/, "");
+              if (h.length === 3) h = h.split("").map(function (ch) { return ch + ch; }).join("");
+              if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+              return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+            };
+            var __tMix = function (h1, h2, t) {
+              var a = __tHex(h1), b = __tHex(h2);
+              if (!a || !b) return h1;
+              var c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); });
+              return "rgb(" + c[0] + ", " + c[1] + ", " + c[2] + ")";
+            };
+            var __tSet = function (name, val) {
+              if (__tHex(val)) { __tSt.setProperty(name, val); __tApplied = true; }
+            };
+            __tSet("--brand", __tc.primary);
+            __tSet("--brand-dark", __tc.primary2);
+            __tSet("--gold", __tc.accent);
+            __tSet("--gold-dark", __tc.accentStrong);
+            __tSet("--brand-soft", __tc.soft);
+            __tSet("--gold-soft", __tc.accentSoft);
+            if (__tHex(__tc.accent)) {
+              __tSt.setProperty("--ttg-accent-light", __tMix(__tc.accent, "#ffffff", 0.38));
+              var __tRgb = __tHex(__tc.accent);
+              var __tLum = (0.2126 * __tRgb[0] + 0.7152 * __tRgb[1] + 0.0722 * __tRgb[2]) / 255;
+              __tSt.setProperty("--ttg-on-accent", __tLum > 0.45 ? __tMix(__tc.accent, "#000000", 0.84) : "#ffffff");
+            }
+            if (__tHex(__tc.bg)) {
+              __tSt.setProperty("--ttg-bg", __tc.bg);
+              __tSt.setProperty("--surface-2", __tMix(__tc.bg, __tc.primary || "#000000", 0.05));
+              __tSt.setProperty("--line", __tMix(__tc.bg, __tc.primary || "#000000", 0.20));
+            }
+            var __tFam = (typeof __tf.font_family === "string") ? __tf.font_family.trim() : "";
+            var __tStack = (typeof __tf.font_stack === "string") ? __tf.font_stack.trim() : "";
+            if (__tFam || __tStack) {
+              if (__tFam && document.head) {
+                var __tLk = document.createElement("link");
+                __tLk.id = "ttgEarlyFontLink";
+                __tLk.rel = "stylesheet";
+                __tLk.href = "https://fonts.googleapis.com/css2?family=" + __tFam.replace(/\s+/g, "+") + ":wght@400;500;600;700;800&display=swap";
+                document.head.appendChild(__tLk);
+              }
+              __tSt.setProperty("--ttg-font", __tStack || ("\"" + __tFam + "\", system-ui, -apple-system, \"Segoe UI\", sans-serif"));
+              __tApplied = true;
+            }
+            if (__tApplied) {
+              window.__ttgEarlyTheme = __tf;
+              __tRoot.setAttribute("data-ttg-themed", (typeof __tf.theme_id === "string" && __tf.theme_id) ? __tf.theme_id : "custom");
+              /* Latar badan dicat applyThemeFont() sebagai gaya inline
+                 pada <body>, yang belum ada saat skrip <head> ini
+                 berjalan: cat dengan gambar & warna yang sama persis
+                 begitu <body> muncul (pengamat berhenti sendiri setelah
+                 itu), jadi latar pun tidak sempat tampil bawaan. */
+              if (__tHex(__tc.bg) && __tHex(__tc.accent)) {
+                var __tPaintBody = function () {
+                  if (!document.body) return false;
+                  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><path d='M28 5 L51 28 L28 51 L5 28 Z' fill='none' stroke='" + __tc.accent + "' stroke-opacity='0.09'/><circle cx='28' cy='28' r='1.6' fill='" + __tc.accent + "' fill-opacity='0.09'/></svg>";
+                  document.body.style.backgroundImage =
+                    "url(\"assets/img-1526a82c41bb.png\"), " +
+                    "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\"), " +
+                    "linear-gradient(168deg, " + __tMix(__tc.bg, "#ffffff", 0.5) + " 0%, " + __tc.bg + " 45%, " + __tMix(__tc.bg, __tc.primary || "#000000", 0.10) + " 100%)";
+                  document.body.style.backgroundColor = __tc.bg;
+                  return true;
+                };
+                if (!__tPaintBody()) {
+                  var __tObs = new MutationObserver(function () { if (__tPaintBody()) __tObs.disconnect(); });
+                  __tObs.observe(document.documentElement, { childList: true });
+                }
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@600;700&family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11322,8 +11421,38 @@
             st.setProperty("--ttg-font", stack || ("\"" + fam + "\", system-ui, -apple-system, \"Segoe UI\", sans-serif"));
             applied = true;
           }
-          if (applied) root.setAttribute("data-ttg-themed", (typeof p.theme_id === "string" && p.theme_id) ? p.theme_id : "custom");
+          if (applied) {
+            root.setAttribute("data-ttg-themed", (typeof p.theme_id === "string" && p.theme_id) ? p.theme_id : "custom");
+            /* Simpan paket tema yang sedang dipakai ini ke perangkat:
+               saat toko dibuka lagi, skrip tema awal di <head> membacanya
+               dan langsung memasang tema ini ke <html> sebelum halaman
+               digambar — tidak ada lagi kedip tema bawaan (Navy Gold)
+               selagi menunggu pengaturan dari server. */
+            try { window.localStorage.setItem("ttg:v1:tema", JSON.stringify(p)); } catch (e2) {}
+          }
         } catch (e) {}
+      }
+      /* Lepas tema awal yang dipasang skrip <head> dari simpanan
+         perangkat — dipakai bila pengaturan server yang baru dimuat
+         ternyata tidak lagi mempunyai tema (pemilik mengosongkannya):
+         semua variabel inline, atribut data-ttg-themed, dan latar badan
+         yang dipasang skrip awal dikembalikan ke bawaan, dan simpanan
+         temanya dihapus supaya pembukaan berikutnya tampil bawaan. */
+      function clearEarlyTheme() {
+        try { window.localStorage.removeItem("ttg:v1:tema"); } catch (e) {}
+        if (!window.__ttgEarlyTheme) return;
+        window.__ttgEarlyTheme = null;
+        var st = document.documentElement.style;
+        ["--brand", "--brand-dark", "--gold", "--gold-dark", "--brand-soft", "--gold-soft",
+         "--ttg-accent-light", "--ttg-on-accent", "--ttg-bg", "--surface-2", "--line", "--ttg-font"
+        ].forEach(function (name) { st.removeProperty(name); });
+        document.documentElement.removeAttribute("data-ttg-themed");
+        if (document.body) {
+          document.body.style.backgroundImage = "";
+          document.body.style.backgroundColor = "";
+        }
+        var lk = document.getElementById("ttgEarlyFontLink");
+        if (lk && lk.parentNode) lk.parentNode.removeChild(lk);
       }
       function applySettingsRow(r) {
         if (!r) return;
@@ -11362,6 +11491,7 @@
            applyThemeFont tidak melakukan apa pun dan toko tampil seperti
            semula (Navy Gold + Plus Jakarta Sans). */
         if (r.theme_font) applyThemeFont(r.theme_font);
+        else if ("theme_font" in r) clearEarlyTheme();
       }
       /* ================= PEMETAAN PESANAN ================= */
       function orderToRow(o) {
