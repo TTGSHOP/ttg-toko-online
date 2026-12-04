@@ -1252,24 +1252,45 @@
       .chat-queue-text { font-size: 1rem; line-height: 1.6; margin: 0 0 6px; }
       .chat-queue .btn { width: 100%; margin-top: 14px; min-height: 48px; }
 
-      /* ---------- Invoice ---------- */
-      .inv-doc { border: 1.5px solid var(--line); border-radius: 14px; padding: 18px; background: var(--surface); }
-      .inv-head {
-        display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
-        border-bottom: 2px solid var(--brand); padding-bottom: 12px; margin-bottom: 12px;
+      /* ---------- Struk Belanja (Invoice) ---------- */
+      /* Invoice tampil sebagai struk belanja: kertas putih sempit, huruf
+         monospace, garis putus-putus, dan tepi bawah bergerigi seperti
+         struk kasir sungguhan. */
+      .struk-wrap { filter: drop-shadow(0 10px 22px rgba(10, 25, 50, .18)); max-width: 400px; margin: 4px auto 14px; }
+      .struk-doc {
+        background: #ffffff; color: #1b1b1b; padding: 22px 20px 16px;
+        font-family: "IBM Plex Mono", "Courier New", monospace;
       }
-      .inv-store { font-size: 1.25rem; font-weight: 800; color: var(--brand-dark); line-height: 1.25; }
-      .inv-sub { font-size: .85rem; color: var(--ink-soft); margin-top: 2px; }
-      .inv-title { font-weight: 800; letter-spacing: .14em; font-size: .78rem; color: var(--ink-soft); text-align: right; }
-      .inv-no { font-weight: 800; color: var(--sc-orange); text-align: right; margin-top: 2px; }
-      .inv-meta { font-size: .92rem; line-height: 1.65; margin-bottom: 6px; }
-      .inv-meta span { color: var(--ink-soft); font-weight: 600; }
-      .inv-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
-      .inv-table td { padding: 7px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
-      .inv-table td.amt { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 12px; }
-      .inv-total { display: flex; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 1.05rem; padding-top: 10px; }
-      .inv-pay { margin-top: 14px; background: var(--surface-2); border-radius: 10px; padding: 11px 13px; font-size: .92rem; line-height: 1.65; }
-      .inv-pay span { color: var(--ink-soft); font-weight: 600; }
+      .struk-store { text-align: center; font-weight: 700; font-size: 1.5rem; letter-spacing: .05em; line-height: 1.2; }
+      .struk-tag { text-align: center; font-size: .74rem; line-height: 1.5; margin-top: 4px; color: #454545; }
+      .struk-title { text-align: center; font-weight: 700; font-size: 1.02rem; letter-spacing: .3em; text-indent: .3em; margin-top: 14px; }
+      .struk-sep { border-top: 2px dashed #9a9a9a; margin: 12px 0; }
+      .struk-sep.thin { border-top: 1.5px dashed #c6c6c6; }
+      .struk-row { display: flex; justify-content: space-between; gap: 14px; font-size: .84rem; line-height: 1.55; }
+      .struk-row span:first-child { color: #454545; flex: none; }
+      .struk-row span:last-child { font-weight: 600; text-align: right; overflow-wrap: break-word; min-width: 0; }
+      .struk-item { margin-bottom: 9px; }
+      .struk-item:last-child { margin-bottom: 0; }
+      .struk-iname { font-size: .88rem; font-weight: 600; line-height: 1.4; overflow-wrap: break-word; }
+      .struk-irow { display: flex; justify-content: space-between; gap: 14px; font-size: .84rem; line-height: 1.5; }
+      .struk-irow span:first-child { color: #454545; padding-left: 14px; }
+      .struk-irow span:last-child { font-weight: 600; white-space: nowrap; }
+      .struk-sum { display: flex; justify-content: space-between; gap: 14px; font-size: .88rem; line-height: 1.6; }
+      .struk-sum span:first-child { min-width: 0; overflow-wrap: break-word; }
+      .struk-sum span:last-child { font-weight: 600; white-space: nowrap; }
+      .struk-total { display: flex; justify-content: space-between; gap: 14px; font-weight: 700; font-size: 1.14rem; line-height: 1.4; margin-top: 4px; }
+      .struk-total span:last-child { white-space: nowrap; }
+      .struk-status { display: flex; justify-content: space-between; gap: 14px; font-size: .84rem; line-height: 1.6; }
+      .struk-status span:first-child { color: #454545; flex: none; }
+      .struk-status span:last-child { font-weight: 700; text-align: right; overflow-wrap: break-word; min-width: 0; }
+      .struk-status .up { text-transform: uppercase; letter-spacing: .04em; }
+      .struk-thanks { text-align: center; font-size: .85rem; line-height: 1.6; }
+      .struk-thanks b { display: block; font-size: .95rem; margin-bottom: 2px; }
+      .struk-edge {
+        height: 9px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M0 0 L6 9 L12 0 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+        background-repeat: repeat-x; background-size: 12px 9px;
+      }
       .inv-actions { display: flex; gap: 10px; margin-top: 16px; }
       .inv-actions .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
       @media print {
@@ -1277,6 +1298,7 @@
         #invoiceOverlay.open { display: block !important; position: static; background: #fff; }
         #invoiceOverlay .sheet { max-width: none; max-height: none; overflow: visible; border-radius: 0; padding: 0; }
         #invoiceOverlay .sheet-close, #invoiceOverlay .inv-actions { display: none !important; }
+        .struk-wrap { filter: none; }
       }
 
       /* ---------- Pengiriman file berkunci sandi ---------- */
@@ -3205,13 +3227,13 @@
     </div>
 
     <!-- ============ MODAL INVOICE ============ -->
-    <div class="overlay" id="invoiceOverlay" role="dialog" aria-modal="true" aria-label="Invoice pesanan">
+    <div class="overlay" id="invoiceOverlay" role="dialog" aria-modal="true" aria-label="Struk belanja pesanan">
       <div class="sheet">
         <button class="sheet-close" id="invoiceClose" type="button" aria-label="Tutup">✕</button>
         <div id="invoiceBody"></div>
         <div class="inv-actions">
-          <button class="btn ghost" id="invPrintBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Cetak / Unduh</button>
-          <button class="btn" id="invShareBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg> Bagikan / Salin</button>
+          <button class="btn" id="invDownloadBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Unduh Struk</button>
+          <button class="btn ghost" id="invShareBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Salin Struk</button>
         </div>
       </div>
     </div>
@@ -10139,56 +10161,200 @@
          Penjual: bisa dibuka untuk semua pesanan sebagai catatan (status pembayaran tertulis di invoice).
          Pembeli: tombolnya hanya muncul setelah pembayaran beres (Sudah Bayar) — sebagai bukti pembayaran. */
       var invoiceOrder = null;
+      /* Angka struk: subtotal = total − ongkir (ongkir hanya ada pada
+         pesanan berisi barang fisik/thrifting). */
+      function strukAmounts(o) {
+        var ongkir = orderHasFisik(o) ? (Number(o.ongkir) || 0) : 0;
+        var total = Number(o.total) || 0;
+        return { ongkir: ongkir, subtotal: total - ongkir, total: total };
+      }
+      function strukOngkirLabel(o) {
+        return "Ongkir — " + (o.shipName || "paket kiriman") + (o.shipZone ? " ke " + o.shipZone : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "");
+      }
       function buildInvoiceHTML(o) {
-        var rows = o.items.map(function (it) {
-          var pIv = prod(it.pid);
-          var kIv = (it.fisik || (pIv && isFisikProd(pIv))) ? "Thrifting" : "Jasa Online";
-          return "<tr><td>" + esc(it.name) + " × " + it.qty + ' <span style="color:#666;font-size:.85em">(' + kIv + ")</span></td><td class=\"amt\">" + itemPriceLabel(it) + "</td></tr>";
+        var am = strukAmounts(o);
+        var items = o.items.map(function (it) {
+          var qtyLine = (it.price > 0) ? (it.qty + " × " + rp(it.price)) : ("× " + it.qty);
+          return '<div class="struk-item"><div class="struk-iname">' + esc(it.name) + '</div>' +
+            '<div class="struk-irow"><span>' + qtyLine + "</span><span>" + itemPriceLabel(it) + "</span></div></div>";
         }).join("");
-        if (orderHasFisik(o)) {
-          rows += "<tr><td>Ongkir — " + esc(o.shipName || "paket kiriman") + (o.shipZone ? " ke " + esc(o.shipZone) : "") + (orderWeightKg(o) ? " · " + orderWeightKg(o) + " kg" : "") + '</td><td class="amt">' + ongkirLabel(o) + "</td></tr>";
-        }
-        return '<div class="inv-doc">' +
-          '<div class="inv-head"><div><div class="inv-store">' + esc(settings.storeName) + '</div><div class="inv-sub">Invoice / Bukti Pembayaran</div></div>' +
-          '<div><div class="inv-title">INVOICE</div><div class="inv-no">' + esc(o.no || "—") + "</div></div></div>" +
-          '<div class="inv-meta">' +
-          "<div><span>Tanggal:</span> " + esc(o.time) + "</div>" +
-          "<div><span>Pembeli:</span> " + esc(o.name) + "</div>" +
-          "<div><span>Alamat:</span> " + esc(o.addr) + "</div>" +
-          (o.note ? "<div><span>Catatan:</span> " + esc(o.note) + "</div>" : "") +
-          "</div>" +
-          '<table class="inv-table"><tbody>' + rows + "</tbody></table>" +
-          '<div class="inv-total"><span>Total pembayaran</span><span>' + rp(o.total) + "</span></div>" +
-          '<div class="inv-pay">' +
-          "<div><span>Metode pembayaran:</span> " + esc(o.payment || "-") + "</div>" +
-          "<div><span>Status pembayaran:</span> <b>" + esc(payStatusOf(o)) + "</b></div>" +
-          "<div><span>Status pesanan:</span> " + esc(o.status) + "</div>" +
-          (o.resi && orderHasFisik(o) ? "<div><span>No. Resi:</span> <b>" + esc(o.resi) + "</b>" + (o.shipName ? " (" + esc(o.shipName) + ")" : "") + "</div>" : "") +
-          "</div></div>";
+        return '<div class="struk-wrap"><div class="struk-doc">' +
+          '<div class="struk-store">' + esc(settings.storeName) + "</div>" +
+          '<div class="struk-tag">' + esc(settings.storeDesc) + "</div>" +
+          '<div class="struk-title">STRUK BELANJA</div>' +
+          '<div class="struk-sep"></div>' +
+          '<div class="struk-row"><span>No. Pesanan</span><span>' + esc(o.no || "—") + "</span></div>" +
+          '<div class="struk-row"><span>Tanggal</span><span>' + esc(o.time) + "</span></div>" +
+          '<div class="struk-row"><span>Pembeli</span><span>' + esc(o.name) + "</span></div>" +
+          '<div class="struk-sep thin"></div>' +
+          items +
+          '<div class="struk-sep thin"></div>' +
+          '<div class="struk-sum"><span>Subtotal</span><span>' + rp(am.subtotal) + "</span></div>" +
+          (orderHasFisik(o) ? '<div class="struk-sum"><span>' + esc(strukOngkirLabel(o)) + "</span><span>" + ongkirLabel(o) + "</span></div>" : "") +
+          '<div class="struk-total"><span>TOTAL</span><span>' + rp(am.total) + "</span></div>" +
+          '<div class="struk-sep thin"></div>' +
+          '<div class="struk-status"><span>Status Bayar</span><span class="up">' + esc(payStatusOf(o)) + "</span></div>" +
+          '<div class="struk-status"><span>Metode Bayar</span><span>' + esc(o.payment || "-") + "</span></div>" +
+          (o.resi && orderHasFisik(o) ? '<div class="struk-status"><span>No. Resi</span><span>' + esc(o.resi) + (o.shipName ? " (" + esc(o.shipName) + ")" : "") + "</span></div>" : "") +
+          '<div class="struk-sep"></div>' +
+          '<div class="struk-thanks"><b>Terima kasih sudah berbelanja di ' + esc(settings.storeName) + "!</b>Struk ini adalah bukti pembayaran pesananmu — simpan baik-baik, ya.</div>" +
+          '</div><div class="struk-edge"></div></div>';
       }
       function invoiceText(o) {
+        var am = strukAmounts(o);
         var lines = [];
-        lines.push("INVOICE — " + settings.storeName);
-        lines.push("No. Invoice: " + (o.no || "—"));
-        lines.push("Tanggal: " + o.time);
-        lines.push("Pembeli: " + o.name);
-        lines.push("Alamat: " + o.addr);
-        if (o.note) lines.push("Catatan: " + o.note);
-        lines.push("");
-        lines.push("Rincian:");
+        lines.push(settings.storeName);
+        lines.push("STRUK BELANJA");
+        lines.push("--------------------------------");
+        lines.push("No. Pesanan : " + (o.no || "—"));
+        lines.push("Tanggal     : " + o.time);
+        lines.push("Pembeli     : " + o.name);
+        lines.push("--------------------------------");
         o.items.forEach(function (it) {
-          var pIv2 = prod(it.pid);
-          var kIv2 = (it.fisik || (pIv2 && isFisikProd(pIv2))) ? "Thrifting" : "Jasa Online";
-          lines.push("• " + it.name + " (" + kIv2 + ") × " + it.qty + " = " + itemPriceLabel(it));
+          lines.push(it.name);
+          var q = (it.price > 0) ? ("  " + it.qty + " × " + rp(it.price)) : ("  × " + it.qty);
+          lines.push(q + "  =  " + itemPriceLabel(it));
         });
-        if (orderHasFisik(o)) lines.push("• Ongkir — " + (o.shipName || "paket kiriman") + (o.shipZone ? " ke " + o.shipZone : "") + " = " + ongkirLabel(o));
-        lines.push("");
-        lines.push("Total pembayaran: " + rp(o.total));
-        lines.push("Metode pembayaran: " + (o.payment || "-"));
-        lines.push("Status pembayaran: " + payStatusOf(o));
-        lines.push("Status pesanan: " + o.status);
-        if (o.resi && orderHasFisik(o)) lines.push("No. Resi: " + o.resi + (o.shipName ? " (" + o.shipName + ")" : ""));
+        lines.push("--------------------------------");
+        lines.push("Subtotal : " + rp(am.subtotal));
+        if (orderHasFisik(o)) lines.push(strukOngkirLabel(o) + " : " + ongkirLabel(o));
+        lines.push("TOTAL    : " + rp(am.total));
+        lines.push("--------------------------------");
+        lines.push("Status Bayar : " + payStatusOf(o));
+        lines.push("Metode Bayar : " + (o.payment || "-"));
+        if (o.resi && orderHasFisik(o)) lines.push("No. Resi : " + o.resi + (o.shipName ? " (" + o.shipName + ")" : ""));
+        lines.push("--------------------------------");
+        lines.push("Terima kasih sudah berbelanja di " + settings.storeName + "!");
         return lines.join("\n");
+      }
+      /* Unduh struk sebagai gambar PNG: struk digambar ulang di canvas
+         (kertas putih, huruf monospace, garis putus-putus, tepi bawah
+         bergerigi) lalu diunduh — pembeli bisa menyimpan & membagikannya
+         sebagai gambar, tanpa perlu aplikasi tambahan. */
+      function downloadStrukPNG(o) {
+        var am = strukAmounts(o);
+        var W = 720, PAD = 48, MAXW = W - PAD * 2, ZIGW = 28, ZIGH = 20;
+        var cv = document.createElement("canvas");
+        var ctx = cv.getContext("2d");
+        function font(size, bold) { return (bold ? "700 " : "500 ") + size + "px \"IBM Plex Mono\", \"Courier New\", monospace"; }
+        function wrap(text, size, bold) {
+          ctx.font = font(size, bold);
+          var words = String(text).split(/\s+/), lines = [], cur = "";
+          words.forEach(function (w) {
+            while (w.length > 1 && ctx.measureText(w).width > MAXW) {
+              var cut = w.length - 1;
+              while (cut > 1 && ctx.measureText(w.slice(0, cut)).width > MAXW) cut--;
+              if (cur) { lines.push(cur); cur = ""; }
+              lines.push(w.slice(0, cut)); w = w.slice(cut);
+            }
+            var t = cur ? cur + " " + w : w;
+            if (ctx.measureText(t).width <= MAXW || !cur) cur = t;
+            else { lines.push(cur); cur = w; }
+          });
+          if (cur) lines.push(cur);
+          return lines.length ? lines : [""];
+        }
+        var ops = [], y = PAD;
+        function addText(text, size, bold, align, x, gapAfter) {
+          var lh = Math.round(size * 1.5);
+          wrap(text, size, bold).forEach(function (ln) {
+            y += lh;
+            ops.push({ t: "x", text: ln, size: size, bold: bold, align: align, x: x, base: y - Math.round((lh - size) / 2) });
+          });
+          y += gapAfter || 0;
+        }
+        function addRow(l, r, size, boldR, gapAfter) {
+          var lh = Math.round(size * 1.5);
+          ctx.font = font(size, false); var lw = ctx.measureText(l).width;
+          ctx.font = font(size, boldR); var rw = ctx.measureText(r).width;
+          if (lw + rw + 24 <= MAXW) {
+            y += lh;
+            var base = y - Math.round((lh - size) / 2);
+            ops.push({ t: "x", text: l, size: size, bold: false, align: "left", x: PAD, base: base, dim: true });
+            ops.push({ t: "x", text: r, size: size, bold: boldR, align: "right", x: W - PAD, base: base });
+          } else {
+            y += lh;
+            ops.push({ t: "x", text: l, size: size, bold: false, align: "left", x: PAD, base: y - Math.round((lh - size) / 2), dim: true });
+            wrap(r, size, boldR).forEach(function (ln) {
+              y += lh;
+              ops.push({ t: "x", text: ln, size: size, bold: boldR, align: "right", x: W - PAD, base: y - Math.round((lh - size) / 2) });
+            });
+          }
+          y += gapAfter || 0;
+        }
+        function addSep(thick, gapBefore, gapAfter) {
+          y += gapBefore;
+          ops.push({ t: "s", y: y, thick: thick });
+          y += gapAfter;
+        }
+        addText(settings.storeName, 54, true, "center", W / 2, 2);
+        addText(settings.storeDesc, 24, false, "center", W / 2, 10);
+        addText("STRUK BELANJA", 34, true, "center", W / 2, 0);
+        addSep(true, 20, 22);
+        addRow("No. Pesanan", o.no || "—", 27, true, 0);
+        addRow("Tanggal", o.time || "", 27, true, 0);
+        addRow("Pembeli", o.name || "", 27, true, 0);
+        addSep(false, 18, 20);
+        o.items.forEach(function (it) {
+          addText(it.name, 28, true, "left", PAD, 0);
+          var q = (it.price > 0) ? (it.qty + " × " + rp(it.price)) : ("× " + it.qty);
+          var lh = Math.round(27 * 1.5); y += lh;
+          var base = y - Math.round((lh - 27) / 2);
+          ops.push({ t: "x", text: q, size: 27, bold: false, align: "left", x: PAD + 28, base: base, dim: true });
+          ops.push({ t: "x", text: itemPriceLabel(it), size: 27, bold: true, align: "right", x: W - PAD, base: base });
+          y += 8;
+        });
+        addSep(false, 12, 20);
+        addRow("Subtotal", rp(am.subtotal), 28, true, 0);
+        if (orderHasFisik(o)) addRow(strukOngkirLabel(o), ongkirLabel(o), 28, true, 0);
+        (function () {
+          var size = 40, lh = Math.round(size * 1.45); y += 6 + lh;
+          var base = y - Math.round((lh - size) / 2);
+          ops.push({ t: "x", text: "TOTAL", size: size, bold: true, align: "left", x: PAD, base: base });
+          ops.push({ t: "x", text: rp(am.total), size: size, bold: true, align: "right", x: W - PAD, base: base });
+          y += 4;
+        })();
+        addSep(false, 18, 20);
+        addRow("Status Bayar", String(payStatusOf(o)).toUpperCase(), 27, true, 0);
+        addRow("Metode Bayar", o.payment || "-", 27, true, 0);
+        if (o.resi && orderHasFisik(o)) addRow("No. Resi", o.resi + (o.shipName ? " (" + o.shipName + ")" : ""), 27, true, 0);
+        addSep(true, 20, 22);
+        addText("Terima kasih sudah berbelanja di " + settings.storeName + "!", 28, true, "center", W / 2, 0);
+        addText("Struk ini adalah bukti pembayaran pesananmu — simpan baik-baik, ya.", 25, false, "center", W / 2, 0);
+        var contentH = y + PAD;
+        cv.width = W; cv.height = contentH + ZIGH;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, contentH);
+        ctx.beginPath();
+        for (var zx = 0; zx < W; zx += ZIGW) {
+          ctx.moveTo(zx, contentH); ctx.lineTo(zx + ZIGW / 2, contentH + ZIGH); ctx.lineTo(zx + ZIGW, contentH);
+        }
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ops.forEach(function (op) {
+          if (op.t === "s") {
+            ctx.beginPath();
+            ctx.setLineDash([12, 9]);
+            ctx.lineWidth = op.thick ? 4 : 3;
+            ctx.strokeStyle = op.thick ? "#8f8f8f" : "#bcbcbc";
+            ctx.moveTo(PAD, op.y); ctx.lineTo(W - PAD, op.y); ctx.stroke();
+            ctx.setLineDash([]);
+          } else {
+            ctx.font = font(op.size, op.bold);
+            ctx.fillStyle = op.dim ? "#454545" : "#1b1b1b";
+            ctx.textAlign = op.align;
+            ctx.fillText(op.text, op.x, op.base);
+          }
+        });
+        var fname = "struk-" + String(o.no || "pesanan").replace(/[^\w-]+/g, "-") + ".png";
+        function save(href) {
+          var a = document.createElement("a");
+          a.href = href; a.download = fname;
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { a.remove(); if (href.indexOf("blob:") === 0) URL.revokeObjectURL(href); }, 600);
+          toast("Struk diunduh sebagai gambar (PNG).");
+        }
+        if (cv.toBlob) cv.toBlob(function (b) { if (b) save(URL.createObjectURL(b)); else save(cv.toDataURL("image/png")); }, "image/png");
+        else save(cv.toDataURL("image/png"));
       }
       function openInvoice(o) {
         invoiceOrder = o;
@@ -10209,44 +10375,20 @@
       function closeProofView() { $("proofViewOverlay").classList.remove("open"); }
       $("proofViewClose").addEventListener("click", closeProofView);
       $("proofViewOverlay").addEventListener("click", function (e) { if (e.target === this) closeProofView(); });
-      $("invPrintBtn").addEventListener("click", function () {
+      $("invDownloadBtn").addEventListener("click", function () {
         if (!invoiceOrder) return;
-        var o = invoiceOrder;
-        /* Cetak lewat file unduhan: invoice diunduh sebagai file HTML siap cetak
-           (buka file-nya di browser, lalu cetak / simpan PDF dari sana). */
-        var css = "body{font-family:Arial,Helvetica,sans-serif;color:#141b17;margin:24px;background:#fff}" +
-          ".inv-doc{border:1.5px solid #dde3da;border-radius:14px;padding:18px;max-width:640px;margin:0 auto}" +
-          ".inv-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #1d7a4f;padding-bottom:12px;margin-bottom:12px}" +
-          ".inv-store{font-size:20px;font-weight:800;color:#145c3a}.inv-sub{font-size:13px;color:#37463c;margin-top:2px}" +
-          ".inv-title{font-weight:800;letter-spacing:.14em;font-size:12px;color:#37463c;text-align:right}" +
-          ".inv-no{font-weight:800;color:#ee4d2d;text-align:right;margin-top:2px}" +
-          ".inv-meta{font-size:14px;line-height:1.65;margin-bottom:6px}.inv-meta span{color:#37463c;font-weight:600}" +
-          ".inv-table{width:100%;border-collapse:collapse;font-size:14px}.inv-table td{padding:7px 0;border-bottom:1px dashed #dde3da;vertical-align:top}" +
-          ".inv-table td.amt{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}" +
-          ".inv-total{display:flex;justify-content:space-between;font-weight:800;font-size:16px;padding-top:10px}" +
-          ".inv-pay{margin-top:14px;background:#f7f8f7;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.65}.inv-pay span{color:#37463c;font-weight:600}" +
-          "@media print{body{margin:0}}";
-        var html = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8" />' +
-          "<title>Invoice " + esc(o.no || "") + " — " + esc(settings.storeName) + "</title>" +
-          "<style>" + css + "</style></head><body>" + buildInvoiceHTML(o) + "</body></html>";
-        var blob = new Blob([html], { type: "text/html" });
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "invoice-" + (o.no || "pesanan") + ".html";
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-        toast("File invoice diunduh — buka file-nya untuk mencetak / simpan PDF.");
+        downloadStrukPNG(invoiceOrder);
       });
       $("invShareBtn").addEventListener("click", function () {
         if (!invoiceOrder) return;
         var txt = invoiceText(invoiceOrder);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(
-            function () { toast("Invoice disalin — tempel & kirim ke siapa pun."); },
-            function () { toast("Gagal menyalin invoice."); }
+            function () { toast("Struk disalin — tempel & kirim ke siapa pun."); },
+            function () { toast("Gagal menyalin struk."); }
           );
         } else {
-          toast("Salin invoice tidak didukung di perangkat ini.");
+          toast("Salin struk tidak didukung di perangkat ini.");
         }
       });
 
