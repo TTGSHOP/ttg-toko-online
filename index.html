@@ -1358,6 +1358,24 @@
         border-radius: 10px; padding: 9px 11px; font-size: .92rem; line-height: 1.5;
       }
       .wa-deliv-num b { font-weight: 800; letter-spacing: .02em; }
+      /* Daftar "Jasa yang dipesan" di dalam kotak WhatsApp — jasa-jasa
+         pesanan ini yang diproses lewat WhatsApp, beserta harga & total,
+         tampil sama seperti di aplikasi pemilik. */
+      .wa-deliv-list {
+        margin-top: 9px; background: var(--surface); border: 1px solid var(--brand);
+        border-radius: 10px; padding: 10px 11px; font-size: .92rem; line-height: 1.5;
+      }
+      .wa-deliv-list-head { font-weight: 800; color: var(--brand-dark); }
+      .wa-deliv-list-by { color: var(--ink-soft); margin-bottom: 4px; }
+      .wa-deliv-list-by b { color: var(--ink); font-weight: 700; }
+      .wa-deliv-row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+      .wa-deliv-row .wa-name { min-width: 0; }
+      .wa-deliv-row .wa-amt { font-weight: 700; white-space: nowrap; }
+      .wa-deliv-total {
+        display: flex; justify-content: space-between; gap: 12px;
+        border-top: 1px dashed var(--brand); margin-top: 6px; padding-top: 7px;
+        font-weight: 800;
+      }
       /* Notis Toko Online di form checkout (di atas tombol Buat Pesanan) */
       .toko-online-notice {
         display: flex; gap: 10px; align-items: flex-start;
@@ -5599,6 +5617,44 @@
         var txt = document.createElement("p"); txt.className = "wa-deliv-text";
         txt.textContent = "Jasa di bawah ini akan diproses melalui WhatsApp untuk informasi data yang nanti diminta oleh toko, toko akan segera menghubungi. Terima kasih.";
         box.appendChild(txt);
+        /* Daftar "Jasa yang dipesan" — hanya jasa pesanan ini yang
+           diproses lewat WhatsApp (CV, PPT, Olah Data, Transkrip, Toko
+           Online; lihat isWaServiceItem), dinamis mengikuti isi pesanan,
+           lengkap dengan harga tiap jasa dan totalnya — sama seperti
+           daftar di aplikasi pemilik. Tampil di bawah keterangan dan di
+           atas kotak Nomor tujuan. */
+        var waItems = (o.items || []).filter(function (it) { return isWaServiceItem(it); });
+        if (waItems.length) {
+          var list = document.createElement("div"); list.className = "wa-deliv-list";
+          var head = document.createElement("div"); head.className = "wa-deliv-list-head";
+          head.textContent = "Jasa yang dipesan:";
+          list.appendChild(head);
+          if (o.name) {
+            var by = document.createElement("div"); by.className = "wa-deliv-list-by";
+            by.innerHTML = "Dipesan oleh <b>" + esc(o.name) + "</b>";
+            list.appendChild(by);
+          }
+          var waTotal = 0;
+          waItems.forEach(function (it) {
+            var qty = Number(it.qty) || 1;
+            if (Number(it.price) > 0) waTotal += Number(it.price) * qty;
+            var row = document.createElement("div"); row.className = "wa-deliv-row";
+            var nm = document.createElement("span"); nm.className = "wa-name";
+            nm.textContent = (it.name || "") + " ×" + qty;
+            var am = document.createElement("span"); am.className = "wa-amt";
+            am.textContent = itemPriceLabel(it);
+            row.appendChild(nm); row.appendChild(am);
+            list.appendChild(row);
+          });
+          if (waTotal > 0) {
+            var tot = document.createElement("div"); tot.className = "wa-deliv-total";
+            var tl = document.createElement("span"); tl.textContent = "Total";
+            var tv = document.createElement("span"); tv.textContent = rp(waTotal);
+            tot.appendChild(tl); tot.appendChild(tv);
+            list.appendChild(tot);
+          }
+          box.appendChild(list);
+        }
         var phone = orderPhone(o);
         if (phone) {
           var num = document.createElement("div"); num.className = "wa-deliv-num";
