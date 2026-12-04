@@ -2568,6 +2568,80 @@
         .shop-sticker, .chat-fab, .ws-logo, .ws-title, .ws-divider, .ws-sub { animation: none !important; }
       }
     </style>
+    <style id="ttgThemeOverrides">
+      /* ============ TEMA & FONT DARI PENGATURAN PEMILIK ============
+         Aturan-aturan ini HANYA berlaku bila pemilik sudah memilih tema
+         di aplikasi pemilik: applyThemeFont() memasang atribut
+         data-ttg-themed pada <html> dan mengganti nilai variabel
+         --brand / --brand-dark / --brand-soft / --gold / --gold-dark /
+         --gold-soft / --surface-2 / --line sesuai paket tema.
+         Bila store_settings.theme_font kosong/null, atribut itu tidak
+         pernah terpasang, tidak satu pun aturan di sini berlaku, dan
+         toko tampil persis seperti semula (Navy Gold + Plus Jakarta Sans).
+         Yang diubah di sini HANYA warna latar/gradasi/border yang di CSS
+         utama tertulis sebagai hex tetap (bukan variabel) serta font
+         badan — tidak ada posisi, ukuran, atau tata letak yang berubah. */
+      html[data-ttg-themed] { background: var(--ttg-bg, #f6f1e2); background-color: var(--ttg-bg, #f6f1e2); }
+      html[data-ttg-themed] body { font-family: var(--ttg-font, "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif); }
+      html[data-ttg-themed] header.topbar { background: linear-gradient(120deg, var(--brand-dark) 0%, var(--brand) 100%); }
+      html[data-ttg-themed] body > header.topbar .cart-badge { background: linear-gradient(180deg, var(--ttg-accent-light, #f0d47a), var(--gold)); color: var(--ttg-on-accent, #241a02); }
+      html[data-ttg-themed] .store-logo { background: var(--brand-dark); border-color: var(--gold); }
+      html[data-ttg-themed] .install-logo { background: var(--brand-dark); border-color: var(--gold); }
+      html[data-ttg-themed] .install-now { background: linear-gradient(180deg, var(--ttg-accent-light, #f0d47a), var(--gold)); color: var(--ttg-on-accent, #241a02); }
+      html[data-ttg-themed] .install-now:active { background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+      html[data-ttg-themed] nav.tabs button.active { color: var(--ttg-accent-light, #f0d47a); }
+      html[data-ttg-themed] .land-main { background: var(--brand); }
+      html[data-ttg-themed] .land-main-overlay { background: linear-gradient(transparent, color-mix(in srgb, var(--brand-dark) 88%, transparent) 55%); }
+      html[data-ttg-themed] .land-promo { background: linear-gradient(120deg, var(--brand-dark), var(--brand) 60%, color-mix(in srgb, var(--brand) 82%, #ffffff)); }
+      html[data-ttg-themed] .kons-card {
+        background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 78%, #ffffff) 0%, var(--brand-dark) 55%, color-mix(in srgb, var(--brand-dark) 82%, #000000) 100%);
+        border-color: var(--gold);
+        box-shadow: 0 12px 30px color-mix(in srgb, var(--brand-dark) 30%, transparent);
+      }
+      html[data-ttg-themed] .kons-logo { border-color: color-mix(in srgb, var(--gold) 75%, transparent); }
+      html[data-ttg-themed] .kons-btn-gold { background: linear-gradient(180deg, var(--ttg-accent-light, #f0d47a) 0%, var(--gold) 100%); color: var(--ttg-on-accent, #241a02); box-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 35%, transparent); }
+      html[data-ttg-themed] .kons-btn-navy { background: color-mix(in srgb, var(--brand) 82%, #ffffff); color: var(--ttg-accent-light, #f0d47a); border-color: var(--gold); }
+      html[data-ttg-themed] .kons-btn-navy:active { background: var(--brand); }
+      html[data-ttg-themed] .add-btn button { background: linear-gradient(180deg, var(--ttg-accent-light, #f0d47a) 0%, var(--gold) 100%); color: var(--ttg-on-accent, #241a02); }
+      html[data-ttg-themed] .add-btn button:not(:disabled):active { background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+      html[data-ttg-themed] .btn { background: linear-gradient(180deg, var(--ttg-accent-light, #f0d47a) 0%, var(--gold) 100%); color: var(--ttg-on-accent, #241a02); box-shadow: 0 3px 10px color-mix(in srgb, var(--gold) 28%, transparent); }
+      html[data-ttg-themed] .btn:active { background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+      html[data-ttg-themed] .btn.wa { background: linear-gradient(180deg, var(--ttg-accent-light, #f0d47a) 0%, var(--gold) 100%); color: var(--ttg-on-accent, #241a02); }
+      html[data-ttg-themed] .about-card { border-top-color: var(--gold); }
+      html[data-ttg-themed] .about-card h3 { color: var(--brand-dark); }
+      html[data-ttg-themed] .about-card li::before { background: var(--gold); }
+      html[data-ttg-themed] .inv-title { background: linear-gradient(120deg, var(--brand-dark), var(--brand)); color: var(--ttg-accent-light, #f0d47a); }
+      html[data-ttg-themed] .inv-title svg { color: var(--ttg-accent-light, #f0d47a); }
+      html[data-ttg-themed] .wt-chip { color: var(--gold-dark); }
+      html[data-ttg-themed] .inv-fixed { border-color: color-mix(in srgb, var(--gold) 55%, #ffffff); color: var(--gold-dark); }
+      html[data-ttg-themed] .sp-logo { background: var(--brand-dark); border-color: var(--gold); }
+      html[data-ttg-themed] .toast { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 45%, #ffffff); }
+      html[data-ttg-themed] nav.bottomnav { background: linear-gradient(120deg, var(--brand-dark), var(--brand)); }
+      html[data-ttg-themed] nav.bottomnav button.active { color: var(--ttg-accent-light, #f0d47a); }
+      html[data-ttg-themed] nav.bottomnav .bnav-badge { background: linear-gradient(180deg, var(--ttg-accent-light, #f0d47a), var(--gold)); color: var(--ttg-on-accent, #241a02); }
+      html[data-ttg-themed][data-ttg-view="shop"] #tabShop,
+      html[data-ttg-themed][data-ttg-view="pending"] #tabPending,
+      html[data-ttg-themed][data-ttg-view="history"] #tabHistory,
+      html[data-ttg-themed][data-ttg-view="faq"] #tabFaq,
+      html[data-ttg-themed][data-ttg-view="about"] #tabAbout { color: var(--ttg-accent-light, #f0d47a); }
+      html[data-ttg-themed][data-ttg-view="shop"] #bnavShop,
+      html[data-ttg-themed][data-ttg-view="cart"] #bnavCart,
+      html[data-ttg-themed][data-ttg-view="pending"] #bnavPending,
+      html[data-ttg-themed][data-ttg-view="history"] #bnavHistory { color: var(--ttg-accent-light, #f0d47a); }
+      html[data-ttg-themed] .welcome-splash {
+        background-color: var(--ttg-bg, #f6f1e2);
+        background-image:
+          radial-gradient(ellipse 78% 46% at 50% 44%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
+          linear-gradient(168deg, color-mix(in srgb, var(--ttg-bg, #f6f1e2) 40%, #ffffff) 0%, var(--ttg-bg, #f6f1e2) 55%, color-mix(in srgb, var(--ttg-bg, #f6f1e2) 88%, var(--brand)) 100%);
+      }
+      html[data-ttg-themed] .ws-logo { background: var(--brand-dark); border-color: var(--gold); box-shadow: 0 16px 36px color-mix(in srgb, var(--brand-dark) 26%, transparent), 0 3px 10px color-mix(in srgb, var(--gold) 18%, transparent); }
+      html[data-ttg-themed] .ws-title { color: var(--brand-dark); }
+      html[data-ttg-themed] .ws-title .ws-brand { color: var(--gold-dark); }
+      html[data-ttg-themed] .ws-divider::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+      html[data-ttg-themed] .ws-divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+      html[data-ttg-themed] .ws-divider span { background: var(--gold); }
+      html.ttg-view-hold[data-ttg-themed] body::after { background: linear-gradient(168deg, color-mix(in srgb, var(--ttg-bg, #f6f1e2) 40%, #ffffff) 0%, var(--ttg-bg, #f6f1e2) 55%, color-mix(in srgb, var(--ttg-bg, #f6f1e2) 88%, var(--brand)) 100%); }
+    </style>
   </head>
   <body>
     <!-- ============ LAYAR SAMBUTAN (sekali setiap aplikasi dibuka) ============ -->
@@ -10823,6 +10897,103 @@
           owner_email: OWNER_EMAIL,
         };
       }
+      /* ================= TEMA & FONT DARI PEMILIK =================
+         Paket tema dipilih pemilik di aplikasi pemilik dan tersimpan
+         sebagai JSON di store_settings.theme_font (baris id "main"):
+         { theme_id, theme_name, colors: { primary, primary2, accent,
+         accentStrong, soft, accentSoft, bg }, font_id, font_name,
+         font_family, font_stack }.
+         Warna paket dipetakan ke variabel CSS toko yang sudah ada
+         (primary→--brand, primary2→--brand-dark, accent→--gold,
+         accentStrong→--gold-dark, soft→--brand-soft,
+         accentSoft→--gold-soft, bg→latar halaman) dan atribut
+         data-ttg-themed dipasang supaya aturan penimpa di
+         <style id="ttgThemeOverrides"> ikut mewarnai bagian yang di CSS
+         utama tertulis sebagai hex tetap (gradasi header, tombol emas,
+         navigasi bawah, layar sambutan, dll). Font diganti lewat
+         variabel --ttg-font; berkas fontnya dimuat dari Google Fonts
+         bila belum ada. Bila theme_font kosong/null, fungsi ini tidak
+         melakukan apa pun: toko tampil persis seperti semula
+         (Navy Gold + Plus Jakarta Sans). Hanya warna & font yang
+         berubah — posisi, tata letak, dan isi toko tidak disentuh. */
+      function ttgHexRgb(h) {
+        if (typeof h !== "string") return null;
+        h = h.trim().replace(/^#/, "");
+        if (h.length === 3) h = h.split("").map(function (ch) { return ch + ch; }).join("");
+        if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+      function ttgMix(h1, h2, t) {
+        var a = ttgHexRgb(h1), b = ttgHexRgb(h2);
+        if (!a || !b) return h1;
+        var c = a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); });
+        return "rgb(" + c[0] + ", " + c[1] + ", " + c[2] + ")";
+      }
+      function applyThemeFont(tf) {
+        try {
+          if (!tf) return;
+          var p = (typeof tf === "string") ? JSON.parse(tf) : tf;
+          if (!p || typeof p !== "object") return;
+          var c = (p.colors && typeof p.colors === "object") ? p.colors : {};
+          var root = document.documentElement, st = root.style, applied = false;
+          function setVar(name, val) {
+            if (ttgHexRgb(val)) { st.setProperty(name, val); applied = true; }
+          }
+          setVar("--brand", c.primary);
+          setVar("--brand-dark", c.primary2);
+          setVar("--gold", c.accent);
+          setVar("--gold-dark", c.accentStrong);
+          setVar("--brand-soft", c.soft);
+          setVar("--gold-soft", c.accentSoft);
+          /* Turunan yang tidak ikut dikirim paket tema: ujung terang
+             gradasi aksen (di tema bawaan #f0d47a di atas emas #c9a227)
+             dan warna teks di atas aksen (gelap di atas aksen terang,
+             putih di atas aksen gelap) supaya tulisan tombol selalu
+             terbaca. */
+          if (ttgHexRgb(c.accent)) {
+            st.setProperty("--ttg-accent-light", ttgMix(c.accent, "#ffffff", 0.38));
+            var rgb = ttgHexRgb(c.accent);
+            var lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+            st.setProperty("--ttg-on-accent", lum > 0.45 ? ttgMix(c.accent, "#000000", 0.84) : "#ffffff");
+          }
+          if (ttgHexRgb(c.bg)) {
+            st.setProperty("--ttg-bg", c.bg);
+            /* Permukaan halus & garis tepi diturunkan dari warna latar
+               + warna utama, senada cara tema bawaan menurunkan krem
+               #f6f2e7 dan garis #ded7c3 dari latar kremnya. */
+            st.setProperty("--surface-2", ttgMix(c.bg, c.primary || "#000000", 0.05));
+            st.setProperty("--line", ttgMix(c.bg, c.primary || "#000000", 0.20));
+            /* Latar badan digambar ulang dengan warna tema: watermark
+               logo yang sama, pola geometris yang sama (garisnya kini
+               memakai warna aksen), dan gradasi dari warna bg tema —
+               lapisan, posisi, dan ukurannya persis seperti semula. */
+            if (document.body && ttgHexRgb(c.accent)) {
+              var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><path d='M28 5 L51 28 L28 51 L5 28 Z' fill='none' stroke='" + c.accent + "' stroke-opacity='0.09'/><circle cx='28' cy='28' r='1.6' fill='" + c.accent + "' fill-opacity='0.09'/></svg>";
+              document.body.style.backgroundImage =
+                "url(\"assets/img-1526a82c41bb.png\"), " +
+                "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\"), " +
+                "linear-gradient(168deg, " + ttgMix(c.bg, "#ffffff", 0.5) + " 0%, " + c.bg + " 45%, " + ttgMix(c.bg, c.primary || "#000000", 0.10) + " 100%)";
+              document.body.style.backgroundColor = c.bg;
+            }
+          }
+          /* Font: muat berkasnya dari Google Fonts (sekali saja), lalu
+             pakai font_stack paket tema sebagai font seluruh toko. */
+          var fam = (typeof p.font_family === "string") ? p.font_family.trim() : "";
+          var stack = (typeof p.font_stack === "string") ? p.font_stack.trim() : "";
+          if (fam || stack) {
+            if (fam && !document.getElementById("ttgThemeFontLink")) {
+              var lk = document.createElement("link");
+              lk.id = "ttgThemeFontLink";
+              lk.rel = "stylesheet";
+              lk.href = "https://fonts.googleapis.com/css2?family=" + fam.replace(/\s+/g, "+") + ":wght@400;500;600;700;800&display=swap";
+              document.head.appendChild(lk);
+            }
+            st.setProperty("--ttg-font", stack || ("\"" + fam + "\", system-ui, -apple-system, \"Segoe UI\", sans-serif"));
+            applied = true;
+          }
+          if (applied) root.setAttribute("data-ttg-themed", (typeof p.theme_id === "string" && p.theme_id) ? p.theme_id : "custom");
+        } catch (e) {}
+      }
       function applySettingsRow(r) {
         if (!r) return;
         if (typeof r.store_name === "string" && r.store_name) settings.storeName = r.store_name;
@@ -10854,6 +11025,12 @@
             }
           } catch (e) {}
         }
+        /* Tema & font toko (dipilih pemilik di aplikasi pemilik,
+           tersimpan sebagai JSON di kolom theme_font): terapkan warna
+           dan font paket itu ke seluruh toko. Bila kolomnya kosong/null,
+           applyThemeFont tidak melakukan apa pun dan toko tampil seperti
+           semula (Navy Gold + Plus Jakarta Sans). */
+        if (r.theme_font) applyThemeFont(r.theme_font);
       }
       /* ================= PEMETAAN PESANAN ================= */
       function orderToRow(o) {
