@@ -369,6 +369,53 @@
       @media (max-width: 640px) {
         .mode-strip { font-size: .82rem; padding: 9px 12px; }
       }
+      /* ---------- Carousel jasa di Home: "Lanjut cek ini, yuk" ----------
+         Panel putih berisi deretan kartu jasa yang digeser menyamping
+         (sentuh / tombol panah). Lebar panel mengikuti wadah halaman —
+         guliran hanya di dalam rel kartunya, halaman tidak ikut melebar. */
+      .home-carousel {
+        margin-top: 12px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 18px; padding: 14px 14px 16px;
+        box-shadow: 0 6px 20px rgba(10, 25, 50, .07);
+      }
+      .hc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .hc-head h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.01em; line-height: 1.25; }
+      .hc-hint { font-size: .76rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+      .hc-nav { margin-left: auto; display: flex; gap: 6px; flex: none; }
+      .hc-nav button {
+        width: 36px; height: 36px; min-height: 36px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--brand-dark);
+        font-size: 1.2rem; font-weight: 800; line-height: 1; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .hc-nav button:active { background: var(--brand-soft); transform: scale(.94); }
+      .hc-track {
+        display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding-bottom: 2px;
+      }
+      .hc-track::-webkit-scrollbar { display: none; }
+      .hc-card {
+        flex: 0 0 148px; width: 148px; scroll-snap-align: start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        overflow: hidden; padding: 0; text-align: left;
+        display: flex; flex-direction: column;
+      }
+      .hc-card:active { transform: scale(.98); }
+      .hc-ph { display: block; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
+      .hc-ph img { width: 100%; height: 100%; object-fit: cover; }
+      .hc-body { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 2px; }
+      .hc-name {
+        font-weight: 700; font-size: .88rem; line-height: 1.35; min-height: 2.7em;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .hc-cat {
+        font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+        color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .hc-price { font-weight: 800; font-size: .92rem; color: var(--brand-dark); }
+      @media (min-width: 720px) { .hc-card { flex-basis: 168px; width: 168px; } }
+      @media (max-width: 420px) { .hc-hint { display: none; } }
       /* ---------- Banner depan: Barang Fisik (Thrifting) ---------- */
       .fisik-hero {
         margin-top: 10px; display: grid; grid-template-columns: 1fr;
@@ -2627,6 +2674,18 @@
               </div>
             </div>
           </div>
+        </div>
+        <!-- ============ CAROUSEL JASA TERBARU DI HOME ============ -->
+        <div class="home-carousel" id="homeCarousel">
+          <div class="hc-head">
+            <h2>Lanjut cek ini, yuk</h2>
+            <span class="hc-hint">Geser ke kiri / kanan</span>
+            <div class="hc-nav">
+              <button type="button" id="hcPrev" aria-label="Geser daftar jasa ke kiri">‹</button>
+              <button type="button" id="hcNext" aria-label="Geser daftar jasa ke kanan">›</button>
+            </div>
+          </div>
+          <div class="hc-track" id="homeCarouselTrack" aria-label="Daftar jasa terbaru — geser untuk melihat jasa lainnya"></div>
         </div>
         <div class="searchbar">
           <input type="search" id="searchInput" placeholder="Cari jasa atau barang… misalnya: CV, undangan, thrifting" aria-label="Cari jasa atau barang" />
@@ -6615,7 +6674,57 @@
         });
         $("shopEmpty").classList.toggle("hidden", shown > 0);
         $("prodCount").textContent = shown + " item tampil";
+        renderHomeCarousel();
       }
+      /* ---------- Carousel jasa terbaru di Home ("Lanjut cek ini, yuk") ----------
+         Deretan kartu jasa toko (CV, Undangan, Pamflet, Olah Data,
+         Transkrip, PPT, Edit Foto, Toko Online — bukan barang thrifting)
+         yang bisa digesek ke kiri dan ke kanan. Urutannya TERBARU dulu
+         berdasarkan tanggal produk dibuat di server, jadi jasa/barang
+         yang baru ditambahkan atau diperbarui pemilik tampil paling
+         depan di Home. Mengetuk kartu membuka detail jasa itu, sama
+         seperti mengetuk kartu di katalog. */
+      function renderHomeCarousel() {
+        var wrap = $("homeCarousel"), track = $("homeCarouselTrack");
+        if (!wrap || !track) return;
+        var list = products.map(function (p, i) { return { p: p, i: i }; })
+          .filter(function (x) { return !isFisikProd(x.p); })
+          .sort(function (a, b) {
+            var ca = a.p.created || 0, cb = b.p.created || 0;
+            if (cb !== ca) return cb - ca;
+            return b.i - a.i;
+          })
+          .slice(0, 12);
+        wrap.classList.toggle("hidden", list.length === 0);
+        track.innerHTML = "";
+        list.forEach(function (x) {
+          var p = x.p;
+          var card = document.createElement("button");
+          card.type = "button"; card.className = "hc-card";
+          card.setAttribute("aria-label", "Lihat jasa " + p.name);
+          card.innerHTML =
+            '<span class="hc-ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></span>' +
+            '<span class="hc-body">' +
+              '<span class="hc-name">' + esc(p.name) + '</span>' +
+              '<span class="hc-cat">' + esc(p.cat) + '</span>' +
+              '<span class="hc-price">' + priceLabel(p) + '</span>' +
+            '</span>';
+          card.addEventListener("click", function () { openDetail(p.id); });
+          track.appendChild(card);
+        });
+      }
+      /* Tombol panah carousel Home — menggeser rel kartu; di HP pembeli
+         cukup menggesek relnya langsung dengan sentuhan. */
+      (function () {
+        var track = $("homeCarouselTrack");
+        var prev = $("hcPrev"), next = $("hcNext");
+        if (!track || !prev || !next) return;
+        function hcScroll(dir) {
+          track.scrollBy({ left: dir * Math.max(300, Math.round(track.clientWidth * 0.8)), behavior: "smooth" });
+        }
+        prev.addEventListener("click", function () { hcScroll(-1); });
+        next.addEventListener("click", function () { hcScroll(1); });
+      })();
       /* ---------- Toko contoh LIVE: toko aslinya, bisa dipakai belanja ----------
          Tombol "Lihat Toko Jadinya" di kartu jasa membuka toko contoh
          yang sebenarnya di dalam halaman ini: layout khas tiap toko (sesuai
@@ -10525,6 +10634,9 @@
           desc: r.description || ""
         };
         if (r.sub) p.sub = r.sub;
+        /* Tanggal produk dibuat di server — dipakai carousel Home untuk
+           mengurutkan jasa TERBARU dulu. */
+        if (r.created_at) { var ct = Date.parse(r.created_at); if (!isNaN(ct)) p.created = ct; }
         /* Waktu pengerjaan khusus produk ini (diisi pemilik lewat aplikasi
            pemilik bila kolomnya tersedia) — menimpa waktu per kategori. */
         if (typeof r.work_time === "string" && r.work_time) p.workTime = r.work_time;
