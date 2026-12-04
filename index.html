@@ -5903,7 +5903,7 @@
           "Nama pembeli: " + (o.name || "-") + "\n" +
           "Permintaan revisi:\n" + reqText + "\n\n" +
           sisaTxt + ". Terima kasih.";
-        return "https://wa.me/" + String(settings.wa || "").replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(msg);
+        return "https://wa.me/" + (function (n) { n = String(n || "").replace(/[^0-9]/g, ""); return n.charAt(0) === "0" ? "62" + n.slice(1) : n; })(settings.wa) + "?text=" + encodeURIComponent(msg);
       }
       function openRevisionWhatsApp(o, reqText, it) {
         var url = revisionWaURL(o, reqText, it);
@@ -9367,7 +9367,7 @@
       }
       function waChatURL() {
         var txt = "Halo " + settings.storeName + ", saya mau bertanya / mengirim file untuk pesanan saya.";
-        return "https://wa.me/" + settings.wa.replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(txt);
+        return "https://wa.me/" + (function (n) { n = String(n || "").replace(/[^0-9]/g, ""); return n.charAt(0) === "0" ? "62" + n.slice(1) : n; })(settings.wa) + "?text=" + encodeURIComponent(txt);
       }
       function updateChatBtn() {
         var wa = $("chatChoiceWa"); if (wa) wa.href = waChatURL();
@@ -23531,7 +23531,8 @@ __RS__["toska"] = function (ROOT) {
          selalu mengikuti pengaturan terbaru, bukan nomor contoh. */
       function WA_NUMBER() {
         try {
-          return (typeof settings !== "undefined" && settings && settings.wa) ? String(settings.wa).replace(/[^0-9]/g, "") : "";
+          var n = (typeof settings !== "undefined" && settings && settings.wa) ? String(settings.wa).replace(/[^0-9]/g, "") : "";
+          return n.charAt(0) === "0" ? "62" + n.slice(1) : n;
         } catch (e) { return ""; }
       }
       var PRODUCTS = [
