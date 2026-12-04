@@ -2996,7 +2996,7 @@
                 </div>
                 <div class="co-cell">
                   <label class="f" for="refundNo">Nomor Rekening / Nomor DANA</label>
-                  <input class="in" id="refundNo" type="text" inputmode="numeric" placeholder="Contoh: 1370012345678" autocomplete="off" />
+                  <input class="in" id="refundNo" type="text" inputmode="numeric" placeholder="Tulis nomor rekening / nomor DANA kamu" autocomplete="off" />
                 </div>
                 <div class="co-cell">
                   <label class="f" for="refundName">Nama Pemilik Rekening</label>
@@ -3101,7 +3101,7 @@
       <section id="viewHistory" class="hidden">
         <h2 class="section-title">Riwayat Pesanan</h2>
         <p class="section-sub" style="margin-bottom:10px">Semua pesananmu tercatat di sini, lengkap dengan Nomor Pesanannya.</p>
-        <div style="margin:0 0 16px"><button type="button" class="btn ghost small" id="historyFaqBtn">Lihat FAQ — cara bayar, resi, refund &amp; batal</button></div>
+        <div style="margin:0 0 16px"><button type="button" class="btn ghost small" id="historyFaqBtn">Lihat FAQ — cara bayar, resi &amp; batal</button></div>
         <div class="hist-filter" role="group" aria-label="Filter status pesanan">
           <button type="button" class="chip" data-hfilter="belum">Belum <span class="hf-count" data-hcount="belum">0</span></button>
           <button type="button" class="chip" data-hfilter="proses">Proses <span class="hf-count" data-hcount="proses">0</span></button>
@@ -3174,14 +3174,7 @@
             <summary>Bisakah saya membatalkan pesanan?</summary>
             <div class="faq-a">
               <p>Bisa, hanya selama pesananmu masih berstatus <b>Baru</b> dan pembayarannya <b>Belum Bayar</b> (bukti pembayaran belum dikirim) — ketuk tombol <b>Batalkan Pesanan</b> di kartu pesanan atau di halaman Detail Pesanan, tanpa menunggu penjual.</p>
-              <p>Bila bukti pembayaran sudah dikirim (<b>Menunggu Verifikasi</b>), tombol batal/hapus tidak muncul — kamu sudah membayar dan tinggal menunggu verifikasi penjual; bila buktinya tidak valid, penjual yang akan menolaknya. Bila pembayaranmu sudah terverifikasi (<b>Sudah Bayar</b>), tombol batal juga tidak muncul — pesanan yang sudah dibayar tidak dibatalkan, melainkan diajukan lewat tombol <b>Minta Refund</b> di halaman Detail Pesanan. Tombol batal juga hilang begitu pesanan Diproses, Dikirim, Selesai, atau Dibatalkan.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Bagaimana cara minta refund (pengembalian dana)?</summary>
-            <div class="faq-a">
-              <p>Ketuk tombol <b>Lihat Detail</b> di kartu pesanan untuk membuka halaman Detail Pesanan — di sana ada tombol <b>Minta Refund</b> untuk pesanan yang sudah dibayar dan masih berstatus Baru.</p>
-              <p>Pengembalian dana hanya dapat diajukan selama pesanan belum diproses, dan apabila pesanan dibatalkan oleh penjual, pengembalian dana akan diproses maksimal 1×24 jam.</p>
+              <p>Bila bukti pembayaran sudah dikirim (<b>Menunggu Verifikasi</b>), tombol batal/hapus tidak muncul — kamu sudah membayar dan tinggal menunggu verifikasi penjual; bila buktinya tidak valid, penjual yang akan menolaknya. Bila pembayaranmu sudah terverifikasi (<b>Sudah Bayar</b>), tombol batal juga tidak muncul — pesanan yang sudah dibayar tidak bisa dibatalkan. Tombol batal juga hilang begitu pesanan Diproses, Dikirim, Selesai, atau Dibatalkan.</p>
             </div>
           </details>
         </div>
@@ -3546,6 +3539,16 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script>
+      /* Pemuat berantai Supabase (sama seperti aplikasi pemilik): bila CDN
+         utama di atas tidak terjangkau sehingga window.supabase belum ada,
+         muat supabase-js dari CDN cadangan secara berurutan sampai berhasil —
+         toko tetap bisa terhubung ke Supabase walau satu CDN bermasalah. */
+      if (!window.supabase) document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+    </script>
+    <script>
+      if (!window.supabase) document.write('<script src="https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');
+    </script>
+    <script>
       "use strict";
       /* ================= DATA CONTOH ================= */
       var CATEGORIES = ["Semua", "CV", "Undangan", "Pamflet", "Olah Data", "Transkrip", "PPT", "Edit Foto", "Toko Online", "Thrifting"];
@@ -3561,8 +3564,8 @@
         "Thrifting": "https://ttgshop.github.io/ttg-toko-online/assets/img-d6b27475b0ff.jpg"
       };
       var settings = {
-        storeName: "TTG", storeDesc: "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu", storeLogo: "", welcomeImage: "", wa: "6281234567890",
-        mandiriNo: "1370012345678", mandiriName: "TTG", danaNo: "081234567890",
+        storeName: "TTG", storeDesc: "Jasa Online & Thrifting — katalog & checkout langsung di toko, tanpa perlu chat dulu", storeLogo: "", welcomeImage: "", wa: "",
+        mandiriNo: "", mandiriName: "", danaNo: "",
         /* Pengiriman barang thrifting: harga tergantung ZONA TUJUAN penerima.
            Pembeli memilih zona tujuannya dulu, lalu kurirnya — harga tiap kurir yang
            tampil adalah tarif kurir itu untuk zona tujuan tersebut. Semua tarif diatur
@@ -8988,6 +8991,17 @@
           ? "Transfer Bank Mandiri · No. Rekening " + settings.mandiriNo + (settings.mandiriName ? " a.n. " + settings.mandiriName : "")
           : "Transfer Bank Mandiri · nomor rekening belum diisi penjual — tanyakan lewat Chat Penjual";
       }
+      /* Bersihkan catatan pembeli untuk tampilan Ringkasan Pesanan: potong
+         mulai dari penanda "— DATA " pertama (dinding teks ringkasan data
+         form Undangan/Pamflet/dll. yang menempel di catatan), jadi yang
+         tampil hanya kata-kata pembeli sendiri — cara yang sama seperti
+         cleanBuyerNote di aplikasi pemilik. */
+      function cleanBuyerNote(note) {
+        var s = String(note == null ? "" : note);
+        var i = s.indexOf("— DATA ");
+        if (i >= 0) s = s.slice(0, i).replace(/[\s—–-]+$/, "");
+        return s.trim();
+      }
       function renderSummary() {
         var list = $("summaryList"); if (!list) return;
         list.innerHTML = "";
@@ -9011,7 +9025,7 @@
             '<span class="status st-' + o.status.toLowerCase() + '">' + esc(o.status) + '</span></div>' +
             '<div class="order-body"><div class="order-items">' + itemsHtml + '</div>' +
             '<div class="order-addr"><span>Alamat:</span> ' + esc(o.addr) +
-            (o.note ? '<br /><span>Catatan:</span> ' + esc(o.note) : "") +
+            (cleanBuyerNote(o.note) ? '<br /><span>Catatan:</span> ' + esc(cleanBuyerNote(o.note)) : "") +
             (o.payment ? '<br /><span>Pembayaran:</span> ' + esc(o.payment) + " — " + esc(summaryPaymentDest(o)) : "") + '</div>' +
             '<div class="pay-box"><div class="pay-line"><span class="lbl">Pembayaran:</span>' +
             '<span class="pay-chip ' + payChipClass(ps) + '">' + esc(ps) + '</span></div>' +
@@ -23511,7 +23525,15 @@ __RS__["toska"] = function (ROOT) {
   function RSTO(fn, ms) { return window.setTimeout(function () { try { fn(); } catch (e) {} }, ms); }
   function RSWIN(t, f, o) { var w = function (e) { try { f(e); } catch (e2) {} }; window.addEventListener(t, w, o); ROOT.__winls.push([t, w, o]); }
 
-      var WA_NUMBER = "6281234567890";
+      /* Nomor WA demo ini memakai nomor WhatsApp toko yang asli dari
+         pengaturan toko utama (settings.wa — nomor yang sama dengan yang
+         dipakai tombol Chat Penjual), dibaca saat tautan dibuat supaya
+         selalu mengikuti pengaturan terbaru, bukan nomor contoh. */
+      function WA_NUMBER() {
+        try {
+          return (typeof settings !== "undefined" && settings && settings.wa) ? String(settings.wa).replace(/[^0-9]/g, "") : "";
+        } catch (e) { return ""; }
+      }
       var PRODUCTS = [
         {id:"beras",   name:"Beras Premium Pulen",        cat:"Sembako",          price:16500, old:18000, unit:"per kg",        stock:48,  sold:132, img:"https://ttgshop.github.io/ttg-toko-online/assets/img-a68df33596c2.jpg",      badge:"Promo", desc:"Beras pulen kemasan 1 kg, putih bersih, pulen untuk nasi harian keluarga."},
         {id:"minyak",  name:"Minyak Goreng Tropical",     cat:"Sembako",          price:42000, old:0,     unit:"botol 2 L",     stock:30,  sold:98,  img:"https://ttgshop.github.io/ttg-toko-online/assets/img-f7efb3ec04bb.jpg",     badge:"",      desc:"Minyak goreng sawit 2 liter, jernih dan tidak cepat menghitam."},
@@ -23544,7 +23566,7 @@ __RS__["toska"] = function (ROOT) {
         var t=byId("toast"); t.textContent=msg; t.classList.add("show");
         clearTimeout(t._h); t._h=RSTO(function(){ t.classList.remove("show"); },2400);
       }
-      function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+      function waLink(text){ return "https://wa.me/" + WA_NUMBER() + "?text=" + encodeURIComponent(text); }
 
       /* ---------- Views ---------- */
       function showView(name){
