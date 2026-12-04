@@ -5988,7 +5988,19 @@
          otomatis berisi nomor pesanan, nama barang (bila revisi per barang),
          nama pembeli, dan isi permintaan revisi pembeli — supaya pemilik
          langsung tahu pesanan, barang, dan pembeli mana yang minta revisi. */
+      /* Normalisasi nomor WA toko untuk tautan wa.me: buang semua
+         non-angka, lepas awalan internasional "00" (mis. "0062..." →
+         "62..."), lalu ganti awalan "0" tunggal menjadi "62". Bila
+         nomornya kosong, hasil normalisasinya "" — pembuat tautan
+         wa.me tidak boleh menghasilkan tautan tanpa nomor. */
+      function ttgWaNumber() {
+        var n = String(settings.wa || "").replace(/[^0-9]/g, "");
+        if (n.slice(0, 2) === "00") n = n.slice(2);
+        return n.charAt(0) === "0" ? "62" + n.slice(1) : n;
+      }
       function revisionWaURL(o, reqText, it) {
+        var num = ttgWaNumber();
+        if (!num) return "";
         var sisaTxt;
         if (it) {
           var leftI = itemRevState(o, it).left;
@@ -6002,10 +6014,11 @@
           "Nama pembeli: " + (o.name || "-") + "\n" +
           "Permintaan revisi:\n" + reqText + "\n\n" +
           sisaTxt + ". Terima kasih.";
-        return "https://wa.me/" + (function (n) { n = String(n || "").replace(/[^0-9]/g, ""); return n.charAt(0) === "0" ? "62" + n.slice(1) : n; })(settings.wa) + "?text=" + encodeURIComponent(msg);
+        return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
       }
       function openRevisionWhatsApp(o, reqText, it) {
         var url = revisionWaURL(o, reqText, it);
+        if (!url) { toast("Nomor WhatsApp toko belum tersedia."); return; }
         var a = document.createElement("a");
         a.href = url; a.target = "_blank"; a.rel = "noopener";
         document.body.appendChild(a); a.click(); a.remove();
@@ -9465,11 +9478,21 @@
         toast("Kamu keluar dari antrian — antrian berikutnya otomatis naik.");
       }
       function waChatURL() {
+        var num = ttgWaNumber();
+        if (!num) return "";
         var txt = "Halo " + settings.storeName + ", saya mau bertanya / mengirim file untuk pesanan saya.";
-        return "https://wa.me/" + (function (n) { n = String(n || "").replace(/[^0-9]/g, ""); return n.charAt(0) === "0" ? "62" + n.slice(1) : n; })(settings.wa) + "?text=" + encodeURIComponent(txt);
+        return "https://wa.me/" + num + "?text=" + encodeURIComponent(txt);
       }
       function updateChatBtn() {
-        var wa = $("chatChoiceWa"); if (wa) wa.href = waChatURL();
+        var wa = $("chatChoiceWa");
+        if (wa) {
+          var url = waChatURL();
+          /* Nomor WA toko belum diisi / gagal dimuat: sembunyikan
+             pilihan WhatsApp supaya tidak menghasilkan tautan wa.me
+             tanpa nomor; pilihan Live Chat tetap bisa dipakai. */
+          if (url) { wa.href = url; wa.style.display = ""; }
+          else { wa.removeAttribute("href"); wa.style.display = "none"; }
+        }
         renderChatBadges();
       }
       function chatUnreadBuyer() { return chatMsgs.filter(function (m) { return m.from === "seller" && !m.read; }).length; }
@@ -11407,7 +11430,15 @@
             }
           }
           /* Font: muat berkasnya dari Google Fonts (sekali saja), lalu
-             pakai font_stack paket tema sebagai font seluruh toko. */
+             pakai font_stack paket tema sebagai font seluruh toko.
+             Begitu tema server diterapkan, link font awal dari skrip
+             <head> (ttgEarlyFontLink — font tema tersimpan) selalu
+             dilepas supaya hanya SATU font tema yang dimuat, bukan
+             dua berkas font bersamaan. */
+          function dropEarlyFontLink() {
+            var el = document.getElementById("ttgEarlyFontLink");
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }
           var fam = (typeof p.font_family === "string") ? p.font_family.trim() : "";
           var stack = (typeof p.font_stack === "string") ? p.font_stack.trim() : "";
           if (fam || stack) {
@@ -11419,7 +11450,16 @@
               document.head.appendChild(lk);
             }
             st.setProperty("--ttg-font", stack || ("\"" + fam + "\", system-ui, -apple-system, \"Segoe UI\", sans-serif"));
+            dropEarlyFontLink();
             applied = true;
+          } else {
+            /* Tema server ini berisi warna tapi TANPA font: lepas juga
+               link font awal dan bersihkan variabel font tema, supaya
+               font dari tema lama tidak bertahan menimpa tema baru. */
+            dropEarlyFontLink();
+            st.removeProperty("--ttg-font");
+            var tlk = document.getElementById("ttgThemeFontLink");
+            if (tlk && tlk.parentNode) tlk.parentNode.removeChild(tlk);
           }
           if (applied) {
             root.setAttribute("data-ttg-themed", (typeof p.theme_id === "string" && p.theme_id) ? p.theme_id : "custom");
@@ -23662,6 +23702,9 @@ __RS__["toska"] = function (ROOT) {
       function WA_NUMBER() {
         try {
           var n = (typeof settings !== "undefined" && settings && settings.wa) ? String(settings.wa).replace(/[^0-9]/g, "") : "";
+          /* Normalisasi sama seperti toko utama: lepas awalan "00"
+             (mis. "0062..." → "62..."), lalu awalan "0" → "62". */
+          if (n.slice(0, 2) === "00") n = n.slice(2);
           return n.charAt(0) === "0" ? "62" + n.slice(1) : n;
         } catch (e) { return ""; }
       }
@@ -23697,7 +23740,19 @@ __RS__["toska"] = function (ROOT) {
         var t=byId("toast"); t.textContent=msg; t.classList.add("show");
         clearTimeout(t._h); t._h=RSTO(function(){ t.classList.remove("show"); },2400);
       }
-      function waLink(text){ return "https://wa.me/" + WA_NUMBER() + "?text=" + encodeURIComponent(text); }
+      /* Bila nomor WA toko belum tersedia, kembalikan "#" — jangan
+         pernah menghasilkan tautan "https://wa.me/?text=..." tanpa
+         nomor. Penjaga klik di bawah menampilkan toast-nya. */
+      function waLink(text){
+        var n = WA_NUMBER();
+        return n ? "https://wa.me/" + n + "?text=" + encodeURIComponent(text) : "#";
+      }
+      function guardWaLink(el){
+        if (!el) return;
+        el.addEventListener("click", function (e) {
+          if (!WA_NUMBER()) { e.preventDefault(); toast("Nomor WhatsApp toko belum tersedia."); }
+        });
+      }
 
       /* ---------- Views ---------- */
       function showView(name){
@@ -23766,6 +23821,7 @@ __RS__["toska"] = function (ROOT) {
             '</div>';
           var btn=row.querySelector(".btn-add");
           btn.addEventListener("click",function(){ addToCart(p.id); });
+          guardWaLink(row.querySelector(".btn-ask"));
           box.appendChild(row);
         });
       }
@@ -23932,6 +23988,9 @@ __RS__["toska"] = function (ROOT) {
         var chatText=waLink("Halo Toska Serba Ada, saya mau tanya-tanya dulu soal produk di toko.");
         byId("chatTop").href=chatText;
         byId("chatHero").href=chatText;
+        guardWaLink(byId("chatTop"));
+        guardWaLink(byId("chatHero"));
+        guardWaLink(byId("btnWaSend"));
         var tabs=document.querySelectorAll(".tab");
         for (var i=0;i<tabs.length;i++) tabs[i].addEventListener("click",function(){ showView(this.getAttribute("data-view")); });
         var navs=document.querySelectorAll(".bottom-nav button");
