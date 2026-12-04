@@ -401,7 +401,7 @@
          dokumen terpotong di tengah kata dan terlihat berantakan. */
       .land-hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 10px; margin: 12px 0 4px; }
       .land-main { position: relative; border-radius: 16px; overflow: hidden; background: #0e2a5c; min-height: 196px; }
-      .land-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+      .land-main > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
       .land-main-overlay { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; background: linear-gradient(transparent, rgba(6, 17, 38, .88) 55%); color: #fff; }
       .land-main-overlay h1 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
       .land-main-overlay p { margin: 0 0 10px; font-size: .82rem; line-height: 1.45; color: rgba(255,255,255,.92); }
@@ -502,7 +502,7 @@
       }
       .hc-card:active { transform: scale(.98); }
       .hc-ph { display: block; aspect-ratio: 4 / 3; background: var(--surface-2); overflow: hidden; }
-      .hc-ph img { width: 100%; height: 100%; object-fit: cover; }
+      .hc-ph img { width: 100%; height: 100%; object-fit: contain; }
       .hc-body { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 2px; }
       .hc-name {
         font-weight: 700; font-size: .88rem; line-height: 1.35; min-height: 2.7em;
@@ -786,7 +786,7 @@
         overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0;
       }
       .card .ph { aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; }
-      .card .ph img { width: 100%; height: 100%; object-fit: cover; }
+      .card .ph img { width: 100%; height: 100%; object-fit: contain; }
       .card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
       .card .cat { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); }
       .card .name { font-weight: 700; font-size: .98rem; line-height: 1.35; }
@@ -7446,15 +7446,12 @@
       }
       function ivMainHTML(t, mode) {
         var h = '<div class="iv-main">';
-        /* hero + salam + hitung mundur */
+        /* hero + salam (hitung mundur undangan dimatikan atas permintaan pemilik) */
         h += '<section class="iv-sec"><div class="iv-hero"><img src="' + t.hero + '" alt="" loading="lazy" /></div>';
         if (t.batikBand) h += '<div class="iv-batik" style="margin:-20px -26px 16px"></div>';
         if (t.arabic) h += '<p class="iv-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>';
         h += '<p class="iv-salam">' + t.salam + '</p><p>' + t.intro + '</p>';
-        h += '<h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>\u2766</span></div>';
-        h += '<p class="iv-kicker">' + (t.cdLabel || "Menghitung Hari Bahagia") + '</p>';
-        h += '<div class="iv-cd"><div class="iv-cdb"><b data-cdd>\u2013</b><small>Hari</small></div><div class="iv-cdb"><b data-cdh>\u2013</b><small>Jam</small></div><div class="iv-cdb"><b data-cdm>\u2013</b><small>Menit</small></div><div class="iv-cdb"><b data-cds>\u2013</b><small>Detik</small></div></div>';
-        h += '<p class="iv-cddone" style="display:none;color:var(--iv-acc);font-weight:700">Hari bahagia telah tiba</p></section>';
+        h += '<h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>\u2766</span></div></section>';
         /* yang merayakan / mempelai */
         var ps = t.person;
         h += '<section class="iv-sec"><p class="iv-kicker">' + ps.kicker + '</p><div class="iv-div"><span>\u2766</span></div>';
@@ -7502,45 +7499,19 @@
         h += '</div>';
         return h;
       }
-      /* Isi miniatur kartu: cukup bagian hitung mundurnya saja (bukan seluruh
-         isi undangan) supaya cover + nama + hitung mundur muat utuh di
-         bingkai kartu. Kelas & atribut data-cd* sama seperti isi penuh,
-         jadi ivCdFill mengisinya dengan cara yang sama. */
+      /* Isi miniatur kartu: hitung mundur undangan DIMATIKAN atas permintaan
+         pemilik, jadi kartu cukup menampilkan cover saja (nama, tanggal,
+         tombol Buka Undangan) tanpa blok tambahan apa pun di bawahnya. */
       function ivThumbMainHTML(t) {
-        var h = '<div class="iv-main"><section class="iv-sec">';
-        h += '<p class="iv-kicker">' + (t.cdLabel || "Menghitung Hari Bahagia") + '</p>';
-        h += '<div class="iv-cd"><div class="iv-cdb"><b data-cdd>\u2013</b><small>Hari</small></div><div class="iv-cdb"><b data-cdh>\u2013</b><small>Jam</small></div><div class="iv-cdb"><b data-cdm>\u2013</b><small>Menit</small></div><div class="iv-cdb"><b data-cds>\u2013</b><small>Detik</small></div></div>';
-        h += '<p class="iv-cddone" style="display:none;color:var(--iv-acc);font-weight:700">Hari bahagia telah tiba</p></section></div>';
-        return h;
+        return "";
       }
       function invHTML(t, mode) {
         var inner = mode === "full" ? ivMainHTML(t, mode) + ivCoverHTML(t, mode) + '<div class="iv-toast" role="status"></div>' : ivCoverHTML(t, mode) + ivThumbMainHTML(t);
         return '<div class="iv ' + t.flavor + (mode === "full" ? ' iv-full' : ' iv-thumbmode') + '" data-iso="' + t.iso + '" style="' + ivVars(t) + '">' + inner + '</div>';
       }
-      function ivCdFill(root) {
-        if (!root) return;
-        var iso = root.getAttribute("data-iso"); if (!iso) return;
-        var diff = new Date(iso).getTime() - Date.now();
-        var d = 0, hh = 0, mm = 0, ss = 0;
-        if (diff > 0) { d = Math.floor(diff / 864e5); hh = Math.floor(diff / 36e5) % 24; mm = Math.floor(diff / 6e4) % 60; ss = Math.floor(diff / 1e3) % 60; }
-        function set(sel, v) { var el = root.querySelector(sel); if (el) el.textContent = v; }
-        function pad(v) { return (v < 10 ? "0" : "") + v; }
-        set("[data-cdd]", d); set("[data-cdh]", pad(hh)); set("[data-cdm]", pad(mm)); set("[data-cds]", pad(ss));
-        var done = root.querySelector(".iv-cddone");
-        if (done && diff <= 0) done.style.display = "block";
-      }
-      /* SATU sumber tanggal + SATU fungsi hitung untuk semua hitung mundur
-         undangan di halaman ini: tanggal target selalu INV_THEMES[pid].iso
-         yang tertulis sebagai data-iso pada elemen .iv, dan ticker tunggal
-         ini mengisi ulang SEMUA tampilan undangan — pratinjau kartu katalog,
-         kartu carousel, mock di detail produk, dan dialog "Lihat Undangan
-         Jadinya" — lewat ivCdFill yang sama setiap detik. Angka hari di
-         kartu pun selalu persis sama dengan angka di dialog, tidak bisa
-         tertinggal dari pengisian satu kali saat kartu pertama dirender. */
-      function ivCdTickAll() {
-        Array.prototype.forEach.call(document.querySelectorAll(".iv[data-iso]"), function (el) { ivCdFill(el); });
-      }
-      setInterval(ivCdTickAll, 1000);
+      /* Hitung mundur undangan DIMATIKAN PERMANEN atas permintaan pemilik:
+         tidak ada blok hitung mundur di kartu maupun di dialog, dan tidak
+         ada ticker/interval 1 detik untuk undangan. Jangan dinyalakan lagi. */
       /* ---------- Thumbnail kartu: miniatur undangan jadi di panggung 430px ---------- */
       var INV_W = 430;
       function invThumbHTML(p) {
@@ -7585,7 +7556,6 @@
           stage.className = "ivq-stage";
           stage.setAttribute("aria-hidden", "true");
           stage.innerHTML = invHTML(t, "thumb");
-          ivCdFill(stage.querySelector(".iv"));
           try { stage.inert = true; } catch (e) {}
           box.appendChild(stage);
           invScaleBox(box);
@@ -7630,9 +7600,6 @@
         var root = $("invRoot");
         root.innerHTML = invHTML(t, "full");
         var iv = root.querySelector(".iv");
-        ivCdFill(iv);
-        if (invTimer) clearInterval(invTimer);
-        invTimer = setInterval(function () { ivCdFill(iv); }, 1000);
         wireInv(iv);
         $("invOverlay").classList.add("open");
         /* Kunci guliran halaman di belakang: guliran di dalam dialog hanya
@@ -13016,7 +12983,7 @@
         overflow:hidden; display:flex; flex-direction:column; text-align:left;
       }
 .rs-hijau .card .ph{ position:relative; aspect-ratio:1/1; background:#fff; }
-.rs-hijau .card .ph img{ width:100%; height:100%; object-fit:cover; }
+.rs-hijau .card .ph img{ width:100%; height:100%; object-fit:contain; }
 .rs-hijau .badge{
         position:absolute; top:10px; left:10px; font-size:11px; font-weight:800;
         padding:4px 9px; border-radius:999px; color:#fff; background:var(--green-600);
@@ -13254,7 +13221,7 @@
 .rs-oranye .bar-teks{font-size:10.5px; font-weight:700; color:var(--oranye-gelap); margin-top:4px;}
 .rs-oranye .kartu{background:#fff; border:1px solid var(--garis); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; text-align:left; padding:0; width:100%;}
 .rs-oranye .kartu .foto{position:relative; aspect-ratio:1/1.08; background:#faf3ec; overflow:hidden; cursor:pointer;}
-.rs-oranye .kartu .foto img{width:100%; height:100%; object-fit:cover;}
+.rs-oranye .kartu .foto img{width:100%; height:100%; object-fit:contain;}
 .rs-oranye .diskon{position:absolute; top:0; left:0; background:var(--merah); color:#fff; font-size:11px; font-weight:800; padding:4px 8px; border-radius:0 0 10px 0;}
 .rs-oranye .badge-flash{position:absolute; bottom:8px; left:8px; background:var(--oranye); color:#fff; font-size:10px; font-weight:800; padding:3px 7px; border-radius:6px; letter-spacing:.03em;}
 .rs-oranye .kartu .isi{padding:9px 10px 11px; display:flex; flex-direction:column; gap:3px; flex:1;}
@@ -13509,7 +13476,7 @@
         overflow: hidden; display: flex; flex-direction: column;
       }
 .rs-navy .card .ph{ position: relative; aspect-ratio: 1 / 1; background: #fff; cursor: pointer; }
-.rs-navy .card .ph img{ width: 100%; height: 100%; object-fit: cover; }
+.rs-navy .card .ph img{ width: 100%; height: 100%; object-fit: contain; }
 .rs-navy .badge{
         position: absolute; top: 10px; left: 10px; z-index: 2;
         font-size: 0.7rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
@@ -13858,7 +13825,7 @@
         overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(194, 51, 95, .05);
       }
 .rs-pink .card-photo{ position: relative; aspect-ratio: 3 / 3.4; background: var(--soft); cursor: pointer; }
-.rs-pink .card-photo img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rs-pink .card-photo img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .rs-pink .badge{
         position: absolute; top: 10px; left: 10px; z-index: 2;
         font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
@@ -14175,7 +14142,7 @@
 .rs-hitam .catalog{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; }
 .rs-hitam .pcard{ text-align: center; }
 .rs-hitam .pcard .pimg{ position: relative; background: var(--surface); border: 1px solid var(--line); overflow: hidden; cursor: pointer; }
-.rs-hitam .pcard .pimg img{ width: 100%; aspect-ratio: 1/1; object-fit: cover; transition: transform .5s ease; }
+.rs-hitam .pcard .pimg img{ width: 100%; aspect-ratio: 1/1; object-fit: contain; transition: transform .5s ease; }
 .rs-hitam .pcard .pimg:hover img{ transform: scale(1.04); }
 .rs-hitam .badge{
         position: absolute; top: 12px; left: 12px; z-index: 2;
@@ -14496,7 +14463,7 @@
       }
 @media (max-width:420px){.rs-biru .prod{grid-template-columns:128px 1fr}}
 .rs-biru .prod-photo{position:relative;background:var(--surface-2);min-height:100%}
-.rs-biru .prod-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rs-biru .prod-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .rs-biru .badge{
         position:absolute;top:.55rem;left:.55rem;z-index:2;font-size:.68rem;font-weight:800;
         letter-spacing:.05em;text-transform:uppercase;padding:.22rem .55rem;border-radius:999px;color:#fff;
@@ -14826,7 +14793,7 @@
       }
 .rs-ungu .card.wide{ grid-column: span 2; }
 .rs-ungu .card .ph{ position: relative; background: var(--lav-soft); cursor: pointer; flex: none; }
-.rs-ungu .card .ph img{ width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.rs-ungu .card .ph img{ width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
 .rs-ungu .card.wide .ph img{ aspect-ratio: 8 / 3; }
 .rs-ungu .card.tall .ph img{ aspect-ratio: 4 / 3; }
 .rs-ungu .badge{
@@ -15520,7 +15487,7 @@
 .rs-kopi .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .rs-kopi .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .rs-kopi .card figure{margin:0;position:relative;cursor:pointer}
-.rs-kopi .card figure img{width:100%;height:170px;object-fit:cover}
+.rs-kopi .card figure img{width:100%;height:170px;object-fit:contain;background:var(--surface-2)}
 .rs-kopi .badge{position:absolute;top:10px;left:10px;background:var(--senja);color:#fff;font-size:.72rem;font-weight:900;padding:4px 10px;border-radius:999px;letter-spacing:.03em}
 .rs-kopi .badge.green{background:var(--green)}
 .rs-kopi .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
@@ -15750,7 +15717,7 @@
         padding:12px;align-items:stretch;box-shadow:0 2px 10px rgba(9,94,93,.05);
       }
 .rs-toska .p-thumb{width:118px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:var(--toska-softer);position:relative;}
-.rs-toska .p-thumb img{width:100%;height:100%;object-fit:cover;min-height:118px;}
+.rs-toska .p-thumb img{width:100%;height:100%;object-fit:contain;min-height:118px;}
 .rs-toska .p-badge{
         position:absolute;top:8px;left:8px;background:var(--amber);color:#fff;font-size:.66rem;font-weight:800;
         padding:4px 8px;border-radius:999px;letter-spacing:.03em;
@@ -16449,7 +16416,7 @@
         overflow: hidden; position: relative; cursor: pointer;
         aspect-ratio: 1 / 1;
       }
-.rs-putih .product .ph img{ width: 100%; height: 100%; object-fit: cover; }
+.rs-putih .product .ph img{ width: 100%; height: 100%; object-fit: contain; }
 .rs-putih .badge{
         position: absolute; top: 12px; left: 12px;
         background: var(--bg); border: 1px solid var(--line);
@@ -16711,7 +16678,7 @@
 .rs-abu .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .rs-abu .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .rs-abu .card-img{position:relative;aspect-ratio:4/3;background:#ececee;cursor:pointer}
-.rs-abu .card-img img{width:100%;height:100%;object-fit:cover}
+.rs-abu .card-img img{width:100%;height:100%;object-fit:contain}
 .rs-abu .badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:4px 9px;border-radius:999px}
 .rs-abu .badge.dark{background:var(--side)}
 .rs-abu .badge.green{background:var(--green)}
@@ -17001,7 +16968,7 @@
         text-align: left; padding: 0; width: 100%;
       }
 .rs-pastel .card-photo{ position: relative; aspect-ratio: 1 / 0.92; overflow: hidden; background: var(--surface-soft); }
-.rs-pastel .card-photo img{ width: 100%; height: 100%; object-fit: cover; }
+.rs-pastel .card-photo img{ width: 100%; height: 100%; object-fit: contain; }
 .rs-pastel .badge{
         position: absolute; top: 10px; left: 10px; z-index: 2;
         font-size: 0.72rem; font-weight: 900; letter-spacing: 0.03em;
@@ -17297,7 +17264,7 @@
 .rs-marun .pcard{background:var(--card);border:1.5px solid var(--marun);position:relative;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(71,18,32,.06)}
 .rs-marun .pcard::after{content:"";position:absolute;inset:4px;border:1px solid var(--gold-soft);pointer-events:none;z-index:3}
 .rs-marun .pcard .ph{position:relative;aspect-ratio:4/4.6;overflow:hidden;background:#efe7d8;cursor:pointer}
-.rs-marun .pcard .ph img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
+.rs-marun .pcard .ph img{width:100%;height:100%;object-fit:contain;object-position:top center;transition:transform .5s ease}
 .rs-marun .pcard:hover .ph img{transform:scale(1.05)}
 .rs-marun .badge{position:absolute;top:10px;left:10px;z-index:4;background:var(--marun);color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 9px;border-radius:3px;text-transform:uppercase}
 .rs-marun .badge.gold{background:var(--gold)}
