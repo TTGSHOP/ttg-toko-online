@@ -7111,8 +7111,15 @@
           var card = document.createElement("button");
           card.type = "button"; card.className = "hc-card";
           card.setAttribute("aria-label", "Lihat jasa " + p.name);
+          /* Sama seperti kartu katalog Belanja: produk Toko Online yang
+             punya THEME_LAYOUTS menampilkan pratinjau toko mini LIVE
+             (rsThumbHTML) — bukan gambar screenshot contoh-toko-*.webp
+             yang branding-nya salah. Produk lain tetap pakai <img>. */
+          var hcPh = THEME_LAYOUTS[p.id]
+            ? '<span class="hc-ph">' + rsThumbHTML(p) + '</span>'
+            : '<span class="hc-ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></span>';
           card.innerHTML =
-            '<span class="hc-ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></span>' +
+            hcPh +
             '<span class="hc-body">' +
               '<span class="hc-name">' + esc(p.name) + '</span>' +
               '<span class="hc-cat">' + esc(p.cat) + '</span>' +
