@@ -189,7 +189,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@600;700&family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@600;700&family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
     <style>
       :root {
         color-scheme: only light;
@@ -2135,6 +2135,159 @@
       .rs-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff; }
       .rs-thumb .rsq-stage { position: absolute; left: 0; top: 0; width: 430px; transform-origin: 0 0; pointer-events: none; container-type: inline-size; }
       .rs-thumb .rsq-stage img { width: auto; height: auto; }
+
+      /* ---------- Undangan contoh LIVE (hasil jadi produk Undangan) ----------
+         Sama seperti thumbnail toko contoh: undangan jadinya dirender
+         sungguhan di panggung selebar 430px lalu diskalakan mengikuti kartu.
+         Di pratinjau penuh (tombol "Lihat Undangan Jadinya") undangan yang
+         sama tampil interaktif: cover bisa dibuka, hitung mundur berjalan,
+         RSVP bisa diisi, nomor amplop bisa disalin. Warna & gaya tiap desain
+         diatur lewat variabel --iv-* + kelas rasa (fv-*) per tema. */
+      .inv-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+      .inv-thumb .ivq-stage { position: absolute; left: 0; top: 0; width: 430px; transform-origin: 0 0; pointer-events: none; }
+      .iv-stage-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+      #invOrderBtn { border: none; color: #fff; font-weight: 800; font-size: .8rem; padding: 8px 14px; border-radius: 999px; min-height: 38px; flex: none; display: inline-flex; align-items: center; }
+      #invOrderBtn:active { transform: scale(.96); }
+      #invRoot { position: absolute; inset: 0; }
+      .iv { --iv-bg:#fff; --iv-panel:#f5f5f5; --iv-ink:#333; --iv-soft:#777; --iv-acc:#a8842c; --iv-btn:#a8842c; --iv-btnink:#fff; --iv-line:#ddd;
+        background: var(--iv-bg); color: var(--iv-ink); font-family: "Nunito Sans", sans-serif; font-size: 15.5px; line-height: 1.55; text-align: center; }
+      .iv h3, .iv h4 { margin: 0; font-weight: 600; }
+      .iv p { margin: 6px 0; }
+      .iv img { display: block; max-width: 100%; }
+      .iv .iv-kicker { letter-spacing: .32em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; color: var(--iv-acc); margin: 0; }
+      .iv .iv-div { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 14px auto; max-width: 260px; }
+      .iv .iv-div::before, .iv .iv-div::after { content: ""; height: 1px; flex: 1; background: var(--iv-line); }
+      .iv .iv-div span { color: var(--iv-acc); font-size: 13px; }
+      /* rasa huruf per desain */
+      .iv.fv-serif { font-family: "Cormorant Garamond", Georgia, serif; font-size: 17.5px; }
+      .iv.fv-serif .iv-names, .iv.fv-serif .iv-names2 { font-family: "Great Vibes", cursive; font-weight: 400; }
+      .iv.fv-serif h3.iv-sh, .iv.fv-classic h3.iv-sh { font-family: "Playfair Display", Georgia, serif; }
+      .iv.fv-classic .iv-names, .iv.fv-classic .iv-names2 { font-family: "Playfair Display", Georgia, serif; }
+      .iv.fv-classic h3.iv-sh { font-family: "Playfair Display", Georgia, serif; }
+      .iv.fv-modern { font-family: "Jost", sans-serif; }
+      .iv.fv-modern .iv-names, .iv.fv-modern .iv-names2, .iv.fv-modern h3.iv-sh { font-family: "Jost", sans-serif; font-weight: 500; letter-spacing: .02em; }
+      .iv.fv-fun { font-family: "Nunito", sans-serif; }
+      .iv.fv-fun .iv-names, .iv.fv-fun .iv-names2, .iv.fv-fun h3.iv-sh { font-family: "Baloo 2", cursive; }
+      .iv.fv-bold { font-family: "Plus Jakarta Sans", sans-serif; }
+      .iv.fv-bold .iv-names, .iv.fv-bold .iv-names2, .iv.fv-bold h3.iv-sh { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; }
+      /* cover */
+      .iv .iv-cover { background: var(--iv-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 44px 30px 38px; position: relative; overflow: hidden; }
+      .iv .iv-mono { width: 104px; height: 104px; border: 1.5px solid var(--iv-acc); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Playfair Display", Georgia, serif; font-size: 27px; color: var(--iv-acc); margin: 20px auto 6px; padding: 8px; line-height: 1.1; }
+      .iv.fv-fun .iv-mono, .iv.fv-bold .iv-mono, .iv.fv-modern .iv-mono { font-family: inherit; font-weight: 800; }
+      .iv .iv-cover-photo { width: 168px; height: 168px; object-fit: cover; border-radius: 50%; border: 3px solid var(--iv-acc); margin: 20px auto 8px; box-shadow: 0 14px 34px rgba(0,0,0,.18); }
+      .iv .iv-names { font-size: 37px; line-height: 1.18; margin: 12px 0 4px; }
+      .iv.fv-serif .iv-names { font-size: 52px; line-height: 1.05; }
+      .iv .iv-names .amp { color: var(--iv-acc); font-size: .72em; }
+      .iv .iv-sub { color: var(--iv-soft); font-size: .92em; max-width: 340px; margin: 8px auto 0; }
+      .iv .iv-sub b { color: var(--iv-ink); }
+      .iv .iv-age { display: inline-block; background: var(--iv-acc); color: var(--iv-btnink); font-weight: 800; border-radius: 999px; padding: 5px 18px; margin-top: 10px; font-size: .95em; }
+      .iv .iv-guest { margin: 24px auto 0; max-width: 330px; }
+      .iv .iv-guest p { margin: 2px 0; color: var(--iv-soft); font-size: .94em; }
+      .iv .iv-gname { font-size: 1.12em !important; font-weight: 700; color: var(--iv-ink) !important; margin: 5px 0 14px !important; }
+      .iv .iv-openbtn { display: inline-flex; align-items: center; gap: 8px; background: var(--iv-btn); color: var(--iv-btnink); border: none; border-radius: 999px; padding: 12px 30px; font-family: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.22); min-height: 46px; }
+      .iv .iv-coverdate { margin-top: 24px; font-weight: 800; font-size: 1.06em; }
+      .iv .iv-covermeta { color: var(--iv-soft); font-size: .9em; max-width: 330px; }
+      .iv .iv-balloons { display: flex; gap: 16px; justify-content: center; margin-bottom: 14px; }
+      .iv .iv-balloons i { width: 30px; height: 38px; border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%; display: block; position: relative; }
+      .iv .iv-balloons i::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 13px; background: var(--iv-soft); opacity: .5; }
+      .iv .iv-arabic { font-size: 24px; color: var(--iv-acc); margin: 10px 0 0; direction: rtl; }
+      .iv .iv-batik { height: 26px; background: url("assets/img-3d1f6d85c365.jpg") center / cover; opacity: .9; }
+      /* isi */
+      .iv .iv-sec { padding: 40px 26px 10px; position: relative; }
+      .iv .iv-hero { margin: -40px -26px 20px; height: 300px; overflow: hidden; position: relative; }
+      .iv .iv-hero img { width: 100%; height: 100%; object-fit: cover; }
+      .iv .iv-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, var(--iv-bg)); }
+      .iv .iv-salam { font-style: italic; }
+      .iv .iv-names2 { font-size: 34px; line-height: 1.2; margin: 8px 0 2px; }
+      .iv.fv-serif .iv-names2 { font-size: 48px; }
+      .iv .iv-names2 .amp { color: var(--iv-acc); font-size: .72em; }
+      .iv h3.iv-sh { font-size: 24px; margin-bottom: 4px; }
+      .iv .iv-cd { display: flex; gap: 9px; justify-content: center; margin: 18px auto 8px; }
+      .iv .iv-cdb { min-width: 66px; background: var(--iv-panel); border: 1px solid var(--iv-line); border-radius: 12px; padding: 9px 4px 7px; }
+      .iv .iv-cdb b { display: block; font-size: 25px; line-height: 1; font-family: "Playfair Display", Georgia, serif; }
+      .iv.fv-fun .iv-cdb b, .iv.fv-bold .iv-cdb b, .iv.fv-modern .iv-cdb b { font-family: inherit; font-weight: 800; }
+      .iv .iv-cdb small { letter-spacing: .16em; text-transform: uppercase; font-size: 9.5px; color: var(--iv-acc); font-weight: 700; }
+      .iv .iv-photo-arch { border-radius: 170px 170px 14px 14px; overflow: hidden; border: 2px solid var(--iv-acc); max-width: 320px; margin: 10px auto 18px; }
+      .iv .iv-photo-arch img { width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; }
+      .iv .iv-photo-round { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 3px solid var(--iv-acc); margin: 10px auto 14px; }
+      .iv .iv-person h4 { font-size: 27px; font-family: "Playfair Display", Georgia, serif; }
+      .iv.fv-serif .iv-person h4 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 38px; }
+      .iv.fv-fun .iv-person h4 { font-family: "Baloo 2", cursive; }
+      .iv.fv-modern .iv-person h4 { font-family: "Jost", sans-serif; font-weight: 500; }
+      .iv.fv-bold .iv-person h4 { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; }
+      .iv .iv-person p { color: var(--iv-soft); margin: 3px 0; }
+      .iv .iv-person p b { color: var(--iv-ink); }
+      .iv .iv-amp-big { font-size: 40px; color: var(--iv-acc); line-height: 1; margin: 8px 0; font-family: "Playfair Display", Georgia, serif; }
+      .iv .iv-quote { font-style: italic; max-width: 350px; margin: 20px auto 0; }
+      .iv .iv-quote span { color: var(--iv-acc); font-style: normal; font-weight: 700; }
+      .iv .iv-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0 2px; }
+      .iv .iv-chip { background: var(--iv-panel); border: 1px solid var(--iv-line); border-radius: 999px; padding: 5px 14px; font-size: .88em; font-weight: 700; }
+      /* kartu acara */
+      .iv .iv-ev { background: var(--iv-panel); border: 1px solid var(--iv-line); border-radius: 16px; padding: 24px 20px; margin: 16px auto; max-width: 400px; }
+      .iv .iv-ev h4 { font-size: 22px; font-family: "Playfair Display", Georgia, serif; }
+      .iv.fv-fun .iv-ev h4 { font-family: "Baloo 2", cursive; }
+      .iv.fv-modern .iv-ev h4 { font-family: "Jost", sans-serif; font-weight: 500; }
+      .iv.fv-bold .iv-ev h4 { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; }
+      .iv .iv-ev .iv-day { color: var(--iv-acc); letter-spacing: .1em; font-weight: 700; margin-top: 8px; }
+      .iv .iv-ev .iv-bigdate { font-family: "Playfair Display", Georgia, serif; font-size: 56px; line-height: 1; margin: 2px 0; }
+      .iv.fv-fun .iv-ev .iv-bigdate, .iv.fv-bold .iv-ev .iv-bigdate, .iv.fv-modern .iv-ev .iv-bigdate { font-family: inherit; font-weight: 800; }
+      .iv .iv-ev .iv-venue { font-weight: 700; margin-top: 10px; }
+      .iv .iv-ev p { color: var(--iv-soft); margin: 3px 0; }
+      .iv .iv-ev .iv-venue, .iv .iv-ev .iv-day { color: var(--iv-ink); }
+      .iv .iv-evbtns { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+      .iv .iv-btn2 { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 9px 18px; font-size: 13.5px; font-weight: 700; text-decoration: none; border: 1px solid var(--iv-acc); color: var(--iv-acc); background: transparent; cursor: pointer; font-family: inherit; min-height: 40px; }
+      .iv .iv-btn2.solid { background: var(--iv-btn); color: var(--iv-btnink); border-color: transparent; }
+      /* galeri */
+      .iv .iv-gal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+      .iv .iv-gal figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--iv-line); }
+      .iv .iv-gal img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1.1; }
+      .iv .iv-gal .wide { grid-column: 1 / -1; }
+      .iv .iv-gal .wide img { aspect-ratio: 16 / 10; }
+      /* rundown */
+      .iv .iv-rundown { text-align: left; max-width: 340px; margin: 14px auto 0; }
+      .iv .iv-rundown li { margin: 7px 0; }
+      .iv .iv-rundown b { color: var(--iv-acc); }
+      /* form rsvp */
+      .iv .iv-form { text-align: left; max-width: 400px; margin: 16px auto 0; background: var(--iv-panel); border: 1px solid var(--iv-line); border-radius: 16px; padding: 20px; }
+      .iv .iv-form label { display: block; font-weight: 700; font-size: 13px; letter-spacing: .04em; color: var(--iv-acc); margin: 13px 0 6px; }
+      .iv .iv-form label:first-child { margin-top: 0; }
+      .iv .iv-form input[type="text"], .iv .iv-form textarea { width: 100%; box-sizing: border-box; background: var(--iv-bg); color: var(--iv-ink); border: 1px solid var(--iv-line); border-radius: 10px; padding: 11px 13px; font-size: 15px; font-family: inherit; }
+      .iv .iv-form textarea { resize: vertical; min-height: 78px; }
+      .iv .iv-radio { display: flex; gap: 9px; flex-wrap: wrap; }
+      .iv .iv-radio label { margin: 0; flex: 1; min-width: 128px; display: flex; align-items: center; gap: 8px; background: var(--iv-bg); border: 1px solid var(--iv-line); border-radius: 10px; padding: 10px 12px; color: var(--iv-ink); cursor: pointer; font-size: 14.5px; letter-spacing: 0; min-height: 44px; box-sizing: border-box; }
+      .iv .iv-radio input { accent-color: var(--iv-acc); width: 18px; height: 18px; }
+      .iv .iv-form .iv-openbtn { width: 100%; justify-content: center; margin-top: 18px; }
+      .iv .iv-wishes { max-width: 400px; margin: 18px auto 0; text-align: left; display: grid; gap: 10px; }
+      .iv .iv-wish { background: var(--iv-panel); border: 1px solid var(--iv-line); border-left: 3px solid var(--iv-acc); border-radius: 12px; padding: 11px 15px; }
+      .iv .iv-wish b { font-size: 14.5px; }
+      .iv .iv-wish .tag { font-size: 11px; color: var(--iv-acc); letter-spacing: .06em; text-transform: uppercase; margin-left: 7px; font-weight: 700; }
+      .iv .iv-wish p { margin: 2px 0 0; color: var(--iv-soft); font-size: 14.5px; }
+      /* amplop */
+      .iv .iv-amp-card { background: var(--iv-panel); border: 1px solid var(--iv-line); border-radius: 16px; padding: 18px; margin: 12px auto; max-width: 400px; }
+      .iv .iv-amp-card .bank { font-weight: 800; letter-spacing: .14em; color: var(--iv-acc); font-size: 13px; }
+      .iv .iv-amp-card .num { font-family: "IBM Plex Mono", monospace; font-size: 21px; letter-spacing: .08em; margin: 6px 0 2px; }
+      .iv .iv-amp-card p { color: var(--iv-soft); margin: 2px 0 10px; }
+      /* penutup */
+      .iv .iv-closing { padding-bottom: 54px; }
+      .iv .iv-note { font-size: 12.5px; color: var(--iv-soft); font-style: italic; max-width: 340px; margin: 16px auto 0; }
+      .iv .iv-toast { position: absolute; left: 50%; bottom: 26px; transform: translate(-50%, 16px); background: #222; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-family: "Nunito Sans", sans-serif; opacity: 0; pointer-events: none; transition: .35s ease; z-index: 9; max-width: 86%; text-align: center; }
+      .iv .iv-toast.show { opacity: 1; transform: translate(-50%, 0); }
+      /* mode panggung mini (thumbnail kartu) */
+      .iv-thumbmode .iv-cover { height: 600px; flex: none; }
+      /* mode pratinjau penuh interaktif */
+      .iv-full { position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 100%; max-width: 430px; overflow: hidden; box-shadow: 0 0 44px rgba(0,0,0,.35); }
+      .iv-full .iv-main { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+      .iv-full:not(.opened) .iv-main { overflow: hidden; }
+      .iv-full .iv-cover { position: absolute; inset: 0; z-index: 6; overflow-y: auto; transition: transform 1s cubic-bezier(.7,0,.2,1), opacity 1s ease; }
+      .iv-full.opened .iv-cover { transform: translateY(-103%); opacity: .35; pointer-events: none; }
+      .iv-full.opened .iv-sec { animation: ivUp .7s ease both; }
+      .iv-full.opened .iv-sec:nth-child(2) { animation-delay: .08s; }
+      .iv-full.opened .iv-sec:nth-child(3) { animation-delay: .16s; }
+      .iv-full.opened .iv-sec:nth-child(4) { animation-delay: .24s; }
+      .iv-full.opened .iv-sec:nth-child(5) { animation-delay: .32s; }
+      .iv-full.opened .iv-sec:nth-child(6) { animation-delay: .4s; }
+      @keyframes ivUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .iv-full .iv-cover { transition: none; } .iv-full.opened .iv-sec { animation: none; } }
       .preview-frame { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); margin-bottom: 12px; }
       .preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -3602,6 +3755,21 @@
         <div class="ds-scroll" id="demoScroll"><div id="demoBody"></div></div>
         <div class="ds-bar" id="demoBar"></div>
         <div id="realStore"><div id="realRoot"></div></div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL UNDANGAN CONTOH LIVE (undangan jadinya, bisa dijelajahi) ============ -->
+    <div class="overlay" id="invOverlay" role="dialog" aria-modal="true" aria-label="Contoh undangan jadi">
+      <div class="sheet ds-sheet" id="invSheet">
+        <div class="ds-head" id="invHead">
+          <button class="ds-back" id="invClose" type="button" aria-label="Kembali ke toko">←</button>
+          <div class="ds-headinfo">
+            <div class="ds-hn" id="invTitle"></div>
+            <div class="ds-ht" id="invTag"></div>
+          </div>
+          <button class="ds-orderbtn" id="invOrderBtn" type="button">Pesan Desain Ini</button>
+        </div>
+        <div class="iv-stage-wrap" id="invStageWrap"><div id="invRoot"></div></div>
       </div>
     </div>
 
@@ -6973,6 +7141,489 @@
         if (rsqRzT) clearTimeout(rsqRzT);
         rsqRzT = setTimeout(rsqScaleAll, 120);
       });
+      /* ================= UNDANGAN CONTOH LIVE (HASIL JADI) =================
+         Pola yang sama dengan toko contoh LIVE di atas: tiap produk Undangan
+         menampilkan undangan jadinya yang sebenarnya — bukan gambar statis.
+         Kartu katalog, carousel Home & detail produk merender miniatur
+         undangan jadi (cover + seluruh isi) di panggung 430px yang
+         diskalakan; tombol "Lihat Undangan Jadinya" membuka undangan yang
+         sama dalam ukuran penuh dan interaktif (cover bisa dibuka, hitung
+         mundur berjalan, RSVP bisa diisi, nomor amplop bisa disalin).
+         Nama, tanggal, tempat & warna tiap desain mengikuti contoh hasil
+         desain itu sendiri. */
+      var IVG = "assets/inv/";
+      var IV_QUOTE_RUM = { q: "\u201CDan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.\u201D", by: "QS. Ar-Rum: 21" };
+      var IV_SALAM = "Assalamu\u2019alaikum Warahmatullahi Wabarakatuh";
+      var IV_INTRO_NIKAH = "Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:";
+      var IV_CLOSE_NIKAH = "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Wassalamu\u2019alaikum Warahmatullahi Wabarakatuh.";
+      var INV_THEMES = {
+        j4: { design: "Nikah Elegan", flavor: "fv-serif",
+          c: { bg: "#fdfaf0", bg2: "#ece1c6", panel: "#f7efdb", ink: "#4a3a14", soft: "#8a7648", acc: "#a8842c", btn: "#a8842c", btnink: "#ffffff", line: "#e0cd96", head1: "#8a6d2f", head2: "#66511f" },
+          cover: { kicker: "Undangan Pernikahan", mono: "R & S", pre: "The Wedding of", title: "Raka Aditya <span class=\"amp\">&amp;</span><br />Sinta Maharani", sub: "Putra dari Bapak H. Bambang Wijaya &amp; Ibu Hj. Ratna Wijaya<br />Putri dari Bapak Drs. Agus Salim &amp; Ibu Dra. Maya Salim" },
+          guest: "Bapak H. Bambang Wijaya &amp; Keluarga", dateLine: "Minggu, 21 Februari 2027", metaLine: "Akad Nikah 08.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />Grand Ballroom Hotel Aryaduta, Jl. Sudirman Kav. 52, Jakarta",
+          iso: "2027-02-21T08:00:00+07:00", plain: "Raka Aditya & Sinta Maharani", salam: IV_SALAM, intro: IV_INTRO_NIKAH, namesHTML: "Raka Aditya <span class=\"amp\">&amp;</span><br />Sinta Maharani",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Raka Aditya", lines: ["Mempelai pria", "Putra dari <b>Bapak H. Bambang Wijaya</b> &amp; <b>Ibu Hj. Ratna Wijaya</b>"] },
+            { name: "Sinta Maharani", lines: ["Mempelai wanita", "Putri dari <b>Bapak Drs. Agus Salim</b> &amp; <b>Ibu Dra. Maya Salim</b>"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "21", my: "Februari 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Grand Ballroom Hotel Aryaduta", addr: "Jl. Sudirman Kav. 52, Jakarta" },
+            { title: "Resepsi", day: "Minggu", big: "21", my: "Februari 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "Grand Ballroom Hotel Aryaduta", addr: "Jl. Sudirman Kav. 52, Jakarta" } ],
+          gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "8720 4451 09", name: "Raka Aditya" }, { bank: "DANA", num: "0812 3456 7890", name: "Sinta Maharani" } ],
+          wishes: [ ["Keluarga Besar Wijaya", "Hadir", "Barakallahu lakuma wa baraka \u2019alaikuma wa jama\u2019a bainakuma fii khair. Selamat menempuh hidup baru, Raka & Sinta!"], ["Dewi Lestari", "Hadir", "Happy wedding! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah."] ],
+          closing: IV_CLOSE_NIKAH },
+        j27: { design: "Nikah Rustic", flavor: "fv-classic",
+          c: { bg: "#faf6ec", bg2: "#e2d3b4", panel: "#f1e7d0", ink: "#4a3220", soft: "#8a6a4a", acc: "#8a5a2b", btn: "#7c4a21", btnink: "#ffffff", line: "#dcc49c", head1: "#7c4a21", head2: "#59340f" },
+          cover: { kicker: "Undangan Pernikahan", mono: "R & S", title: "Raka Aditya <span class=\"amp\">&amp;</span><br />Sinta Maharani" },
+          guest: "Bapak H. Bambang Wijaya &amp; Keluarga", dateLine: "Minggu, 14 Februari 2027", metaLine: "Akad Nikah 08.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />The Samaya Garden, Jl. Raya Puncak No. 88, Bogor",
+          iso: "2027-02-14T08:00:00+07:00", plain: "Raka Aditya & Sinta Maharani", salam: IV_SALAM, intro: IV_INTRO_NIKAH, namesHTML: "Raka Aditya <span class=\"amp\">&amp;</span><br />Sinta Maharani",
+          hero: IVG + "pasangan-2.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-2.webp", blocks: [
+            { name: "Raka Aditya", lines: ["Mempelai pria", "Putra dari <b>Bapak H. Bambang Wijaya</b> &amp; <b>Ibu Hj. Ratna Wijaya</b>"] },
+            { name: "Sinta Maharani", lines: ["Mempelai wanita", "Putri dari <b>Bapak Drs. Agus Salim</b> &amp; <b>Ibu Dra. Maya Salim</b>"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "14", my: "Februari 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "The Samaya Garden", addr: "Jl. Raya Puncak No. 88, Bogor" },
+            { title: "Resepsi", day: "Minggu", big: "14", my: "Februari 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "The Samaya Garden", addr: "Jl. Raya Puncak No. 88, Bogor" } ],
+          gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "bottom center" } ],
+          amplop: [ { bank: "BCA", num: "8720 4451 09", name: "Raka Aditya" }, { bank: "OVO", num: "0812 3456 7890", name: "Sinta Maharani" } ],
+          wishes: [ ["Keluarga Besar Wijaya", "Hadir", "Selamat, Raka & Sinta! Semoga lancar sampai hari H dan samawa selamanya."], ["Rani & Dito", "Hadir", "Akhirnya! Sampai jumpa di Puncak, kami datang rombongan."] ],
+          closing: IV_CLOSE_NIKAH },
+        j28: { design: "Nikah Islami", flavor: "fv-classic", arabic: true,
+          c: { bg: "#0b3d2e", bg2: "#05231a", panel: "#0f4a38", ink: "#f3e9d2", soft: "#b9cdbd", acc: "#d9b26a", btn: "#d9a94e", btnink: "#2b1c05", line: "rgba(217,178,106,.45)", head1: "#0f4a38", head2: "#07271e" },
+          cover: { kicker: "Undangan Pernikahan", mono: "F & Z", title: "Fauzan Ramadhan <span class=\"amp\">&amp;</span><br />Zahra Aulia", sub: "Assalamu\u2019alaikum Warahmatullahi Wabarakatuh." },
+          guest: "Keluarga Besar Bapak H. Ahmad Fauzi", dateLine: "Ahad, 21 Maret 2027", metaLine: "Akad Nikah 09.00 WIB \u2022 Resepsi 11.00\u201314.00 WIB<br />Masjid Agung Al-Azhar &amp; Aula Serbaguna, Kebayoran Baru, Jakarta Selatan",
+          iso: "2027-03-21T09:00:00+07:00", plain: "Fauzan Ramadhan & Zahra Aulia", salam: IV_SALAM, intro: IV_INTRO_NIKAH, namesHTML: "Fauzan Ramadhan <span class=\"amp\">&amp;</span><br />Zahra Aulia",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Fauzan Ramadhan", lines: ["Mempelai pria", "Putra dari <b>Bapak H. Ahmad Fauzi</b> &amp; <b>Ibu Hj. Aminah</b>"] },
+            { name: "Zahra Aulia", lines: ["Mempelai wanita", "Putri dari <b>Bapak H. Yusuf Hamdani</b> &amp; <b>Ibu Hj. Siti Rahmah</b>"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Ahad", big: "21", my: "Maret 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Masjid Agung Al-Azhar", addr: "Kebayoran Baru, Jakarta Selatan" },
+            { title: "Resepsi", day: "Ahad", big: "21", my: "Maret 2027", time: "Pukul 11.00 \u2013 14.00 WIB", venue: "Aula Serbaguna Al-Azhar", addr: "Kebayoran Baru, Jakarta Selatan" } ],
+          gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "top center" } ],
+          amplop: [ { bank: "BSI", num: "7201 4451 09", name: "Fauzan Ramadhan" }, { bank: "DANA", num: "0813 2233 4455", name: "Zahra Aulia" } ],
+          wishes: [ ["Keluarga Besar Fauzi", "Hadir", "Barakallahu lakuma wa baraka \u2019alaikuma wa jama\u2019a bainakuma fii khair."], ["Ustazah Maryam", "Hadir", "Semoga menjadi keluarga yang sakinah, mawaddah, warahmah hingga ke Jannah."] ],
+          closing: IV_CLOSE_NIKAH },
+        j29: { design: "Nikah Minimalis", flavor: "fv-modern", attLabel: "Hadir",
+          c: { bg: "#ffffff", bg2: "#e4e4e4", panel: "#f4f4f4", ink: "#232323", soft: "#6f6f6f", acc: "#232323", btn: "#232323", btnink: "#ffffff", line: "#e3e3e3", head1: "#232323", head2: "#000000" },
+          cover: { kicker: "The Wedding Of", mono: "D & A", title: "Dimas Prasetyo <span class=\"amp\">&amp;</span><br />Anisa Rahma" },
+          guest: "Nama Tamu Terhormat", dateLine: "Sabtu, 8 Mei 2027", metaLine: "Pemberkatan 10.00 WIB \u2022 Resepsi 18.30\u201321.00 WIB<br />Balai Kartini, Jl. Gatot Subroto, Jakarta Selatan",
+          iso: "2027-05-08T10:00:00+07:00", plain: "Dimas Prasetyo & Anisa Rahma", salam: "Salam sejahtera untuk kita semua.", intro: "Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan berbagi kebahagiaan di hari pernikahan kami:", namesHTML: "Dimas Prasetyo <span class=\"amp\">&amp;</span><br />Anisa Rahma",
+          hero: IVG + "pasangan-2.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-2.webp", blocks: [
+            { name: "Dimas Prasetyo", lines: ["Mempelai pria", "Putra dari <b>Bapak Ir. Bambang Sutrisno</b> &amp; <b>Ibu Retno Wulandari</b>"] },
+            { name: "Anisa Rahma", lines: ["Mempelai wanita", "Putri dari <b>Bapak H. Mahmud Yunus</b> &amp; <b>Ibu Hj. Dewi Sartika</b>"] } ], quote: { q: "\u201CDua jiwa, satu cerita \u2014 terima kasih sudah menjadi bagian dari bab terindah kami.\u201D", by: "" } },
+          events: [
+            { title: "Pemberkatan", day: "Sabtu", big: "8", my: "Mei 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "Balai Kartini", addr: "Jl. Gatot Subroto, Jakarta Selatan" },
+            { title: "Resepsi", day: "Sabtu", big: "8", my: "Mei 2027", time: "Pukul 18.30 \u2013 21.00 WIB", venue: "Balai Kartini", addr: "Jl. Gatot Subroto, Jakarta Selatan" } ],
+          gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "5270 8814 22", name: "Dimas Prasetyo" }, { bank: "GOPAY", num: "0812 9876 5432", name: "Anisa Rahma" } ],
+          wishes: [ ["Keluarga Sutrisno", "Hadir", "Selamat, Dimas & Anisa! Semoga bahagia selalu dan lancar sampai hari H."], ["Sinta & Bima", "Hadir", "Clean & elegant banget undangannya. Sampai jumpa di Balai Kartini!"] ],
+          closing: "Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Terima kasih atas kehadiran dan doa terbaiknya." },
+        j96: { design: "Nikah Adat Jawa", flavor: "fv-classic", batikBand: true,
+          c: { bg: "#fbf6ea", bg2: "#e0d0ac", panel: "#f3e8d0", ink: "#4a2405", soft: "#8a6238", acc: "#8a4416", btn: "#8a4416", btnink: "#ffffff", line: "#dcbd8f", head1: "#8a4416", head2: "#5f2d0b" },
+          cover: { kicker: "Undangan Pernikahan Adat Jawa", mono: "S & B", title: "Sekar Ayu Ningrum <span class=\"amp\">&amp;</span><br />Bagas Prasetyo" },
+          guest: "Bapak H. Bambang Wijaya &amp; Keluarga", dateLine: "Minggu Pahing, 21 Maret 2027", metaLine: "Panggih &amp; Resepsi 10.00\u201313.00 WIB<br />Pendopo Ageng Sasono Utomo, Jl. Merdeka Raya No. 45, Surakarta",
+          iso: "2027-03-21T10:00:00+07:00", plain: "Sekar Ayu Ningrum & Bagas Prasetyo", salam: IV_SALAM, intro: "Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri upacara pernikahan putra-putri kami:", namesHTML: "Sekar Ayu Ningrum <span class=\"amp\">&amp;</span><br />Bagas Prasetyo",
+          hero: IVG + "jawa-1.webp",
+          person: { kicker: "Mempelai", photo: IVG + "jawa-2.webp", blocks: [
+            { name: "Sekar Ayu Ningrum", lines: ["Mempelai wanita", "Putri dari <b>Bapak H. Bambang Wijaya</b> &amp; <b>Ibu Hj. Ratna Wijaya</b>"] },
+            { name: "Bagas Prasetyo", lines: ["Mempelai pria", "Putra dari <b>Bapak Drs. Agus Salim</b> &amp; <b>Ibu Dra. Maya Salim</b>"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Minggu Pahing", big: "21", my: "Maret 2027", time: "Pukul 08.00 \u2013 09.00 WIB", venue: "Pendopo Ageng Sasono Utomo", addr: "Jl. Merdeka Raya No. 45, Surakarta" },
+            { title: "Panggih &amp; Resepsi", day: "Minggu Pahing", big: "21", my: "Maret 2027", time: "Pukul 10.00 \u2013 13.00 WIB", venue: "Pendopo Ageng Sasono Utomo", addr: "Jl. Merdeka Raya No. 45, Surakarta" } ],
+          gallery: [ { src: IVG + "jawa-1.webp" }, { src: IVG + "jawa-2.webp" }, { src: IVG + "jawa-1.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "0150 3321 87", name: "Bagas Prasetyo" }, { bank: "DANA", num: "0857 1122 3344", name: "Sekar Ayu Ningrum" } ],
+          wishes: [ ["Keluarga Besar Wijaya", "Hadir", "Nderek bingah, Sekar & Bagas. Mugi dados keluarga ingkang sakinah, mawaddah, warahmah."], ["Bu Tuti & Keluarga", "Hadir", "Selamat! Semoga upacara panggihnya lancar dan penuh berkah."] ],
+          closing: IV_CLOSE_NIKAH },
+        j97: { design: "Nikah Floral Pink", flavor: "fv-serif",
+          c: { bg: "#fffafd", bg2: "#f3c3da", panel: "#fdeef5", ink: "#571233", soft: "#a05a7d", acc: "#d6337f", btn: "#d6337f", btnink: "#ffffff", line: "#f3bcd4", head1: "#d6337f", head2: "#9c1c58" },
+          cover: { kicker: "Undangan Pernikahan", mono: "N & F", title: "Nadia Safitri <span class=\"amp\">&amp;</span><br />Fajar Ramadhan" },
+          guest: "Keluarga Besar Bapak H. Yusuf", dateLine: "Minggu, 6 Juni 2027", metaLine: "Akad 08.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />Rose Garden Hall, Jl. Bunga Melati No. 12, Lembang, Bandung Barat",
+          iso: "2027-06-06T08:00:00+07:00", plain: "Nadia Safitri & Fajar Ramadhan", salam: IV_SALAM, intro: IV_INTRO_NIKAH, namesHTML: "Nadia Safitri <span class=\"amp\">&amp;</span><br />Fajar Ramadhan",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Nadia Safitri", lines: ["Mempelai wanita", "Putri dari <b>Bapak H. Yusuf</b> &amp; <b>Ibu Hj. Maryam</b>"] },
+            { name: "Fajar Ramadhan", lines: ["Mempelai pria", "Putra dari <b>Bapak H. Ridwan</b> &amp; <b>Ibu Hj. Aisyah</b>"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "6", my: "Juni 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Rose Garden Hall", addr: "Jl. Bunga Melati No. 12, Lembang, Bandung Barat" },
+            { title: "Resepsi", day: "Minggu", big: "6", my: "Juni 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "Rose Garden Hall", addr: "Jl. Bunga Melati No. 12, Lembang, Bandung Barat" } ],
+          gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "bottom center" } ],
+          amplop: [ { bank: "BCA", num: "2910 6654 31", name: "Nadia Safitri" }, { bank: "DANA", num: "0812 7788 9900", name: "Fajar Ramadhan" } ],
+          wishes: [ ["Keluarga Besar Yusuf", "Hadir", "Selamat, Nadia & Fajar! Semoga samawa dan acaranya seindah taman bunga."], ["Intan Permata", "Hadir", "Cantik banget undangannya! Sampai jumpa di Lembang."] ],
+          closing: IV_CLOSE_NIKAH },
+        j33: { design: "Tunangan", flavor: "fv-classic", evKicker: "Waktu & Tempat",
+          c: { bg: "#fdf8f2", bg2: "#e9d2bd", panel: "#f7e9dc", ink: "#5a3220", soft: "#a07a5f", acc: "#b06a4a", btn: "#b06a4a", btnink: "#ffffff", line: "#e6c8ae", head1: "#b06a4a", head2: "#87492e" },
+          cover: { kicker: "Undangan Lamaran / Tunangan", mono: "B & T", title: "Bella Safira <span class=\"amp\">&amp;</span><br />Tegar Ramadhan", sub: "Putri dari Bapak H. Safrudin &amp; Ibu Hj. Ratna<br />dengan Putra dari Bapak H. Ramli &amp; Ibu Hj. Dewi" },
+          guest: "Keluarga Besar Bapak H. Safrudin", dateLine: "Minggu, 6 Juni 2027 \u2022 10.00 WIB", metaLine: "Kediaman Mempelai Wanita, Jl. Cempaka Putih No. 8, Jakarta Pusat",
+          iso: "2027-06-06T10:00:00+07:00", plain: "Bella Safira & Tegar Ramadhan", salam: IV_SALAM, intro: "Dengan memohon ridha Allah SWT, kami bermaksud melangsungkan acara lamaran putra-putri kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir:", namesHTML: "Bella Safira <span class=\"amp\">&amp;</span><br />Tegar Ramadhan",
+          hero: IVG + "pasangan-2.webp",
+          person: { kicker: "Calon Mempelai", photo: IVG + "pasangan-2.webp", blocks: [
+            { name: "Bella Safira", lines: ["Calon mempelai wanita", "Putri dari <b>Bapak H. Safrudin</b> &amp; <b>Ibu Hj. Ratna</b>"] },
+            { name: "Tegar Ramadhan", lines: ["Calon mempelai pria", "Putra dari <b>Bapak H. Ramli</b> &amp; <b>Ibu Hj. Dewi</b>"] } ], quote: { q: "\u201CDua keluarga, satu niat baik \u2014 semoga langkah awal ini dimudahkan sampai hari pernikahan.\u201D", by: "" } },
+          events: [
+            { title: "Lamaran / Tunangan", day: "Minggu", big: "6", my: "Juni 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "Kediaman Mempelai Wanita", addr: "Jl. Cempaka Putih No. 8, Jakarta Pusat" } ],
+          gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "6110 2234 56", name: "Bella Safira" }, { bank: "DANA", num: "0852 3344 5566", name: "Tegar Ramadhan" } ],
+          wishes: [ ["Keluarga Besar Safrudin", "Hadir", "Selamat untuk Bella & Tegar! Semoga lancar sampai hari pernikahan nanti."], ["Tante Ratna", "Hadir", "Turut bahagia. Semoga dimudahkan semua persiapannya."] ],
+          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu untuk kelancaran acara lamaran ini." },
+        j5: { design: "Ulang Tahun", flavor: "fv-fun", balloons: true, attLabel: "Hadir", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Pesta",
+          c: { bg: "#fff7fa", bg2: "#ffd0e2", panel: "#ffeef6", ink: "#7c1d4e", soft: "#b05a82", acc: "#e84393", btn: "#1d7fd1", btnink: "#ffffff", line: "#f5bcd4", head1: "#e84393", head2: "#b81d63" },
+          cover: { kicker: "Ceria \u2022 Undangan Digital", photo: IVG + "ultah-1.webp", title: "Happy Birthday!", afterTitle: "Azzahra Putri Ramadhani", age: "Berulang Tahun ke-7" },
+          guest: "Teman-teman Azzahra &amp; Orang Tua", dateLine: "Selasa, 14 Desember 2027 \u2022 15.00 WIB", metaLine: "Rumah Azzahra \u2014 Jl. Kenanga No. 21, Depok<br />Ada badut sulap, games seru, dan kue ulang tahun!",
+          iso: "2027-12-14T15:00:00+07:00", plain: "Azzahra Putri Ramadhani", salam: "Halo, teman-teman!", intro: "Azzahra mengundang teman-teman semua untuk datang ke pesta ulang tahunnya. Yuk, rayakan bareng-bareng!", namesHTML: "Azzahra Putri Ramadhani",
+          hero: IVG + "ultah-2.webp",
+          person: { kicker: "Yang Berulang Tahun", photo: IVG + "ultah-1.webp", round: true, blocks: [
+            { name: "Azzahra Putri Ramadhani", lines: ["Berulang tahun ke-7", "Putri tercinta dari <b>Bapak Andi Ramadhan</b> &amp; <b>Ibu Dewi Lestari</b>"] } ] },
+          events: [
+            { title: "Pesta Ulang Tahun", day: "Selasa", big: "14", my: "Desember 2027", time: "Pukul 15.00 WIB \u2013 selesai", venue: "Rumah Azzahra", addr: "Jl. Kenanga No. 21, Depok" } ],
+          eventNote: "Ada badut sulap, games seru, dan kue ulang tahun. Jangan lupa bawa senyummu ya!",
+          galLabel: "Galeri Azzahra", gallery: [ { src: IVG + "ultah-2.webp" }, { src: IVG + "ultah-1.webp" }, { src: IVG + "ultah-2.webp", pos: "top center" } ],
+          rsvpIntro: "Konfirmasi kehadiran membantu kami menyiapkan kue &amp; goodie bag untuk semua teman.",
+          ampLabel: "Kirim Hadiah Digital", ampIntro: "Tidak sempat datang? Kirim hadiah lewat amplop digital juga bisa:",
+          amplop: [ { bank: "DANA", num: "0812 6655 4433", name: "Dewi Lestari (Ibu Azzahra)" }, { bank: "BCA", num: "7010 2233 44", name: "Andi Ramadhan" } ],
+          wishes: [ ["Bunda Kayla", "Hadir", "Selamat ulang tahun, Azzahra! Semoga panjang umur, sehat, dan makin pintar."], ["Om Rizal", "Hadir", "HBD Azzahra! Semoga jadi kebanggaan Ayah & Bunda."] ],
+          closing: "Terima kasih sudah mau datang dan merayakan hari spesial Azzahra. Sampai jumpa di pesta!" },
+        j98: { design: "Ulang Tahun Anak Tema Dino", flavor: "fv-fun", attLabel: "Hadir", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Petualangan",
+          c: { bg: "#ffffff", bg2: "#c6ecd2", panel: "#e7f8ec", ink: "#14532d", soft: "#4a7a58", acc: "#1d9e4b", btn: "#1d9e4b", btnink: "#ffffff", line: "#b9e4c6", head1: "#1d9e4b", head2: "#126e35" },
+          cover: { kicker: "Undangan Ulang Tahun", mono: "A5", title: "Arkana Rizky<br />Ulang Tahun ke-5" },
+          guest: "Teman-teman Arkana &amp; Orang Tua", dateLine: "Sabtu, 17 April 2027 \u2022 15.00 WIB", metaLine: "Tema: Dinosaur Adventure<br />Rumah Arkana, Jl. Kenanga No. 8, Perumahan Griya Asri, Bekasi",
+          iso: "2027-04-17T15:00:00+07:00", plain: "Arkana Rizky", salam: "Rawrr! Halo, penjelajah cilik!", intro: "Arkana mengundang teman-teman berpetualang ke pesta ulang tahun bertema dinosaurus. Siapkan topi safarimu!", namesHTML: "Arkana Rizky",
+          hero: IVG + "dino-1.webp",
+          person: { kicker: "Penjelajah Cilik", photo: IVG + "dino-1.webp", round: true, blocks: [
+            { name: "Arkana Rizky", lines: ["Ulang tahun ke-5", "Putra tercinta dari <b>Bapak Rizky Pratama</b> &amp; <b>Ibu Sari Wulandari</b>"] } ],
+            chips: ["Tema: Dinosaur Adventure", "Dress code: Hijau / Safari"] },
+          events: [
+            { title: "Pesta Ulang Tahun", day: "Sabtu", big: "17", my: "April 2027", time: "Pukul 15.00 WIB \u2013 selesai", venue: "Rumah Arkana", addr: "Jl. Kenanga No. 8, Perumahan Griya Asri, Bekasi" } ],
+          rundown: [ ["15.00", "Pembukaan &amp; foto bersama"], ["15.30", "Games berburu fosil"], ["16.15", "Tiup lilin &amp; potong kue dino"], ["17.00", "Pembagian goodie bag"] ],
+          eventNote: "Ada kue dinosaurus, games berburu fosil, dan foto bareng T-Rex!",
+          galLabel: "Galeri Petualangan", gallery: [ { src: IVG + "dino-2.webp" }, { src: IVG + "dino-1.webp" }, { src: IVG + "dino-2.webp", pos: "bottom center" } ],
+          rsvpIntro: "Konfirmasi kehadiran membantu kami menyiapkan peralatan ekspedisi untuk semua penjelajah cilik.",
+          ampLabel: "Kirim Hadiah Digital", ampIntro: "Tidak sempat datang? Kirim hadiah lewat amplop digital juga bisa:",
+          amplop: [ { bank: "DANA", num: "0857 3344 2211", name: "Sari Wulandari (Ibu Arkana)" }, { bank: "BCA", num: "3320 1109 87", name: "Rizky Pratama" } ],
+          wishes: [ ["Bunda Dimas", "Hadir", "Selamat ulang tahun, Arkana! Rawrr, semoga sehat dan berani seperti T-Rex!"], ["Ayah Bima", "Hadir", "HBD Arkana! Bima sudah tidak sabar berburu fosil bareng."] ],
+          closing: "Terima kasih, penjelajah cilik! Sampai jumpa di petualangan dinosaurus Arkana." },
+        j30: { design: "Aqiqah Bayi", flavor: "fv-classic", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Aqiqah",
+          c: { bg: "#fffafc", bg2: "#f3d3e0", panel: "#fdeef3", ink: "#6d2440", soft: "#b07a8e", acc: "#c05b7f", btn: "#c05b7f", btnink: "#ffffff", line: "#efc9d6", head1: "#c05b7f", head2: "#96405f" },
+          cover: { kicker: "Undangan Aqiqah", mono: "\u2661 A \u2661", title: "Aisyah Nur Ramadhani", sub: "Putri pertama dari<br /><b>Bapak Rizky Ramadhan &amp; Ibu Nadia Putri</b><br />Lahir: Selasa, 12 Januari 2027 \u2022 BB 3,2 kg \u2022 PB 49 cm" },
+          guest: "Keluarga Besar Bapak Rizky Ramadhan", dateLine: "Minggu, 31 Januari 2027 \u2022 10.00 WIB \u2013 Selesai", metaLine: "Kediaman Keluarga, Jl. Melati No. 12, Kel. Sukamaju, Kota Depok",
+          iso: "2027-01-31T10:00:00+07:00", plain: "Aisyah Nur Ramadhani", salam: IV_SALAM, intro: "Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara aqiqah putri kami:", namesHTML: "Aisyah Nur Ramadhani",
+          hero: IVG + "bayi-1.webp",
+          person: { kicker: "Putri Kami", photo: IVG + "bayi-2.webp", round: true, blocks: [
+            { name: "Aisyah Nur Ramadhani", lines: ["Putri pertama dari <b>Bapak Rizky Ramadhan</b> &amp; <b>Ibu Nadia Putri</b>"] } ],
+            chips: ["Lahir: Selasa, 12 Januari 2027", "BB 3,2 kg", "PB 49 cm"],
+            quote: { q: "\u201CYa Allah, jadikanlah ia anak yang salehah, sehat, cerdas, dan berbakti kepada kedua orang tuanya.\u201D", by: "Doa untuk Aisyah" } },
+          events: [
+            { title: "Aqiqah &amp; Tasyakuran", day: "Minggu", big: "31", my: "Januari 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "Kediaman Keluarga", addr: "Jl. Melati No. 12, Kel. Sukamaju, Kota Depok" } ],
+          galLabel: "Galeri Aisyah", gallery: [ { src: IVG + "bayi-1.webp" }, { src: IVG + "bayi-2.webp" }, { src: IVG + "bayi-1.webp", pos: "left center" } ],
+          amplop: [ { bank: "BCA", num: "4090 1187 65", name: "Rizky Ramadhan" }, { bank: "DANA", num: "0813 9988 7766", name: "Nadia Putri" } ],
+          wishes: [ ["Keluarga Besar Ramadhan", "Hadir", "Selamat atas kelahiran Aisyah! Semoga jadi anak salehah dan penyejuk hati orang tua."], ["Bunda Salsa", "Hadir", "Masya Allah, cantiknya Aisyah. Semoga sehat selalu ya, Nak."] ],
+          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa terbaik untuk putri kami." },
+        j31: { design: "Khitanan", flavor: "fv-classic", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Khitanan",
+          c: { bg: "#f4fbf7", bg2: "#c6e7d5", panel: "#e2f2ea", ink: "#0f5132", soft: "#5d8a74", acc: "#1f8a70", btn: "#1f8a70", btnink: "#ffffff", line: "#bfe0cf", head1: "#1f8a70", head2: "#125c47" },
+          cover: { kicker: "Undangan Khitanan", mono: "M", title: "Muhammad Fathan Alfarizi", sub: "Putra dari<br /><b>Bapak Dedi Supriadi &amp; Ibu Siti Maryam</b><br />Usia 7 tahun \u2022 Kelas 1 SD Negeri Sukamaju 03" },
+          guest: "Keluarga Besar Bapak Dedi Supriadi", dateLine: "Sabtu, 19 Juni 2027 \u2022 09.00 WIB \u2013 Selesai", metaLine: "Kediaman Keluarga, Jl. Kenanga Raya No. 45, Cimahi, Jawa Barat",
+          iso: "2027-06-19T09:00:00+07:00", plain: "Muhammad Fathan Alfarizi", salam: IV_SALAM, intro: "Kami mengundang Bapak/Ibu/Saudara/i pada acara tasyakuran khitanan putra kami:", namesHTML: "Muhammad Fathan Alfarizi",
+          hero: IVG + "khitanan-1.webp",
+          person: { kicker: "Putra Kami", photo: IVG + "khitanan-1.webp", round: true, blocks: [
+            { name: "Muhammad Fathan Alfarizi", lines: ["Putra dari <b>Bapak Dedi Supriadi</b> &amp; <b>Ibu Siti Maryam</b>"] } ],
+            chips: ["Usia 7 tahun", "Kelas 1 SD Negeri Sukamaju 03"],
+            quote: { q: "\u201CYa Allah, jadikanlah ia anak yang saleh, sehat, berani, dan berbakti kepada kedua orang tuanya.\u201D", by: "Doa untuk Fathan" } },
+          events: [
+            { title: "Tasyakuran Khitanan", day: "Sabtu", big: "19", my: "Juni 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Kediaman Keluarga", addr: "Jl. Kenanga Raya No. 45, Cimahi, Jawa Barat" } ],
+          galLabel: "Galeri Fathan", gallery: [ { src: IVG + "khitanan-1.webp" }, { src: IVG + "khitanan-2.webp" }, { src: IVG + "khitanan-1.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "5180 7765 43", name: "Dedi Supriadi" }, { bank: "DANA", num: "0821 4455 6677", name: "Siti Maryam" } ],
+          wishes: [ ["Keluarga Besar Supriadi", "Hadir", "Selamat dikhitan, Fathan! Semoga lekas pulih dan jadi anak yang saleh."], ["Bu Guru Wulan", "Hadir", "Anak berani! Ibu bangga. Semoga sehat selalu ya, Fathan."] ],
+          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa terbaik untuk putra kami." },
+        j32: { design: "Wisuda", flavor: "fv-classic", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Wisuda",
+          c: { bg: "#10203c", bg2: "#060f20", panel: "#182c50", ink: "#eef1f6", soft: "#a9b8d4", acc: "#d9a94e", btn: "#d9a94e", btnink: "#23180a", line: "rgba(217,169,78,.4)", head1: "#16294d", head2: "#0a1730" },
+          cover: { kicker: "Undangan Wisuda", mono: "2027", title: "Rina Amelia, S.Pd.", sub: "Program Studi Pendidikan Bahasa Inggris<br />Fakultas Keguruan dan Ilmu Pendidikan<br /><b>Universitas Negeri Semarang</b><br />IPK 3,82 \u2014 Lulusan Terbaik Program Studi" },
+          guest: "Keluarga Besar Bapak H. Sutrisno", dateLine: "Rabu, 28 April 2027 \u2022 08.00 WIB", metaLine: "Auditorium Universitas Negeri Semarang, Sekaran, Gunungpati, Semarang",
+          iso: "2027-04-28T08:00:00+07:00", plain: "Rina Amelia, S.Pd.", salam: "Dengan penuh syukur ke hadirat Allah SWT,", intro: "kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri upacara wisuda putri kami:", namesHTML: "Rina Amelia, S.Pd.",
+          hero: IVG + "wisuda-1.webp",
+          person: { kicker: "Wisudawati", photo: IVG + "wisuda-1.webp", blocks: [
+            { name: "Rina Amelia, S.Pd.", lines: ["Program Studi Pendidikan Bahasa Inggris, FKIP", "<b>Universitas Negeri Semarang</b>", "Putri dari <b>Bapak H. Sutrisno</b> &amp; <b>Ibu Hj. Painah</b>"] } ],
+            chips: ["IPK 3,82", "Lulusan Terbaik Program Studi"] },
+          events: [
+            { title: "Upacara Wisuda", day: "Rabu", big: "28", my: "April 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Auditorium Universitas Negeri Semarang", addr: "Sekaran, Gunungpati, Semarang" } ],
+          eventNote: "Mohon hadir 30 menit sebelum upacara dimulai. Setelah upacara, keluarga berkumpul di area foto wisuda.",
+          galLabel: "Galeri Wisuda", gallery: [ { src: IVG + "wisuda-2.webp" }, { src: IVG + "wisuda-1.webp" }, { src: IVG + "wisuda-2.webp", pos: "top center" } ],
+          rsvpIntro: "Konfirmasi kehadiran &amp; ucapan selamat untuk Rina bisa ditulis di sini.",
+          amplop: [ { bank: "BCA", num: "6710 3321 09", name: "Rina Amelia" }, { bank: "DANA", num: "0858 2211 0099", name: "Rina Amelia" } ],
+          wishes: [ ["Keluarga di Semarang", "Hadir", "Selamat wisuda, Rina! IPK 3,82 dan lulusan terbaik \u2014 kami bangga!"], ["Sahabat FKIP", "Hadir", "Happy graduation, Rin! Perjuangan skripsinya terbayar lunas."] ],
+          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa terbaik untuk Rina." },
+        j34: { design: "Anniversary & Syukuran", flavor: "fv-classic", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Syukuran",
+          c: { bg: "#20180e", bg2: "#0d0a06", panel: "#2b2115", ink: "#f0e6d2", soft: "#c4b294", acc: "#d9a94e", btn: "#d9a94e", btnink: "#23180a", line: "rgba(217,169,78,.4)", head1: "#2b2115", head2: "#150f08" },
+          cover: { kicker: "Syukuran &amp; Anniversary", mono: "25 th", title: "Perak 25 Tahun Pernikahan", sub: "<b>Bapak H. Slamet Riyadi &amp; Ibu Hj. Sri Wahyuni</b><br />15 Agustus 2002 \u2014 15 Agustus 2027" },
+          guest: "Keluarga Besar Bapak H. Slamet Riyadi", dateLine: "Minggu, 15 Agustus 2027 \u2022 11.00 WIB", metaLine: "Gedung Serbaguna Graha Mulia, Jl. Ahmad Yani No. 210, Surabaya",
+          iso: "2027-08-15T11:00:00+07:00", plain: "Slamet Riyadi & Sri Wahyuni", salam: "Dengan rasa syukur ke hadirat Allah SWT,", intro: "kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara tasyakuran 25 tahun pernikahan kami:", namesHTML: "Slamet Riyadi <span class=\"amp\">&amp;</span><br />Sri Wahyuni",
+          hero: IVG + "anniv-1.webp",
+          person: { kicker: "Pasangan Berbahagia", photo: IVG + "anniv-1.webp", blocks: [
+            { name: "Bapak H. Slamet Riyadi", lines: ["Suami tercinta"] },
+            { name: "Ibu Hj. Sri Wahyuni", lines: ["Istri tercinta"] } ],
+            chips: ["Menikah: 15 Agustus 2002", "25 Tahun Bersama"],
+            quote: { q: "\u201C25 tahun bukan waktu yang singkat \u2014 terima kasih untuk cinta yang tidak pernah berubah.\u201D", by: "" } },
+          events: [
+            { title: "Tasyakuran 25 Tahun Pernikahan", day: "Minggu", big: "15", my: "Agustus 2027", time: "Pukul 11.00 WIB \u2013 selesai", venue: "Gedung Serbaguna Graha Mulia", addr: "Jl. Ahmad Yani No. 210, Surabaya" } ],
+          galLabel: "Galeri Perjalanan Kami", gallery: [ { src: IVG + "anniv-2.webp" }, { src: IVG + "anniv-1.webp" }, { src: IVG + "anniv-2.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "1040 9988 77", name: "Slamet Riyadi" }, { bank: "DANA", num: "0812 3344 9900", name: "Sri Wahyuni" } ],
+          wishes: [ ["Keluarga Besar Riyadi", "Hadir", "Selamat 25 tahun pernikahan, Bapak & Ibu! Semoga langgeng sampai ke Jannah."], ["Anak-anak & Cucu", "Hadir", "Terima kasih sudah jadi teladan cinta yang setia. Kami menyayangi Bapak & Ibu."] ],
+          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa terbaik di hari syukuran ini." },
+        j99: { design: "Reuni & Gathering", flavor: "fv-bold", attLabel: "Hadir", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Reuni",
+          c: { bg: "#ffffff", bg2: "#c8d9fb", panel: "#e8f0fe", ink: "#16294d", soft: "#5a6f94", acc: "#1d4ed8", btn: "#1d4ed8", btnink: "#ffffff", line: "#c9d9f8", head1: "#1d4ed8", head2: "#153a8f" },
+          cover: { kicker: "Undangan Reuni Akbar", mono: "X", title: "Alumni SMAN 3 Semarang<br />Angkatan 2010" },
+          guest: "Seluruh Alumni &amp; Guru Purna Tugas", dateLine: "Sabtu, 28 Agustus 2027 \u2022 09.00 WIB", metaLine: "Aula Utama SMAN 3 Semarang, Jl. Pemuda No. 149, Semarang<br />Dress code: Putih &amp; Biru Dongker",
+          iso: "2027-08-28T09:00:00+07:00", plain: "Alumni SMAN 3 Semarang Angkatan 2010", salam: "Halo, teman-teman seperjuangan!", intro: "Sudah 17 tahun sejak kita lulus. Saatnya pulang ke sekolah, bertemu Bapak/Ibu Guru, dan mengulang tawa yang sama.", namesHTML: "Reuni Akbar Angkatan 2010",
+          hero: IVG + "reuni-1.webp",
+          person: { kicker: "Tentang Acara", photo: IVG + "reuni-1.webp", blocks: [
+            { name: "Alumni SMAN 3 Semarang Angkatan 2010", lines: ["Kelas IPA, IPS, dan Bahasa \u2014 semua angkatan 2010 diundang", "Beserta Bapak/Ibu Guru Purna Tugas"] } ],
+            chips: ["Dress code: Putih & Biru Dongker", "Aula Utama SMAN 3 Semarang"] },
+          events: [
+            { title: "Reuni Akbar", day: "Sabtu", big: "28", my: "Agustus 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Aula Utama SMAN 3 Semarang", addr: "Jl. Pemuda No. 149, Semarang" } ],
+          rundown: [ ["09.00", "Registrasi &amp; foto bersama"], ["10.00", "Sambutan ketua angkatan"], ["11.00", "Nostalgia kelas &amp; games"], ["12.30", "Makan siang &amp; hiburan"], ["14.00", "Doorprize &amp; penutup"] ],
+          galLabel: "Galeri Kelas", gallery: [ { src: IVG + "reuni-1.webp" }, { src: IVG + "reuni-1.webp", pos: "left center" }, { src: IVG + "reuni-1.webp", pos: "right center" } ],
+          rsvpIntro: "Isi RSVP supaya panitia bisa menyiapkan konsumsi &amp; name tag untukmu.",
+          ampIntro: "Untuk yang berhalangan hadir tapi ingin ikut berkontribusi untuk acara:",
+          amplop: [ { bank: "BCA", num: "8030 2010 99", name: "Panitia Reuni Angkatan 2010" }, { bank: "DANA", num: "0812 2010 2010", name: "Bendahara Reuni" } ],
+          wishes: [ ["Andini (IPS 2)", "Hadir", "Akhirnya reuni juga! Sampai ketemu di aula, teman-teman."], ["Bagus (IPA 1)", "Hadir", "Siap nostalgia. Jangan lupa bawa foto-foto jadul kita!"] ],
+          closing: "Sampai jumpa di sekolah! Kehadiranmu yang membuat reuni ini lengkap." },
+        j100: { design: "Tasyakuran Rumah Baru", flavor: "fv-classic", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Syukuran",
+          c: { bg: "#ffffff", bg2: "#d7e8c6", panel: "#eef5e2", ink: "#2f4a12", soft: "#71875a", acc: "#6a9a1f", btn: "#639112", btnink: "#ffffff", line: "#d3e2ba", head1: "#639112", head2: "#476d0c" },
+          cover: { kicker: "Undangan Tasyakuran", mono: "H", title: "Keluarga Besar<br />Bapak Hartono &amp; Ibu Sari" },
+          guest: "Tetangga &amp; Kerabat Tercinta", dateLine: "Minggu, 9 Mei 2027 \u2022 10.00 WIB", metaLine: "Syukuran Rumah Baru &amp; Pengajian<br />Perumahan Bukit Indah Blok C No. 7, Cimahi, Jawa Barat",
+          iso: "2027-05-09T10:00:00+07:00", plain: "Keluarga Bapak Hartono & Ibu Sari", salam: IV_SALAM, intro: "Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pengajian &amp; syukuran rumah baru kami:", namesHTML: "Keluarga Bapak Hartono &amp; Ibu Sari",
+          hero: IVG + "rumah-2.webp",
+          person: { kicker: "Keluarga Kami", photo: IVG + "rumah-1.webp", blocks: [
+            { name: "Bapak Hartono &amp; Ibu Sari", lines: ["Beserta keluarga besar", "Perumahan Bukit Indah Blok C No. 7, Cimahi, Jawa Barat"] } ],
+            quote: { q: "\u201CYa Allah, berkahilah rumah ini \u2014 jadikanlah tempat yang penuh ketenangan, rezeki yang halal, dan keluarga yang sakinah.\u201D", by: "Doa untuk rumah baru" } },
+          events: [
+            { title: "Pengajian &amp; Syukuran Rumah Baru", day: "Minggu", big: "9", my: "Mei 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "Kediaman Keluarga Bapak Hartono", addr: "Perumahan Bukit Indah Blok C No. 7, Cimahi, Jawa Barat" } ],
+          galLabel: "Galeri Rumah Baru", gallery: [ { src: IVG + "rumah-2.webp" }, { src: IVG + "rumah-1.webp" }, { src: IVG + "rumah-2.webp", pos: "left center" } ],
+          amplop: [ { bank: "BCA", num: "2200 4512 30", name: "Hartono" }, { bank: "DANA", num: "0856 7788 1122", name: "Sari" } ],
+          wishes: [ ["Tetangga Blok C", "Hadir", "Selamat menempati rumah baru, Pak Hartono & Bu Sari! Semoga berkah dan betah."], ["Keluarga Besar Hartono", "Hadir", "Alhamdulillah, rumah barunya sudah jadi. Semoga penuh keberkahan."] ],
+          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa terbaik untuk rumah baru kami." }
+      };
+      function ivVars(t) {
+        var c = t.c;
+        return "--iv-bg:" + c.bg + ";--iv-panel:" + c.panel + ";--iv-ink:" + c.ink + ";--iv-soft:" + c.soft + ";--iv-acc:" + c.acc + ";--iv-btn:" + c.btn + ";--iv-btnink:" + c.btnink + ";--iv-line:" + c.line;
+      }
+      function ivCalLink(t, ev) {
+        function f(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+        var d = new Date(t.iso), e = new Date(d.getTime() + 2 * 36e5);
+        return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.title.replace(/&amp;/g, "&") + " \u2014 " + t.plain) + "&dates=" + f(d) + "/" + f(e) + "&location=" + encodeURIComponent(ev.venue + ", " + ev.addr);
+      }
+      function ivCoverHTML(t, mode) {
+        var h = '<div class="iv-cover">';
+        if (t.balloons) h += '<div class="iv-balloons"><i style="background:#e84393"></i><i style="background:#f39c12"></i><i style="background:#1d7fd1"></i><i style="background:#27ae60"></i></div>';
+        h += '<p class="iv-kicker">' + t.cover.kicker + '</p>';
+        if (t.arabic) h += '<p class="iv-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>';
+        if (t.cover.photo) h += '<img class="iv-cover-photo" src="' + t.cover.photo + '" alt="" loading="lazy" />';
+        else h += '<div class="iv-mono">' + t.cover.mono + '</div>';
+        if (t.cover.pre) h += '<p style="font-style:italic;color:var(--iv-acc);margin:10px 0 0">' + t.cover.pre + '</p>';
+        h += '<h3 class="iv-names">' + t.cover.title + '</h3>';
+        if (t.cover.afterTitle) h += '<p style="font-family:\'Baloo 2\',cursive;font-size:26px;font-weight:700;margin:8px 0 0;line-height:1.25">' + t.cover.afterTitle + '</p>';
+        if (t.cover.age) h += '<span class="iv-age">' + t.cover.age + '</span>';
+        if (t.cover.sub) h += '<p class="iv-sub">' + t.cover.sub + '</p>';
+        h += '<div class="iv-guest"><p>Kepada Yth.<br />Bapak/Ibu/Saudara/i</p><p class="iv-gname">' + t.guest + '</p>';
+        h += (mode === "full" ? '<button class="iv-openbtn" type="button">' : '<span class="iv-openbtn">') + '\u2709\u2002Buka Undangan' + (mode === "full" ? '</button>' : '</span>') + '</div>';
+        h += '<p class="iv-coverdate">' + t.dateLine + '</p><p class="iv-covermeta">' + t.metaLine + '</p></div>';
+        return h;
+      }
+      function ivMainHTML(t, mode) {
+        var h = '<div class="iv-main">';
+        /* hero + salam + hitung mundur */
+        h += '<section class="iv-sec"><div class="iv-hero"><img src="' + t.hero + '" alt="" loading="lazy" /></div>';
+        if (t.batikBand) h += '<div class="iv-batik" style="margin:-20px -26px 16px"></div>';
+        if (t.arabic) h += '<p class="iv-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>';
+        h += '<p class="iv-salam">' + t.salam + '</p><p>' + t.intro + '</p>';
+        h += '<h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>\u2766</span></div>';
+        h += '<p class="iv-kicker">' + (t.cdLabel || "Menghitung Hari Bahagia") + '</p>';
+        h += '<div class="iv-cd"><div class="iv-cdb"><b data-cdd>\u2013</b><small>Hari</small></div><div class="iv-cdb"><b data-cdh>\u2013</b><small>Jam</small></div><div class="iv-cdb"><b data-cdm>\u2013</b><small>Menit</small></div><div class="iv-cdb"><b data-cds>\u2013</b><small>Detik</small></div></div>';
+        h += '<p class="iv-cddone" style="display:none;color:var(--iv-acc);font-weight:700">Hari bahagia telah tiba</p></section>';
+        /* yang merayakan / mempelai */
+        var ps = t.person;
+        h += '<section class="iv-sec"><p class="iv-kicker">' + ps.kicker + '</p><div class="iv-div"><span>\u2766</span></div>';
+        if (ps.photo) h += ps.round
+          ? '<img class="iv-photo-round" src="' + ps.photo + '" alt="" loading="lazy" />'
+          : '<div class="iv-photo-arch"><img src="' + ps.photo + '" alt="" loading="lazy" /></div>';
+        ps.blocks.forEach(function (b, i) {
+          if (i > 0) h += '<div class="iv-amp-big">&amp;</div>';
+          h += '<div class="iv-person"><h4>' + b.name + '</h4>' + b.lines.map(function (l) { return '<p>' + l + '</p>'; }).join("") + '</div>';
+        });
+        if (ps.chips) h += '<div class="iv-chips">' + ps.chips.map(function (c) { return '<span class="iv-chip">' + c + '</span>'; }).join("") + '</div>';
+        if (ps.quote) h += '<p class="iv-quote">' + ps.quote.q + (ps.quote.by ? '<br /><span>\u2014 ' + ps.quote.by + ' \u2014</span>' : '') + '</p>';
+        h += '</section>';
+        /* acara */
+        h += '<section class="iv-sec"><p class="iv-kicker">' + (t.evKicker || "Rangkaian Acara") + '</p><div class="iv-div"><span>\u25C6</span></div>';
+        t.events.forEach(function (ev) {
+          h += '<div class="iv-ev"><h4>' + ev.title + '</h4><p class="iv-day">' + ev.day.toUpperCase() + '</p><p class="iv-bigdate">' + ev.big + '</p><p class="iv-day">' + ev.my.toUpperCase() + '</p><p>' + ev.time + '</p><div class="iv-div"><span>\u2766</span></div><p class="iv-venue">' + ev.venue + '</p><p>' + ev.addr + '</p>' +
+            '<div class="iv-evbtns"><a class="iv-btn2" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(ev.venue + ", " + ev.addr) + '" target="_blank" rel="noopener">Lihat Lokasi</a>' +
+            '<a class="iv-btn2 solid" href="' + ivCalLink(t, ev) + '" target="_blank" rel="noopener">Simpan Tanggal</a></div></div>';
+        });
+        if (t.rundown) h += '<ul class="iv-rundown">' + t.rundown.map(function (r) { return '<li><b>' + r[0] + '</b> \u2014 ' + r[1] + '</li>'; }).join("") + '</ul>';
+        if (t.eventNote) h += '<p style="color:var(--iv-soft);max-width:350px;margin:12px auto 0">' + t.eventNote + '</p>';
+        h += '</section>';
+        /* galeri */
+        h += '<section class="iv-sec"><p class="iv-kicker">' + (t.galLabel || "Galeri Foto") + '</p><div class="iv-div"><span>\u2766</span></div><div class="iv-gal">';
+        t.gallery.forEach(function (g, i) {
+          h += '<figure' + (i === 0 ? ' class="wide"' : '') + '><img src="' + g.src + '" alt="" loading="lazy" style="object-position:' + (g.pos || "center") + '" /></figure>';
+        });
+        h += '</div></section>';
+        /* rsvp & ucapan */
+        h += '<section class="iv-sec"><p class="iv-kicker">RSVP &amp; Ucapan</p><div class="iv-div"><span>\u25C6</span></div><p>' + (t.rsvpIntro || "Kehadiran serta doa restu Bapak/Ibu/Saudara/i sangat berarti bagi kami.") + '</p>';
+        h += '<form class="iv-form"><label>Nama</label><input type="text" class="iv-f-name" placeholder="Nama kamu" autocomplete="name" /><label>Kehadiran</label><div class="iv-radio"><label><input type="radio" name="ivatt" value="Hadir" checked /> ' + (t.attLabel || "Insya Allah hadir") + '</label><label><input type="radio" name="ivatt" value="Berhalangan" /> Berhalangan</label></div><label>Ucapan &amp; doa</label><textarea class="iv-f-msg" placeholder="Tulis ucapan terbaikmu\u2026"></textarea><button class="iv-openbtn" type="submit">Kirim Ucapan</button></form>';
+        h += '<div class="iv-wishes">' + t.wishes.map(function (w) {
+          return '<div class="iv-wish"><b>' + w[0] + '</b><span class="tag">\u00B7 ' + w[1] + '</span><p>' + w[2] + '</p></div>';
+        }).join("") + '</div></section>';
+        /* amplop digital */
+        h += '<section class="iv-sec"><p class="iv-kicker">' + (t.ampLabel || "Amplop Digital") + '</p><div class="iv-div"><span>\u2766</span></div><p>' + (t.ampIntro || "Doa restu adalah hadiah terindah. Namun bila berkenan memberi tanda kasih, kami sediakan amplop digital:") + '</p>';
+        t.amplop.forEach(function (a) {
+          h += '<div class="iv-amp-card"><div class="bank">' + a.bank + '</div><div class="num">' + a.num + '</div><p>a.n. ' + a.name + '</p>' +
+            (mode === "full" ? '<button class="iv-btn2 iv-copy" type="button" data-copy="' + a.num.replace(/\s/g, "") + '">Salin Nomor</button>' : '<span class="iv-btn2">Salin Nomor</span>') + '</div>';
+        });
+        h += '</section>';
+        /* penutup */
+        h += '<section class="iv-sec iv-closing"><p>' + t.closing + '</p><h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>\u2766</span></div><p class="iv-note">Contoh undangan online \u2014 nama, tanggal, tempat &amp; foto dapat diganti sesuai acaramu.</p></section>';
+        h += '</div>';
+        return h;
+      }
+      function invHTML(t, mode) {
+        var inner = mode === "full" ? ivMainHTML(t, mode) + ivCoverHTML(t, mode) + '<div class="iv-toast" role="status"></div>' : ivCoverHTML(t, mode) + ivMainHTML(t, mode);
+        return '<div class="iv ' + t.flavor + (mode === "full" ? ' iv-full' : ' iv-thumbmode') + '" data-iso="' + t.iso + '" style="' + ivVars(t) + '">' + inner + '</div>';
+      }
+      function ivCdFill(root) {
+        if (!root) return;
+        var iso = root.getAttribute("data-iso"); if (!iso) return;
+        var diff = new Date(iso).getTime() - Date.now();
+        var d = 0, hh = 0, mm = 0, ss = 0;
+        if (diff > 0) { d = Math.floor(diff / 864e5); hh = Math.floor(diff / 36e5) % 24; mm = Math.floor(diff / 6e4) % 60; ss = Math.floor(diff / 1e3) % 60; }
+        function set(sel, v) { var el = root.querySelector(sel); if (el) el.textContent = v; }
+        function pad(v) { return (v < 10 ? "0" : "") + v; }
+        set("[data-cdd]", d); set("[data-cdh]", pad(hh)); set("[data-cdm]", pad(mm)); set("[data-cds]", pad(ss));
+        var done = root.querySelector(".iv-cddone");
+        if (done && diff <= 0) done.style.display = "block";
+      }
+      /* ---------- Thumbnail kartu: miniatur undangan jadi di panggung 430px ---------- */
+      var INV_W = 430;
+      function invThumbHTML(p) {
+        if (!INV_THEMES[p.id]) return "";
+        return '<div class="inv-thumb" data-pid="' + p.id + '"></div>';
+      }
+      function invScaleBox(box) {
+        var stage = box.querySelector(".ivq-stage"); if (!stage) return;
+        var w = box.clientWidth; if (!w) return;
+        stage.style.transform = "scale(" + (w / INV_W) + ")";
+      }
+      var invBusy = false;
+      function hydrateInvThumbs() {
+        if (invBusy) return;
+        var boxes = document.querySelectorAll(".inv-thumb[data-pid]:not([data-done])");
+        if (!boxes.length) return;
+        invBusy = true;
+        Array.prototype.forEach.call(boxes, function (box) {
+          var t = INV_THEMES[box.getAttribute("data-pid")];
+          if (!t) return;
+          box.setAttribute("data-done", "1");
+          var stage = document.createElement("div");
+          stage.className = "ivq-stage";
+          stage.setAttribute("aria-hidden", "true");
+          stage.innerHTML = invHTML(t, "thumb");
+          ivCdFill(stage.querySelector(".iv"));
+          try { stage.inert = true; } catch (e) {}
+          box.appendChild(stage);
+          invScaleBox(box);
+          if (window.requestAnimationFrame) requestAnimationFrame(function () { invScaleBox(box); });
+        });
+        invBusy = false;
+      }
+      function invScaleAll() {
+        Array.prototype.forEach.call(document.querySelectorAll(".inv-thumb[data-done]"), invScaleBox);
+      }
+      if (window.MutationObserver) {
+        var invObs = new MutationObserver(function () { hydrateInvThumbs(); });
+        invObs.observe(document.body, { childList: true, subtree: true });
+      }
+      document.addEventListener("DOMContentLoaded", function () { hydrateInvThumbs(); invScaleAll(); });
+      var invRzT = null;
+      window.addEventListener("resize", function () {
+        if (invRzT) clearTimeout(invRzT);
+        invRzT = setTimeout(invScaleAll, 120);
+      });
+      /* ---------- Pratinjau penuh: undangan jadinya yang bisa dijelajahi ---------- */
+      var invTimer = null, invPid = null;
+      function openInvPreview(pid) {
+        var t = INV_THEMES[pid]; if (!t) return;
+        if (typeof closeDetail === "function") closeDetail();
+        invPid = pid;
+        var p = prod(pid);
+        $("invTitle").textContent = "Contoh Undangan " + t.design;
+        $("invTag").textContent = p ? p.name : "";
+        $("invHead").style.background = "linear-gradient(120deg," + t.c.head2 + "," + t.c.head1 + ")";
+        var ob = $("invOrderBtn");
+        ob.style.background = t.c.btn; ob.style.color = t.c.btnink;
+        $("invStageWrap").style.background = t.c.bg2;
+        var root = $("invRoot");
+        root.innerHTML = invHTML(t, "full");
+        var iv = root.querySelector(".iv");
+        ivCdFill(iv);
+        if (invTimer) clearInterval(invTimer);
+        invTimer = setInterval(function () { ivCdFill(iv); }, 1000);
+        wireInv(iv);
+        $("invOverlay").classList.add("open");
+      }
+      function closeInvPreview() {
+        if (invTimer) { clearInterval(invTimer); invTimer = null; }
+        $("invOverlay").classList.remove("open");
+        $("invRoot").innerHTML = "";
+        invPid = null;
+      }
+      function wireInv(iv) {
+        var toastEl = iv.querySelector(".iv-toast"), toastT = null;
+        function showToast(msg) {
+          if (!toastEl) return;
+          toastEl.textContent = msg; toastEl.classList.add("show");
+          if (toastT) clearTimeout(toastT);
+          toastT = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+        }
+        var openBtn = iv.querySelector(".iv-cover .iv-openbtn");
+        if (openBtn) openBtn.addEventListener("click", function () {
+          iv.classList.add("opened");
+          var main = iv.querySelector(".iv-main"); if (main) main.scrollTop = 0;
+          setTimeout(function () { var cov = iv.querySelector(".iv-cover"); if (cov) cov.style.visibility = "hidden"; }, 1100);
+        });
+        var form = iv.querySelector(".iv-form");
+        if (form) form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = form.querySelector(".iv-f-name").value.trim();
+          var msg = form.querySelector(".iv-f-msg").value.trim();
+          var att = form.querySelector('input[name="ivatt"]:checked');
+          var attend = att ? att.value : "Hadir";
+          if (!name || !msg) { showToast("Isi nama dan ucapan dulu ya"); return; }
+          var wall = iv.querySelector(".iv-wishes");
+          var div = document.createElement("div"); div.className = "iv-wish";
+          var b = document.createElement("b"); b.textContent = name;
+          var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "\u00B7 " + attend;
+          var par = document.createElement("p"); par.textContent = msg;
+          div.appendChild(b); div.appendChild(tag); div.appendChild(par);
+          wall.insertBefore(div, wall.firstChild);
+          form.querySelector(".iv-f-msg").value = "";
+          showToast("Terima kasih! Ucapanmu tampil di contoh ini.");
+        });
+        Array.prototype.forEach.call(iv.querySelectorAll(".iv-copy"), function (btn) {
+          btn.addEventListener("click", function () {
+            var num = btn.getAttribute("data-copy") || "";
+            function done() { showToast("Nomor tersalin: " + num); }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(done, function () { showToast("Nomor: " + num); });
+            else showToast("Nomor: " + num);
+          });
+        });
+      }
+      $("invClose").addEventListener("click", closeInvPreview);
+      $("invOverlay").addEventListener("click", function (e) { if (e.target === this) closeInvPreview(); });
+      $("invOrderBtn").addEventListener("click", function () {
+        var pid = invPid; closeInvPreview(); if (pid) openDetail(pid);
+      });
       function renderChips() {
         var box = $("catChips"); box.innerHTML = "";
         chipCategories().forEach(function (c) {
@@ -7055,9 +7706,12 @@
           var card = document.createElement("div"); card.className = "card";
           var out = p.stock <= 0;
           var tinfo = THEME_LAYOUTS[p.id];
+          var invT = INV_THEMES[p.id];
           var phHTML = tinfo
             ? '<div class="ph">' + rsThumbHTML(p) + '</div>'
-            : '<div class="ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></div>';
+            : invT
+              ? '<div class="ph">' + invThumbHTML(p) + '</div>'
+              : '<div class="ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></div>';
           card.innerHTML =
             phHTML +
             '<div class="body">' +
@@ -7070,14 +7724,17 @@
               '<div class="stock' + (out ? " out" : "") + '">' + ((isAsk(p) || !isFisikProd(p)) ? "Bisa dipesan" : (out ? "Stok habis" : "Stok: " + p.stock)) + '</div>' +
               '<div class="add-btn"><button type="button" ' + (out ? "disabled" : "") + '>' + (out ? "Habis" : "+ Keranjang") + '</button></div>' +
               (EXAMPLE_STORES[p.id] ? '<button class="ex-btn" type="button">Lihat Toko Jadinya — ' + esc(EXAMPLE_STORES[p.id].name) + ' \u2192</button>' : '') +
+              (invT ? '<button class="ex-btn inv-ex-btn" type="button">Lihat Undangan Jadinya — ' + esc(invT.design) + ' \u2192</button>' : '') +
             '</div>';
           card.querySelector(".ph").addEventListener("click", function () { openDetail(p.id); });
           card.querySelector(".name").addEventListener("click", function () { openDetail(p.id); });
           card.querySelector(".name").style.cursor = "pointer";
           var btn = card.querySelector(".add-btn button");
           if (!out) btn.addEventListener("click", function () { addToCart(p.id, 1); });
-          var exb = card.querySelector(".ex-btn");
+          var exb = card.querySelector(".ex-btn:not(.inv-ex-btn)");
           if (exb) exb.addEventListener("click", function () { openStorePreview(p.id); });
+          var ivb = card.querySelector(".inv-ex-btn");
+          if (ivb) ivb.addEventListener("click", function () { openInvPreview(p.id); });
           catGrid.appendChild(card);
           });
         });
@@ -7117,7 +7774,9 @@
              yang branding-nya salah. Produk lain tetap pakai <img>. */
           var hcPh = THEME_LAYOUTS[p.id]
             ? '<span class="hc-ph">' + rsThumbHTML(p) + '</span>'
-            : '<span class="hc-ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></span>';
+            : INV_THEMES[p.id]
+              ? '<span class="hc-ph">' + invThumbHTML(p) + '</span>'
+              : '<span class="hc-ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></span>';
           card.innerHTML =
             hcPh +
             '<span class="hc-body">' +
@@ -7585,7 +8244,10 @@
       $("demoCartBtn").addEventListener("click", function () { demo.view = "cart"; renderDemo(); });
       $("demoOverlay").addEventListener("click", function (e) { if (e.target === this) closeDemo(); });
       $("detailExampleBtn").addEventListener("click", function () {
-        if (typeof detailPid !== "undefined" && detailPid) openStorePreview(detailPid);
+        if (typeof detailPid !== "undefined" && detailPid) {
+          if (INV_THEMES[detailPid]) openInvPreview(detailPid);
+          else openStorePreview(detailPid);
+        }
       });
       $("searchInput").addEventListener("input", function (e) {
         searchText = e.target.value.trim().toLowerCase(); renderGrid();
@@ -7711,10 +8373,15 @@
         var p = prod(pid); if (!p) return;
         detailPid = pid; detailQty = 1;
         var tinfo2 = THEME_LAYOUTS[p.id];
+        var invT2 = INV_THEMES[p.id];
         if (tinfo2) {
           $("detailImg").classList.add("hidden");
           var dm = $("detailMock"); dm.classList.remove("hidden"); dm.innerHTML = rsThumbHTML(p);
           $("detailLayout").innerHTML = '<span class="layout-tag">Layout: ' + esc(tinfo2.label) + '</span>';
+        } else if (invT2) {
+          $("detailImg").classList.add("hidden");
+          var dm2 = $("detailMock"); dm2.classList.remove("hidden"); dm2.innerHTML = invThumbHTML(p);
+          $("detailLayout").innerHTML = '<span class="layout-tag">Tema Undangan: ' + esc(invT2.design) + '</span>';
         } else {
           $("detailImg").classList.remove("hidden");
           $("detailMock").classList.add("hidden"); $("detailMock").innerHTML = "";
@@ -7733,8 +8400,9 @@
         }
         $("detailStock").textContent = isFisikProd(p) ? "THRIFTING — KONDISI BAIK: ini barang thrifting pilihan yang sudah diseleksi, kondisinya Kondisi Baik. Tanyakan dulu detail kondisi & foto aslinya lewat WhatsApp sebelum memesan. Barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, pengiriman bisa ke mana saja di seluruh Indonesia. " + (isAsk(p) ? "Harga barang ini masih Tanya Harga: masukkan ke keranjang lalu checkout — ongkir paket kiriman tampil di keranjang/checkout, harga barang dikonfirmasi penjual sebelum kamu membayar." : "Harga barang ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — masukkan ke keranjang lalu checkout, totalnya langsung terhitung otomatis bersama ongkir paket kiriman di keranjang/checkout.") + " Nomor resi muncul di Riwayat Pesanan setelah paketmu dikirim." : (isAsk(p) ? "Jasa ini bisa dipesan kapan saja. Masukkan ke keranjang, lalu checkout untuk kirim bahan (data/foto/file) — harganya masih Tanya Harga, dikonfirmasi penjual." : "Harga jasa ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — totalnya langsung terhitung otomatis di keranjang & checkout. Stok: " + (p.stock > 0 ? "tersedia" : "sedang habis") + ".");
         var exd = EXAMPLE_STORES[p.id];
-        $("detailExample").classList.toggle("hidden", !exd);
+        $("detailExample").classList.toggle("hidden", !(exd || invT2));
         if (exd) $("detailExampleBtn").textContent = "Lihat Toko Jadinya — " + exd.name + " \u2192";
+        else if (invT2) $("detailExampleBtn").textContent = "Lihat Undangan Jadinya — " + invT2.design + " \u2192";
         $("qtyVal").textContent = "1";
         $("detailAdd").disabled = p.stock <= 0;
         $("detailAdd").textContent = p.stock <= 0 ? "Stok Habis" : "+ Keranjang";
