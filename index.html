@@ -1135,7 +1135,7 @@
          di items[].hasil — dan juga items[].hasil2 bila ada (File Hasil 2,
          mis. Excel + PDF): tiap file dapat tombolnya sendiri. Barang
          thrifting tidak pernah menampilkannya. */
-      .order-items .oi-hasil { display: block; padding: 2px 0 8px 54px; }
+      .order-items .oi-hasil { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 2px 0 8px 54px; }
       .oi-hasil-link {
         display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
         background: var(--brand-soft); border: 1.5px solid var(--brand); color: var(--brand-dark);
@@ -1143,6 +1143,11 @@
         text-decoration: none; min-height: 34px; overflow-wrap: anywhere; cursor: pointer;
       }
       .oi-hasil-link:active { background: #d3ddf0; transform: scale(.97); }
+      .oi-hasil-dl {
+        background: linear-gradient(180deg, #f0d47a 0%, var(--gold) 100%); border-color: var(--gold-dark); color: #241a02;
+        box-shadow: 0 2px 8px rgba(201, 162, 39, .28);
+      }
+      .oi-hasil-dl:active { background: linear-gradient(180deg, #dcbc55, #b28e1f); }
       /* Tombol "Detail" kecil di ujung kanan tiap baris barang (kartu Riwayat
          yang diperluas & halaman Detail Pesanan): diklik membuka panel
          detail khusus barang itu tepat di bawah barisnya, diklik lagi
@@ -4091,14 +4096,16 @@
       var hasilPrintMap = {};
       function hasilFileBtnHtml(h, slotLabel) {
         var label = "Cetak File" + (slotLabel ? " " + slotLabel : "") + (h.name ? " — " + esc(h.name) : "");
+        var dlLabel = "Unduh" + (slotLabel ? " " + slotLabel : "") + (h.name ? " — " + esc(h.name) : "");
         var icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+        var dlIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
         if (h.data) {
           var hpId = "hp" + (++hasilPrintSeq);
           hasilPrintMap[hpId] = { data: h.data, name: h.name || "file-hasil" };
-          return '<div class="oi-hasil"><button type="button" class="oi-hasil-link" data-cetak-hasil="' + hpId + '">' + icon + label + "</button></div>";
+          return '<div class="oi-hasil"><button type="button" class="oi-hasil-link" data-cetak-hasil="' + hpId + '">' + icon + label + '</button><button type="button" class="oi-hasil-link oi-hasil-dl" data-unduh-hasil="' + hpId + '">' + dlIcon + dlLabel + "</button></div>";
         }
         if (h.url) {
-          return '<div class="oi-hasil"><a class="oi-hasil-link" href="' + esc(h.url) + '" target="_blank" rel="noopener">' + icon + label + "</a></div>";
+          return '<div class="oi-hasil"><a class="oi-hasil-link" href="' + esc(h.url) + '" target="_blank" rel="noopener">' + icon + label + '</a><a class="oi-hasil-link oi-hasil-dl" href="' + esc(h.url) + '" target="_blank" rel="noopener">' + dlIcon + dlLabel + "</a></div>";
         }
         return "";
       }
@@ -4154,6 +4161,46 @@
         if (!ent) return;
         e.preventDefault();
         openHasilPrint(ent);
+      });
+      /* Unduh file hasil langsung ke perangkat pembeli dengan nama file
+         aslinya — tanpa membuka penampil dokumen. Data URL diubah jadi
+         Blob lalu diunduh lewat tautan download; bila gagal, jatuh
+         kembali ke tautan data URL dengan atribut download. */
+      function downloadHasilFile(ent) {
+        if (!ent || !ent.data) return;
+        var fname = ent.name || "file-hasil";
+        try {
+          var parts = String(ent.data).split(",");
+          var mime = (parts[0].match(/data:([^;]+)/) || [])[1] || "application/octet-stream";
+          var bin = atob(parts.slice(1).join(","));
+          var bytes = new Uint8Array(bin.length);
+          for (var bi2 = 0; bi2 < bin.length; bi2++) bytes[bi2] = bin.charCodeAt(bi2);
+          var blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+          var da = document.createElement("a");
+          da.href = blobUrl;
+          da.download = fname;
+          document.body.appendChild(da);
+          da.click();
+          da.remove();
+          setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (err) {} }, 4000);
+        } catch (err) {
+          var da2 = document.createElement("a");
+          da2.href = ent.data;
+          da2.download = fname;
+          document.body.appendChild(da2);
+          da2.click();
+          da2.remove();
+        }
+        try { if (typeof toast === "function") toast("File \"" + fname + "\" mulai diunduh."); } catch (err2) {}
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var btn = (t && t.closest) ? t.closest("[data-unduh-hasil]") : null;
+        if (!btn) return;
+        var ent = hasilPrintMap[btn.getAttribute("data-unduh-hasil")];
+        if (!ent) return;
+        e.preventDefault();
+        downloadHasilFile(ent);
       });
       /* Satu baris item pesanan dengan thumbnail produk di samping nama × qty dan harga.
          Dipakai kartu Riwayat, halaman Detail Pesanan & layar Ringkasan Pesanan.
