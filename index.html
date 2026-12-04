@@ -276,7 +276,7 @@
       button { cursor: pointer; }
       button, [role="button"], select, input:not([type="checkbox"]), textarea { min-height: 2.25rem; }
       img { display: block; max-width: 100%; }
-      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 96px; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 112px; }
 
       /* ---------- Header ---------- */
       header.topbar {
@@ -2717,17 +2717,16 @@
         box-shadow: 0 -4px 18px rgba(10, 25, 50, .25);
       }
       nav.bottomnav button {
-        flex: 1; min-width: 0; background: none; border: none; min-height: 62px;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        flex: 1; min-width: 0; background: none; border: none; min-height: 78px;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px;
         font-size: .8rem; font-weight: 600; color: rgba(226, 234, 248, .75); position: relative;
-        padding: 8px 4px; white-space: nowrap;
+        padding: 9px 4px 8px; white-space: nowrap; line-height: 1.2; text-align: center;
       }
-      /* Label panjang "Menunggu Verifikasi" di navigasi bawah tetap SATU baris,
-         sejajar dengan label lain — fontnya diperkecil khusus tombol ini. */
-      nav.bottomnav button#bnavPending { font-size: .64rem; letter-spacing: -.02em; padding: 8px 1px; }
-      @media (max-width: 360px) {
-        nav.bottomnav button#bnavPending { font-size: .6rem; }
-      }
+      /* Label panjang "Menunggu Verifikasi" tampil DUA baris ("Menunggu" di atas,
+         "Verifikasi" di bawah) dengan ukuran huruf yang sama (.8rem) seperti
+         label lain, rata tengah di bawah ikon jam — tidak diperkecil. */
+      nav.bottomnav button#bnavPending { white-space: normal; }
+      nav.bottomnav button#bnavPending .bnav-lbl { display: block; text-align: center; line-height: 1.2; white-space: normal; }
       nav.bottomnav button.active { color: #f5d97e; font-weight: 800; }
       nav.bottomnav button:active { background: rgba(255, 255, 255, .08); }
       nav.bottomnav .bnav-badge {
@@ -2742,7 +2741,7 @@
       /* ---------- Live Chat melayang + stiker Selamat Berbelanja ---------- */
       .chat-fab-wrap {
         position: fixed; right: 14px; z-index: 56;
-        bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 14px);
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px) + 14px);
         display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
         pointer-events: none;
       }
@@ -3499,7 +3498,7 @@
       </button>
       <button type="button" id="bnavPending">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        <span class="bnav-lbl">Menunggu Verifikasi<span class="bnav-count hidden" id="bnavPendingCount"></span></span>
+        <span class="bnav-lbl">Menunggu<br />Verifikasi<span class="bnav-count hidden" id="bnavPendingCount"></span></span>
       </button>
       <button type="button" id="bnavHistory">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
