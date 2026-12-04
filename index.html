@@ -1113,7 +1113,9 @@
          Pamflet / Edit Foto maupun jasa WhatsApp: CV, PPT, Olah Data,
          Transkrip, Toko Online): tampil di bawah baris barangnya hanya bila
          status barang itu Selesai dan pemilik sudah melampirkan file hasil
-         di items[].hasil. Barang thrifting tidak pernah menampilkannya. */
+         di items[].hasil — dan juga items[].hasil2 bila ada (File Hasil 2,
+         mis. Excel + PDF): tiap file dapat tombolnya sendiri. Barang
+         thrifting tidak pernah menampilkannya. */
       .order-items .oi-hasil { display: block; padding: 2px 0 8px 54px; }
       .oi-hasil-link {
         display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
@@ -3966,7 +3968,14 @@
         return WA_SERVICE_CATS.indexOf(itemCatOf(it)) >= 0;
       }
       /* Baris "Cetak File" di bawah barang: dibaca dari
-         items[].hasil = {name, data, url} yang dilampirkan pemilik.
+         items[].hasil = {name, data, url} yang dilampirkan pemilik, dan
+         kini juga items[].hasil2 = {name, data, url} — File Hasil 2
+         (mis. pemilik mengirim hasil dalam 2 format: Excel dan PDF).
+         Bila kedua file ada, keduanya tampil — masing-masing dengan
+         nama filenya dan tombol unduhnya sendiri ("Cetak File Hasil 1"
+         / "Cetak File Hasil 2") — jadi pembeli tinggal mengunduh
+         keduanya. Bila hanya satu file yang ada, tampil satu saja
+         seperti sebelumnya (tanpa nomor).
          Tampil HANYA bila barangnya jasa online — Undangan / Pamflet /
          Edit Foto maupun jasa WhatsApp (CV, PPT, Olah Data, Transkrip,
          Toko Online) — status barang itu "Selesai", dan file/tautannya
@@ -3979,12 +3988,8 @@
          sebelumnya. */
       var hasilPrintSeq = 0;
       var hasilPrintMap = {};
-      function itemHasilHtml(it, o) {
-        var h = it && it.hasil;
-        if (!h || typeof h !== "object") return "";
-        if (!isFileResultItem(it) && !isWaServiceItem(it)) return "";
-        if (itemStatusOf(it, o || null) !== "Selesai") return "";
-        var label = "Cetak File" + (h.name ? " — " + esc(h.name) : "");
+      function hasilFileBtnHtml(h, slotLabel) {
+        var label = "Cetak File" + (slotLabel ? " " + slotLabel : "") + (h.name ? " — " + esc(h.name) : "");
         var icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
         if (h.data) {
           var hpId = "hp" + (++hasilPrintSeq);
@@ -3995,6 +4000,21 @@
           return '<div class="oi-hasil"><a class="oi-hasil-link" href="' + esc(h.url) + '" target="_blank" rel="noopener">' + icon + label + "</a></div>";
         }
         return "";
+      }
+      function itemHasilHtml(it, o) {
+        if (!it) return "";
+        if (!isFileResultItem(it) && !isWaServiceItem(it)) return "";
+        if (itemStatusOf(it, o || null) !== "Selesai") return "";
+        var files = [];
+        if (it.hasil && typeof it.hasil === "object" && (it.hasil.data || it.hasil.url)) files.push(it.hasil);
+        if (it.hasil2 && typeof it.hasil2 === "object" && (it.hasil2.data || it.hasil2.url)) files.push(it.hasil2);
+        if (!files.length) return "";
+        var multi = files.length > 1;
+        var out = "";
+        for (var fi = 0; fi < files.length; fi++) {
+          out += hasilFileBtnHtml(files[fi], multi ? "Hasil " + (fi + 1) : "");
+        }
+        return out;
       }
       /* Buka file hasil (data URL base64 gambar/PDF) dalam tampilan cetak:
          data diubah jadi Blob lalu dibuka di tab baru sebagai tampilan
