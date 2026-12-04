@@ -844,6 +844,25 @@
       .addr-warn p { margin: 0 0 7px; }
       .addr-warn p:last-child { margin-bottom: 0; }
       .addr-warn b { color: #7a4d00; }
+      /* Kotak peringatan penipuan — checkout (versi penuh) & langkah upload
+         bukti bayar di Ringkasan / tab Menunggu Verifikasi (versi singkat).
+         Merah tegas supaya jelas terlihat, tapi ukurannya mengikuti kotak
+         peringatan lain yang sudah ada (addr-warn / ongkir-notice). */
+      .fraud-warn {
+        display: flex; gap: 10px; align-items: flex-start;
+        background: var(--danger-soft); border: 2px solid var(--danger); border-radius: 12px;
+        padding: 12px 14px; margin-top: 14px;
+        font-size: .93rem; line-height: 1.55; color: #6d1a10; font-weight: 600;
+      }
+      .fraud-warn .fw-ic { flex: none; color: var(--danger); margin-top: 2px; }
+      .fraud-warn b { color: #8b1e12; }
+      .fraud-warn-short {
+        display: flex; gap: 7px; align-items: flex-start;
+        margin-top: 10px; background: var(--danger-soft); border: 1px solid var(--danger);
+        border-radius: 9px; padding: 8px 11px;
+        font-size: .87rem; font-weight: 700; line-height: 1.5; color: #6d1a10;
+      }
+      .fraud-warn-short svg { flex: none; color: var(--danger); margin-top: 2px; }
       /* Form alamat berstruktur (khusus barang fisik/thrifting).
          Tiap pasangan kolom (Kecamatan|Desa, Kode pos|Nomor HP) dibungkus
          .addr-pair: satu baris grid sendiri yang tingginya sama untuk kedua
@@ -2972,6 +2991,10 @@
               <span class="on-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span>
               <span>Ongkos kirim (ongkir) <b>ditanggung oleh pembeli</b> dan <b>sudah termasuk dalam Total Keseluruhan</b> di atas.</span>
             </div>
+            <div class="fraud-warn" role="note">
+              <span class="fw-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+              <span><b>Peringatan:</b> Dilarang memalsukan bukti pembayaran atau data pesanan. Pemalsuan adalah penipuan — nomor yang terbukti memalsukan akan diblokir dan tidak dapat memesan lagi di toko ini.</span>
+            </div>
             <button class="btn wa" type="submit" style="margin-top:14px">
               Buat Pesanan
             </button>
@@ -3007,6 +3030,10 @@
             Upload Bukti Pembayaran
           </div>
           <p class="hint" style="margin-top:6px">Sudah transfer sesuai total di atas? Pilih foto/screenshot buktinya di sini, lalu ketuk tombol <b>Kirim</b> — bukti baru benar-benar terkirim ke penjual setelah kamu mengetuk <b>Kirim</b>, dan saat itulah status pesananmu berubah jadi <b>Menunggu Verifikasi</b>. Bukti diperiksa penjual di Panel Penjual, jadi kamu <b>tidak perlu mengirim bukti lewat WhatsApp</b>. Belum transfer? Bayar dulu paling lambat 1×24 jam sejak pesanan dibuat, lalu kirim buktinya di sini — atau nanti lewat tombol Upload Bukti Pembayaran di kartu pesananmu di tab Menunggu Pembayaran.</p>
+          <div class="fraud-warn-short" role="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span>Upload bukti bayar yang asli. Bukti palsu akan ditolak dan nomor diblokir.</span>
+          </div>
           <div class="pu-row" id="summaryProofEmpty">
             <button class="btn ghost small" type="button" id="summaryProofBtn">Pilih Foto Bukti</button>
             <span class="pu-status">Belum ada bukti dilampirkan</span>
@@ -5045,6 +5072,13 @@
            disembunyikan — Ganti Foto ada di pratinjau ini. */
         var stagedBox = null;
         if (ps !== "Sudah Bayar" && (!o.proof || ps === "Belum Bayar")) {
+          /* Peringatan singkat anti-bukti-palsu, tepat di atas langkah
+             upload bukti bayar kartu ini (pratinjau bukti terpilih /
+             tombol Upload Bukti Pembayaran di bawahnya). */
+          var fwarn = document.createElement("div");
+          fwarn.className = "fraud-warn-short"; fwarn.setAttribute("role", "note");
+          fwarn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Upload bukti bayar yang asli. Bukti palsu akan ditolak dan nomor diblokir.</span>';
+          card.appendChild(fwarn);
           stagedBox = buildStagedProofBox(o);
           if (stagedBox) card.appendChild(stagedBox);
         }
