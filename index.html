@@ -308,7 +308,7 @@
       .land-main-overlay p { margin: 0 0 10px; font-size: .82rem; line-height: 1.45; color: rgba(255,255,255,.92); }
       .land-cta { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--brand-dark); font-weight: 800; font-size: .82rem; padding: 7px 14px; border-radius: 999px; text-decoration: none; min-height: 34px; }
       .land-cta:active { transform: scale(.97); }
-      .land-side { display: grid; grid-template-rows: 1fr auto; gap: 10px; min-width: 0; }
+      .land-side { display: grid; align-content: start; gap: 10px; min-width: 0; }
       .land-promo { background: linear-gradient(120deg, #0a1c3f, #143a7d 60%, #1d4fa1); color: #fff; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
       .land-promo strong { font-size: 1.02rem; line-height: 1.25; }
       .land-promo span { font-size: .8rem; line-height: 1.45; color: rgba(255,255,255,.92); }
@@ -2644,10 +2644,6 @@
             </div>
           </div>
           <div class="land-side">
-            <div class="land-promo thrift">
-              <strong>Pakaian &amp; Aksesoris Thrifting</strong>
-              <span>Koleksi pakaian &amp; aksesoris thrifting pilihan berkualitas, dan lain-lain — semuanya pilihan dengan Kondisi Baik. Harganya bersahabat dan ramah di kantong. Dikirim ke mana saja di seluruh Indonesia. Silakan tanyakan detail &amp; foto aslinya dulu sebelum memesan.</span>
-            </div>
             <div class="land-minirow">
               <div class="land-mini">
                 <div class="land-stars" role="img" aria-label="Rating layanan bintang lima">★★★★★</div>
@@ -2661,6 +2657,19 @@
             </div>
           </div>
         </div>
+        <!-- ============ CAROUSEL JASA TERBARU DI HOME (di posisi bekas banner thrifting) ============ -->
+        <div class="home-carousel" id="homeCarousel">
+          <div class="hc-head">
+            <h2>Lanjut cek ini, yuk</h2>
+            <span class="hc-hint">Geser ke kiri / kanan</span>
+            <div class="hc-nav">
+              <button type="button" id="hcPrev" aria-label="Geser daftar jasa ke kiri">‹</button>
+              <button type="button" id="hcNext" aria-label="Geser daftar jasa ke kanan">›</button>
+            </div>
+          </div>
+          <div class="hc-track" id="homeCarouselTrack" aria-label="Daftar jasa terbaru — geser untuk melihat jasa lainnya"></div>
+        </div>
+        <div style="margin-top:14px;text-align:center"><button class="btn" type="button" id="homeToShopBtn" style="width:100%;max-width:520px">Lihat Semua Jasa &amp; Barang di Belanja <span aria-hidden="true">→</span></button></div>
         <div class="fisik-hero" id="fisikHero">
           <div class="fisik-hero-body">
             <div class="fisik-hero-kicker">Baru — Koleksi Thrifting Pilihan</div>
@@ -2711,19 +2720,6 @@
             </div>
           </div>
         </div>
-        <!-- ============ CAROUSEL JASA TERBARU DI HOME ============ -->
-        <div class="home-carousel" id="homeCarousel">
-          <div class="hc-head">
-            <h2>Lanjut cek ini, yuk</h2>
-            <span class="hc-hint">Geser ke kiri / kanan</span>
-            <div class="hc-nav">
-              <button type="button" id="hcPrev" aria-label="Geser daftar jasa ke kiri">‹</button>
-              <button type="button" id="hcNext" aria-label="Geser daftar jasa ke kanan">›</button>
-            </div>
-          </div>
-          <div class="hc-track" id="homeCarouselTrack" aria-label="Daftar jasa terbaru — geser untuk melihat jasa lainnya"></div>
-        </div>
-        <div style="margin-top:14px;text-align:center"><button class="btn" type="button" id="homeToShopBtn" style="width:100%;max-width:520px">Lihat Semua Jasa &amp; Barang di Belanja <span aria-hidden="true">→</span></button></div>
       </section>
 
       <!-- ============ BELANJA — katalog saja, tanpa iklan/promo ============ -->
