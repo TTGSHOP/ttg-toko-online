@@ -9846,11 +9846,6 @@
             ivb.addEventListener("click", function () { openInvoice(o); });
             foot.appendChild(ivb);
           }
-          var dtb = document.createElement("button");
-          dtb.type = "button"; dtb.className = "btn small";
-          dtb.textContent = "Lihat Detail";
-          dtb.addEventListener("click", function () { openOrderDetail(o); });
-          foot.appendChild(dtb);
           card.querySelector(".order-body").appendChild(foot);
           list.appendChild(card);
         });
