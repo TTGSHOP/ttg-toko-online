@@ -555,6 +555,32 @@
       .cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 14px 0 8px; }
       .cat-head h2 { font-size: 1.18rem; margin: 0; letter-spacing: -.01em; }
       .cat-head span { font-size: .83rem; color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+      /* ---------- Kelompok katalog per kategori (halaman Belanja) ----------
+         Katalog dirapikan per kategori yang dijual toko: tiap kategori
+         punya judul bagiannya sendiri (nama kategori + jumlah item) dan
+         barang-barangnya tampil dalam grid di bawah judul itu. Judul
+         diberi garis emas di bawahnya + penanda belah ketupat emas —
+         motif yang sama seperti daftar Tentang Kami — supaya batas antar
+         kategori jelas terlihat saat halaman digulir. Bagian Thrifting
+         memakai aksen cokelat khas thrifting. */
+      .shop-group { margin-top: 4px; }
+      .shop-group + .shop-group { margin-top: 28px; }
+      .shop-group-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+        margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--gold);
+      }
+      .shop-group-head h3 {
+        font-size: 1.12rem; margin: 0; letter-spacing: -.01em; color: var(--brand-dark);
+        display: flex; align-items: center; gap: 9px; min-width: 0;
+      }
+      .shop-group-head h3::before {
+        content: ""; flex: none; width: 9px; height: 9px; border-radius: 2px;
+        background: var(--gold); transform: rotate(45deg);
+      }
+      .shop-group-head span { font-size: .82rem; color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+      .shop-group.is-thrift .shop-group-head { border-bottom-color: #a3540a; }
+      .shop-group.is-thrift .shop-group-head h3 { color: #7e3f06; }
+      .shop-group.is-thrift .shop-group-head h3::before { background: #a3540a; }
       /* Catatan kebijakan revisi — khusus Jasa Online, tampil di katalog */
       .rev-note {
         display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
@@ -2709,7 +2735,10 @@
         <div class="cat-head" id="katalogJasa"><h2>Katalog Jasa &amp; Barang</h2><span id="prodCount"></span></div>
         <div class="rev-note" id="catalogRevNote" role="note"><span class="rev-tag">Jasa Online</span><span>Revisi hanya 3x (Diharapkan saat mengirim data tidak ada yang salah)</span></div>
         <div class="subchips hidden" id="thriftSubChips" role="group" aria-label="Sub-kategori Thrifting"></div>
-        <div class="grid" id="productGrid"></div>
+        <!-- Katalog dikelompokkan per kategori: renderGrid() mengisi wadah
+             ini dengan satu bagian per kategori (judul kategori + grid
+             barangnya), mengikuti urutan kategori yang dijual toko. -->
+        <div id="productGrid"></div>
         <div class="empty hidden" id="shopEmpty">
           <div class="big">🔍</div>
           Produk tidak ditemukan. Coba kata kunci atau kategori lain.
@@ -6653,17 +6682,46 @@
         schedulePersist();
         var grid = $("productGrid"); grid.innerHTML = "";
         var headH2 = document.querySelector("#katalogJasa h2");
-        if (headH2) headH2.textContent = activeCat === "Thrifting" ? "Thrifting" : "Katalog Jasa & Barang";
+        if (headH2) headH2.textContent = "Katalog Jasa & Barang";
         /* Notif revisi khusus Jasa Online — tidak boleh tampil saat
            katalog sedang menyaring Thrifting (barang fisik, bukan jasa) */
         var revNote = $("catalogRevNote");
         if (revNote) revNote.classList.toggle("hidden", activeCat === "Thrifting");
-        var shown = 0;
-        products.forEach(function (p) {
-          if (activeCat !== "Semua" && p.cat !== activeCat) return;
-          if (activeCat === "Thrifting" && activeThriftSub !== "Semua" && p.sub !== activeThriftSub) return;
+        /* Katalog DIRAPIKAN PER KATEGORI: barang yang lolos saringan
+           (chip kategori + sub-kategori Thrifting + kata pencarian)
+           dikelompokkan menurut kategorinya, lalu tiap kategori digambar
+           sebagai bagiannya sendiri — judul kategori + jumlah item, baru
+           grid barang-barangnya di bawah judul itu. Urutan bagian mengikuti
+           urutan kategori yang dijual toko (CATEGORIES: CV, Undangan,
+           Pamflet, Olah Data, Transkrip, PPT, Edit Foto, Toko Online,
+           Thrifting); kategori lain yang mungkin ada di katalog menyusul
+           di belakang sesuai urutan kemunculannya. Chip kategori tetap
+           menyaring seperti biasa: memilih satu chip = hanya bagian
+           kategori itu yang tampil. */
+        var visible = products.filter(function (p) {
+          if (activeCat !== "Semua" && p.cat !== activeCat) return false;
+          if (activeCat === "Thrifting" && activeThriftSub !== "Semua" && p.sub !== activeThriftSub) return false;
           if (searchText && p.name.toLowerCase().indexOf(searchText) === -1 &&
-              p.desc.toLowerCase().indexOf(searchText) === -1) return;
+              p.desc.toLowerCase().indexOf(searchText) === -1) return false;
+          return true;
+        });
+        var catOrder = [];
+        CATEGORIES.forEach(function (c) { if (c !== "Semua") catOrder.push(c); });
+        visible.forEach(function (p) { if (catOrder.indexOf(p.cat) === -1) catOrder.push(p.cat); });
+        var shown = 0;
+        catOrder.forEach(function (cat) {
+          var items = visible.filter(function (p) { return p.cat === cat; });
+          if (!items.length) return;
+          var sec = document.createElement("section");
+          sec.className = "shop-group" + (cat === "Thrifting" ? " is-thrift" : "");
+          sec.setAttribute("aria-label", "Kategori " + cat);
+          var gHead = document.createElement("div"); gHead.className = "shop-group-head";
+          gHead.innerHTML = "<h3>" + esc(cat) + "</h3><span>" + items.length + " item</span>";
+          sec.appendChild(gHead);
+          var catGrid = document.createElement("div"); catGrid.className = "grid";
+          sec.appendChild(catGrid);
+          grid.appendChild(sec);
+          items.forEach(function (p) {
           shown++;
           var card = document.createElement("div"); card.className = "card";
           var out = p.stock <= 0;
@@ -6691,7 +6749,8 @@
           if (!out) btn.addEventListener("click", function () { addToCart(p.id, 1); });
           var exb = card.querySelector(".ex-btn");
           if (exb) exb.addEventListener("click", function () { openStorePreview(p.id); });
-          grid.appendChild(card);
+          catGrid.appendChild(card);
+          });
         });
         $("shopEmpty").classList.toggle("hidden", shown > 0);
         $("prodCount").textContent = shown + " item tampil";
