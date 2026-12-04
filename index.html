@@ -10702,6 +10702,74 @@
           return rpcData(sb.rpc("store_chat_leave_queue", { p_thread_id: threadId, p_buyer_token: buyerToken }));
         }
       };
+      /* ---------- Penghitung pengunjung (store_visits) ----------
+         Setiap toko dibuka, catat 1 kunjungan ke tabel store_visits:
+         view = halaman yang dibuka (mis. "home"/"shop"), device_key =
+         buyer_token (id perangkat anonim yang sama seperti pesanan),
+         visited_at terisi otomatis di server. Satu perangkat dihitung
+         MAKSIMAL 1x per hari: penanda localStorage per tanggal
+         ("ttg:store_visit:<YYYY-MM-DD>") mencegah refresh berulang
+         menggelembungkan hitungan. Pencatatan berjalan DIAM-DIAM di
+         latar belakang (ditunda sampai toko selesai digambar, tanpa
+         await, tanpa tampilan apa pun ke pembeli) dan SEMUA kegagalan
+         (offline, tabel/RLS belum siap, localStorage penuh, dll.)
+         ditelan diam-diam — toko tetap jalan normal. Bila kirimnya
+         gagal, penanda hari ini dilepas supaya kunjungan berikutnya
+         di hari yang sama masih bisa tercatat. */
+      (function recordStoreVisit() {
+        try {
+          if (!sb) return;
+          var nowD = new Date();
+          var today = nowD.getFullYear() + "-" + String(nowD.getMonth() + 1).padStart(2, "0") + "-" + String(nowD.getDate()).padStart(2, "0");
+          var markKey = "ttg:store_visit:" + today;
+          try {
+            if (window.localStorage.getItem(markKey) === "1") return;
+            /* Bersihkan penanda hari-hari sebelumnya (tidak menumpuk). */
+            var stale = [];
+            for (var li = 0; li < window.localStorage.length; li++) {
+              var lk = window.localStorage.key(li);
+              if (lk && lk.indexOf("ttg:store_visit:") === 0 && lk !== markKey) stale.push(lk);
+            }
+            stale.forEach(function (k) { try { window.localStorage.removeItem(k); } catch (e) {} });
+            window.localStorage.setItem(markKey, "1");
+          } catch (e) { return; }
+          /* Halaman yang dibuka: bila layar sambutan akan tampil, toko
+             selalu dibuka di Home. Selain itu ikuti posisi tampilan
+             terakhir yang dipulihkan (penanda awal <head> / simpanan
+             tampilan), dengan cadangan "home". */
+          var viewName = "home";
+          try {
+            if (!window.__ttgSplashWillShow) {
+              var cand = null;
+              if (window.__ttgEarlyView && typeof window.__ttgEarlyView.view === "string") cand = window.__ttgEarlyView.view;
+              if (!cand) {
+                var rawV = window.localStorage.getItem("ttg:v1:tampilan");
+                if (rawV) { var pv = JSON.parse(rawV); if (pv && typeof pv.view === "string") cand = pv.view; }
+              }
+              var allowed = { home: 1, shop: 1, cart: 1, pending: 1, history: 1, faq: 1, about: 1, orderdetail: 1, ordersummary: 1 };
+              if (cand && allowed[cand]) viewName = cand;
+            }
+          } catch (e) { viewName = "home"; }
+          var sendVisit = function () {
+            try {
+              if (!sb) return;
+              var req = sb.from("store_visits").insert({ view: viewName, device_key: buyerToken });
+              if (req && typeof req.then === "function") {
+                req.then(function (res) {
+                  if (res && res.error) { try { window.localStorage.removeItem(markKey); } catch (e) {} }
+                }, function () { try { window.localStorage.removeItem(markKey); } catch (e) {} });
+              }
+            } catch (e) { try { window.localStorage.removeItem(markKey); } catch (e2) {} }
+          };
+          /* Tunda sampai toko selesai digambar supaya tidak memperlambat
+             buka toko; pencatatan tidak pernah ditunggu siapa pun. */
+          if (typeof window.requestIdleCallback === "function") {
+            window.requestIdleCallback(function () { setTimeout(sendVisit, 400); }, { timeout: 2500 });
+          } else {
+            setTimeout(sendVisit, 1200);
+          }
+        } catch (e) {}
+      })();
       var sbReady = false;
       var syncTimer = null;
       var syncBusy = false;
