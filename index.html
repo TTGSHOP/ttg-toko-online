@@ -3047,7 +3047,7 @@
           </div>
         </div>
         <!-- ============ CAROUSEL JASA TERBARU DI HOME (di posisi bekas banner thrifting) ============ -->
-        <div class="home-carousel" id="homeCarousel">
+        <div class="home-carousel hidden" id="homeCarousel">
           <div class="hc-head">
             <h2>Lanjut cek ini, yuk</h2>
             <span class="hc-hint">Geser ke kiri / kanan</span>
@@ -7529,6 +7529,18 @@
         var done = root.querySelector(".iv-cddone");
         if (done && diff <= 0) done.style.display = "block";
       }
+      /* SATU sumber tanggal + SATU fungsi hitung untuk semua hitung mundur
+         undangan di halaman ini: tanggal target selalu INV_THEMES[pid].iso
+         yang tertulis sebagai data-iso pada elemen .iv, dan ticker tunggal
+         ini mengisi ulang SEMUA tampilan undangan — pratinjau kartu katalog,
+         kartu carousel, mock di detail produk, dan dialog "Lihat Undangan
+         Jadinya" — lewat ivCdFill yang sama setiap detik. Angka hari di
+         kartu pun selalu persis sama dengan angka di dialog, tidak bisa
+         tertinggal dari pengisian satu kali saat kartu pertama dirender. */
+      function ivCdTickAll() {
+        Array.prototype.forEach.call(document.querySelectorAll(".iv[data-iso]"), function (el) { ivCdFill(el); });
+      }
+      setInterval(ivCdTickAll, 1000);
       /* ---------- Thumbnail kartu: miniatur undangan jadi di panggung 430px ---------- */
       var INV_W = 430;
       function invThumbHTML(p) {
@@ -7547,6 +7559,17 @@
         stage.style.transform = "scale(" + s + ")";
         stage.style.left = Math.max(0, Math.round((w - INV_W * s) / 2)) + "px";
       }
+      /* Kotak pratinjau yang ter-hydrate selagi tampilannya masih
+         tersembunyi (kartu dirender sebelum tab/bagiannya tampil) terukur
+         0 sehingga skala panggungnya tertunda — panggung tampil terpotong
+         seperti "fase" lain (mis. hanya balon + foto yang terlihat, nama
+         & hitung mundur hilang). Pengamat ini memasang ulang skala begitu
+         kotak benar-benar terlihat di layar, dan gambar di panggung yang
+         selesai dimuat juga memicu skala ulang, jadi cover + nama +
+         tanggal + hitung mundur selalu tampil utuh di semua fase. */
+      var invIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) invScaleBox(en.target); });
+      }, { rootMargin: "80px" }) : null;
       var invBusy = false;
       function hydrateInvThumbs() {
         if (invBusy) return;
@@ -7567,6 +7590,10 @@
           box.appendChild(stage);
           invScaleBox(box);
           if (window.requestAnimationFrame) requestAnimationFrame(function () { invScaleBox(box); });
+          if (invIO) invIO.observe(box);
+          Array.prototype.forEach.call(stage.querySelectorAll("img"), function (im) {
+            if (!im.complete) im.addEventListener("load", function () { invScaleBox(box); });
+          });
         });
         invBusy = false;
       }
@@ -7794,12 +7821,24 @@
       function renderHomeCarousel() {
         var wrap = $("homeCarousel"), track = $("homeCarouselTrack");
         if (!wrap || !track) return;
+        /* Carousel dirender HANYA dari data produk server yang sama dengan
+           yang tampil di katalog — bukan dari data contoh bawaan halaman.
+           Selama katalog server belum selesai dimuat (penanda
+           window.__ttgCatalogReady dipasang boot Supabase), carousel
+           ditahan kosong & tersembunyi: harga tidak lagi berkedip
+           (mis. Reuni & Gathering sempat terbaca Rp140.000 dari data
+           contoh lalu berubah Rp100.000 dari database) dan isi carousel
+           tidak berubah-ubah antar pemuatan. */
+        if (!window.__ttgCatalogReady) { wrap.classList.add("hidden"); track.innerHTML = ""; return; }
         var sorted = products.map(function (p, i) { return { p: p, i: i }; })
           .filter(function (x) { return !isFisikProd(x.p); })
           .sort(function (a, b) {
             var ca = a.p.created || 0, cb = b.p.created || 0;
             if (cb !== ca) return cb - ca;
-            return b.i - a.i;
+            if (b.i !== a.i) return b.i - a.i;
+            /* Penentu akhir yang tetap (id produk) supaya urutan carousel
+               identik di setiap pemuatan dengan data yang sama. */
+            return String(b.p.id) < String(a.p.id) ? -1 : (String(b.p.id) > String(a.p.id) ? 1 : 0);
           });
         var list = sorted.slice(0, 12);
         /* Kartu Undangan WAJIB tampil juga di carousel Home: urutan terbaru
@@ -7857,6 +7896,14 @@
         prev.addEventListener("click", function () { hcScroll(-1); });
         next.addEventListener("click", function () { hcScroll(1); });
       })();
+      /* Pengaman carousel: bila jalur server tidak kunjung selesai (mis.
+         CDN Supabase gagal termuat sehingga boot tidak berjalan), setelah
+         6 detik carousel dirender dari data yang sama dengan yang tampil
+         di katalog saat itu juga, supaya tidak kosong selamanya. Bila data
+         server sudah datang lebih dulu, pengaman ini tidak berbuat apa-apa. */
+      setTimeout(function () {
+        if (!window.__ttgCatalogReady) { window.__ttgCatalogReady = true; renderHomeCarousel(); }
+      }, 6000);
       /* ---------- Toko contoh LIVE: toko aslinya, bisa dipakai belanja ----------
          Tombol "Lihat Toko Jadinya" di kartu jasa membuka toko contoh
          yang sebenarnya di dalam halaman ini: layout khas tiap toko (sesuai
@@ -12815,6 +12862,10 @@
           .then(function () {
             sbReady = true;
             takeSnapshots();
+            /* Katalog server sudah terpasang di `products`: carousel Home
+               boleh dirender sekarang (dari data database yang sama dengan
+               katalog), bukan dari data contoh bawaan halaman. */
+            window.__ttgCatalogReady = true;
             refreshUI();
             /* Daftar pesanan sudah termuat: selesaikan pemulihan posisi
                tampilan terakhir (Detail Pesanan / Ringkasan Pesanan yang
@@ -12833,6 +12884,11 @@
             }, 45000);
           })
           .catch(function () {
+            /* Muat server gagal: carousel tetap dirender dari data yang
+               tampil di katalog saat ini juga (sumber yang sama), bukan
+               dibiarkan kosong. */
+            window.__ttgCatalogReady = true;
+            try { refreshUI(); } catch (e) {}
             if (typeof window.__ttgRestoreView === "function") { try { window.__ttgRestoreView(true); } catch (e) {} }
           });
       }
