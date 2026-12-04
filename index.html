@@ -9755,6 +9755,7 @@
            pesanan yang dibuat sama sekali dan keranjang dibiarkan utuh.
            Bila lapisan Supabase tidak tersedia sama sekali (klien Supabase
            gagal dimuat), checkout berjalan lokal seperti mode contoh. */
+        function placeOrders() {
         if (typeof window.__sbPlaceOrders === "function") {
           checkoutPlacing = true;
           var coForm = $("checkoutForm");
@@ -9781,6 +9782,30 @@
           });
         } else {
           finishCheckout();
+        }
+        }
+        /* ===== PEMERIKSAAN NOMOR DIBLOKIR — SEBELUM PESANAN DIBUAT =====
+           Nomor WhatsApp pembeli diperiksa dulu ke server lewat RPC
+           store_is_blocked (jembatan __sbCheckBlocked). Bila nomor
+           DIBLOKIR: pesanan TIDAK dibuat sama sekali, keranjang dibiarkan
+           utuh, dan pembeli melihat pesan sopan bahwa nomornya tidak dapat
+           memesan serta diminta menghubungi toko. Bila tidak diblokir —
+           atau pemeriksaannya gagal / tidak tersedia (offline, server
+           lambat) — checkout berjalan seperti biasa lewat placeOrders(),
+           jadi pemeriksaan ini tidak pernah menghambat pembeli normal. */
+        var blockPhone = checkoutPhone || buyerWa;
+        if (blockPhone && typeof window.__sbCheckBlocked === "function") {
+          checkoutPlacing = true; /* cegah ketuk ganda selama pemeriksaan singkat ini */
+          window.__sbCheckBlocked(blockPhone, function (isBlocked) {
+            if (isBlocked) {
+              checkoutPlacing = false;
+              toast("Maaf, nomor WhatsApp ini tidak dapat membuat pesanan di toko kami. Bila kamu merasa ini keliru, silakan hubungi toko lewat tombol Chat Penjual ya — kami bantu periksa. Tidak ada pesanan yang tercatat dan keranjangmu masih utuh.");
+              return;
+            }
+            placeOrders();
+          });
+        } else {
+          placeOrders();
         }
       });
 
@@ -11235,6 +11260,31 @@
               .then(function (r2) { if (!r2.error && r2.data && r2.data.length) products = r2.data.map(rowToProduct); });
           });
       }
+
+      /* ---------- Pemeriksaan nomor diblokir (RPC store_is_blocked) ----------
+         Dipakai skrip utama toko tepat sebelum pesanan dibuat. Mengembalikan
+         true HANYA bila server menegaskan nomor ini diblokir. Kegagalan apa
+         pun — RPC error, offline, klien Supabase tidak tersedia, atau jawaban
+         server lambat melewati batas 2,5 detik — diperlakukan sebagai TIDAK
+         diblokir, supaya pemeriksaan ini tidak pernah menghambat checkout
+         normal. Nomor dikirim apa adanya (bentuk 0… atau 62…); normalisasi
+         0 → 62 dilakukan server di dalam RPC. */
+      window.__sbCheckBlocked = function (phone, done) {
+        var finished = false;
+        function finish(blocked) {
+          if (finished) return;
+          finished = true;
+          try { done(!!blocked); } catch (e) {}
+        }
+        if (!sb || !phone) { finish(false); return; }
+        var timer = setTimeout(function () { finish(false); }, 2500);
+        try {
+          sb.rpc("store_is_blocked", { p_phone: String(phone) }).then(function (res) {
+            clearTimeout(timer);
+            finish(!!(res && !res.error && res.data === true));
+          }).catch(function () { clearTimeout(timer); finish(false); });
+        } catch (e) { clearTimeout(timer); finish(false); }
+      };
 
       /* ================= CHECKOUT LEWAT RPC store_place_order =================
          Seluruh pesanan satu checkout — selalu 1 pesanan, keranjang campuran
