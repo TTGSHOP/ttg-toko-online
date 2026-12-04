@@ -78,7 +78,7 @@
           var __ev = JSON.parse(__evRaw);
           if (__ev && typeof __ev.view === "string") {
             window.__ttgEarlyView = __ev;
-            if (__ev.view === "cart" || __ev.view === "pending" || __ev.view === "history" || __ev.view === "faq" || __ev.view === "about") {
+            if (__ev.view === "shop" || __ev.view === "cart" || __ev.view === "pending" || __ev.view === "history" || __ev.view === "faq" || __ev.view === "about") {
               document.documentElement.setAttribute("data-ttg-view", __ev.view);
             } else if (__ev.view === "orderdetail" || __ev.view === "ordersummary") {
               document.documentElement.setAttribute("data-ttg-view", "hold");
@@ -2315,16 +2315,24 @@
          kelas ttg-view-hold dilepas dalam eksekusi yang sama dengan
          pemasangan tampilannya, jadi tidak ada gambar peralihan dan
          aturan ini tidak mengganggu navigasi setelahnya. */
+      html[data-ttg-view="shop"] #viewHome,
+      html[data-ttg-view="cart"] #viewHome,
+      html[data-ttg-view="pending"] #viewHome,
+      html[data-ttg-view="history"] #viewHome,
+      html[data-ttg-view="faq"] #viewHome,
+      html[data-ttg-view="about"] #viewHome,
       html[data-ttg-view="cart"] #viewShop,
       html[data-ttg-view="pending"] #viewShop,
       html[data-ttg-view="history"] #viewShop,
       html[data-ttg-view="faq"] #viewShop,
       html[data-ttg-view="about"] #viewShop { display: none !important; }
+      html[data-ttg-view="shop"] #viewShop { display: block !important; }
       html[data-ttg-view="cart"] #viewCart { display: block !important; }
       html[data-ttg-view="pending"] #viewPending { display: block !important; }
       html[data-ttg-view="history"] #viewHistory { display: block !important; }
       html[data-ttg-view="faq"] #viewFaq { display: block !important; }
       html[data-ttg-view="about"] #viewAbout { display: block !important; }
+      html[data-ttg-view="shop"] #tabHome,
       html[data-ttg-view="cart"] #tabShop,
       html[data-ttg-view="pending"] #tabShop,
       html[data-ttg-view="history"] #tabShop,
@@ -2335,6 +2343,7 @@
       html[data-ttg-view="history"] #tabHome,
       html[data-ttg-view="faq"] #tabHome,
       html[data-ttg-view="about"] #tabHome { color: rgba(226, 234, 248, .80); border-bottom-color: transparent; }
+      html[data-ttg-view="shop"] #tabShop,
       html[data-ttg-view="pending"] #tabPending,
       html[data-ttg-view="history"] #tabHistory,
       html[data-ttg-view="faq"] #tabFaq,
@@ -2342,6 +2351,7 @@
       html[data-ttg-view="cart"] #bnavShop,
       html[data-ttg-view="pending"] #bnavShop,
       html[data-ttg-view="history"] #bnavShop { color: rgba(226, 234, 248, .75); font-weight: 600; }
+      html[data-ttg-view="shop"] #bnavShop { color: #f5d97e; font-weight: 800; }
       html[data-ttg-view="cart"] #bnavCart,
       html[data-ttg-view="pending"] #bnavPending,
       html[data-ttg-view="history"] #bnavHistory { color: #f5d97e; font-weight: 800; }
@@ -2576,7 +2586,7 @@
       </div>
       <nav class="tabs" aria-label="Navigasi utama">
         <button type="button" id="tabHome" class="active">Home</button>
-        <button type="button" id="tabShop" class="active">Belanja</button>
+        <button type="button" id="tabShop">Belanja</button>
         <button type="button" id="tabPending">Menunggu Verifikasi<span class="tab-count hidden" id="pendingCount"></span></button>
         <button type="button" id="tabHistory">Riwayat</button>
         <button type="button" id="tabFaq">FAQ</button>
@@ -2591,8 +2601,8 @@
         <span class="pn-body"><b>Lanjutkan proses pembayaran</b><span id="payNotifText"></span><span class="pn-hint">Ketuk untuk kembali ke Ringkasan Pesanan dan mengirim bukti pembayaranmu. Notifikasi ini hilang sendiri dalam 5 menit kalau tidak dilanjutkan.</span></span>
         <span class="pn-arrow" aria-hidden="true">›</span>
       </button>
-      <!-- ============ BELANJA ============ -->
-      <section id="viewShop">
+      <!-- ============ HOME — khusus iklan & promo toko (tanpa katalog) ============ -->
+      <section id="viewHome">
         <div class="mode-strip" role="note">
           <b>Kami melayani Jasa Online &amp; Thrifting</b>
           <span class="mode-pill">Jasa Online — dikerjakan &amp; dikirim online</span>
@@ -2604,7 +2614,7 @@
             <div class="land-main-overlay">
               <h1>Butuh jasa apa hari ini?</h1>
               <p>Semua jasa dikerjakan &amp; dikirim online — CV, undangan, dan lainnya — plus koleksi thrifting pilihan yang dikirim ke mana saja di seluruh Indonesia. Checkout langsung di toko, tanpa chat dulu.</p>
-              <a class="land-cta" href="#katalogJasa">Belanja Sekarang <span aria-hidden="true">→</span></a>
+              <a class="land-cta" href="#" id="homeShopCta">Belanja Sekarang <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <div class="land-side">
@@ -2639,7 +2649,7 @@
               <li>Barang dikirim sesuai foto produk — tidak perlu pilih ukuran &amp; warna</li>
             </ul>
             <div class="fisik-hero-foot">
-              <div class="fisik-price">Harganya bersahabat dan ramah di kantong. <span>Lihat harga tiap barang di katalog di bawah — total otomatis terhitung di keranjang &amp; checkout (+ ongkir untuk barang fisik)</span></div>
+              <div class="fisik-price">Harganya bersahabat dan ramah di kantong. <span>Lihat harga tiap barang di halaman Belanja — total otomatis terhitung di keranjang &amp; checkout (+ ongkir untuk barang fisik)</span></div>
             </div>
             <p class="fisik-hero-note">Pesan lewat toko ini — pesananmu tercatat di Panel Penjual, lalu barang kami kemas &amp; kirim langsung ke alamatmu lengkap dengan nomor resi. Ingat ya: ini <strong>barang thrifting pilihan — Kondisi Baik</strong> — pastikan kamu sudah menanyakan kondisi barangnya sebelum checkout.</p>
           </div>
@@ -2687,6 +2697,11 @@
           </div>
           <div class="hc-track" id="homeCarouselTrack" aria-label="Daftar jasa terbaru — geser untuk melihat jasa lainnya"></div>
         </div>
+        <div style="margin-top:14px;text-align:center"><button class="btn" type="button" id="homeToShopBtn" style="width:100%;max-width:520px">Lihat Semua Jasa &amp; Barang di Belanja <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <!-- ============ BELANJA — katalog saja, tanpa iklan/promo ============ -->
+      <section id="viewShop" class="hidden">
         <div class="searchbar">
           <input type="search" id="searchInput" placeholder="Cari jasa atau barang… misalnya: CV, undangan, thrifting" aria-label="Cari jasa atau barang" />
         </div>
@@ -3058,7 +3073,7 @@
 
     <!-- ============ NAVIGASI BAWAH ============ -->
     <nav class="bottomnav" aria-label="Navigasi bawah">
-      <button type="button" id="bnavShop" class="active">
+      <button type="button" id="bnavShop">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21V13h6v8"/><path d="M3 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0"/></svg>
         Belanja
       </button>
@@ -5849,7 +5864,7 @@
       }
 
       /* ================= NAVIGASI ================= */
-      var currentView = "shop";
+      var currentView = "home";
       /* ---------- Posisi tampilan menetap saat refresh ----------
          Tab/menu yang sedang dibuka pembeli (Belanja / Keranjang /
          Riwayat / FAQ, Ringkasan Pesanan, dan Detail Pesanan beserta
@@ -5874,7 +5889,7 @@
       var restoringView = false;
       function persistViewState() {
         try {
-          var st = { view: currentView, faqBack: (typeof faqBackTarget !== "undefined" && faqBackTarget) ? faqBackTarget : "shop" };
+          var st = { view: currentView, faqBack: (typeof faqBackTarget !== "undefined" && faqBackTarget) ? faqBackTarget : "home" };
           if (currentView === "orderdetail" && typeof detailOrder !== "undefined" && detailOrder && detailOrder.no) st.detailNo = detailOrder.no;
           if (currentView === "ordersummary" && typeof summaryOrders !== "undefined" && summaryOrders && summaryOrders.length) {
             st.summaryNos = summaryOrders.map(function (o) { return o && o.no ? o.no : ""; }).filter(Boolean);
@@ -5923,14 +5938,14 @@
              sambutan tidak tampil. */
           viewRestoreDone = true;
           restoringView = true;
-          showView("shop");
+          showView("home");
           restoringView = false;
           return;
         }
         var saved = readPersistedView();
         if (!saved) { viewRestoreDone = true; clearEarlyViewPreset(); return; }
         var v = saved.view;
-        if (v === "shop" || v === "cart" || v === "pending" || v === "history" || v === "about") {
+        if (v === "home" || v === "shop" || v === "cart" || v === "pending" || v === "history" || v === "about") {
           viewRestoreDone = true;
           restoringView = true;
           showView(v);
@@ -5939,7 +5954,7 @@
         }
         if (v === "faq") {
           viewRestoreDone = true;
-          if (saved.faqBack === "history" || saved.faqBack === "shop") faqBackTarget = saved.faqBack;
+          if (saved.faqBack === "history" || saved.faqBack === "shop" || saved.faqBack === "home") faqBackTarget = saved.faqBack;
           restoringView = true;
           showView("faq");
           restoringView = false;
@@ -6035,6 +6050,7 @@
         if (name === "pending") renderPending();
         if (name === "history") renderHistory();
         if (name === "ordersummary") renderSummary();
+        $("viewHome").classList.toggle("hidden", name !== "home");
         $("viewShop").classList.toggle("hidden", name !== "shop");
         $("viewCart").classList.toggle("hidden", name !== "cart");
         $("viewPending").classList.toggle("hidden", name !== "pending");
@@ -6043,7 +6059,7 @@
         $("viewFaq").classList.toggle("hidden", name !== "faq");
         $("viewAbout").classList.toggle("hidden", name !== "about");
         $("viewOrderDetail").classList.toggle("hidden", name !== "orderdetail");
-        $("tabHome").classList.toggle("active", name === "shop");
+        $("tabHome").classList.toggle("active", name === "home");
         $("tabShop").classList.toggle("active", name === "shop");
         $("tabPending").classList.toggle("active", name === "pending");
         $("tabHistory").classList.toggle("active", name === "history");
@@ -6063,17 +6079,22 @@
           showPayNotif();
         }
       }
-      $("tabHome").addEventListener("click", function () { showView("shop"); });
+      $("tabHome").addEventListener("click", function () { showView("home"); });
       $("tabShop").addEventListener("click", function () { showView("shop"); });
       $("tabPending").addEventListener("click", function () { showView("pending"); });
       $("tabHistory").addEventListener("click", function () { showView("history"); });
       /* FAQ: tombol Kembali mengantar ke halaman asal dibukanya FAQ */
-      var faqBackTarget = "shop";
-      function openFaq(from) { faqBackTarget = from || "shop"; showView("faq"); }
-      $("tabFaq").addEventListener("click", function () { openFaq("shop"); });
+      var faqBackTarget = "home";
+      function openFaq(from) { faqBackTarget = from || "home"; showView("faq"); }
+      function faqOrigin() { return currentView === "shop" ? "shop" : (currentView === "history" ? "history" : "home"); }
+      $("tabFaq").addEventListener("click", function () { openFaq(faqOrigin()); });
       $("tabAbout").addEventListener("click", function () { showView("about"); });
       $("historyFaqBtn").addEventListener("click", function () { openFaq("history"); });
-      $("footerFaqBtn").addEventListener("click", function () { openFaq("shop"); });
+      $("footerFaqBtn").addEventListener("click", function () { openFaq(faqOrigin()); });
+      var homeShopCtaEl = $("homeShopCta");
+      if (homeShopCtaEl) homeShopCtaEl.addEventListener("click", function (e) { e.preventDefault(); showView("shop"); });
+      var homeToShopBtnEl = $("homeToShopBtn");
+      if (homeToShopBtnEl) homeToShopBtnEl.addEventListener("click", function () { showView("shop"); });
       $("faqBack").addEventListener("click", function () { showView(faqBackTarget); });
       $("faqToHistory").addEventListener("click", function () { showView("history"); });
       $("faqToShop").addEventListener("click", function () { showView("shop"); });
@@ -10526,6 +10547,7 @@
       /* Banner Thrifting di tampilan depan: tombol & foto menyaring katalog ke kategori "Thrifting" */
       function showFisikCatalog() {
         activeCat = "Thrifting"; renderChips(); renderGrid();
+        showView("shop");
         var kh = $("katalogJasa"); if (kh) kh.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       var fisikHeroBtn = $("fisikHeroBtn");
