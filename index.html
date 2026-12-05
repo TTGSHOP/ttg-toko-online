@@ -4993,7 +4993,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "192";
+      var APP_VERSION = "193";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -11149,8 +11149,8 @@
         $("ongkirLabel").textContent = hasF && selShip
           ? "Ongkir — " + selShip.name + " ke " + shipZoneName(shipZone) + " (" + cartWeightKg() + " kg)"
           : (hasF ? "Ongkir paket kiriman (barang fisik)" : "Ongkir");
-        var ongTxt = hasF ? (ong > 0 ? rp(ong) : "Dikonfirmasi penjual") : "Rp0 (jasa online — tanpa ongkir)";
-        $("cartOngkir").textContent = ongTxt;
+        var ongTxt = hasF ? (ong > 0 ? rp(ong) : "Dikonfirmasi penjual") : "Rp0<br>(jasa online — tanpa ongkir)";
+        $("cartOngkir").innerHTML = ongTxt;
         /* Total Keseluruhan selalu tampil & terhitung otomatis: subtotal barang
            yang sudah ada harganya + ongkir. Barang yang belum diatur harganya
            hanya ditandai "Tanya Harga" (belum masuk hitungan). */
@@ -11168,7 +11168,7 @@
         /* Ringkasan yang sama tepat di atas tombol Buat Pesanan (checkout). */
         var coS = $("coSubtotal"), coO = $("coOngkir"), coT = $("coTotal");
         if (coS) coS.textContent = subTxt;
-        if (coO) coO.textContent = ongTxt;
+        if (coO) coO.innerHTML = ongTxt;
         if (coT) coT.textContent = totTxt;
         renderShipOptions();
         /* Bagian-bagian produk di form checkout mengikuti isi keranjang:
