@@ -1411,6 +1411,43 @@
       .pay-notif .pn-body b { color: #7a4d00; display: block; font-size: 1rem; }
       .pay-notif .pn-hint { display: block; font-size: .8rem; color: #7a6748; margin-top: 2px; }
       .pay-notif .pn-arrow { flex: none; align-self: center; font-size: 1.5rem; font-weight: 800; color: #8a5a00; line-height: 1; }
+      /* ---------- Notifikasi "Beri Ulasan" untuk pesanan Selesai ---------- */
+      .rev-notif {
+        display: flex; gap: 11px; align-items: flex-start; width: 100%; text-align: left;
+        margin-top: 14px; background: linear-gradient(180deg, #fdf6dd 0%, #f9ecc8 100%);
+        border: 2px solid var(--gold); border-radius: 14px; padding: 13px 15px;
+        font-size: .93rem; line-height: 1.5; color: #4a3a10;
+        box-shadow: 0 6px 18px rgba(201, 162, 39, .25);
+      }
+      .rev-notif .rn-ic { flex: none; color: var(--gold-dark); margin-top: 2px; }
+      .rev-notif .pn-body { flex: 1; min-width: 0; }
+      .rev-notif .pn-body b { color: #6d5200; display: block; font-size: 1rem; }
+      .rev-notif .pn-hint { display: block; font-size: .8rem; color: #7a6748; margin-top: 2px; }
+      .rev-notif .rn-cta {
+        flex: none; align-self: center; border: 1px solid var(--gold-dark); border-radius: 999px;
+        background: linear-gradient(180deg, #f0d47a 0%, var(--gold) 100%); color: #241a02;
+        font-weight: 800; font-size: .86rem; padding: 9px 15px; min-height: 40px; cursor: pointer;
+        font-family: inherit; white-space: nowrap;
+      }
+      .rev-notif .rn-cta:active { background: linear-gradient(180deg, #dcbc55, #b28e1f); transform: scale(.97); }
+      .rev-notif .rn-close {
+        flex: none; align-self: flex-start; border: none; background: transparent; color: #8a6d1f;
+        font-size: 1.25rem; font-weight: 800; line-height: 1; padding: 2px 4px; cursor: pointer; font-family: inherit;
+      }
+      .rev-notif .rn-close:active { transform: scale(.92); }
+      @media (prefers-color-scheme: dark) {
+        .rev-notif { background: linear-gradient(180deg, #3a2f10 0%, #2e2608 100%); color: #f0e3bb; }
+        .rev-notif .pn-body b { color: #f0d47a; }
+        .rev-notif .pn-hint { color: #c9b98a; }
+        .rev-notif .rn-close { color: #d9c98a; }
+      }
+      /* Kilau penanda pada form ulasan yang dituju dari notifikasi */
+      .rev-form.flash { border-radius: 12px; animation: revFlash 1.8s ease; }
+      @keyframes revFlash {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+        30%, 65% { box-shadow: 0 0 0 3px var(--gold); background: #fdf6dd; }
+      }
+      @media (prefers-reduced-motion: reduce) { .rev-form.flash { animation: none; box-shadow: 0 0 0 3px var(--gold); } }
       .chat-wa-btn {
         display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
         margin-top: 10px; background: var(--surface); color: var(--brand-dark);
@@ -2199,6 +2236,23 @@
         font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
       }
       .featured-sub { margin: 0 0 12px; font-size: .9rem; color: var(--ink-soft); }
+      /* Baris Produk Paling Laku = LANDSCAPE menyamping: kartu-kartu
+         berjejer ke samping dalam rel yang bisa digeser (overflow-x auto),
+         bukan grid ke bawah seperti Belanja. Tiap kartu lebar tetap
+         (gambar + nama + harga + tombol muat, beberapa kartu terlihat
+         sekaligus) dan rel berhenti per kartu (scroll-snap). Guliran hanya
+         di dalam rel ini — halaman tidak ikut melebar. */
+      .featured-track {
+        display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding: 2px 2px 8px; margin: 0 -2px;
+        align-items: stretch;
+      }
+      .featured-track::-webkit-scrollbar { display: none; }
+      .featured-track > .card {
+        flex: 0 0 216px; width: 216px; scroll-snap-align: start; height: auto;
+      }
+      @media (min-width: 720px) { .featured-track > .card { flex-basis: 244px; width: 244px; } }
       /* Thumbnail toko contoh = salinan persis toko aslinya: markup template
          toko jadinya dirender di panggung mini selebar 430px (lebar desain HP
          toko aslinya) lalu diskalakan mengikuti lebar kartu. */
@@ -3190,6 +3244,13 @@
         <span class="pn-body"><b>Lanjutkan proses pembayaran</b><span id="payNotifText"></span><span class="pn-hint">Ketuk untuk kembali ke Ringkasan Pesanan dan mengirim bukti pembayaranmu. Notifikasi ini hilang sendiri dalam 5 menit kalau tidak dilanjutkan.</span></span>
         <span class="pn-arrow" aria-hidden="true">›</span>
       </button>
+      <!-- ============ NOTIFIKASI BERI ULASAN — pesanan Selesai yang belum diulas ============ -->
+      <div id="revNotif" class="rev-notif hidden" role="alert">
+        <span class="rn-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95z"/></svg></span>
+        <span class="pn-body"><b>Pesananmu sudah selesai!</b><span id="revNotifText"></span><span class="pn-hint">Ulasanmu membantu pembeli lain dan langsung tampil di halaman produk begitu terkirim.</span></span>
+        <button type="button" class="rn-cta" id="revNotifBtn">Beri Ulasan</button>
+        <button type="button" class="rn-close" id="revNotifClose" aria-label="Tutup pengingat ulasan">×</button>
+      </div>
       <!-- ============ HOME — khusus iklan & promo toko (tanpa katalog) ============ -->
       <section id="viewHome">
         <div class="mode-strip" role="note">
@@ -3226,8 +3287,8 @@
             <h2>Produk Paling Laku</h2>
             <span class="featured-badge">Paling Laku</span>
           </div>
-          <p class="featured-sub">Pilihan unggulan yang paling diminati — ketuk produknya untuk melihat detail &amp; contoh hasil jadinya.</p>
-          <div class="grid" id="featuredGrid"></div>
+          <p class="featured-sub">Pilihan unggulan yang paling diminati — geser ke samping untuk melihat semuanya, ketuk produknya untuk melihat detail &amp; contoh hasil jadinya.</p>
+          <div class="featured-track" id="featuredGrid" aria-label="Daftar produk paling laku — geser ke samping untuk melihat produk lainnya"></div>
         </div>
         <!-- ============ CAROUSEL JASA TERBARU DI HOME (di posisi bekas banner thrifting) ============ -->
         <div class="home-carousel hidden" id="homeCarousel">
@@ -4931,7 +4992,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "187";
+      var APP_VERSION = "189";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -11446,6 +11507,100 @@
         hidePayNotif();
         showView("ordersummary");
       });
+      /* ================= NOTIFIKASI "BERI ULASAN" — pesanan Selesai =================
+         Banner menonjol di atas toko (di bawah header, tampil di semua
+         tampilan seperti notifikasi pembayaran) yang mengajak pembeli
+         mengulas produk dari pesanannya yang sudah Selesai. Muncul:
+         (1) begitu ada pesanan berubah jadi Selesai — semua jalur perubahan
+         status (tombol "Pesanan Diterima" pembeli, sinkronisasi status dari
+         server saat aplikasi dibuka/di-refresh) bermuara ke renderHistory(),
+         yang memanggil refreshRevNotif() di akhir; dan
+         (2) setiap aplikasi dibuka selama masih ada pesanan Selesai yang
+         belum diulas.
+         Banner menyebut NAMA produk yang belum diulas; tombol "Beri Ulasan"
+         mengantar pembeli ke kartu pesanan itu di Riwayat dan menggulir
+         tepat ke form "Beri Ulasan" produk tersebut (form yang sama yang
+         memang sudah tampil di Riwayat/Detail Pesanan). Setelah ulasan
+         terkirim, refreshReviewUI() menggambar ulang Riwayat sehingga
+         refreshRevNotif() menyembunyikan banner ini sendiri — dan ulasannya
+         langsung tampil di halaman produk lewat jalur ulasan yang sudah ada.
+         Tombol × hanya menyembunyikan banner untuk rangkaian produk yang
+         sama selama sesi ini; pesanan Selesai baru yang belum diulas akan
+         memunculkannya lagi. */
+      var revNotifDismissedSig = "";
+      function reviewPendingEntries() {
+        var out = [];
+        /* Tahan sampai data ulasan server selesai dimuat: tanpa itu,
+           hasReviewed() belum bisa membedakan produk yang sudah diulas,
+           dan banner bisa menyapa pembeli yang sebenarnya sudah mengulas. */
+        if (!reviewsReady) return out;
+        orders.forEach(function (o) {
+          if (!o || effectiveOrderStatus(o) !== "Selesai") return;
+          /* Form ulasannya tinggal di kartu Riwayat, yang hanya memuat
+             pesanan Sudah Bayar — samakan syaratnya supaya tombol banner
+             selalu mendarat di form yang benar-benar ada. */
+          if (typeof payStatusOf === "function" && payStatusOf(o) !== "Sudah Bayar") return;
+          var seen = {};
+          (o.items || []).forEach(function (it) {
+            if (!it || !it.pid || seen[it.pid]) return;
+            seen[it.pid] = 1;
+            if (hasReviewed(o.no, it.pid)) return;
+            var p = prod(it.pid);
+            out.push({ order: o, item: it, name: p ? p.name : (it.name || "Produk ini") });
+          });
+        });
+        return out;
+      }
+      function revNotifSig(list) {
+        return list.map(function (e) { return String(e.order.no) + "|" + String(e.item.pid); }).join(",");
+      }
+      function hideRevNotif() {
+        var el = $("revNotif"); if (el) el.classList.add("hidden");
+      }
+      function refreshRevNotif() {
+        var el = $("revNotif"); if (!el) return;
+        var list = reviewPendingEntries();
+        if (!list.length) { el.classList.add("hidden"); return; }
+        if (revNotifSig(list) === revNotifDismissedSig) { el.classList.add("hidden"); return; }
+        var names = [];
+        list.forEach(function (e) { if (names.indexOf(e.name) === -1) names.push(e.name); });
+        var shown = names.slice(0, 3).join(", ");
+        if (names.length > 3) shown += ", dan " + (names.length - 3) + " produk lainnya";
+        $("revNotifText").textContent = "Beri ulasan untuk produk yang kamu beli: " + shown + ".";
+        el.classList.remove("hidden");
+      }
+      $("revNotifClose").addEventListener("click", function () {
+        revNotifDismissedSig = revNotifSig(reviewPendingEntries());
+        hideRevNotif();
+      });
+      $("revNotifBtn").addEventListener("click", function () {
+        var list = reviewPendingEntries();
+        if (!list.length) { hideRevNotif(); return; }
+        var target = list[0];
+        /* Tampilkan semua pesanan di Riwayat supaya kartu + form ulasan
+           pesanan ini pasti tergambar, lalu gulir tepat ke formnya. */
+        historyFilter = "semua";
+        showView("history");
+        setTimeout(function () {
+          var forms = document.querySelectorAll("#historyList .rev-form");
+          var hit = null;
+          Array.prototype.forEach.call(forms, function (f) {
+            if (hit) return;
+            var t = f.querySelector(".rev-form-title");
+            if (t && t.textContent.indexOf(target.name) !== -1) hit = f;
+          });
+          if (!hit) hit = document.querySelector("#historyList .rev-todo");
+          if (!hit) return;
+          hit.scrollIntoView({ behavior: "smooth", block: "center" });
+          var formEl = hit.classList.contains("rev-form") ? hit : hit.querySelector(".rev-form");
+          if (formEl) {
+            formEl.classList.remove("flash");
+            void formEl.offsetWidth;
+            formEl.classList.add("flash");
+            setTimeout(function () { formEl.classList.remove("flash"); }, 2000);
+          }
+        }, 80);
+      });
       /* ================= CHAT PENJUAL — 2 PILIHAN: LIVE CHAT & WHATSAPP =================
          Tombol "Chat Penjual" membuka lembar pilihan:
          (1) Live Chat — chat PER-PEMBELI di dalam toko: pembeli mengisi Nama +
@@ -12748,6 +12903,10 @@
         /* Tab Menunggu Pembayaran (kartu + lencana jumlahnya) digambar
            ulang dari data yang sama setiap daftar pesanan berubah. */
         renderPending();
+        /* Banner ajakan ulasan mengikuti data pesanan terbaru: setiap
+           perubahan status (termasuk sinkronisasi dari server) dan setiap
+           ulasan yang terkirim bermuara ke renderHistory() ini. */
+        try { refreshRevNotif(); } catch (e) {}
         /* Pembeli punya pesanan tapi belum ada yang terverifikasi:
            tampilkan pesan gerbang verifikasi, bukan daftar kosong biasa. */
         var uvEmpty = $("historyUnverified");
