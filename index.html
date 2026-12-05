@@ -4992,7 +4992,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "189";
+      var APP_VERSION = "190";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -10457,8 +10457,8 @@
         /* Amplop digital & dress code: hanya ditanyakan bila deskripsi
            produk menyebutnya. */
         if (/amplop/i.test(desc)) {
-          spec.fields.push(invField("amplopBank", "Amplop Digital — Bank / E-Wallet (opsional)", "text", false, "Contoh: DANA / BCA"));
-          spec.fields.push(invField("amplopNo", "Amplop Digital — Nomor Rekening / E-Wallet (opsional)", "text", false));
+          spec.fields.push(invField("amplopBank", "Amplop Digital — Bank / E-Wallet (opsional)", "select", false, "", "", ["", "DANA", "GoPay", "OVO", "ShopeePay", "BCA", "Mandiri", "BRI", "BNI", "BSI", "BTN", "CIMB Niaga", "Danamon", "Permata", "Jenius", "Lainnya"]));
+          spec.fields.push(invField("amplopNo", "Amplop Digital — Nomor Rekening / E-Wallet (opsional)", "tel", false));
           spec.fields.push(invField("amplopNama", "Amplop Digital — Atas Nama (opsional)", "text", false));
         }
         if (/dress code/i.test(desc)) {
