@@ -778,22 +778,35 @@
       .grid {
         display: grid; gap: 10px;
         grid-template-columns: repeat(2, 1fr);
+        /* Semua kartu dalam satu baris WAJIB sama tinggi: item grid
+           direntangkan (stretch) mengikuti baris tertinggi. */
+        align-items: stretch;
       }
       @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
       @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, 1fr); } }
       .card {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0;
+        height: 100%;
       }
       .card .ph { aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; }
       .card .ph img { width: 100%; height: 100%; object-fit: contain; }
       .card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
       .card .cat { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); }
-      .card .name { font-weight: 700; font-size: .98rem; line-height: 1.35; }
+      /* Judul dicadangkan setinggi 3 baris di SEMUA kartu, jadi harga,
+         bintang, dan status di bawahnya selalu sejajar antar kartu dalam
+         satu baris, apa pun panjang judulnya. */
+      .card .name { font-weight: 700; font-size: .98rem; line-height: 1.35; min-height: calc(1.35em * 3); }
       .card .price { font-weight: 800; color: var(--brand-dark); font-size: 1.02rem; margin-top: 2px; }
       @media (prefers-color-scheme: dark) { .card .price { color: var(--brand); } }
       .card .stock { font-size: .8rem; color: var(--ink-soft); }
       .card .stock.out { color: var(--danger); font-weight: 600; }
+      /* Baris ringkasan ulasan di kartu: selalu tampil (bintang + rata-rata
+         + jumlah, atau "Belum ada ulasan") dengan tinggi tetap satu baris
+         supaya perataan kartu tidak berubah. */
+      .card .rate-line { font-size: .8rem; color: var(--ink-soft); min-height: 1.25em; line-height: 1.25; display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+      .rate-stars { color: var(--gold-dark); letter-spacing: .06em; font-size: .86rem; }
+      @media (prefers-color-scheme: dark) { .rate-stars { color: var(--gold); } }
       .add-btn {
         margin-top: auto; padding-top: 10px;
       }
@@ -2125,10 +2138,67 @@
       .ex-btn {
         width: 100%; margin-top: 7px; background: var(--brand-soft); color: var(--brand-dark);
         border: 1.5px solid var(--brand); border-radius: 10px; padding: 8px 10px;
-        font-weight: 700; font-size: .83rem; min-height: 38px;
+        font-weight: 700; font-size: .83rem; line-height: 1.3;
+        /* Tinggi tombol pratinjau diseragamkan (muat sampai 3 baris label)
+           supaya tombol "+ Keranjang" di atasnya sejajar di semua kartu,
+           apa pun panjang label pratinjaunya. */
+        min-height: 70px;
         display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
       }
+      /* Pengganti tak terlihat untuk kartu TANPA tombol pratinjau: mencadangkan
+         ruang setinggi tombol pratinjau agar "+ Keranjang" tetap sejajar
+         dengan kartu tetangganya yang punya tombol pratinjau. */
+      .ex-spacer { visibility: hidden; pointer-events: none; }
       .ex-btn:active { background: #cdeeda; }
+
+      /* ---------- Ulasan produk (store_reviews) ---------- */
+      .detail-reviews { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+      .detail-reviews h3 { margin: 0 0 6px; font-size: 1.02rem; }
+      .rev-sum { display: flex; align-items: center; gap: 6px; font-size: .92rem; color: var(--ink-soft); margin-bottom: 10px; flex-wrap: wrap; }
+      .rev-sum .rate-stars { font-size: 1rem; }
+      .rev-sum b { color: var(--ink); }
+      .rev-item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
+      .rev-item .rev-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .rev-item .rev-name { font-weight: 700; font-size: .9rem; }
+      .rev-item .rev-date { font-size: .76rem; color: var(--ink-soft); }
+      .rev-item .rev-text { margin: 5px 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink); overflow-wrap: break-word; }
+      /* Form ulasan WAJIB di kartu pesanan Selesai: tampil terus di luar
+         badan kartu yang bisa dilipat, tanpa tombol tutup — hilang hanya
+         setelah ulasannya terkirim. */
+      .rev-todo { border-top: 1px dashed var(--line); padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+      .rev-form-title { font-weight: 800; font-size: .95rem; color: var(--brand-dark); }
+      @media (prefers-color-scheme: dark) { .rev-form-title { color: var(--brand); } }
+      .rev-form-sub { margin: 3px 0 0; font-size: .83rem; color: var(--ink-soft); line-height: 1.45; }
+      .rev-stars { display: flex; gap: 4px; margin-top: 9px; }
+      .rev-stars button {
+        border: 1px solid var(--line); background: var(--surface); color: #b9bec9;
+        width: 44px; height: 44px; border-radius: 10px; font-size: 1.35rem; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+      .rev-stars button.on { color: var(--gold-dark); border-color: var(--gold); background: #fdf6dd; }
+      .rev-stars button:active { transform: scale(.94); }
+      .rev-input {
+        width: 100%; margin-top: 9px; padding: 10px 12px; border: 1px solid var(--line);
+        border-radius: 10px; background: var(--surface); font-size: .95rem; color: var(--ink);
+        font-family: inherit; resize: vertical; min-height: 64px;
+      }
+      .rev-input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+      .rev-err { margin-top: 7px; font-size: .84rem; font-weight: 600; color: var(--danger); }
+      .rev-send { width: 100%; margin-top: 10px; }
+      .rev-done-note { font-size: .86rem; color: var(--ink-soft); }
+
+      /* ---------- Produk Paling Laku (Home) ---------- */
+      .featured-sec { margin: 20px 0 4px; }
+      .featured-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+      .featured-head h2 { margin: 0; font-size: 1.28rem; letter-spacing: -.01em; color: var(--brand-dark); display: flex; align-items: center; gap: 9px; }
+      .featured-head h2::before { content: ""; width: 5px; height: 1.15em; border-radius: 3px; background: linear-gradient(180deg, #f0d47a, var(--gold)); flex: none; }
+      @media (prefers-color-scheme: dark) { .featured-head h2 { color: var(--brand); } }
+      .featured-badge {
+        background: linear-gradient(180deg, #f0d47a 0%, var(--gold) 100%); color: #241a02;
+        border: 1px solid var(--gold-dark); border-radius: 999px; padding: 3px 11px;
+        font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+      }
+      .featured-sub { margin: 0 0 12px; font-size: .9rem; color: var(--ink-soft); }
       /* Thumbnail toko contoh = salinan persis toko aslinya: markup template
          toko jadinya dirender di panggung mini selebar 430px (lebar desain HP
          toko aslinya) lalu diskalakan mengikuti lebar kartu. */
@@ -3150,6 +3220,15 @@
             </div>
           </div>
         </div>
+        <!-- ============ PRODUK PALING LAKU — pilihan unggulan toko, tampil menonjol di atas Home ============ -->
+        <div class="featured-sec hidden" id="featuredSec">
+          <div class="featured-head">
+            <h2>Produk Paling Laku</h2>
+            <span class="featured-badge">Paling Laku</span>
+          </div>
+          <p class="featured-sub">Pilihan unggulan yang paling diminati — ketuk produknya untuk melihat detail &amp; contoh hasil jadinya.</p>
+          <div class="grid" id="featuredGrid"></div>
+        </div>
         <!-- ============ CAROUSEL JASA TERBARU DI HOME (di posisi bekas banner thrifting) ============ -->
         <div class="home-carousel hidden" id="homeCarousel">
           <div class="hc-head">
@@ -3647,6 +3726,7 @@
           </div>
           <button class="btn" id="detailAdd" type="button">+ Keranjang</button>
         </div>
+        <div class="detail-reviews" id="detailReviews"></div>
       </div>
     </div>
 
@@ -4851,7 +4931,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "186";
+      var APP_VERSION = "187";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -8712,6 +8792,54 @@
           box.appendChild(b);
         });
       }
+      /* ---------- Kartu produk: SATU pembangun kartu untuk grid Belanja
+         DAN bagian Produk Paling Laku di Home, supaya bentuk, tombol,
+         dan perataannya selalu sama persis. ---------- */
+      function buildProductCard(p) {
+          var card = document.createElement("div"); card.className = "card";
+          var out = p.stock <= 0;
+          var tinfo = THEME_LAYOUTS[p.id];
+          var invT = INV_THEMES[p.id];
+          var phHTML = tinfo
+            ? '<div class="ph">' + rsThumbHTML(p) + '</div>'
+            : invT
+              ? '<div class="ph">' + invThumbHTML(p) + '</div>'
+              : '<div class="ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></div>';
+          card.innerHTML =
+            phHTML +
+            '<div class="body">' +
+              '<div class="cat">' + esc(p.cat) + (p.cat === "Thrifting" && p.sub ? " · " + esc(p.sub) : "") + '</div>' +
+              '<div class="name">' + esc(p.name) + '</div>' +
+              (tinfo ? '<span class="layout-tag">Layout: ' + esc(tinfo.label) + '</span>' : '') +
+              (isFisikProd(p) ? '<span class="thrift-tag">Thrifting — Kondisi Baik</span>' : '') +
+              (isFisikProd(p) ? '<span class="ship-tag">Barang Fisik — Dikirim ke Seluruh Indonesia</span>' : '') +
+              '<div class="price">' + priceLabel(p) + '</div>' +
+              '<div class="rate-line">' + ratingLineHTML(p) + '</div>' +
+              '<div class="stock' + (out ? " out" : "") + '">' + ((isAsk(p) || !isFisikProd(p)) ? "Bisa dipesan" : (out ? "Stok habis" : "Stok: " + p.stock)) + '</div>' +
+              '<div class="add-btn"><button type="button" ' + (out ? "disabled" : "") + '>' + (out ? "Habis" : "+ Keranjang") + '</button></div>' +
+              (EXAMPLE_STORES[p.id] ? '<button class="ex-btn" type="button">Lihat Toko Jadinya — ' + esc(EXAMPLE_STORES[p.id].name) + ' \u2192</button>' : '') +
+              (invT ? '<button class="ex-btn inv-ex-btn" type="button">Lihat Undangan Jadinya — ' + esc(invT.design) + ' \u2192</button>' : '') +
+              (CV_TEMPLATES[p.id] ? '<button class="ex-btn cv-ex-btn" type="button">Lihat Contoh CV — ' + esc(CV_TEMPLATES[p.id].label) + ' \u2192</button>' : '') +
+            '</div>';
+          card.querySelector(".ph").addEventListener("click", function () { openDetail(p.id); });
+          card.querySelector(".name").addEventListener("click", function () { openDetail(p.id); });
+          card.querySelector(".name").style.cursor = "pointer";
+          var btn = card.querySelector(".add-btn button");
+          if (!out) btn.addEventListener("click", function () { addToCart(p.id, 1); });
+          var exb = card.querySelector(".ex-btn:not(.inv-ex-btn):not(.ex-spacer)");
+          if (exb) exb.addEventListener("click", function () { openStorePreview(p.id); });
+          var ivb = card.querySelector(".inv-ex-btn");
+          if (ivb) ivb.addEventListener("click", function () { openInvPreview(p.id); });
+          var cvb = card.querySelector(".cv-ex-btn");
+          if (cvb) cvb.addEventListener("click", function () { openCvPreview(p.id); });
+          if (!card.querySelector(".ex-btn")) {
+            var exSpacer = document.createElement("span");
+            exSpacer.className = "ex-btn ex-spacer";
+            exSpacer.setAttribute("aria-hidden", "true");
+            card.querySelector(".body").appendChild(exSpacer);
+          }
+          return card;
+      }
       function renderGrid() {
         schedulePersist();
         var grid = $("productGrid"); grid.innerHTML = "";
@@ -8757,47 +8885,216 @@
           grid.appendChild(sec);
           items.forEach(function (p) {
           shown++;
-          var card = document.createElement("div"); card.className = "card";
-          var out = p.stock <= 0;
-          var tinfo = THEME_LAYOUTS[p.id];
-          var invT = INV_THEMES[p.id];
-          var phHTML = tinfo
-            ? '<div class="ph">' + rsThumbHTML(p) + '</div>'
-            : invT
-              ? '<div class="ph">' + invThumbHTML(p) + '</div>'
-              : '<div class="ph"><img src="' + esc(p.img) + '" alt="Contoh hasil ' + esc(p.name) + '" loading="lazy" /></div>';
-          card.innerHTML =
-            phHTML +
-            '<div class="body">' +
-              '<div class="cat">' + esc(p.cat) + (p.cat === "Thrifting" && p.sub ? " · " + esc(p.sub) : "") + '</div>' +
-              '<div class="name">' + esc(p.name) + '</div>' +
-              (tinfo ? '<span class="layout-tag">Layout: ' + esc(tinfo.label) + '</span>' : '') +
-              (isFisikProd(p) ? '<span class="thrift-tag">Thrifting — Kondisi Baik</span>' : '') +
-              (isFisikProd(p) ? '<span class="ship-tag">Barang Fisik — Dikirim ke Seluruh Indonesia</span>' : '') +
-              '<div class="price">' + priceLabel(p) + '</div>' +
-              '<div class="stock' + (out ? " out" : "") + '">' + ((isAsk(p) || !isFisikProd(p)) ? "Bisa dipesan" : (out ? "Stok habis" : "Stok: " + p.stock)) + '</div>' +
-              '<div class="add-btn"><button type="button" ' + (out ? "disabled" : "") + '>' + (out ? "Habis" : "+ Keranjang") + '</button></div>' +
-              (EXAMPLE_STORES[p.id] ? '<button class="ex-btn" type="button">Lihat Toko Jadinya — ' + esc(EXAMPLE_STORES[p.id].name) + ' \u2192</button>' : '') +
-              (invT ? '<button class="ex-btn inv-ex-btn" type="button">Lihat Undangan Jadinya — ' + esc(invT.design) + ' \u2192</button>' : '') +
-              (CV_TEMPLATES[p.id] ? '<button class="ex-btn cv-ex-btn" type="button">Lihat Contoh CV — ' + esc(CV_TEMPLATES[p.id].label) + ' \u2192</button>' : '') +
-            '</div>';
-          card.querySelector(".ph").addEventListener("click", function () { openDetail(p.id); });
-          card.querySelector(".name").addEventListener("click", function () { openDetail(p.id); });
-          card.querySelector(".name").style.cursor = "pointer";
-          var btn = card.querySelector(".add-btn button");
-          if (!out) btn.addEventListener("click", function () { addToCart(p.id, 1); });
-          var exb = card.querySelector(".ex-btn:not(.inv-ex-btn)");
-          if (exb) exb.addEventListener("click", function () { openStorePreview(p.id); });
-          var ivb = card.querySelector(".inv-ex-btn");
-          if (ivb) ivb.addEventListener("click", function () { openInvPreview(p.id); });
-          var cvb = card.querySelector(".cv-ex-btn");
-          if (cvb) cvb.addEventListener("click", function () { openCvPreview(p.id); });
-          catGrid.appendChild(card);
+          catGrid.appendChild(buildProductCard(p));
           });
         });
         $("shopEmpty").classList.toggle("hidden", shown > 0);
         $("prodCount").textContent = shown + " item tampil";
         renderHomeCarousel();
+        renderFeatured();
+      }
+      /* ================= ULASAN PRODUK (tabel store_reviews) =================
+         Setiap produk menampilkan rata-rata bintang + jumlah ulasan di
+         kartunya, dan daftar ulasan lengkap (nama pembeli, bintang, isi,
+         tanggal) di halaman detail produk. Setelah pesanan berstatus
+         Selesai, pembeli WAJIB mengulas tiap produk di pesanan itu: form
+         "Beri Ulasan" tampil terus di kartu pesanannya (Riwayat & Detail
+         Pesanan) tanpa tombol tutup — hilang hanya setelah ulasan
+         terkirim ke store_reviews. Baca/tulis lewat jembatan
+         window.__sbReviews di lapisan Supabase. */
+      var REVIEWS = [];
+      var reviewsReady = false;
+      var reviewDrafts = {};
+      /* Produk unggulan untuk bagian "Produk Paling Laku" di Home:
+         undangan paling menarik + toko online termahal, urutan tampil
+         mengikuti daftar ini. */
+      var FEATURED_IDS = ["j196", "j181", "j182", "j179", "j185", "j175", "j85", "j156", "j90"];
+      function reviewsBridge() { return window.__sbReviews || null; }
+      function reviewsFor(pid) {
+        var out = [];
+        REVIEWS.forEach(function (r) { if (String(r.product_id) === String(pid)) out.push(r); });
+        return out;
+      }
+      function reviewSummary(pid) {
+        var rs = reviewsFor(pid);
+        if (!rs.length) return null;
+        var s = 0;
+        rs.forEach(function (r) { s += Number(r.rating) || 0; });
+        return { avg: s / rs.length, count: rs.length };
+      }
+      function starsStr(n) {
+        var full = Math.round(Number(n) || 0), out = "";
+        for (var i = 1; i <= 5; i++) out += i <= full ? "★" : "☆";
+        return out;
+      }
+      function avgLabel(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ","); }
+      function ratingLineHTML(p) {
+        var sm = reviewSummary(p.id);
+        if (!sm) return '<span class="rate-none">Belum ada ulasan</span>';
+        return '<span class="rate-stars" aria-hidden="true">' + starsStr(sm.avg) + '</span><b>' + avgLabel(sm.avg) + '</b><span>(' + sm.count + ' ulasan)</span>';
+      }
+      function reviewDateLabel(iso) {
+        var d = iso ? new Date(iso) : null;
+        if (!d || isNaN(d.getTime())) return "";
+        try { return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); }
+        catch (e) { return d.toLocaleDateString(); }
+      }
+      function loadReviews() {
+        var br = reviewsBridge();
+        if (!br) return false;
+        br.all(function (rows) {
+          if (!rows) return;
+          REVIEWS = rows;
+          reviewsReady = true;
+          refreshReviewUI();
+        });
+        return true;
+      }
+      function refreshReviewUI() {
+        try { renderGrid(); } catch (e) {}
+        try { renderHistory(); } catch (e) {}
+        try { if (typeof detailOrder !== "undefined" && detailOrder) renderOrderDetail(); } catch (e) {}
+        try {
+          if (typeof detailPid !== "undefined" && detailPid && $("detailOverlay") && $("detailOverlay").classList.contains("open")) renderDetailReviews(detailPid);
+        } catch (e) {}
+      }
+      /* Jembatan Supabase dimuat oleh skrip SETELAH skrip utama ini, jadi
+         pemuatan ulasan dicoba berkala sampai jembatannya tersedia. */
+      (function bootReviews() {
+        var tries = 0;
+        var iv = setInterval(function () {
+          tries++;
+          if (loadReviews() || tries >= 20) clearInterval(iv);
+        }, 700);
+      })();
+      /* ---------- Daftar ulasan di halaman detail produk ---------- */
+      function renderDetailReviews(pid) {
+        var box = $("detailReviews"); if (!box) return;
+        var rs = reviewsFor(pid);
+        var sm = reviewSummary(pid);
+        var h = "<h3>Ulasan Pembeli</h3>";
+        if (sm) {
+          h += '<div class="rev-sum"><span class="rate-stars">' + starsStr(sm.avg) + '</span><b>' + avgLabel(sm.avg) + '</b><span>dari ' + sm.count + ' ulasan</span></div>';
+        } else {
+          h += '<p class="hint" style="margin:0 0 4px">Belum ada ulasan untuk produk ini. Pembeli yang pesanannya sudah Selesai memberi ulasannya dari tab Riwayat.</p>';
+        }
+        rs.forEach(function (r) {
+          h += '<div class="rev-item"><div class="rev-meta"><span class="rev-name">' + esc(r.buyer_name || "Pembeli") + '</span><span class="rate-stars">' + starsStr(r.rating) + '</span><span class="rev-date">' + esc(reviewDateLabel(r.created_at)) + '</span></div><p class="rev-text">' + esc(r.comment || "") + '</p></div>';
+        });
+        box.innerHTML = h;
+      }
+      /* ---------- Form ulasan WAJIB untuk pesanan Selesai ---------- */
+      function hasReviewed(orderNo, pid) {
+        return REVIEWS.some(function (r) { return String(r.order_id) === String(orderNo) && String(r.product_id) === String(pid); });
+      }
+      function buildReviewBoxes(o) {
+        if (!o || effectiveOrderStatus(o) !== "Selesai") return null;
+        var wrap = document.createElement("div"); wrap.className = "rev-todo";
+        var seen = {};
+        (o.items || []).forEach(function (it) {
+          if (!it || !it.pid || seen[it.pid]) return;
+          seen[it.pid] = 1;
+          if (hasReviewed(o.no, it.pid)) return;
+          wrap.appendChild(buildReviewForm(o, it));
+        });
+        return wrap.children.length ? wrap : null;
+      }
+      function buildReviewForm(o, it) {
+        var key = String(o.no) + "|" + String(it.pid);
+        if (!reviewDrafts[key]) reviewDrafts[key] = { rating: 0, comment: "" };
+        var draft = reviewDrafts[key];
+        var p = prod(it.pid);
+        var pname = p ? p.name : (it.name || "Produk ini");
+        var box = document.createElement("div"); box.className = "rev-form";
+        box.innerHTML =
+          '<div class="rev-form-title">Beri Ulasan — ' + esc(pname) + '</div>' +
+          '<p class="rev-form-sub">Pesananmu untuk produk ini sudah Selesai. Ulasan ini wajib diisi — form ini tetap tampil sampai ulasanmu terkirim, dan ulasanmu langsung muncul di halaman produk.</p>' +
+          '<div class="rev-stars" role="radiogroup" aria-label="Pilih bintang 1 sampai 5"></div>' +
+          '<textarea class="rev-input" rows="3" placeholder="Tulis ulasanmu tentang produk ini\u2026">' + esc(draft.comment) + '</textarea>' +
+          '<div class="rev-err hidden"></div>' +
+          '<button type="button" class="btn rev-send">Kirim Ulasan</button>';
+        var starsBox = box.querySelector(".rev-stars");
+        function paintStars() {
+          starsBox.innerHTML = "";
+          for (var i = 1; i <= 5; i++) {
+            (function (n) {
+              var b = document.createElement("button");
+              b.type = "button"; b.textContent = "★";
+              if (n <= draft.rating) b.className = "on";
+              b.setAttribute("role", "radio");
+              b.setAttribute("aria-checked", n === draft.rating ? "true" : "false");
+              b.setAttribute("aria-label", n + " bintang");
+              b.addEventListener("click", function () { draft.rating = n; paintStars(); });
+              starsBox.appendChild(b);
+            })(i);
+          }
+        }
+        paintStars();
+        var ta = box.querySelector(".rev-input");
+        ta.addEventListener("input", function () { draft.comment = ta.value; });
+        var err = box.querySelector(".rev-err");
+        function showErr(msg) { err.textContent = msg || ""; err.classList.toggle("hidden", !msg); }
+        var send = box.querySelector(".rev-send");
+        send.addEventListener("click", function () {
+          if (!draft.rating) { showErr("Pilih bintang dulu ya — ketuk 1 sampai 5 bintang di atas."); return; }
+          if (!draft.comment.trim()) { showErr("Tulis ulasanmu dulu ya, singkat saja tidak apa-apa."); ta.focus(); return; }
+          var br = reviewsBridge();
+          if (!br) { showErr("Koneksi ke server belum siap. Periksa internetmu lalu coba lagi."); return; }
+          showErr("");
+          send.disabled = true; send.textContent = "Mengirim\u2026";
+          br.add({
+            product_id: String(it.pid),
+            order_id: String(o.no),
+            buyer_name: o.name || "",
+            buyer_token: (br.token && br.token()) || o._token || "",
+            rating: draft.rating,
+            comment: draft.comment.trim()
+          }, function (e) {
+            if (e) {
+              var msg = (e && e.message) || "";
+              if ((e && e.code === "23505") || /duplicate|unique/i.test(msg)) {
+                /* Sudah pernah diulas dari perangkat/sesi lain: samakan
+                   tampilan dengan data server, form hilang. */
+                delete reviewDrafts[key];
+                toast("Ulasanmu untuk produk ini sudah terkirim sebelumnya.");
+                loadReviews();
+                try { renderHistory(); } catch (e2) {}
+                try { if (typeof detailOrder !== "undefined" && detailOrder === o) renderOrderDetail(); } catch (e3) {}
+                return;
+              }
+              send.disabled = false; send.textContent = "Kirim Ulasan";
+              showErr("Ulasan belum terkirim. Periksa internetmu lalu coba lagi.");
+              return;
+            }
+            REVIEWS.unshift({
+              product_id: String(it.pid), order_id: String(o.no),
+              buyer_name: o.name || "", rating: draft.rating,
+              comment: draft.comment.trim(), created_at: new Date().toISOString()
+            });
+            reviewsReady = true;
+            delete reviewDrafts[key];
+            toast("Terima kasih! Ulasanmu sudah tampil di halaman produk.");
+            refreshReviewUI();
+          });
+        });
+        return box;
+      }
+      /* ---------- Produk Paling Laku di Home ---------- */
+      function renderFeatured() {
+        var sec = $("featuredSec"), grid = $("featuredGrid");
+        if (!sec || !grid) return;
+        /* Sama seperti carousel Home: tahan sampai katalog server selesai
+           dimuat, supaya nama & harga yang tampil selalu data server. */
+        if (!window.__ttgCatalogReady) { sec.classList.add("hidden"); return; }
+        grid.innerHTML = "";
+        var n = 0;
+        FEATURED_IDS.forEach(function (id) {
+          var p = prod(id);
+          if (!p) return;
+          n++;
+          grid.appendChild(buildProductCard(p));
+        });
+        sec.classList.toggle("hidden", n === 0);
       }
       /* ---------- Carousel jasa terbaru di Home ("Lanjut cek ini, yuk") ----------
          Deretan kartu jasa toko (CV, Undangan, Pamflet, Olah Data,
@@ -8891,7 +9188,7 @@
          di katalog saat itu juga, supaya tidak kosong selamanya. Bila data
          server sudah datang lebih dulu, pengaman ini tidak berbuat apa-apa. */
       setTimeout(function () {
-        if (!window.__ttgCatalogReady) { window.__ttgCatalogReady = true; renderHomeCarousel(); }
+        if (!window.__ttgCatalogReady) { window.__ttgCatalogReady = true; renderHomeCarousel(); renderFeatured(); }
       }, 6000);
       /* ---------- Toko contoh LIVE: toko aslinya, bisa dipakai belanja ----------
          Tombol "Lihat Toko Jadinya" di kartu jasa membuka toko contoh
@@ -9565,6 +9862,7 @@
         $("qtyVal").textContent = "1";
         $("detailAdd").disabled = p.stock <= 0;
         $("detailAdd").textContent = p.stock <= 0 ? "Stok Habis" : "+ Keranjang";
+        renderDetailReviews(p.id);
         $("detailOverlay").classList.add("open");
       }
       function closeDetail() { $("detailOverlay").classList.remove("open"); }
@@ -12439,6 +12737,11 @@
             foot.appendChild(ivb);
           }
           card.querySelector(".order-body").appendChild(foot);
+          /* Form ulasan WAJIB untuk pesanan Selesai: ditempel di kartu di
+             LUAR .order-body (yang bisa dilipat) supaya selalu terlihat
+             sampai ulasannya terkirim. */
+          var rbH = buildReviewBoxes(o);
+          if (rbH) card.appendChild(rbH);
           list.appendChild(card);
         });
         $("historyEmpty").classList.toggle("hidden", orders.length > 0);
@@ -12546,6 +12849,9 @@
           footD.appendChild(ivbD);
         }
         ob.appendChild(footD);
+        /* Form ulasan WAJIB untuk pesanan Selesai, sama seperti di Riwayat. */
+        var rbD = buildReviewBoxes(o);
+        if (rbD) ob.appendChild(rbD);
         body.appendChild(card);
       }
       $("orderDetailBack").addEventListener("click", function () { showView("history"); });
@@ -13061,6 +13367,33 @@
         leave: function (threadId) {
           if (!sb) return Promise.reject(new Error("supabase-offline"));
           return rpcData(sb.rpc("store_chat_leave_queue", { p_thread_id: threadId, p_buyer_token: buyerToken }));
+        }
+      };
+      /* ---------- Jembatan Ulasan Produk (tabel store_reviews) ----------
+         Ulasan dibaca publik (RLS SELECT untuk anon) dan ditulis pembeli
+         lewat INSERT anon setelah pesanannya Selesai. Satu ulasan per
+         (product_id, order_id) — ditegakkan constraint UNIQUE di tabel.
+         order_id yang disimpan adalah nomor pesanan (order_no) pembeli. */
+      window.__sbReviews = {
+        token: function () { return buyerToken; },
+        all: function (done) {
+          if (!sb) { try { done(null); } catch (e) {} return; }
+          try {
+            sb.from("store_reviews")
+              .select("product_id, order_id, buyer_name, rating, comment, created_at")
+              .order("created_at", { ascending: false })
+              .limit(1000)
+              .then(function (res) { try { done(res && !res.error ? (res.data || []) : null); } catch (e) {} },
+                    function () { try { done(null); } catch (e) {} });
+          } catch (e) { try { done(null); } catch (e2) {} }
+        },
+        add: function (row, done) {
+          if (!sb) { try { done(new Error("supabase-offline")); } catch (e) {} return; }
+          try {
+            sb.from("store_reviews").insert(row)
+              .then(function (res) { try { done(res && res.error ? res.error : null); } catch (e) {} },
+                    function (err) { try { done(err || new Error("insert-gagal")); } catch (e) {} });
+          } catch (e) { try { done(e); } catch (e2) {} }
         }
       };
       /* ---------- Penghitung pengunjung (store_visits) ----------
