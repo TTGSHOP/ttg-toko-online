@@ -4993,7 +4993,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "193";
+      var APP_VERSION = "194";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -5120,7 +5120,8 @@
             for (k in parsed) {
               if (!Object.prototype.hasOwnProperty.call(parsed, k)) continue;
               var q = Number(parsed[k]);
-              if (prod(k) && isFinite(q) && q > 0) cleanedCart[k] = q;
+              /* Jangan saring pakai prod(k): katalog tertanam di halaman tidak lengkap (128 dari 181 produk) — katalog lengkap dimuat dari Supabase sesaat setelah INIT; menyaring di sini membuang barang sah dari keranjang. */
+              if (isFinite(q) && q > 0) cleanedCart[k] = q;
             }
             cart = cleanedCart;
           }
