@@ -703,6 +703,14 @@
       .shop-group.is-thrift .shop-group-head { border-bottom-color: #a3540a; }
       .shop-group.is-thrift .shop-group-head h3 { color: #7e3f06; }
       .shop-group.is-thrift .shop-group-head h3::before { background: #a3540a; }
+      /* Keterangan kosong di dalam bagian Thrifting: tampil selama toko
+         belum punya satu pun produk thrifting, hilang begitu ada produk. */
+      .shop-group-empty {
+        margin: 0; padding: 18px 14px; text-align: center;
+        border: 1.5px dashed rgba(163,84,10,.55); border-radius: 12px;
+        background: rgba(163,84,10,.06); color: #7e3f06;
+        font-weight: 700; font-size: .95rem;
+      }
       /* Catatan kebijakan revisi — khusus Jasa Online, tampil di katalog */
       .rev-note {
         display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
@@ -4996,7 +5004,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "195";
+      var APP_VERSION = "196";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -8937,9 +8945,32 @@
         CATEGORIES.forEach(function (c) { if (c !== "Semua") catOrder.push(c); });
         visible.forEach(function (p) { if (catOrder.indexOf(p.cat) === -1) catOrder.push(p.cat); });
         var shown = 0;
+        /* Bagian Thrifting SELALU tampil di halaman Belanja (selama
+           saringan kategori mencakup Thrifting): bila toko belum punya
+           satu pun produk thrifting, bagiannya tetap digambar dengan
+           keterangan "Barang belum tersedia". Begitu ada produk
+           thrifting, keterangan itu hilang dan produknya tampil normal
+           seperti kategori lain. */
+        var thriftTotal = products.filter(function (p) { return p.cat === "Thrifting"; }).length;
+        var thriftEmptyShown = false;
         catOrder.forEach(function (cat) {
           var items = visible.filter(function (p) { return p.cat === cat; });
-          if (!items.length) return;
+          if (!items.length) {
+            if (cat === "Thrifting" && !thriftTotal && (activeCat === "Semua" || activeCat === "Thrifting")) {
+              var esec = document.createElement("section");
+              esec.className = "shop-group is-thrift";
+              esec.setAttribute("aria-label", "Kategori Thrifting");
+              var eHead = document.createElement("div"); eHead.className = "shop-group-head";
+              eHead.innerHTML = "<h3>" + esc(cat) + "</h3>";
+              esec.appendChild(eHead);
+              var eNote = document.createElement("p"); eNote.className = "shop-group-empty";
+              eNote.textContent = "Barang belum tersedia";
+              esec.appendChild(eNote);
+              grid.appendChild(esec);
+              thriftEmptyShown = true;
+            }
+            return;
+          }
           var sec = document.createElement("section");
           sec.className = "shop-group" + (cat === "Thrifting" ? " is-thrift" : "");
           sec.setAttribute("aria-label", "Kategori " + cat);
@@ -8954,7 +8985,7 @@
           catGrid.appendChild(buildProductCard(p));
           });
         });
-        $("shopEmpty").classList.toggle("hidden", shown > 0);
+        $("shopEmpty").classList.toggle("hidden", shown > 0 || thriftEmptyShown);
         $("prodCount").textContent = shown + " item tampil";
         renderHomeCarousel();
         renderFeatured();
