@@ -5013,7 +5013,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "198";
+      var APP_VERSION = "199";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -7010,6 +7010,7 @@
         products.forEach(function (p) {
           if (list.indexOf(p.cat) === -1) list.push(p.cat);
         });
+        if (list.indexOf("Thrifting") === -1) list.push("Thrifting");
         return list;
       }
       /* ================= TEMA TOKO: PRATINJAU TOKO CONTOH ASLI =================
