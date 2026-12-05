@@ -2302,6 +2302,111 @@
       .iv-full.opened .iv-sec:nth-child(6) { animation-delay: .4s; }
       @keyframes ivUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
       @media (prefers-reduced-motion: reduce) { .iv-full .iv-cover { transition: none; } .iv-full.opened .iv-sec { animation: none; } }
+      /* ---------- Flavor font tambahan (tema undangan baru) ---------- */
+      .iv.fv-manrope { font-family: "Manrope", sans-serif; }
+      .iv.fv-manrope .iv-names, .iv.fv-manrope .iv-names2, .iv.fv-manrope h3.iv-sh { font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: -.01em; }
+      .iv.fv-manrope .iv-person h4, .iv.fv-manrope .iv-ev h4 { font-family: "Manrope", sans-serif; font-weight: 800; }
+      .iv.fv-manrope .iv-ev .iv-bigdate, .iv.fv-manrope .iv-cdb b { font-family: "Manrope", sans-serif; font-weight: 800; }
+      .iv.fv-manrope .iv-mono { font-family: "Manrope", sans-serif; font-weight: 800; }
+      .iv.fv-mono { font-family: "IBM Plex Mono", monospace; font-size: 15.5px; }
+      .iv.fv-mono .iv-names, .iv.fv-mono .iv-names2, .iv.fv-mono h3.iv-sh { font-family: "IBM Plex Mono", monospace; font-weight: 600; letter-spacing: -.02em; }
+      .iv.fv-mono .iv-person h4, .iv.fv-mono .iv-ev h4 { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .iv.fv-mono .iv-ev .iv-bigdate, .iv.fv-mono .iv-cdb b { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      .iv.fv-mono .iv-mono { font-family: "IBM Plex Mono", monospace; font-weight: 600; border-radius: 6px; }
+      .iv.fv-mono .iv-kicker { letter-spacing: .18em; }
+      .iv.fv-hand { font-family: "Nunito Sans", sans-serif; }
+      .iv.fv-hand .iv-names, .iv.fv-hand .iv-names2 { font-family: "Caveat", cursive; font-weight: 700; font-size: 46px; line-height: 1.05; }
+      .iv.fv-hand .iv-person h4 { font-family: "Caveat", cursive; font-weight: 700; font-size: 34px; }
+      .iv.fv-hand .iv-ev h4 { font-family: "Caveat", cursive; font-weight: 700; font-size: 27px; }
+      .iv.fv-hand h3.iv-sh { font-family: "Caveat", cursive; font-weight: 700; }
+      .iv.fv-hand .iv-mono { font-family: "Caveat", cursive; font-weight: 700; font-size: 32px; }
+      /* ---------- Varian COVER undangan (tema baru) ---------- */
+      .iv .iv-cover.cov-frame { border: 9px double var(--iv-acc); }
+      .iv .iv-cover.cov-band::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: linear-gradient(90deg, var(--iv-acc), var(--iv-btn), var(--iv-acc)); }
+      .iv .iv-cover.cov-band::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 14px; background: linear-gradient(90deg, var(--iv-acc), var(--iv-btn), var(--iv-acc)); }
+      .iv .iv-cover.cov-min { align-items: flex-start; text-align: left; }
+      .iv .iv-cover.cov-min .iv-mono { display: none; }
+      .iv .iv-cover.cov-min .iv-guest { margin-left: 0; margin-right: 0; }
+      .iv .iv-cover.cov-min .iv-sub { margin-left: 0; }
+      .iv .iv-cover.cov-min .iv-names { font-size: 44px; }
+      /* ---------- Layout DALAM undangan per tema (tema baru) ----------
+         Tiap kelas ivl-* menata ulang susunan & bentuk bagian dalam
+         undangan (acara, galeri, mempelai, kartu) supaya tiap tema
+         terasa berbeda dari dalamnya — bukan cuma ganti warna. */
+      .iv .iv-evs, .iv .iv-persons { display: block; }
+      /* frame: tiap bagian berbingkai ganda aksen */
+      .ivl-frame .iv-sec { border: 1.5px solid var(--iv-acc); box-shadow: inset 0 0 0 4px var(--iv-bg), inset 0 0 0 5.5px var(--iv-line); margin: 16px 12px; padding-top: 30px; }
+      .ivl-frame .iv-sec:first-child { margin-top: 0; }
+      .ivl-frame .iv-ev { background: var(--iv-bg); }
+      /* panel: kartu acara & mempelai berdampingan dua kolom */
+      .ivl-panel .iv-evs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 430px; margin: 0 auto; }
+      .ivl-panel .iv-ev { margin: 6px 0; padding: 18px 10px; }
+      .ivl-panel .iv-ev .iv-bigdate { font-size: 42px; }
+      .ivl-panel .iv-evbtns { flex-direction: column; align-items: stretch; }
+      .ivl-panel .iv-persons { display: flex; gap: 8px; align-items: flex-start; }
+      .ivl-panel .iv-persons .iv-person { flex: 1; min-width: 0; }
+      .ivl-panel .iv-persons .iv-amp-big { font-size: 26px; margin-top: 22px; }
+      .ivl-panel .iv-person h4 { font-size: 21px; }
+      /* geo: serba kotak tegas, sudut tajam, bingkai tebal */
+      .ivl-geo .iv-ev { border-radius: 2px; border-width: 2px; }
+      .ivl-geo .iv-photo-arch { border-radius: 2px; }
+      .ivl-geo .iv-photo-round { border-radius: 8px; }
+      .ivl-geo .iv-gal { gap: 4px; }
+      .ivl-geo .iv-gal figure { border-radius: 2px; }
+      .ivl-geo .iv-form, .ivl-geo .iv-amp-card { border-radius: 2px; border-width: 2px; }
+      .ivl-geo .iv-chip { border-radius: 2px; }
+      /* minimal: tanpa hero, garis pemisah saja, kartu acara polos */
+      .ivl-minimal .iv-hero { display: none; }
+      .ivl-minimal .iv-sec { border-top: 1px solid var(--iv-line); padding-top: 30px; }
+      .ivl-minimal .iv-sec:first-child { border-top: none; }
+      .ivl-minimal .iv-ev { background: transparent; border: none; border-top: 3px solid var(--iv-acc); border-radius: 0; padding-top: 16px; }
+      .ivl-minimal .iv-gal figure { border-radius: 0; border: none; }
+      .ivl-minimal .iv-form { background: transparent; border: none; padding: 4px; }
+      .ivl-minimal .iv-amp-card { background: transparent; border: none; border-top: 1px solid var(--iv-line); border-radius: 0; }
+      .ivl-minimal .iv-photo-arch { border: none; border-radius: 0; }
+      /* photo: galeri lebar satu kolom penuh */
+      .ivl-photo .iv-hero { height: 340px; }
+      .ivl-photo .iv-gal { grid-template-columns: 1fr; }
+      .ivl-photo .iv-gal img { aspect-ratio: 16 / 10; }
+      .ivl-photo .iv-photo-arch { max-width: 380px; }
+      /* floral: lengkung bunga di galeri & kartu acara membulat besar */
+      .ivl-floral .iv-gal figure { border-radius: 70px 70px 12px 12px; }
+      .ivl-floral .iv-ev { border-radius: 26px; }
+      .ivl-floral .iv-form { border-radius: 26px; }
+      .ivl-floral .iv-amp-card { border-radius: 26px; }
+      /* ribbon: aksen garis ganda di tiap kartu & formulir asimetris */
+      .ivl-ribbon .iv-person { border-top: 3px double var(--iv-acc); padding-top: 14px; margin-top: 10px; }
+      .ivl-ribbon .iv-ev { border-top: 5px double var(--iv-acc); }
+      .ivl-ribbon .iv-form { border-radius: 4px 26px 4px 26px; }
+      .ivl-ribbon .iv-wish { border-left: none; border-right: 3px solid var(--iv-acc); border-radius: 12px 4px 12px 4px; }
+      .ivl-ribbon .iv-amp-card { border-bottom: 5px double var(--iv-acc); }
+      /* ---------- Pratinjau CV jadi (tema baru) ---------- */
+      .cvp { --cv-main:#333; --cv-soft:#f2f2f2; --cv-acc:#c9a227; background: #ececec; padding: 14px 10px 20px; }
+      .cvp-paper { background: #fff; color: #232323; max-width: 620px; margin: 0 auto; box-shadow: 0 10px 34px rgba(0,0,0,.22); overflow: hidden; }
+      .cvp-paper h3, .cvp-paper h4, .cvp-paper p { margin: 0; }
+      .cvp-name { font-size: 27px; line-height: 1.15; }
+      .cvp-role { font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+      .cvp-sec-t { font-size: 12.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 8px; }
+      .cvp-sec { margin-top: 18px; }
+      .cvp-sec p, .cvp-job p, .cvp-edu p { font-size: 13.5px; line-height: 1.55; color: #3c3c3c; }
+      .cvp-job { margin-bottom: 12px; }
+      .cvp-job h4 { font-size: 15px; }
+      .cvp-job .cvp-jm { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+      .cvp-job ul { margin: 4px 0 0; padding-left: 17px; font-size: 13.5px; line-height: 1.55; color: #3c3c3c; }
+      .cvp-skill { margin-bottom: 9px; font-size: 13px; font-weight: 600; }
+      .cvp-bar { height: 6px; border-radius: 99px; background: rgba(0,0,0,.12); margin-top: 4px; overflow: hidden; }
+      .cvp-bar i { display: block; height: 100%; border-radius: 99px; }
+      .cvp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .cvp-chips span { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 11px; }
+      .cvp-contact { font-size: 12.5px; line-height: 1.9; }
+      .cvp-photo { width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; color: #fff; }
+      .cvp-note { text-align: center; font-size: 12px; color: #6b6b6b; font-style: italic; margin: 12px auto 0; max-width: 520px; }
+      .cvp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .cvp-card { border-radius: 12px; padding: 12px; }
+      .cvp-card h4 { font-size: 13.5px; margin-bottom: 4px; }
+      .cvp-card p { font-size: 12.5px; line-height: 1.5; color: #3c3c3c; }
+      @media (max-width: 520px) { .cvp-cards { grid-template-columns: 1fr; } }
+
       .preview-frame { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); margin-bottom: 12px; }
       .preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -3786,6 +3891,21 @@
       </div>
     </div>
 
+    <!-- ============ MODAL CONTOH CV JADI (pratinjau CV lengkap per template) ============ -->
+    <div class="overlay" id="cvOverlay" role="dialog" aria-modal="true" aria-label="Contoh CV jadi">
+      <div class="sheet ds-sheet" id="cvSheet">
+        <div class="ds-head" id="cvHead">
+          <button class="ds-back" id="cvClose" type="button" aria-label="Kembali ke toko">←</button>
+          <div class="ds-headinfo">
+            <div class="ds-hn" id="cvTitle"></div>
+            <div class="ds-ht" id="cvTag"></div>
+          </div>
+          <button class="ds-orderbtn" id="cvOrderBtn" type="button">Pesan Template Ini</button>
+        </div>
+        <div class="ds-scroll" id="cvScroll"><div id="cvRoot"></div></div>
+      </div>
+    </div>
+
     <!-- ============ MODAL INSTAL APLIKASI ============ -->
     <div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="Instal aplikasi TTG">
       <div class="sheet" style="max-width:440px">
@@ -4731,6 +4851,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
+      var APP_VERSION = "186";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -6886,6 +7007,228 @@
             ["kaos", "Kemeja Batik Lengan Panjang", "Rp185.000", "", "Rating 4,9 • Terjual 170+"],
             ["tas", "Tas Batik Kombinasi Kulit", "Rp210.000", "", "Rating 4,8 • Terjual 90+"],
             ["topi", "Blangkon & Topi Batik", "Rp75.000", "", "Rating 4,9 • Terjual 140+"]
+          ] },
+        /* ===== 20 TOKO BARU (j156–j175) — produk contoh NYATA sesuai jenis
+           tokonya, warna & font sendiri-sendiri (lihat products_60) ===== */
+        j156: { name: "Toko Emas Berlian", theme: "Emas Perhiasan", cart: 1, font: "\"Cormorant Garamond\", Georgia, serif",
+          tag: "Perhiasan emas asli bersertifikat • Jakarta • 4,9 dari 3.800 ulasan",
+          promoT: "Koleksi Emas 24K — Cicilan 0% s.d. 12 bulan", promoS: "Semua perhiasan bersertifikat & bisa buyback",
+          main: "#b8860b", dark: "#8a6508", bg: "#fffdf5",
+          items: [
+            ["jam", "Kalung Emas 24K Model Rantai 5 gram", "Rp2.450.000", "", "★ 4,9 • Terjual 120+"],
+            ["jam", "Gelang Emas 22K Polos 10 gram", "Rp5.850.000", "", "★ 5,0 • Terjual 85+"],
+            ["jam", "Cincin Berlian Solitaire 0,3 karat", "Rp3.275.000", "", "★ 4,9 • Terjual 64+"],
+            ["jam", "Anting Emas Mutiara Air Tawar", "Rp875.000", "", "★ 4,8 • Terjual 150+"],
+            ["jam", "Liontin Emas Inisial Huruf", "Rp1.150.000", "", "★ 4,9 • Terjual 97+"]
+          ] },
+        j157: { name: "Ikan Segar Bahari", theme: "Biru Laut Toko Ikan", cart: 2, font: "\"Plus Jakarta Sans\", sans-serif",
+          tag: "Ikan & seafood segar • Muara Angke, Jakarta • 4,8 dari 5.100 ulasan",
+          promoT: "Tangkapan Pagi Ini — Dikirim Masih Segar", promoS: "Order sebelum 12.00 dikirim hari yang sama pakai es balok",
+          main: "#0277bd", dark: "#01579b", bg: "#f4faff",
+          items: [
+            ["keripik", "Ikan Gurame Segar 1 kg", "Rp68.000", "", "★ 4,9 • Terjual 320+"],
+            ["sambal", "Udang Vaname Segar 500 g", "Rp95.000", "", "★ 4,8 • Terjual 210+"],
+            ["keripik", "Cumi Segar 1 kg", "Rp72.000", "", "★ 4,8 • Terjual 180+"],
+            ["kopi", "Salmon Fillet Fresh 500 g", "Rp185.000", "", "★ 5,0 • Terjual 96+"],
+            ["sambal", "Kepiting Rajungan Hidup 1 kg", "Rp120.000", "", "★ 4,9 • Terjual 140+"]
+          ] },
+        j158: { name: "Cantik Kosmetik", theme: "Merah Muda Kosmetik", cart: 2, font: "\"Nunito Sans\", sans-serif",
+          tag: "Kosmetik & makeup BPOM • Bandung • 4,9 dari 18.200 ulasan",
+          promoT: "GLOW UP SALE — Diskon s.d. 45% + Gratis Pouch", promoS: "Semua produk 100% original & terdaftar BPOM",
+          main: "#e91e63", dark: "#c2185b", bg: "#ffffff",
+          items: [
+            ["tas", "Lipstik Matte Tahan Lama — Rosewood", "Rp89.000", "Rp129.000", "★ 4,9 • Terjual 1,4 rb", "-31%"],
+            ["topi", "Serum Vitamin C Brightening 20 ml", "Rp129.000", "", "★ 4,8 • Terjual 860+"],
+            ["tas", "Foundation Cushion SPF 35", "Rp159.000", "", "★ 4,9 • Terjual 720+"],
+            ["topi", "Masker Wajah Sheet Mask (Isi 5)", "Rp49.000", "", "★ 4,7 • Terjual 1,1 rb"],
+            ["jam", "Parfum EDP Floral 30 ml", "Rp189.000", "Rp259.000", "★ 4,9 • Terjual 430+", "-27%"]
+          ] },
+        j159: { name: "Tani Subur", theme: "Hijau Pertanian", cart: 0, font: "\"Playfair Display\", Georgia, serif",
+          tag: "Hasil tani & perlengkapan kebun • Yogyakarta • 4,8 dari 2.400 ulasan",
+          promoT: "Panen Raya — Harga Langsung dari Petani", promoS: "Tanpa perantara, sayur dipetik pagi hari",
+          main: "#558b2f", dark: "#33691e", bg: "#f7faf2",
+          items: [
+            ["keripik", "Beras Premium Pulen 5 kg", "Rp78.000", "", "★ 4,9 • Terjual 540+"],
+            ["kopi", "Bibit Cabai Rawit Unggul (50 biji)", "Rp15.000", "", "★ 4,7 • Terjual 980+"],
+            ["sambal", "Pupuk Organik Kompos 10 kg", "Rp65.000", "", "★ 4,8 • Terjual 260+"],
+            ["kopi", "Kopi Robusta Petik Merah 1 kg", "Rp95.000", "", "★ 4,9 • Terjual 310+"],
+            ["keripik", "Paket Sayur Segar Mingguan", "Rp35.000", "", "★ 4,8 • Terjual 670+"]
+          ] },
+        j160: { name: "Roti Manis Bakery", theme: "Cokelat Roti & Kue", cart: 2, font: "\"Cormorant Garamond\", Georgia, serif",
+          tag: "Roti & kue fresh oven • Semarang • 4,9 dari 6.700 ulasan",
+          promoT: "Baru Keluar Oven Tiap Jam 6 Pagi", promoS: "Tanpa pengawet — roti hari ini, habis hari ini",
+          main: "#6d4c41", dark: "#4e342e", bg: "#fdf9f4",
+          items: [
+            ["keripik", "Roti Tawar Gandum Utuh", "Rp18.000", "", "★ 4,8 • Terjual 890+"],
+            ["keripik", "Croissant Mentega Perancis", "Rp22.000", "", "★ 4,9 • Terjual 640+"],
+            ["kopi", "Donat Glaze Gula (Isi 6)", "Rp36.000", "", "★ 4,8 • Terjual 1,2 rb"],
+            ["keripik", "Kue Lapis Legit Premium 500 g", "Rp185.000", "", "★ 5,0 • Terjual 150+"],
+            ["kopi", "Roti Sobek Cokelat Keju", "Rp28.000", "", "★ 4,9 • Terjual 780+"]
+          ] },
+        j161: { name: "Bunga Indah Florist", theme: "Ungu Florist", cart: 1, font: "\"Playfair Display\", Georgia, serif",
+          tag: "Bunga segar & buket • Jakarta • 4,9 dari 4.300 ulasan",
+          promoT: "Buket Hari Ini — Gratis Kartu Ucapan", promoS: "Bunga dipotong pagi, diantar dalam 3 jam se-Jakarta",
+          main: "#7b4ba6", dark: "#5e35b1", bg: "#fdfaff",
+          items: [
+            ["batik", "Buket Mawar Merah 20 Tangkai", "Rp250.000", "", "★ 5,0 • Terjual 320+"],
+            ["batik", "Buket Bunga Matahari Ceria", "Rp175.000", "", "★ 4,9 • Terjual 210+"],
+            ["topi", "Anggrek Bulan Pot Putih", "Rp320.000", "", "★ 4,9 • Terjual 95+"],
+            ["batik", "Karangan Bunga Papan 2×1,5 m", "Rp450.000", "", "★ 4,8 • Terjual 140+"],
+            ["tas", "Buket Wisuda Boneka & Bunga", "Rp135.000", "", "★ 4,9 • Terjual 480+"]
+          ] },
+        j162: { name: "Mainan Ceria", theme: "Kuning Mainan Anak", cart: 3, font: "\"Plus Jakarta Sans\", sans-serif",
+          tag: "Mainan anak aman SNI • Tangerang • 4,8 dari 9.900 ulasan",
+          promoT: "SALE MAINAN — Diskon s.d. 35% Minggu Ini", promoS: "Semua mainan berlabel SNI, aman untuk anak",
+          main: "#d9930d", dark: "#a86e00", bg: "#fffbea",
+          items: [
+            ["topi", "Mobil Remote Control Off-Road", "Rp189.000", "Rp259.000", "★ 4,8 • Terjual 560+", "-27%"],
+            ["tas", "Boneka Beruang Jumbo 80 cm", "Rp145.000", "", "★ 4,9 • Terjual 430+"],
+            ["kaos", "Blok Susun Kayu 250 pcs", "Rp210.000", "", "★ 4,9 • Terjual 380+"],
+            ["hoodie", "Puzzle Kayu Edukasi Hewan", "Rp45.000", "", "★ 4,7 • Terjual 920+"],
+            ["topi", "Set Dokter-Dokteran Anak", "Rp85.000", "Rp110.000", "★ 4,8 • Terjual 610+", "-23%"]
+          ] },
+        j163: { name: "Otomotif Jaya Parts", theme: "Abu Otomotif", cart: 0, font: "\"IBM Plex Mono\", monospace",
+          tag: "Sparepart motor & mobil • Bekasi • 4,8 dari 7.600 ulasan",
+          promoT: "Sparepart Original — Garansi Tukar 30 Hari", promoS: "Bisa sekalian pasang di bengkel rekanan",
+          main: "#5a6470", dark: "#37474f", bg: "#f5f7f9",
+          items: [
+            ["jam", "Oli Mesin Matic 10W-40 1 L", "Rp68.000", "", "★ 4,8 • Terjual 1,5 rb"],
+            ["tas", "Kampas Rem Depan Original", "Rp95.000", "", "★ 4,9 • Terjual 870+"],
+            ["topi", "Aki Motor Kering 12V 5Ah", "Rp285.000", "", "★ 4,8 • Terjual 420+"],
+            ["jam", "Ban Motor Tubeless 80/90-14", "Rp310.000", "", "★ 4,9 • Terjual 690+"],
+            ["tas", "Busi Iridium Premium", "Rp45.000", "", "★ 4,7 • Terjual 2,1 rb"]
+          ] },
+        j164: { name: "Klinik Cantik Sehat", theme: "Putih Klinik Kecantikan", cart: 0, font: "\"Nunito Sans\", sans-serif",
+          tag: "Perawatan wajah oleh dokter • Surabaya • 4,9 dari 11.300 ulasan",
+          promoT: "Konsultasi Dokter Gratis Bulan Ini", promoS: "Ditangani dokter & terapis bersertifikat, alat steril",
+          main: "#e91e63", dark: "#c2185b", bg: "#fafafa",
+          items: [
+            ["tas", "Facial Glowing Signature", "Rp150.000", "", "★ 4,9 • Terjual 1,8 rb"],
+            ["topi", "Laser Rejuvenation Wajah", "Rp450.000", "", "★ 4,8 • Terjual 640+"],
+            ["tas", "Chemical Peeling Cerah", "Rp200.000", "", "★ 4,8 • Terjual 920+"],
+            ["topi", "Infus Vitamin C Brightening", "Rp350.000", "", "★ 4,9 • Terjual 780+"],
+            ["jam", "Krim Malam Retinol Dokter", "Rp180.000", "", "★ 4,7 • Terjual 1,1 rb"]
+          ] },
+        j165: { name: "Laundry Bersih Kilat", theme: "Oranye Jasa Laundry", cart: 1, font: "\"Jost\", sans-serif",
+          tag: "Laundry kiloan & satuan • Depok • 4,8 dari 3.200 ulasan",
+          promoT: "Antar-Jemput Gratis Radius 3 km", promoS: "Order lewat chat, kurir kami yang datang",
+          main: "#e86a1c", dark: "#bf5709", bg: "#fffaf4",
+          items: [
+            ["kaos", "Cuci Kering Lipat — per kg", "Rp7.000", "", "★ 4,8 • Terjual 2,4 rb"],
+            ["hoodie", "Cuci Setrika Wangi — per kg", "Rp10.000", "", "★ 4,9 • Terjual 3,1 rb"],
+            ["kaos", "Cuci Sepatu Premium — per pasang", "Rp35.000", "", "★ 4,8 • Terjual 560+"],
+            ["tas", "Cuci Karpet — per meter", "Rp25.000", "", "★ 4,7 • Terjual 210+"],
+            ["hoodie", "Express 6 Jam — per kg", "Rp15.000", "", "★ 4,9 • Terjual 980+"]
+          ] },
+        j166: { name: "Buku Pintar", theme: "Navy Toko Buku", cart: 2, font: "\"Cormorant Garamond\", Georgia, serif",
+          tag: "Buku original semua genre • Yogyakarta • 4,9 dari 8.400 ulasan",
+          promoT: "Bazar Buku — Buku Kedua Diskon 50%", promoS: "100% original, dibungkus rapi anti air",
+          main: "#1f3a5f", dark: "#12263f", bg: "#f8fafc",
+          items: [
+            ["batik", "Novel Laskar Pelangi — Andrea Hirata", "Rp98.000", "", "★ 5,0 • Terjual 1,2 rb"],
+            ["tas", "Atomic Habits — James Clear", "Rp108.000", "", "★ 4,9 • Terjual 2,3 rb"],
+            ["batik", "Kamus Lengkap Inggris-Indonesia", "Rp145.000", "", "★ 4,8 • Terjual 640+"],
+            ["tas", "Paket Bimbel CPNS 2027 + Tryout", "Rp165.000", "", "★ 4,8 • Terjual 890+"],
+            ["topi", "Komik Edukasi Anak (Seri Sains)", "Rp35.000", "", "★ 4,9 • Terjual 1,5 rb"]
+          ] },
+        j167: { name: "Petshop Sahabat", theme: "Toska Toko Hewan", cart: 2, font: "\"Plus Jakarta Sans\", sans-serif",
+          tag: "Kebutuhan kucing & anjing • Bandung • 4,9 dari 6.100 ulasan",
+          promoT: "Gratis Ongkir Pakan di Atas Rp100 rb", promoS: "Ada dokter hewan konsultasi gratis tiap Sabtu",
+          main: "#00897b", dark: "#00695c", bg: "#f4fbfa",
+          items: [
+            ["tas", "Makanan Kucing Premium 1 kg", "Rp65.000", "", "★ 4,9 • Terjual 1,9 rb"],
+            ["tas", "Makanan Anjing Dewasa 2 kg", "Rp120.000", "", "★ 4,8 • Terjual 1,1 rb"],
+            ["topi", "Pasir Kucing Wangi 10 L", "Rp55.000", "", "★ 4,8 • Terjual 2,6 rb"],
+            ["kaos", "Kandang Kucing Lipat 3 Tingkat", "Rp350.000", "", "★ 4,7 • Terjual 240+"],
+            ["topi", "Vitamin & Susu Kucing Kitten", "Rp45.000", "", "★ 4,9 • Terjual 870+"]
+          ] },
+        j168: { name: "Kedai Kopi Senja", theme: "Marun Kedai Kopi", cart: 2, font: "\"Playfair Display\", Georgia, serif",
+          tag: "Kedai kopi & camilan • Bogor • 4,9 dari 2.900 ulasan",
+          promoT: "Jam Senja 15.00–18.00 — Beli 1 Gratis 1 Kopi Susu", promoS: "Biji kopi lokal Bogor, diseduh saat dipesan",
+          main: "#7b1e2b", dark: "#5c1420", bg: "#fdf6f3",
+          items: [
+            ["kopi", "Es Kopi Susu Senja", "Rp18.000", "", "★ 5,0 • Terjual 2,2 rb"],
+            ["kopi", "Kopi Tubruk Robusta Bogor", "Rp12.000", "", "★ 4,9 • Terjual 1,4 rb"],
+            ["kopi", "Matcha Latte Premium", "Rp22.000", "", "★ 4,8 • Terjual 760+"],
+            ["keripik", "Singkong Goreng Keju", "Rp15.000", "", "★ 4,9 • Terjual 980+"],
+            ["keripik", "Roti Bakar Cokelat Lumer", "Rp16.000", "", "★ 4,8 • Terjual 1,1 rb"]
+          ] },
+        j169: { name: "Barbershop Ganteng", theme: "Hitam Barbershop", cart: 0, gold: true, font: "\"IBM Plex Mono\", monospace",
+          tag: "Potong rambut pria & grooming • Jakarta • 4,9 dari 5.500 ulasan",
+          promoT: "Paket Ganteng Maksimal — Potong + Cuci + Pijat", promoS: "Booking online, datang tanpa antre",
+          main: "#1a1a1a", dark: "#000000", bg: "#f7f4ec",
+          items: [
+            ["topi", "Potong Rambut Dewasa", "Rp50.000", "", "★ 4,9 • Terjual 3,4 rb"],
+            ["kaos", "Potong + Cuci + Styling", "Rp65.000", "", "★ 5,0 • Terjual 2,1 rb"],
+            ["topi", "Cukur Jenggot & Kumis Rapi", "Rp35.000", "", "★ 4,8 • Terjual 1,3 rb"],
+            ["jam", "Hair Coloring Pria", "Rp150.000", "", "★ 4,8 • Terjual 420+"],
+            ["tas", "Pomade Clay Matte 100 g", "Rp75.000", "", "★ 4,9 • Terjual 890+"]
+          ] },
+        j170: { name: "Kue Manis Ceria", theme: "Pink Toko Kue", cart: 2, font: "\"Nunito Sans\", sans-serif",
+          tag: "Kue ulang tahun & kue kering • Bekasi • 4,9 dari 7.800 ulasan",
+          promoT: "Pesan Kue Ultah H-1 Masih Bisa!", promoS: "Bisa tulis ucapan & antar sampai depan rumah",
+          main: "#f06292", dark: "#d81b60", bg: "#fff8fa",
+          items: [
+            ["keripik", "Kue Ulang Tahun Cokelat 20 cm", "Rp185.000", "", "★ 5,0 • Terjual 1,6 rb"],
+            ["kopi", "Brownies Panggang Almond", "Rp65.000", "", "★ 4,9 • Terjual 2,2 rb"],
+            ["keripik", "Cupcake Rainbow (Isi 6)", "Rp55.000", "", "★ 4,8 • Terjual 1,9 rb"],
+            ["kopi", "Nastar Premium Toples 500 g", "Rp95.000", "", "★ 4,9 • Terjual 3,3 rb"],
+            ["keripik", "Tart Red Velvet Cream Cheese", "Rp210.000", "", "★ 5,0 • Terjual 870+"]
+          ] },
+        j171: { name: "Sport Zone", theme: "Biru Toko Olahraga", cart: 2, font: "\"Jost\", sans-serif",
+          tag: "Perlengkapan olahraga original • Jakarta • 4,8 dari 10.400 ulasan",
+          promoT: "SPORT SALE — Sepatu Running Diskon s.d. 30%", promoS: "Garansi original, bisa tukar ukuran",
+          main: "#1565c0", dark: "#0d47a1", bg: "#f5f9ff",
+          items: [
+            ["kaos", "Sepatu Running Ringan Breathable", "Rp459.000", "Rp599.000", "★ 4,8 • Terjual 1,2 rb", "-23%"],
+            ["kaos", "Jersey Bola Dry-Fit Klub Lokal", "Rp120.000", "", "★ 4,7 • Terjual 2,8 rb"],
+            ["tas", "Matras Yoga Anti Slip 6 mm", "Rp135.000", "", "★ 4,9 • Terjual 1,6 rb"],
+            ["jam", "Dumbbell Vinyl 5 kg (Sepasang)", "Rp180.000", "", "★ 4,8 • Terjual 940+"],
+            ["topi", "Raket Badminton Carbon Pro", "Rp250.000", "Rp325.000", "★ 4,9 • Terjual 720+", "-23%"]
+          ] },
+        j172: { name: "Apotek Sehat Farma", theme: "Hijau Apotek", cart: 1, font: "\"Cormorant Garamond\", Georgia, serif",
+          tag: "Obat & vitamin asli BPOM • Semarang • 4,9 dari 13.600 ulasan",
+          promoT: "Apoteker Online 24 Jam — Konsultasi Gratis", promoS: "Obat keras wajib resep dokter, antar cepat 1 jam",
+          main: "#2e8b74", dark: "#1f6b57", bg: "#f5fbf8",
+          items: [
+            ["sambal", "Vitamin C 1000 mg + Zinc (Isi 20)", "Rp85.000", "", "★ 4,9 • Terjual 3,8 rb"],
+            ["sambal", "Paracetamol 500 mg (Strip 10)", "Rp12.000", "", "★ 4,8 • Terjual 9,2 rb"],
+            ["kopi", "Madu Murni Hutan 500 ml", "Rp95.000", "", "★ 4,9 • Terjual 1,7 rb"],
+            ["tas", "Masker Medis 3 Ply (Isi 50)", "Rp35.000", "", "★ 4,8 • Terjual 5,4 rb"],
+            ["jam", "Termometer Digital Fleksibel", "Rp65.000", "", "★ 4,7 • Terjual 2,3 rb"]
+          ] },
+        j173: { name: "Furniture Nyaman", theme: "Krem Toko Furniture", cart: 0, font: "\"Plus Jakarta Sans\", sans-serif",
+          tag: "Furniture kayu & sofa • Jepara • 4,8 dari 1.900 ulasan",
+          promoT: "Gratis Ongkir Se-Jawa untuk Sofa & Lemari", promoS: "Kayu jati & mahoni pilihan, garansi rangka 5 tahun",
+          main: "#8d6e63", dark: "#5d4037", bg: "#faf7f2",
+          items: [
+            ["tas", "Sofa 2 Dudukan Scandinavian", "Rp2.850.000", "", "★ 4,9 • Terjual 120+"],
+            ["batik", "Meja Makan Kayu Jati 4 Kursi", "Rp1.750.000", "", "★ 4,8 • Terjual 210+"],
+            ["tas", "Lemari Pakaian 2 Pintu Cermin", "Rp2.400.000", "", "★ 4,8 • Terjual 160+"],
+            ["batik", "Rak Buku Minimalis 5 Susun", "Rp650.000", "", "★ 4,7 • Terjual 480+"],
+            ["topi", "Kursi Santai Rotan Sintetis", "Rp890.000", "", "★ 4,9 • Terjual 190+"]
+          ] },
+        j174: { name: "Buah Segar Makmur", theme: "Merah Toko Buah", cart: 2, font: "\"Playfair Display\", Georgia, serif",
+          tag: "Buah segar lokal & impor • Malang • 4,9 dari 4.700 ulasan",
+          promoT: "Buah Potong & Parcel Buah untuk Hantaran", promoS: "Garansi buah busuk diganti baru",
+          main: "#c0392b", dark: "#922b21", bg: "#fff8f5",
+          items: [
+            ["keripik", "Apel Fuji Manis 1 kg", "Rp58.000", "", "★ 4,9 • Terjual 1,4 rb"],
+            ["sambal", "Jeruk Mandarin Seedless 1 kg", "Rp45.000", "", "★ 4,8 • Terjual 1,8 rb"],
+            ["keripik", "Mangga Harum Manis 1 kg", "Rp38.000", "", "★ 5,0 • Terjual 2,1 rb"],
+            ["sambal", "Anggur Merah Manis 500 g", "Rp52.000", "", "★ 4,8 • Terjual 960+"],
+            ["keripik", "Alpukat Mentega Super 1 kg", "Rp42.000", "", "★ 4,9 • Terjual 1,5 rb"]
+          ] },
+        j175: { name: "Jam Elegan", theme: "Perak Jam Tangan", cart: 1, font: "\"IBM Plex Mono\", monospace",
+          tag: "Jam tangan original bergaransi • Jakarta • 4,9 dari 2.600 ulasan",
+          promoT: "Koleksi Perak — Garansi Resmi 2 Tahun", promoS: "Box eksklusif & kartu garansi di setiap pembelian",
+          main: "#607d8b", dark: "#37474f", bg: "#f7f9fa",
+          items: [
+            ["jam", "Jam Tangan Otomatis Silver 40 mm", "Rp1.250.000", "", "★ 5,0 • Terjual 180+"],
+            ["jam", "Jam Chronograph Tali Kulit Asli", "Rp875.000", "", "★ 4,9 • Terjual 260+"],
+            ["jam", "Jam Wanita Rose Gold Minimalis", "Rp950.000", "", "★ 4,9 • Terjual 310+"],
+            ["jam", "Jam Digital Sport Anti Air", "Rp350.000", "", "★ 4,7 • Terjual 890+"],
+            ["jam", "Jam Klasik Angka Romawi", "Rp1.500.000", "", "★ 5,0 • Terjual 95+"]
           ] }
       };
       var THEME_LAYOUTS = {
@@ -6903,7 +7246,27 @@
         j132: { key: "real", label: "Putih Minimal — Putih Minimalis Skincare", blurb: "TOKO CONTOH ASLINYA: \"Putih Minimal\" (Surabaya) — header hijau toska bersih bergaya minimalis, banner \"GLOWING DEALS — Serum & sunscreen diskon s.d. 40%\", katalog skincare & perawatan." },
         j133: { key: "real", label: "Abu Elektronik — Abu Gadget", blurb: "TOKO CONTOH ASLINYA: \"Abu Elektronik\" (Jakarta) — header abu slate, banner \"TECH SALE — Aksesoris HP mulai Rp15 ribuan\", katalog smartwatch, tas laptop, dan aksesoris HP." },
         j134: { key: "real", label: "Pelangi Kecil — Pastel Bayi & Anak", blurb: "TOKO CONTOH ASLINYA: \"Pelangi Kecil\" (Yogyakarta) — header pink pastel lembut, banner \"Koleksi Pastel Baru — Jumper, Dress Tulle & Stroller Pink\", katalog jumper bayi, bodysuit, dress tulle, stroller pink, dan tas kelinci." },
-        j135: { key: "real", label: "Marun Batik — Batik & Tradisional", blurb: "TOKO CONTOH ASLINYA: \"Marun Batik\" (Solo) — header marun klasik, banner \"BATIK DAY — Kain & kemeja batik diskon s.d. 35%\", katalog kain batik Mega Mendung, kemeja batik, dan tas batik." }
+        j135: { key: "real", label: "Marun Batik — Batik & Tradisional", blurb: "TOKO CONTOH ASLINYA: \"Marun Batik\" (Solo) — header marun klasik, banner \"BATIK DAY — Kain & kemeja batik diskon s.d. 35%\", katalog kain batik Mega Mendung, kemeja batik, dan tas batik." },
+        j156: { key: "demo", label: "Toko Emas Berlian — Emas Perhiasan", blurb: "TOKO CONTOH JADINYA: \"Toko Emas Berlian\" — etalase perhiasan emas serif mewah warna emas, katalog kalung, gelang, cincin berlian, dan anting mutiara asli." },
+        j157: { key: "demo", label: "Ikan Segar Bahari — Biru Laut Toko Ikan", blurb: "TOKO CONTOH JADINYA: \"Ikan Segar Bahari\" — tema biru laut dengan hero besar, katalog gurame, udang vaname, cumi, salmon, dan kepiting segar tangkapan pagi." },
+        j158: { key: "demo", label: "Cantik Kosmetik — Merah Muda Kosmetik", blurb: "TOKO CONTOH JADINYA: \"Cantik Kosmetik\" — lookbook pink lembut, katalog lipstik matte, serum vitamin C, cushion, dan parfum BPOM." },
+        j159: { key: "demo", label: "Tani Subur — Hijau Pertanian", blurb: "TOKO CONTOH JADINYA: \"Tani Subur\" — katalog bersidebar hijau pertanian: beras premium, bibit cabai, pupuk organik, dan kopi robusta langsung dari petani." },
+        j160: { key: "demo", label: "Roti Manis Bakery — Cokelat Roti & Kue", blurb: "TOKO CONTOH JADINYA: \"Roti Manis Bakery\" — daftar menu cokelat hangat bergaya bakery: roti tawar gandum, croissant, donat, dan lapis legit fresh oven." },
+        j161: { key: "demo", label: "Bunga Indah Florist — Ungu Florist", blurb: "TOKO CONTOH JADINYA: \"Bunga Indah Florist\" — banner ungu lembut, katalog buket mawar, bunga matahari, anggrek pot, dan karangan bunga papan." },
+        j162: { key: "demo", label: "Mainan Ceria — Kuning Mainan Anak", blurb: "TOKO CONTOH JADINYA: \"Mainan Ceria\" — flash sale kuning ceria dengan badge diskon: mobil remote, boneka jumbo, blok susun, dan puzzle edukasi SNI." },
+        j163: { key: "demo", label: "Otomotif Jaya Parts — Abu Otomotif", blurb: "TOKO CONTOH JADINYA: \"Otomotif Jaya Parts\" — daftar spek abu teknikal huruf mono: oli mesin, kampas rem, aki, ban, dan busi iridium original." },
+        j164: { key: "demo", label: "Klinik Cantik Sehat — Putih Klinik Kecantikan", blurb: "TOKO CONTOH JADINYA: \"Klinik Cantik Sehat\" — tampilan putih minimalis bersih: facial glowing, laser rejuvenation, peeling, dan infus vitamin C oleh dokter." },
+        j165: { key: "demo", label: "Laundry Bersih Kilat — Oranye Jasa Laundry", blurb: "TOKO CONTOH JADINYA: \"Laundry Bersih Kilat\" — daftar layanan gaya chat oranye: cuci kiloan, cuci sepatu, cuci karpet, dan express 6 jam antar-jemput." },
+        j166: { key: "demo", label: "Buku Pintar — Navy Toko Buku", blurb: "TOKO CONTOH JADINYA: \"Buku Pintar\" — etalase klasik navy serif: novel, Atomic Habits, kamus, paket CPNS, dan komik edukasi anak original." },
+        j167: { key: "demo", label: "Petshop Sahabat — Toska Toko Hewan", blurb: "TOKO CONTOH JADINYA: \"Petshop Sahabat\" — etalase toska ceria: makanan kucing & anjing, pasir kucing, kandang lipat, dan vitamin hewan." },
+        j168: { key: "demo", label: "Kedai Kopi Senja — Marun Kedai Kopi", blurb: "TOKO CONTOH JADINYA: \"Kedai Kopi Senja\" — papan menu kedai marun: es kopi susu senja, kopi tubruk robusta Bogor, matcha latte, dan camilan sore." },
+        j169: { key: "demo", label: "Barbershop Ganteng — Hitam Barbershop", blurb: "TOKO CONTOH JADINYA: \"Barbershop Ganteng\" — hero gelap hitam-emas huruf mono: potong rambut, cukur jenggot, coloring, dan pomade, bisa booking tanpa antre." },
+        j170: { key: "demo", label: "Kue Manis Ceria — Pink Toko Kue", blurb: "TOKO CONTOH JADINYA: \"Kue Manis Ceria\" — daftar menu pink manis: kue ulang tahun, brownies, cupcake, nastar, dan tart red velvet." },
+        j171: { key: "demo", label: "Sport Zone — Biru Toko Olahraga", blurb: "TOKO CONTOH JADINYA: \"Sport Zone\" — flash sale biru energik: sepatu running, jersey dry-fit, matras yoga, dumbbell, dan raket badminton." },
+        j172: { key: "demo", label: "Apotek Sehat Farma — Hijau Apotek", blurb: "TOKO CONTOH JADINYA: \"Apotek Sehat Farma\" — daftar rapi hijau apotek: vitamin C, paracetamol, madu murni, masker medis, dan termometer digital BPOM." },
+        j173: { key: "demo", label: "Furniture Nyaman — Krem Toko Furniture", blurb: "TOKO CONTOH JADINYA: \"Furniture Nyaman\" — hero lebar krem hangat: sofa scandinavian, meja makan jati, lemari cermin, dan rak buku minimalis." },
+        j174: { key: "demo", label: "Buah Segar Makmur — Merah Toko Buah", blurb: "TOKO CONTOH JADINYA: \"Buah Segar Makmur\" — banner merah segar: apel fuji, jeruk mandarin, mangga harum manis, anggur, dan alpukat mentega bergaransi." },
+        j175: { key: "demo", label: "Jam Elegan — Perak Jam Tangan", blurb: "TOKO CONTOH JADINYA: \"Jam Elegan\" — etalase perak mewah huruf mono: jam otomatis silver, chronograph kulit, jam wanita rose gold, dan jam klasik romawi bergaransi resmi." }
       };
       var TM_ITEMS = {
         jam: ["https://ttgshop.github.io/ttg-toko-online/assets/img-7634d0163dae.jpg", "Jam Tangan Chrono", "Rp599.000"],
@@ -7415,7 +7778,381 @@
           galLabel: "Galeri Rumah Baru", gallery: [ { src: IVG + "rumah-2.webp" }, { src: IVG + "rumah-1.webp" }, { src: IVG + "rumah-2.webp", pos: "left center" } ],
           amplop: [ { bank: "BCA", num: "2200 4512 30", name: "Hartono" }, { bank: "DANA", num: "0856 7788 1122", name: "Sari" } ],
           wishes: [ ["Tetangga Blok C", "Hadir", "Selamat menempati rumah baru, Pak Hartono & Bu Sari! Semoga berkah dan betah."], ["Keluarga Besar Hartono", "Hadir", "Alhamdulillah, rumah barunya sudah jadi. Semoga penuh keberkahan."] ],
-          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa terbaik untuk rumah baru kami." }
+          closing: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa terbaik untuk rumah baru kami." },
+        /* ===== 20 TEMA BARU + YANES & NAJWA (j176–j196) =====
+           Tiap tema punya layout DALAM sendiri (t.lay: urutan & bentuk
+           bagian diatur ivMainHTML + CSS .ivl-*), ornamen pemisah sendiri
+           (t.orn), gaya bahasa sendiri (salam/intro/penutup ditulis beda
+           per tema), dan font sendiri (flavor). */
+        j176: { design: "Nikah Adat Sunda", flavor: "fv-serif", lay: "floral", orn: "\u2740", orn2: "\u2766",
+          c: { bg: "#fdfbf7", bg2: "#e8dcc8", panel: "#f5efe6", ink: "#4a3421", soft: "#96795a", acc: "#c9a227", btn: "#8d6e63", btnink: "#ffffff", line: "#e3d3b8", head1: "#8d6e63", head2: "#5d4638" },
+          cover: { kicker: "Undangan Pernikahan Adat Sunda", mono: "R & S", title: "Rizki Maulana <span class=\"amp\">&amp;</span><br />Sari Wulandari" },
+          guest: "Bapak H. Dedi Supriadi &amp; Keluarga", dateLine: "Minggu, 7 Maret 2027", metaLine: "Akad Nikah 08.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />Gedung Serbaguna Sunda Venue, Jl. Asia Afrika No. 8, Bandung",
+          iso: "2027-03-07T08:00:00+07:00", plain: "Rizki Maulana & Sari Wulandari", salam: "Sampurasun. Assalamu\u2019alaikum Warahmatullahi Wabarakatuh.", intro: "Kalayan pinuh ku rasa syukur, sim kuring ngahaturanan Bapak/Ibu/Saudara/i kanggo sumping dina acara pernikahan putra-putri kami:", namesHTML: "Rizki Maulana <span class=\"amp\">&amp;</span><br />Sari Wulandari",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Rizki Maulana", lines: ["Mempelai pria", "Putra dari <b>Bapak H. Dedi Supriadi</b> &amp; <b>Ibu Hj. Euis Komariah</b>"] },
+            { name: "Sari Wulandari", lines: ["Mempelai wanita", "Putri dari <b>Bapak Asep Saepudin</b> &amp; <b>Ibu Yayah Rokayah</b>"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "7", my: "Maret 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Gedung Serbaguna Sunda Venue", addr: "Jl. Asia Afrika No. 8, Bandung" },
+            { title: "Resepsi", day: "Minggu", big: "7", my: "Maret 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "Gedung Serbaguna Sunda Venue", addr: "Jl. Asia Afrika No. 8, Bandung" } ],
+          galLabel: "Galeri Mempelai", gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "top center" } ],
+          rsvpIntro: "Dihaturanan konfirmasi kasumpinganna supados tiasa disayagikeun sagalana kalayan sae.",
+          amplop: [ { bank: "BCA", num: "2830 7712 45", name: "Rizki Maulana" }, { bank: "DANA", num: "0857 2210 3345", name: "Sari Wulandari" } ],
+          wishes: [ ["Keluarga Besar Supriadi", "Hadir", "Wilujeng, Rizki & Sari! Mugi janten kulawarga anu sakinah, mawaddah, warahmah."], ["Teh Rina", "Hadir", "Ngiring bingah pisan. Mugia lancar dugi ka dinten H!"] ],
+          closing: "Hatur nuhun kana kasumpingan sareng doa pangestu ti Bapak/Ibu/Saudara/i sadayana. Wassalamu\u2019alaikum Warahmatullahi Wabarakatuh." },
+        j177: { design: "Nikah Adat Batak", flavor: "fv-classic", lay: "frame", cov: "frame", orn: "\u2726", orn2: "\u2726",
+          c: { bg: "#fdf7f5", bg2: "#e5c8c4", panel: "#fbeaea", ink: "#471520", soft: "#96606a", acc: "#c9a227", btn: "#7b1e2b", btnink: "#ffffff", line: "#e3bcb4", head1: "#7b1e2b", head2: "#4d101b" },
+          cover: { kicker: "Undangan Pernikahan Adat Batak", mono: "J & M", title: "Jhon Parulian Sitorus <span class=\"amp\">&amp;</span><br />Maria Kristina Simanjuntak" },
+          guest: "Keluarga Besar Sitorus", dateLine: "Minggu, 11 April 2027", metaLine: "Pemberkatan 10.00 WIB \u2022 Pesta Adat 12.00\u201315.00 WIB<br />Gedung Mulia Raja, Jl. Sisingamangaraja No. 21, Medan",
+          iso: "2027-04-11T10:00:00+07:00", plain: "Jhon Parulian Sitorus & Maria Kristina Simanjuntak", salam: "Horas! Salam sejahtera untuk kita semua.", intro: "Dengan penuh sukacita dan ucapan syukur kepada Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pemberkatan dan pesta adat pernikahan putra-putri kami:", namesHTML: "Jhon Parulian Sitorus <span class=\"amp\">&amp;</span><br />Maria Kristina Simanjuntak",
+          hero: IVG + "pasangan-2.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-2.webp", blocks: [
+            { name: "Jhon Parulian Sitorus", lines: ["Mempelai pria", "Putra dari <b>Bapak St. Maruli Sitorus</b> &amp; <b>Ibu R br. Napitupulu</b>"] },
+            { name: "Maria Kristina Simanjuntak", lines: ["Mempelai wanita", "Putri dari <b>Bapak Drs. Hotman Simanjuntak</b> &amp; <b>Ibu M br. Sinaga</b>"] } ], quote: { q: "\u201CApa yang telah dipersatukan Tuhan, tidak boleh diceraikan manusia.\u201D", by: "Matius 19:6" } },
+          events: [
+            { title: "Pemberkatan", day: "Minggu", big: "11", my: "April 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "HKBP Sudirman", addr: "Jl. Sudirman No. 17, Medan" },
+            { title: "Pesta Adat &amp; Resepsi", day: "Minggu", big: "11", my: "April 2027", time: "Pukul 12.00 \u2013 15.00 WIB", venue: "Gedung Mulia Raja", addr: "Jl. Sisingamangaraja No. 21, Medan" } ],
+          gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "bottom center" } ],
+          amplop: [ { bank: "BCA", num: "8210 4456 71", name: "Jhon Parulian Sitorus" }, { bank: "DANA", num: "0812 6033 7781", name: "Maria Kristina Simanjuntak" } ],
+          wishes: [ ["Keluarga Besar Sitorus", "Hadir", "Selamat berbahagia, Jhon & Maria! Tuhan memberkati rumah tangga kalian."], ["Inang Napitupulu", "Hadir", "Horas! Sampai jumpa di pesta adat, kami datang dari Balige."] ],
+          closing: "Kehadiran dan doa Bapak/Ibu/Saudara/i adalah berkat terbesar bagi kedua mempelai dan keluarga besar kami. Horas, mauliate godang." },
+        j178: { design: "Nikah Garden Party", flavor: "fv-manrope", lay: "geo", orn: "\u2767", orn2: "\u2726",
+          c: { bg: "#fbfdf8", bg2: "#d8e8c3", panel: "#f1f8e9", ink: "#2c4423", soft: "#6d8a5f", acc: "#ff6b9d", btn: "#558b2f", btnink: "#ffffff", line: "#cfe0b8", head1: "#558b2f", head2: "#38581a" },
+          cover: { kicker: "Garden Wedding Invitation", mono: "A & N", title: "Arka Pradipta <span class=\"amp\">&amp;</span><br />Nara Ayu Lestari" },
+          guest: "Sahabat &amp; Keluarga Tercinta", dateLine: "Minggu, 16 Mei 2027", metaLine: "Akad 09.00 WIB \u2022 Garden Party 16.00\u201319.00 WIB<br />Taman Bunga Wiladatika, Cibubur, Jakarta Timur",
+          iso: "2027-05-16T09:00:00+07:00", plain: "Arka Pradipta & Nara Ayu Lestari", salam: "Halo, orang-orang tersayang!", intro: "Di bawah langit sore dan dikelilingi bunga yang sedang mekar, kami akan mengikat janji. Datang dan rayakan bersama kami:", namesHTML: "Arka Pradipta <span class=\"amp\">&amp;</span><br />Nara Ayu Lestari",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Dua Hati, Satu Taman", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Arka Pradipta", lines: ["Mempelai pria", "Putra dari <b>Bapak Bambang Pradipta</b> &amp; <b>Ibu Ratna Sari</b>"] },
+            { name: "Nara Ayu Lestari", lines: ["Mempelai wanita", "Putri dari <b>Bapak Joko Lestari</b> &amp; <b>Ibu Wulan Ayu</b>"] } ], quote: { q: "\u201CCinta itu seperti taman: dirawat bersama, mekar bersama.\u201D", by: "" } },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "16", my: "Mei 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Pendopo Taman Bunga Wiladatika", addr: "Cibubur, Jakarta Timur" },
+            { title: "Garden Party", day: "Minggu", big: "16", my: "Mei 2027", time: "Pukul 16.00 \u2013 19.00 WIB", venue: "Lawn Area Taman Bunga Wiladatika", addr: "Cibubur, Jakarta Timur" } ],
+          eventNote: "Dress code: warna pastel. Acara sore digelar outdoor di rerumputan \u2014 alas kaki yang nyaman akan sangat membantu.",
+          galLabel: "Galeri Taman Kami", gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "bottom center" } ],
+          rsvpIntro: "Kabari kami lewat RSVP di bawah supaya kursi taman dan camilan sore untukmu kami siapkan.",
+          amplop: [ { bank: "BCA", num: "7310 2287 65", name: "Arka Pradipta" }, { bank: "OVO", num: "0821 5566 9012", name: "Nara Ayu Lestari" } ],
+          wishes: [ ["Sahabat Cibubur", "Hadir", "Garden party-nya pasti cantik banget. Selamat, Arka & Nara!"], ["Dewi Anggraini", "Hadir", "Siap pakai dress pastel terbaikku. See you di taman!"] ],
+          closing: "Tidak ada pesta taman yang lengkap tanpa tawa kalian. Terima kasih sudah hadir dan jadi bagian dari hari paling hijau dalam hidup kami." },
+        j179: { design: "Nikah Pantai", flavor: "fv-modern", lay: "photo", cov: "band", orn: "\u2726", orn2: "\u2766",
+          c: { bg: "#f7fbff", bg2: "#bfe0f2", panel: "#e3f2fd", ink: "#0d3d5c", soft: "#5d87a0", acc: "#f2b705", btn: "#0277bd", btnink: "#ffffff", line: "#bcd9ee", head1: "#0277bd", head2: "#014f80" },
+          cover: { kicker: "Beach Wedding", mono: "B & K", photo: IVG + "pasangan-2.webp", title: "Bima Aditya <span class=\"amp\">&amp;</span><br />Kirana Dewi" },
+          guest: "Keluarga &amp; Sahabat Terkasih", dateLine: "Minggu, 13 Juni 2027", metaLine: "Pemberkatan Tepi Pantai 16.00 WITA \u2022 Resepsi 18.30\u201321.00 WITA<br />Pantai Melasti, Ungasan, Bali",
+          iso: "2027-06-13T16:00:00+08:00", plain: "Bima Aditya & Kirana Dewi", salam: "Aloha, keluarga dan sahabat!", intro: "Dengan debur ombak sebagai musiknya, kami mengundang kalian menyaksikan janji suci kami di tepi Pantai Melasti, Bali:", namesHTML: "Bima Aditya <span class=\"amp\">&amp;</span><br />Kirana Dewi",
+          hero: IVG + "pasangan-2.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-2.webp", blocks: [
+            { name: "Bima Aditya", lines: ["Mempelai pria", "Putra dari <b>Bapak Made Wirawan</b> &amp; <b>Ibu Ni Luh Sari</b>"] },
+            { name: "Kirana Dewi", lines: ["Mempelai wanita", "Putri dari <b>Bapak Agus Dewanto</b> &amp; <b>Ibu Sri Wahyuni</b>"] } ], quote: { q: "\u201CSeluas laut, sedalam samudra \u2014 begitu janji kami hari ini.\u201D", by: "" } },
+          events: [
+            { title: "Pemberkatan", day: "Minggu", big: "13", my: "Juni 2027", time: "Pukul 16.00 WITA \u2013 selesai", venue: "Pantai Melasti", addr: "Ungasan, Kuta Selatan, Bali" },
+            { title: "Resepsi", day: "Minggu", big: "13", my: "Juni 2027", time: "Pukul 18.30 \u2013 21.00 WITA", venue: "Melasti Beach Club", addr: "Ungasan, Kuta Selatan, Bali" } ],
+          eventNote: "Dress code: putih &amp; biru muda. Upacara digelar menjelang matahari terbenam \u2014 datanglah sedikit lebih awal untuk menikmati senjanya.",
+          galLabel: "Galeri Senja Kami", gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "top center" } ],
+          rsvpIntro: "Konfirmasi kehadiranmu membantu kami menyiapkan kursi di tepi pantai dan jamuan makan malam.",
+          amplop: [ { bank: "BCA", num: "6110 9034 28", name: "Bima Aditya" }, { bank: "DANA", num: "0858 1123 9904", name: "Kirana Dewi" } ],
+          wishes: [ ["Keluarga Wirawan", "Hadir", "Selamat, Bima & Kirana! Senja Bali jadi saksi yang indah."], ["Putu Ayu", "Hadir", "Beach wedding impian! Sampai jumpa di Melasti."] ],
+          closing: "Terima kasih sudah jauh-jauh datang dan berbagi senja bersama kami. Kehadiran kalian adalah ombak kebahagiaan yang tidak akan surut." },
+        j180: { design: "Nikah Vintage Klasik", flavor: "fv-serif", lay: "minimal", orn: "\u2766", orn2: "\u2766",
+          c: { bg: "#fbf8f3", bg2: "#ddd0bd", panel: "#efebe9", ink: "#3d2c22", soft: "#8d7461", acc: "#b8860b", btn: "#6d4c41", btnink: "#ffffff", line: "#ddd2c2", head1: "#6d4c41", head2: "#453022" },
+          cover: { kicker: "Undangan Pernikahan", mono: "D & A", title: "Dimas Aryo <span class=\"amp\">&amp;</span><br />Ayu Lestari" },
+          guest: "Bapak/Ibu/Saudara/i yang Terhormat", dateLine: "Minggu, 4 Juli 2027", metaLine: "Akad Nikah 08.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />Gedung Kesenian Jakarta, Jl. Gedung Kesenian No. 1, Jakarta Pusat",
+          iso: "2027-07-04T08:00:00+07:00", plain: "Dimas Aryo & Ayu Lestari", salam: "Dengan hormat,", intro: "Seraya memohon berkat dan rahmat Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami dan dengan hormat mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir:", namesHTML: "Dimas Aryo <span class=\"amp\">&amp;</span><br />Ayu Lestari",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Dimas Aryo", lines: ["Mempelai pria", "Putra dari <b>Bapak R. Soedarmadji</b> &amp; <b>Ibu Rr. Sri Hartini</b>"] },
+            { name: "Ayu Lestari", lines: ["Mempelai wanita", "Putri dari <b>Bapak Hartono Wijoyo</b> &amp; <b>Ibu Endang Lestari</b>"] } ], quote: { q: "\u201CCinta yang baik tidak lekang oleh waktu \u2014 ia menua dengan anggun, seperti kisah kami.\u201D", by: "" } },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "4", my: "Juli 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Gedung Kesenian Jakarta", addr: "Jl. Gedung Kesenian No. 1, Jakarta Pusat" },
+            { title: "Resepsi", day: "Minggu", big: "4", my: "Juli 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "Gedung Kesenian Jakarta", addr: "Jl. Gedung Kesenian No. 1, Jakarta Pusat" } ],
+          gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "bottom center" } ],
+          amplop: [ { bank: "BCA", num: "4190 2765 83", name: "Dimas Aryo" }, { bank: "DANA", num: "0813 8845 2210", name: "Ayu Lestari" } ],
+          wishes: [ ["Keluarga Soedarmadji", "Hadir", "Selamat, Dimas & Ayu. Klasik dan berwibawa, seperti gedungnya."], ["Ibu Endang", "Hadir", "Turut berbahagia. Semoga langgeng hingga kakek nenek."] ],
+          closing: "Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang sebesar-besarnya. Hormat kami, keluarga besar kedua mempelai." },
+        j181: { design: "Nikah Gold Mewah", flavor: "fv-classic", lay: "panel", cov: "frame", orn: "\u2726", orn2: "\u2726",
+          c: { bg: "#fffdf5", bg2: "#e9d9a8", panel: "#fbf6e3", ink: "#3a2c07", soft: "#97834e", acc: "#b8860b", btn: "#1a1a1a", btnink: "#f5d67b", line: "#e6d194", head1: "#8a6508", head2: "#57400a" },
+          cover: { kicker: "The Grand Wedding Of", mono: "R & L", title: "Reza Fahlevi <span class=\"amp\">&amp;</span><br />Laila Zahra" },
+          guest: "Bapak/Ibu/Saudara/i yang Terhormat", dateLine: "Minggu, 22 Agustus 2027", metaLine: "Akad Nikah 09.00 WIB \u2022 Gala Resepsi 19.00\u201321.00 WIB<br />Grand Ballroom Kempinski, Jl. M.H. Thamrin No. 1, Jakarta",
+          iso: "2027-08-22T09:00:00+07:00", plain: "Reza Fahlevi & Laila Zahra", salam: IV_SALAM, intro: "Dengan memohon rahmat dan ridha Allah SWT, kami dengan bangga mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:", namesHTML: "Reza Fahlevi <span class=\"amp\">&amp;</span><br />Laila Zahra",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Reza Fahlevi", lines: ["Mempelai pria", "Putra dari <b>Bapak H. Fahlevi Rahman</b> &amp; <b>Ibu Hj. Dewi Sartika</b>"] },
+            { name: "Laila Zahra", lines: ["Mempelai wanita", "Putri dari <b>Bapak H. Zahrauddin</b> &amp; <b>Ibu Hj. Fatimah Azahra</b>"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "22", my: "Agustus 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Grand Ballroom Kempinski", addr: "Jl. M.H. Thamrin No. 1, Jakarta" },
+            { title: "Gala Resepsi", day: "Minggu", big: "22", my: "Agustus 2027", time: "Pukul 19.00 \u2013 21.00 WIB", venue: "Grand Ballroom Kempinski", addr: "Jl. M.H. Thamrin No. 1, Jakarta" } ],
+          eventNote: "Dress code malam resepsi: hitam &amp; emas. Mohon hadir 30 menit sebelum acara dimulai.",
+          galLabel: "Galeri Kemewahan Kami", gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "9020 1187 34", name: "Reza Fahlevi" }, { bank: "DANA", num: "0822 9908 1176", name: "Laila Zahra" } ],
+          wishes: [ ["Keluarga Besar Rahman", "Hadir", "Selamat, Reza & Laila! Semoga pernikahannya semegah ballroom-nya."], ["Salsabila Zahra", "Hadir", "Dress hitam-emasku sudah siap. Sampai jumpa di gala!"] ],
+          closing: IV_CLOSE_NIKAH },
+        j182: { design: "Nikah Silver Modern", flavor: "fv-mono", lay: "geo", cov: "min", orn: "\u25C6", orn2: "\u25C6",
+          c: { bg: "#fafbfc", bg2: "#ccd6dd", panel: "#eceff1", ink: "#263238", soft: "#607d8b", acc: "#546e7a", btn: "#37474f", btnink: "#ffffff", line: "#cfd8dc", head1: "#37474f", head2: "#102027" },
+          cover: { kicker: "THE WEDDING — 12.09.2027", mono: "F + S", title: "Fajar Nugroho <span class=\"amp\">&amp;</span><br />Sinta Maharani" },
+          guest: "Nama Tamu Terhormat", dateLine: "Minggu, 12 September 2027", metaLine: "Akad 09.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />The Glass House, Jl. Kemang Raya No. 27, Jakarta Selatan",
+          iso: "2027-09-12T09:00:00+07:00", plain: "Fajar Nugroho & Sinta Maharani", salam: "Halo.", intro: "Dua nama. Satu tanggal. Kami menikah \u2014 dan kalian diundang untuk ada di sana:", namesHTML: "Fajar Nugroho <span class=\"amp\">&amp;</span><br />Sinta Maharani",
+          hero: IVG + "pasangan-2.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-2.webp", blocks: [
+            { name: "Fajar Nugroho", lines: ["Mempelai pria", "Putra dari <b>Bapak Nugroho Santoso</b> &amp; <b>Ibu Rini Astuti</b>"] },
+            { name: "Sinta Maharani", lines: ["Mempelai wanita", "Putri dari <b>Bapak Maharani Wijaya</b> &amp; <b>Ibu Tuti Herawati</b>"] } ], quote: { q: "\u201CKurang kata, banyak makna. Terima kasih sudah menjadi bagian dari hari ini.\u201D", by: "" } },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "12", my: "September 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "The Glass House", addr: "Jl. Kemang Raya No. 27, Jakarta Selatan" },
+            { title: "Resepsi", day: "Minggu", big: "12", my: "September 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "The Glass House", addr: "Jl. Kemang Raya No. 27, Jakarta Selatan" } ],
+          galLabel: "Galeri", gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "bottom center" } ],
+          rsvpIntro: "Satu klik RSVP cukup untuk membantu kami menghitung kursi dan kopi.",
+          ampLabel: "Amplop Digital", ampIntro: "Tanpa amplop fisik? Tidak masalah. Gunakan ini:",
+          amplop: [ { bank: "BCA", num: "5120 8841 90", name: "Fajar Nugroho" }, { bank: "GOPAY", num: "0812 7745 0098", name: "Sinta Maharani" } ],
+          wishes: [ ["Keluarga Santoso", "Hadir", "Selamat, Fajar & Sinta. Simpel, bersih, elegan."], ["Raka & Nisa", "Hadir", "Glass house-nya keren. Kami hadir!"] ],
+          closing: "Terima kasih. Kehadiran kalian adalah satu-satunya dekorasi yang benar-benar kami butuhkan." },
+        j183: { design: "Nikah Bohemian", flavor: "fv-hand", lay: "ribbon", orn: "\u2767", orn2: "\u2767",
+          c: { bg: "#fdf9f3", bg2: "#ecd9bd", panel: "#fdf3e0", ink: "#54330d", soft: "#a67c4e", acc: "#7b4ba6", btn: "#bc6c25", btnink: "#ffffff", line: "#ecd9b8", head1: "#bc6c25", head2: "#7c4510" },
+          cover: { kicker: "Boho Wedding", mono: "Y & W", title: "Yoga Pramudya <span class=\"amp\">&amp;</span><br />Wulan Sari" },
+          guest: "Jiwa-jiwa bebas yang kami sayangi", dateLine: "Minggu, 3 Oktober 2027", metaLine: "Akad 10.00 WIB \u2022 Perayaan 15.00\u201318.00 WIB<br />Kebun Raya Cibodas, Cipanas, Cianjur",
+          iso: "2027-10-03T10:00:00+07:00", plain: "Yoga Pramudya & Wulan Sari", salam: "Hai, jiwa bebas!", intro: "Tanpa sepatu hak, tanpa dasi kaku \u2014 kami menikah di tengah kebun dengan kaki menyentuh rumput. Kalian wajib ikut:", namesHTML: "Yoga Pramudya <span class=\"amp\">&amp;</span><br />Wulan Sari",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Pengantin Boho", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Yoga Pramudya", lines: ["Mempelai pria", "Putra dari <b>Bapak Pramudya Ananda</b> &amp; <b>Ibu Sekar Ayu</b>"] },
+            { name: "Wulan Sari", lines: ["Mempelai wanita", "Putri dari <b>Bapak Sari Wibowo</b> &amp; <b>Ibu Larasati</b>"] } ], quote: { q: "\u201CKami tidak butuh istana. Cukup kebun, gitar tua, dan orang-orang yang kami cintai.\u201D", by: "" } },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "3", my: "Oktober 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "Pendopo Kebun Raya Cibodas", addr: "Cipanas, Cianjur" },
+            { title: "Perayaan Boho", day: "Minggu", big: "3", my: "Oktober 2027", time: "Pukul 15.00 \u2013 18.00 WIB", venue: "Padang Rumput Kebun Raya Cibodas", addr: "Cipanas, Cianjur" } ],
+          eventNote: "Dress code: earth tone &amp; bunga-bunga. Bawa alas duduk favoritmu \u2014 ada sesi musik akustik dan api unggun kecil.",
+          galLabel: "Jejak Langkah Kami", gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "top center" } ],
+          rsvpIntro: "Bilang hadir lewat RSVP ya, supaya tikar piknik dan wedang jahe untukmu kami siapkan.",
+          amplop: [ { bank: "BCA", num: "6640 2219 87", name: "Yoga Pramudya" }, { bank: "DANA", num: "0856 9021 4473", name: "Wulan Sari" } ],
+          wishes: [ ["Komunitas Pendaki", "Hadir", "Nikah di kebun, ini baru Yoga & Wulan banget. Selamat!"], ["Sekar Ayu", "Hadir", "Siap bawa gitar. Sampai jumpa di Cibodas!"] ],
+          closing: "Datanglah apa adanya \u2014 dengan tawa, cerita, dan kaki yang siap menari di rumput. Terima kasih sudah jadi bagian dari perjalanan liar kami." },
+        j184: { design: "Nikah Hitam Putih", flavor: "fv-bold", lay: "minimal", cov: "min", orn: "\u25C6", orn2: "\u25C6",
+          c: { bg: "#ffffff", bg2: "#d9d9d9", panel: "#f5f5f5", ink: "#111111", soft: "#5f5f5f", acc: "#111111", btn: "#111111", btnink: "#ffffff", line: "#dcdcdc", head1: "#111111", head2: "#000000" },
+          cover: { kicker: "UNDANGAN PERNIKAHAN", mono: "R / D", title: "Rian Saputra <span class=\"amp\">&amp;</span><br />Dhea Ananda" },
+          guest: "Nama Tamu Terhormat", dateLine: "Minggu, 14 November 2027", metaLine: "Akad 08.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />Sasono Utomo, Taman Mini Indonesia Indah, Jakarta Timur",
+          iso: "2027-11-14T08:00:00+07:00", plain: "Rian Saputra & Dhea Ananda", salam: "Hitam. Putih. Jelas.", intro: "Tidak ada abu-abu di antara kami. Kami menikah, dan kami ingin kalian menyaksikannya:", namesHTML: "Rian Saputra <span class=\"amp\">&amp;</span><br />Dhea Ananda",
+          hero: IVG + "pasangan-2.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-2.webp", blocks: [
+            { name: "Rian Saputra", lines: ["Mempelai pria", "Putra dari <b>Bapak Saputra Wijaya</b> &amp; <b>Ibu Ani Lestari</b>"] },
+            { name: "Dhea Ananda", lines: ["Mempelai wanita", "Putri dari <b>Bapak Ananda Putra</b> &amp; <b>Ibu Dewi Anggraini</b>"] } ], quote: { q: "\u201CDi dunia yang penuh warna, kami memilih dua yang paling jujur.\u201D", by: "" } },
+          events: [
+            { title: "Akad Nikah", day: "Minggu", big: "14", my: "November 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Sasono Utomo TMII", addr: "Taman Mini Indonesia Indah, Jakarta Timur" },
+            { title: "Resepsi", day: "Minggu", big: "14", my: "November 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "Sasono Utomo TMII", addr: "Taman Mini Indonesia Indah, Jakarta Timur" } ],
+          eventNote: "Dress code tamu: hitam atau putih. Sesederhana itu.",
+          gallery: [ { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "2080 5517 36", name: "Rian Saputra" }, { bank: "DANA", num: "0819 3340 7782", name: "Dhea Ananda" } ],
+          wishes: [ ["Keluarga Wijaya", "Hadir", "Selamat, Rian & Dhea! Tegas dan elegan."], ["Fajar Ramadhan", "Hadir", "Siap tampil hitam-putih. Kami datang!"] ],
+          closing: "Terima kasih atas kehadiran dan doa yang tegas untuk kami. Sampai jumpa di hari yang hitam, putih, dan bahagia itu." },
+        j185: { design: "Nikah Sakura Jepang", flavor: "fv-manrope", lay: "floral", orn: "\u273F", orn2: "\u273F",
+          c: { bg: "#fff9fb", bg2: "#f8cfdf", panel: "#fce4ec", ink: "#571233", soft: "#b06a8d", acc: "#7b4ba6", btn: "#f06292", btnink: "#ffffff", line: "#f6c3d8", head1: "#e91e63", head2: "#ad1457" },
+          cover: { kicker: "Undangan Pernikahan Tema Sakura", mono: "K & H", title: "Kenji Tanaka <span class=\"amp\">&amp;</span><br />Hana Sakura Dewi" },
+          guest: "Keluarga &amp; Sahabat Tercinta", dateLine: "Sabtu, 29 Mei 2027", metaLine: "Akad Nikah 09.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />Taman Sakura Cibodas, Cipanas, Cianjur",
+          iso: "2027-05-29T09:00:00+07:00", plain: "Kenji Tanaka & Hana Sakura Dewi", salam: "Konnichiwa. Assalamu\u2019alaikum Warahmatullahi Wabarakatuh.", intro: "Seperti sakura yang mekar sebentar tapi tak terlupakan, hari bahagia kami akhirnya tiba. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir:", namesHTML: "Kenji Tanaka <span class=\"amp\">&amp;</span><br />Hana Sakura Dewi",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Kenji Tanaka", lines: ["Mempelai pria", "Putra dari <b>Bapak Hiroshi Tanaka</b> &amp; <b>Ibu Yuki Tanaka</b>"] },
+            { name: "Hana Sakura Dewi", lines: ["Mempelai wanita", "Putri dari <b>Bapak Dewi Sartono</b> &amp; <b>Ibu Hana Pertiwi</b>"] } ], quote: { q: "\u201CDi bawah hujan kelopak sakura, dua budaya dan dua hati menjadi satu.\u201D", by: "" } },
+          events: [
+            { title: "Akad Nikah", day: "Sabtu", big: "29", my: "Mei 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Taman Sakura Cibodas", addr: "Cipanas, Cianjur" },
+            { title: "Resepsi", day: "Sabtu", big: "29", my: "Mei 2027", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "Taman Sakura Cibodas", addr: "Cipanas, Cianjur" } ],
+          eventNote: "Ada pojok foto kimono &amp; yukata untuk tamu. Datanglah lebih awal sebelum kelopak terbaik gugur.",
+          galLabel: "Galeri Sakura Kami", gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "bottom center" } ],
+          amplop: [ { bank: "BCA", num: "7750 3318 24", name: "Kenji Tanaka" }, { bank: "DANA", num: "0822 6109 5538", name: "Hana Sakura Dewi" } ],
+          wishes: [ ["Keluarga Tanaka", "Hadir", "Omedetou, Kenji & Hana! Semoga seindah sakura yang mekar."], ["Sakura Dewi", "Hadir", "Dua budaya, satu cinta. Sampai jumpa di Cibodas!"] ],
+          closing: "Arigatou gozaimasu atas kehadiran dan doa terbaiknya. Semoga kebahagiaan kami menular seperti harum sakura di musim semi." },
+        j186: { design: "Ulang Tahun Anak Tema Astronot", flavor: "fv-fun", lay: "panel", orn: "\u2605", orn2: "\u2605", attLabel: "Hadir", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Peluncuran",
+          c: { bg: "#141c33", bg2: "#0a0f22", panel: "#1f2a44", ink: "#eef1ff", soft: "#a9b4d8", acc: "#f2b705", btn: "#f2b705", btnink: "#141c33", line: "rgba(242,183,5,.4)", head1: "#232f52", head2: "#10172c" },
+          cover: { kicker: "Misi Ulang Tahun ke Luar Angkasa", mono: "A6", title: "Arka Si Astronot Cilik<br />Berulang Tahun ke-6" },
+          guest: "Teman-teman Arka &amp; Orang Tua", dateLine: "Sabtu, 19 Juni 2027 \u2022 15.00 WIB", metaLine: "Stasiun Luar Angkasa Arka \u2014 Jl. Bintang Raya No. 6, Perumahan Galaxy, Bekasi<br />Ada roket balon, planetarium mini, dan kue roket!",
+          iso: "2027-06-19T15:00:00+07:00", plain: "Arka", salam: "3... 2... 1... Halo, kru luar angkasa!", intro: "Kapten Arka mengundang seluruh kru cilik untuk ikut misi ulang tahun ke-6: lepas landas, mampir ke bulan, lalu pulang membawa goodie bag antariksa!", namesHTML: "Arka",
+          hero: IVG + "ultah-2.webp",
+          person: { kicker: "Kapten Cilik", photo: IVG + "ultah-1.webp", round: true, blocks: [
+            { name: "Arka", lines: ["Berulang tahun ke-6", "Putra tercinta dari <b>Bapak Andi Kurnia</b> &amp; <b>Ibu Rina Marlina</b>"] } ],
+            chips: ["Tema: Astronot &amp; Luar Angkasa", "Dress code: Biru / Putih / Perak"] },
+          events: [
+            { title: "Pesta Peluncuran Arka", day: "Sabtu", big: "19", my: "Juni 2027", time: "Pukul 15.00 WIB \u2013 selesai", venue: "Rumah Arka", addr: "Jl. Bintang Raya No. 6, Perumahan Galaxy, Bekasi" } ],
+          rundown: [ ["15.00", "Check-in kru &amp; foto di roket"], ["15.30", "Misi berburu bintang"], ["16.15", "Tiup lilin di kue roket"], ["17.00", "Pendaratan &amp; pembagian goodie bag"] ],
+          eventNote: "Semua kru pulang membawa helm astronot kertas dan peta bintang. Jangan sampai ketinggalan roket!",
+          galLabel: "Galeri Misi Arka", gallery: [ { src: IVG + "ultah-2.webp" }, { src: IVG + "ultah-1.webp" }, { src: IVG + "ultah-2.webp", pos: "top center" } ],
+          rsvpIntro: "Konfirmasi kehadiran = kursi roketmu kami kunci. Kru yang tidak RSVP bisa kehabisan kursi!",
+          ampLabel: "Kirim Hadiah dari Bumi", ampIntro: "Berhalangan ikut misi? Kirim hadiah lewat amplop digital antariksa:",
+          amplop: [ { bank: "DANA", num: "0857 9902 3314", name: "Rina Marlina (Ibu Arka)" }, { bank: "BCA", num: "4410 6628 19", name: "Andi Kurnia" } ],
+          wishes: [ ["Bunda Bima", "Hadir", "Selamat ulang tahun, Kapten Arka! Terbang tinggi seperti roket ya!"], ["Om Dedi", "Hadir", "HBD Arka! Bima sudah siap jadi kru."] ],
+          closing: "Terima kasih, kru cilik! Sampai jumpa di stasiun luar angkasa Arka. Lepas landas!" },
+        j187: { design: "Ulang Tahun Anak Tema Princess", flavor: "fv-serif", lay: "ribbon", orn: "\u2740", orn2: "\u2740", balloons: true, attLabel: "Hadir", evKicker: "Waktu & Tempat",
+          c: { bg: "#fff9fb", bg2: "#f6c3d8", panel: "#fce4ec", ink: "#661737", soft: "#b06a8d", acc: "#c9a227", btn: "#e91e63", btnink: "#ffffff", line: "#f3bcd4", head1: "#e91e63", head2: "#ad1457" },
+          cover: { kicker: "Royal Birthday Invitation", photo: IVG + "ultah-1.webp", title: "Princess Kirana", afterTitle: "Kirana Ayu Lestari", age: "Berulang Tahun ke-7" },
+          guest: "Teman-teman Kirana &amp; Orang Tua", dateLine: "Minggu, 17 Januari 2027 \u2022 15.00 WIB", metaLine: "Istana Kirana \u2014 Jl. Mawar Indah No. 7, Depok<br />Ada mahkota untuk semua tamu putri, dongeng putri, dan kue kastil!",
+          iso: "2027-01-17T15:00:00+07:00", plain: "Kirana Ayu Lestari", salam: "Dengan hormat, Yang Mulia tamu kecil kami...", intro: "Istana Kirana membuka gerbangnya! Putri Kirana mengundang seluruh pangeran dan putri kecil untuk berdansa, mendengar dongeng, dan merayakan ulang tahunnya yang ke-7.", namesHTML: "Kirana Ayu Lestari",
+          hero: IVG + "ultah-2.webp",
+          person: { kicker: "Sang Putri", photo: IVG + "ultah-1.webp", round: true, blocks: [
+            { name: "Kirana Ayu Lestari", lines: ["Berulang tahun ke-7", "Putri tercinta dari <b>Bapak Lestari Wijaya</b> &amp; <b>Ibu Ayu Kirana</b>"] } ],
+            chips: ["Tema: Princess &amp; Kastil", "Dress code: Pink / Putih / Emas"] },
+          events: [
+            { title: "Pesta Istana Kirana", day: "Minggu", big: "17", my: "Januari 2027", time: "Pukul 15.00 WIB \u2013 selesai", venue: "Rumah Kirana", addr: "Jl. Mawar Indah No. 7, Depok" } ],
+          eventNote: "Setiap tamu putri mendapat mahkota, dan ada sudut foto singgasana untuk keluarga.",
+          galLabel: "Galeri Istana", gallery: [ { src: IVG + "ultah-2.webp" }, { src: IVG + "ultah-1.webp" }, { src: IVG + "ultah-2.webp", pos: "bottom center" } ],
+          rsvpIntro: "Mohon konfirmasi kehadiran supaya mahkota dan kue kastil untukmu disiapkan dayang istana.",
+          ampLabel: "Kirim Hadiah untuk Sang Putri", ampIntro: "Tidak bisa hadir ke istana? Hadiah tetap bisa dikirim lewat amplop digital:",
+          amplop: [ { bank: "DANA", num: "0812 4471 9905", name: "Ayu Kirana (Ibu Kirana)" }, { bank: "BCA", num: "5510 8834 27", name: "Lestari Wijaya" } ],
+          wishes: [ ["Bunda Nadia", "Hadir", "Selamat ulang tahun, Princess Kirana! Semoga sehat dan bahagia selalu."], ["Tante Sari", "Hadir", "Siap datang ke istana. HBD, cantik!"] ],
+          closing: "Istana mengucapkan terima kasih atas kehadiran para tamu mulia. Sampai jumpa di pesta dansa Kirana!" },
+        j188: { design: "Ulang Tahun Dewasa Elegan", flavor: "fv-serif", lay: "photo", cov: "band", orn: "\u2726", orn2: "\u2726", attLabel: "Hadir", evKicker: "Waktu & Tempat",
+          c: { bg: "#f8fafc", bg2: "#c3cede", panel: "#edf1f7", ink: "#16294d", soft: "#5f7396", acc: "#c9a227", btn: "#1f3a5f", btnink: "#ffffff", line: "#ccd6e4", head1: "#1f3a5f", head2: "#101f3a" },
+          cover: { kicker: "Undangan Ulang Tahun", photo: IVG + "anniv-1.webp", title: "55 Tahun<br />Bapak Hartono", sub: "Lima puluh lima tahun perjalanan, syukur, dan keluarga." },
+          guest: "Keluarga, Sahabat &amp; Rekan Kerja", dateLine: "Sabtu, 28 Agustus 2027 \u2022 18.30 WIB", metaLine: "Makan Malam Syukuran \u2022 Ballroom Hotel Santika, Jl. Aipda Ks. Tubun, Jakarta Barat",
+          iso: "2027-08-28T18:30:00+07:00", plain: "Bapak Hartono", salam: "Dengan penuh rasa syukur,", intro: "keluarga besar mengundang Bapak/Ibu/Saudara/i untuk menghadiri makan malam syukuran ulang tahun ke-55 ayahanda kami tercinta:", namesHTML: "Bapak Hartono",
+          hero: IVG + "anniv-1.webp",
+          person: { kicker: "Yang Berulang Tahun", photo: IVG + "anniv-1.webp", blocks: [
+            { name: "Bapak Hartono", lines: ["Berulang tahun ke-55", "Suami tercinta dari <b>Ibu Hartini</b>", "Ayah dari Dimas, Ratna, &amp; Bima"] } ],
+            chips: ["Dress code: Navy &amp; Emas", "Makan malam prasmanan"],
+            quote: { q: "\u201C55 tahun bukan sekadar angka \u2014 ini kumpulan cerita yang ingin kami rayakan bersama kalian.\u201D", by: "Keluarga Hartono" } },
+          events: [
+            { title: "Makan Malam Syukuran", day: "Sabtu", big: "28", my: "Agustus 2027", time: "Pukul 18.30 WIB \u2013 selesai", venue: "Ballroom Hotel Santika", addr: "Jl. Aipda Ks. Tubun, Jakarta Barat" } ],
+          rundown: [ ["18.30", "Registrasi &amp; foto keluarga"], ["19.00", "Sambutan &amp; doa syukur"], ["19.30", "Makan malam &amp; hiburan"], ["21.00", "Pemotongan kue &amp; penutup"] ],
+          galLabel: "Galeri Perjalanan", gallery: [ { src: IVG + "anniv-1.webp" }, { src: IVG + "anniv-2.webp" }, { src: IVG + "anniv-1.webp", pos: "top center" } ],
+          rsvpIntro: "Konfirmasi kehadiran membantu kami menyiapkan meja dan hidangan untuk Anda.",
+          ampLabel: "Tanda Kasih", ampIntro: "Kehadiran Anda sudah lebih dari cukup. Bila berkenan memberi tanda kasih:",
+          amplop: [ { bank: "BCA", num: "1180 6627 45", name: "Dimas Hartono" }, { bank: "DANA", num: "0856 1187 9023", name: "Ratna Hartono" } ],
+          wishes: [ ["Rekan Kantor", "Hadir", "Selamat ulang tahun, Pak Hartono! Sehat dan bahagia selalu."], ["Keluarga Besar", "Hadir", "55 tahun penuh berkah. Kami bangga punya Bapak."] ],
+          closing: "Merupakan kehormatan bagi keluarga kami atas kehadiran Bapak/Ibu/Saudara/i di malam syukuran ini. Terima kasih atas doa dan kebersamaannya." },
+        j189: { design: "Sweet Seventeen", flavor: "fv-fun", lay: "panel", orn: "\u273F", orn2: "\u273F", balloons: true, attLabel: "Hadir", evKicker: "Save The Date",
+          c: { bg: "#fbf8fe", bg2: "#ddc8f5", panel: "#f3eafb", ink: "#3d1a5c", soft: "#8a6bab", acc: "#ff6b9d", btn: "#7b4ba6", btnink: "#ffffff", line: "#e0ccf2", head1: "#7b4ba6", head2: "#4a2472" },
+          cover: { kicker: "Sweet Seventeen Party", photo: IVG + "ultah-2.webp", title: "Nadia is Turning 17!", afterTitle: "Nadia Putri Ramadhani", age: "Sweet Seventeen" },
+          guest: "Sahabat-sahabat Nadia", dateLine: "Minggu, 21 Maret 2027 \u2022 18.00 WIB", metaLine: "Sky Lounge Lantai 12, Jl. Sudirman Kav. 21, Jakarta Selatan<br />Ada photobooth, DJ, dan candle ceremony 17 lilin!",
+          iso: "2027-03-21T18:00:00+07:00", plain: "Nadia Putri Ramadhani", salam: "Hai, bestie-bestie aku!", intro: "Nadia resmi 17 tahun \u2014 dan pesta ini tidak akan seru tanpa kalian. Siapkan outfit ungu-pink terbaikmu dan datang ke pesta paling berkilau tahun ini:", namesHTML: "Nadia Putri Ramadhani",
+          hero: IVG + "ultah-2.webp",
+          person: { kicker: "Birthday Girl", photo: IVG + "ultah-2.webp", round: true, blocks: [
+            { name: "Nadia Putri Ramadhani", lines: ["Berulang tahun ke-17", "Putri tercinta dari <b>Bapak Ramadhan Yusuf</b> &amp; <b>Ibu Putri Ayu</b>"] } ],
+            chips: ["Tema: Ungu &amp; Pink Glam", "Dress code: Ungu / Pink / Putih"] },
+          events: [
+            { title: "Sweet Seventeen Party", day: "Minggu", big: "21", my: "Maret 2027", time: "Pukul 18.00 WIB \u2013 selesai", venue: "Sky Lounge Lantai 12", addr: "Jl. Sudirman Kav. 21, Jakarta Selatan" } ],
+          rundown: [ ["18.00", "Red carpet &amp; photobooth"], ["19.00", "Candle ceremony 17 lilin"], ["19.45", "Potong kue &amp; dinner"], ["20.30", "DJ &amp; party time"] ],
+          eventNote: "17 sahabat terpilih akan menyalakan 17 lilin untuk Nadia. Kamu mungkin salah satunya!",
+          galLabel: "Galeri Nadia", gallery: [ { src: IVG + "ultah-2.webp" }, { src: IVG + "ultah-1.webp" }, { src: IVG + "ultah-2.webp", pos: "top center" } ],
+          rsvpIntro: "RSVP wajib ya \u2014 nama yang RSVP akan masuk daftar tamu di lobi dan dapat gelang party.",
+          ampLabel: "Kirim Kado Digital", ampIntro: "Tidak bisa datang? Kado tetap bisa terbang lewat amplop digital:",
+          amplop: [ { bank: "DANA", num: "0821 7754 3309", name: "Putri Ayu (Ibu Nadia)" }, { bank: "BCA", num: "6610 2298 54", name: "Ramadhan Yusuf" } ],
+          wishes: [ ["Sahabat SMA", "Hadir", "Happy sweet seventeen, Nadia! Outfit ungu kami sudah siap!"], ["Kak Zahra", "Hadir", "HBD Nadia! Semoga 17-nya seberkilau pestanya."] ],
+          closing: "Makasih sudah jadi bagian dari masa remaja Nadia. Sampai jumpa di lantai dansa \u2014 jangan pulang sebelum candle ceremony!" },
+        j190: { design: "Tasyakuran Kelahiran", flavor: "fv-manrope", lay: "minimal", orn: "\u2766", orn2: "\u2766", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Tasyakuran",
+          c: { bg: "#f8fcfa", bg2: "#c2e2d4", panel: "#e6f4ef", ink: "#14402f", soft: "#5d8a76", acc: "#f2b705", btn: "#2e8b74", btnink: "#ffffff", line: "#c4e2d4", head1: "#2e8b74", head2: "#17573f" },
+          cover: { kicker: "Undangan Tasyakuran Kelahiran", mono: "\u2661 A \u2661", title: "Arka Pradana", sub: "Putra pertama dari<br /><b>Bapak Dimas Pradana &amp; Ibu Ayu Lestari</b><br />Lahir: Minggu, 4 Juli 2027 \u2022 BB 3,4 kg \u2022 PB 50 cm" },
+          guest: "Keluarga Besar Bapak Dimas Pradana", dateLine: "Minggu, 18 Juli 2027 \u2022 10.00 WIB \u2013 Selesai", metaLine: "Kediaman Keluarga, Jl. Kenanga No. 14, Kel. Sukamaju, Kota Depok",
+          iso: "2027-07-18T10:00:00+07:00", plain: "Arka Pradana", salam: IV_SALAM, intro: "Alhamdulillah, telah lahir putra pertama kami. Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada tasyakuran kelahiran:", namesHTML: "Arka Pradana",
+          hero: IVG + "bayi-1.webp",
+          person: { kicker: "Putra Kami", photo: IVG + "bayi-2.webp", round: true, blocks: [
+            { name: "Arka Pradana", lines: ["Putra pertama dari <b>Bapak Dimas Pradana</b> &amp; <b>Ibu Ayu Lestari</b>"] } ],
+            chips: ["Lahir: Minggu, 4 Juli 2027", "BB 3,4 kg", "PB 50 cm"],
+            quote: { q: "\u201CYa Allah, jadikanlah Arka anak yang saleh, sehat, dan membawa cahaya bagi keluarganya.\u201D", by: "Doa untuk Arka" } },
+          events: [
+            { title: "Tasyakuran &amp; Aqiqah", day: "Minggu", big: "18", my: "Juli 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "Kediaman Keluarga", addr: "Jl. Kenanga No. 14, Kel. Sukamaju, Kota Depok" } ],
+          galLabel: "Galeri Arka", gallery: [ { src: IVG + "bayi-1.webp" }, { src: IVG + "bayi-2.webp" }, { src: IVG + "bayi-1.webp", pos: "left center" } ],
+          amplop: [ { bank: "BCA", num: "3310 7745 12", name: "Dimas Pradana" }, { bank: "DANA", num: "0858 2214 6673", name: "Ayu Lestari" } ],
+          wishes: [ ["Keluarga Besar Pradana", "Hadir", "Selamat atas kelahiran Arka! Semoga jadi anak saleh penyejuk hati."], ["Bunda Kayla", "Hadir", "Masya Allah, selamat ya Ayu & Dimas. Sehat selalu untuk Arka."] ],
+          closing: "Kehadiran dan doa Bapak/Ibu/Saudara/i adalah hadiah terindah untuk Arka dan keluarga kami. Terima kasih banyak." },
+        j191: { design: "Khitanan Tema Superhero", flavor: "fv-bold", lay: "geo", cov: "band", orn: "\u2605", orn2: "\u2605", evKicker: "Waktu & Tempat", cdLabel: "Menghitung Hari Misi Khitanan",
+          c: { bg: "#fdf7f7", bg2: "#f0b9b2", panel: "#fdecea", ink: "#571a12", soft: "#a05a4e", acc: "#1565c0", btn: "#c0392b", btnink: "#ffffff", line: "#f0c4be", head1: "#c0392b", head2: "#7c1d12" },
+          cover: { kicker: "Misi Khitanan Sang Pahlawan Kecil", mono: "R", title: "Raka Aditama", sub: "Putra dari<br /><b>Bapak Budi Aditama &amp; Ibu Rina Wulandari</b><br />Pahlawan kecil berusia 8 tahun" },
+          guest: "Keluarga Besar Bapak Budi Aditama", dateLine: "Sabtu, 24 April 2027 \u2022 09.00 WIB \u2013 Selesai", metaLine: "Kediaman Keluarga, Jl. Pahlawan No. 45, Cimahi, Jawa Barat<br />Ada badut superhero dan pembagian balon pedang!",
+          iso: "2027-04-24T09:00:00+07:00", plain: "Raka Aditama", salam: IV_SALAM, intro: "Pahlawan kecil kami sudah berani mengambil langkah besar! Kami mengundang Bapak/Ibu/Saudara/i pada tasyakuran khitanan putra kami:", namesHTML: "Raka Aditama",
+          hero: IVG + "khitanan-1.webp",
+          person: { kicker: "Pahlawan Kecil Kami", photo: IVG + "khitanan-1.webp", round: true, blocks: [
+            { name: "Raka Aditama", lines: ["Putra dari <b>Bapak Budi Aditama</b> &amp; <b>Ibu Rina Wulandari</b>"] } ],
+            chips: ["Usia 8 tahun", "Tema: Superhero"],
+            quote: { q: "\u201CYa Allah, jadikanlah Raka anak yang saleh, seberani pahlawan, dan sebaik hati idolanya.\u201D", by: "Doa untuk Raka" } },
+          events: [
+            { title: "Tasyakuran Khitanan", day: "Sabtu", big: "24", my: "April 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Kediaman Keluarga", addr: "Jl. Pahlawan No. 45, Cimahi, Jawa Barat" } ],
+          eventNote: "Tamu cilik boleh datang memakai kostum superhero favoritnya. Ada foto bareng Captain &amp; Spider di gerbang!",
+          galLabel: "Galeri Pahlawan", gallery: [ { src: IVG + "khitanan-1.webp" }, { src: IVG + "khitanan-2.webp" }, { src: IVG + "khitanan-1.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "4410 9982 37", name: "Budi Aditama" }, { bank: "DANA", num: "0821 6634 9017", name: "Rina Wulandari" } ],
+          wishes: [ ["Keluarga Besar Aditama", "Hadir", "Selamat dikhitan, Raka! Berani seperti superhero sungguhan."], ["Bu Guru Sari", "Hadir", "Raka anak pemberani. Semoga lekas pulih ya!"] ],
+          closing: "Terima kasih atas doa untuk pahlawan kecil kami. Kehadiran Bapak/Ibu/Saudara/i membuat misinya terasa lengkap." },
+        j192: { design: "Perpisahan Sekolah", flavor: "fv-classic", lay: "minimal", orn: "\u25C6", orn2: "\u25C6", attLabel: "Hadir", evKicker: "Waktu & Tempat",
+          c: { bg: "#f7faff", bg2: "#bfd7f5", panel: "#e3f2fd", ink: "#10355f", soft: "#5d7ea6", acc: "#f2b705", btn: "#1565c0", btnink: "#ffffff", line: "#c2d9f2", head1: "#1565c0", head2: "#0d3a6e" },
+          cover: { kicker: "Undangan Perpisahan Sekolah", mono: "2026", title: "Pelepasan Siswa<br />Angkatan 2026", sub: "SMA Negeri 1 Bandung<br />\u201CSelangkah Pergi, Seribu Kenangan Tertinggal\u201D" },
+          guest: "Orang Tua/Wali &amp; Seluruh Siswa Angkatan 2026", dateLine: "Minggu, 5 September 2027 \u2022 08.00 WIB", metaLine: "Aula Serbaguna SMA Negeri 1 Bandung, Jl. Ir. H. Juanda No. 93, Bandung",
+          iso: "2027-09-05T08:00:00+07:00", plain: "Angkatan 2026 SMA Negeri 1 Bandung", salam: "Assalamu\u2019alaikum Warahmatullahi Wabarakatuh.", intro: "Tiga tahun terasa seperti sekejap. Dengan bangga kami mengundang Bapak/Ibu orang tua/wali dan seluruh siswa untuk menghadiri acara pelepasan:", namesHTML: "Angkatan 2026",
+          hero: IVG + "reuni-1.webp",
+          person: { kicker: "Tentang Acara", photo: IVG + "reuni-1.webp", blocks: [
+            { name: "Pelepasan Siswa Kelas XII Angkatan 2026", lines: ["312 siswa dari jurusan IPA, IPS, dan Bahasa", "Beserta Bapak/Ibu Guru &amp; Staf SMA Negeri 1 Bandung"] } ],
+            chips: ["Dress code siswa: Seragam putih abu", "Orang tua: Batik / formal"] },
+          events: [
+            { title: "Acara Pelepasan &amp; Perpisahan", day: "Minggu", big: "5", my: "September 2027", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Aula Serbaguna SMA Negeri 1 Bandung", addr: "Jl. Ir. H. Juanda No. 93, Bandung" } ],
+          rundown: [ ["08.00", "Registrasi &amp; foto angkatan"], ["08.30", "Sambutan Kepala Sekolah"], ["09.15", "Pengalungan medali kelulusan"], ["10.30", "Pentas seni perpisahan"], ["11.30", "Doa &amp; penutup"] ],
+          galLabel: "Galeri Kenangan", gallery: [ { src: IVG + "reuni-1.webp" }, { src: IVG + "reuni-1.webp", pos: "left center" }, { src: IVG + "reuni-1.webp", pos: "right center" } ],
+          rsvpIntro: "Orang tua/wali mohon mengisi RSVP agar kursi dan konsumsi kami siapkan dengan tepat.",
+          ampIntro: "Bagi alumni &amp; orang tua yang ingin ikut menyumbang kenang-kenangan angkatan:",
+          amplop: [ { bank: "BCA", num: "2026 0917 26", name: "Panitia Perpisahan Angkatan 2026" }, { bank: "DANA", num: "0812 2026 0905", name: "Bendahara Angkatan" } ],
+          wishes: [ ["Orang Tua Siswa", "Hadir", "Selamat untuk anak-anak Angkatan 2026. Terima kasih, Bapak/Ibu Guru."], ["Ketua OSIS", "Hadir", "Sampai jumpa di panggung pelepasan, teman-teman!"] ],
+          closing: "Ini bukan selamat tinggal \u2014 ini sampai jumpa di masa depan yang lebih besar. Terima kasih untuk tiga tahun yang tak terlupakan." },
+        j193: { design: "Syukuran Naik Jabatan", flavor: "fv-serif", lay: "frame", cov: "frame", orn: "\u2726", orn2: "\u2726", evKicker: "Waktu & Tempat",
+          c: { bg: "#f7fcfa", bg2: "#bfe0d2", panel: "#e6f4f1", ink: "#0d3527", soft: "#5d8a7a", acc: "#c9a227", btn: "#00796b", btnink: "#ffffff", line: "#c2ddd2", head1: "#00796b", head2: "#04453b" },
+          cover: { kicker: "Undangan Syukuran", mono: "S", title: "Bapak Surya Atmaja", sub: "Atas amanah jabatan baru sebagai<br /><b>Direktur Operasional PT Nusantara Energi</b>" },
+          guest: "Keluarga, Rekan Kerja &amp; Mitra", dateLine: "Minggu, 17 Oktober 2027 \u2022 11.00 WIB", metaLine: "Pengajian &amp; Syukuran \u2022 Function Hall Menara Nusantara, Jl. Sudirman Kav. 45, Jakarta Selatan",
+          iso: "2027-10-17T11:00:00+07:00", plain: "Bapak Surya Atmaja", salam: IV_SALAM, intro: "Dengan rasa syukur ke hadirat Allah SWT atas amanah dan kepercayaan yang diberikan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pengajian syukuran:", namesHTML: "Bapak Surya Atmaja",
+          hero: IVG + "wisuda-1.webp",
+          person: { kicker: "Yang Bersyukur", photo: IVG + "wisuda-1.webp", blocks: [
+            { name: "Bapak Surya Atmaja", lines: ["Direktur Operasional PT Nusantara Energi", "Beserta Ibu Ratna Atmaja &amp; keluarga"] } ],
+            chips: ["Jabatan baru: Direktur Operasional", "Mulai bertugas: 1 Oktober 2027"],
+            quote: { q: "\u201CJabatan adalah amanah. Syukur kami panjatkan, doa restu Bapak/Ibu kami harapkan agar amanah ini membawa manfaat.\u201D", by: "Keluarga Atmaja" } },
+          events: [
+            { title: "Pengajian &amp; Syukuran", day: "Minggu", big: "17", my: "Oktober 2027", time: "Pukul 11.00 WIB \u2013 selesai", venue: "Function Hall Menara Nusantara", addr: "Jl. Sudirman Kav. 45, Jakarta Selatan" } ],
+          galLabel: "Galeri Keluarga", gallery: [ { src: IVG + "wisuda-1.webp" }, { src: IVG + "wisuda-2.webp" }, { src: IVG + "wisuda-1.webp", pos: "top center" } ],
+          rsvpIntro: "Mohon konfirmasi kehadiran untuk penyiapan tempat dan hidangan bagi para tamu undangan.",
+          ampLabel: "Tanda Syukur", ampIntro: "Doa restu adalah yang utama. Bila berkenan memberikan tanda kasih:",
+          amplop: [ { bank: "BCA", num: "7710 5529 84", name: "Surya Atmaja" }, { bank: "DANA", num: "0813 9902 4457", name: "Ratna Atmaja" } ],
+          wishes: [ ["Rekan Direksi", "Hadir", "Selamat atas amanah barunya, Pak Surya! Sukses selalu."], ["Keluarga Besar Atmaja", "Hadir", "Alhamdulillah. Semoga jabatan barunya berkah dan amanah."] ],
+          closing: "Merupakan kehormatan bagi kami atas kehadiran dan doa restu Bapak/Ibu/Saudara/i. Semoga amanah ini dapat kami jalankan dengan sebaik-baiknya." },
+        j194: { design: "Grand Opening Toko", flavor: "fv-manrope", lay: "photo", cov: "band", orn: "\u2726", orn2: "\u2726", attLabel: "Hadir", evKicker: "Catat Tanggalnya",
+          c: { bg: "#fff9f5", bg2: "#f8d3b8", panel: "#fdefe3", ink: "#572a08", soft: "#a8744e", acc: "#1f2a44", btn: "#e86a1c", btnink: "#ffffff", line: "#f2d7c0", head1: "#e86a1c", head2: "#9c430a" },
+          cover: { kicker: "Grand Opening", mono: "TB", title: "Toko Berkah<br />Resmi Dibuka!", sub: "Sembako, kebutuhan harian &amp; kopi bubuk pilihan<br />Diskon pembukaan 20% untuk 100 pembeli pertama" },
+          guest: "Tetangga, Pelanggan &amp; Mitra Toko Berkah", dateLine: "Minggu, 5 Desember 2027 \u2022 09.00 WIB", metaLine: "Toko Berkah, Jl. Raya Berkah No. 88, Kel. Sukamaju, Kota Depok<br />Ada doorprize, kopi gratis, dan demo masak!",
+          iso: "2027-12-05T09:00:00+07:00", plain: "Toko Berkah", salam: "Kabar gembira untuk warga Sukamaju!", intro: "Setelah berbulan-bulan persiapan, Toko Berkah akhirnya membuka pintu. Kami mengundang tetangga, pelanggan, dan mitra untuk merayakan hari pertama kami:", namesHTML: "Toko Berkah",
+          hero: IVG + "rumah-2.webp",
+          person: { kicker: "Tentang Toko Berkah", photo: IVG + "rumah-2.webp", blocks: [
+            { name: "Toko Berkah", lines: ["Sembako &amp; kebutuhan harian keluarga", "Dikelola oleh <b>Keluarga Bapak Berkah Santoso</b>", "Buka setiap hari 07.00\u201321.00 WIB"] } ],
+            chips: ["Diskon 20% \u2014 100 pembeli pertama", "Gratis antar radius 2 km"] },
+          events: [
+            { title: "Grand Opening &amp; Gunting Pita", day: "Minggu", big: "5", my: "Desember 2027", time: "Pukul 09.00 WIB \u2013 selesai", venue: "Toko Berkah", addr: "Jl. Raya Berkah No. 88, Kel. Sukamaju, Kota Depok" } ],
+          rundown: [ ["09.00", "Gunting pita &amp; doa bersama"], ["09.30", "Belanja perdana + doorprize"], ["10.30", "Demo masak &amp; kopi gratis"], ["12.00", "Pengumuman pemenang doorprize"] ],
+          galLabel: "Intip Toko Kami", gallery: [ { src: IVG + "rumah-2.webp" }, { src: IVG + "rumah-1.webp" }, { src: IVG + "rumah-2.webp", pos: "left center" } ],
+          rsvpIntro: "Isi RSVP supaya kupon doorprize dan kopi gratis untukmu kami sisihkan dari sekarang.",
+          ampLabel: "Dukung Toko Berkah", ampIntro: "Tidak bisa hadir tapi ingin ikut mendukung hari pertama kami?",
+          amplop: [ { bank: "BCA", num: "8810 3345 29", name: "Berkah Santoso" }, { bank: "DANA", num: "0857 8812 9904", name: "Toko Berkah" } ],
+          wishes: [ ["Tetangga Sukamaju", "Hadir", "Selamat untuk Toko Berkah! Akhirnya ada toko lengkap dekat rumah."], ["Mitra Supplier", "Hadir", "Sukses untuk pembukaannya. Semoga laris manis!"] ],
+          closing: "Terima kasih sudah jadi bagian dari hari pertama Toko Berkah. Pintu kami terbuka untuk kalian \u2014 hari ini, besok, dan seterusnya." },
+        j195: { design: "Halal Bihalal", flavor: "fv-modern", lay: "geo", orn: "\u2766", orn2: "\u2766", arabic: true, attLabel: "Hadir", evKicker: "Waktu & Tempat",
+          c: { bg: "#f7fcfb", bg2: "#bfe5dd", panel: "#e0f2f1", ink: "#0d3a33", soft: "#5d8a83", acc: "#c9a227", btn: "#00897b", btnink: "#ffffff", line: "#c2e2db", head1: "#00897b", head2: "#04544a" },
+          cover: { kicker: "Undangan Halal Bihalal", mono: "\u263E", title: "Halal Bihalal<br />Keluarga Besar<br />H. Abdullah" },
+          guest: "Seluruh Keluarga Besar &amp; Kerabat", dateLine: "Minggu, 21 Maret 2027 \u2022 10.00 WIB", metaLine: "Silaturahmi &amp; Maaf-maafan Pasca Idulfitri<br />Pendopo Keluarga, Jl. Kenanga Raya No. 1, Yogyakarta",
+          iso: "2027-03-21T10:00:00+07:00", plain: "Keluarga Besar H. Abdullah", salam: "Taqabbalallahu minna wa minkum. Mohon maaf lahir dan batin.", intro: "Setelah sebulan berpuasa dan merayakan Idulfitri, saatnya berkumpul kembali. Keluarga besar H. Abdullah mengundang seluruh anak, cucu, dan kerabat untuk bersilaturahmi:", namesHTML: "Keluarga Besar H. Abdullah",
+          hero: IVG + "reuni-1.webp",
+          person: { kicker: "Tuan Rumah", photo: IVG + "reuni-1.webp", blocks: [
+            { name: "Keluarga Besar H. Abdullah", lines: ["Anak, menantu, cucu &amp; cicit \u2014 semua diundang", "Pendopo Keluarga, Jl. Kenanga Raya No. 1, Yogyakarta"] } ],
+            chips: ["Menu wajib: opor, ketupat &amp; sambal goreng ati", "Ada doorprize untuk cucu-cucu"],
+            quote: { q: "\u201CJarak boleh jauh, kesibukan boleh padat \u2014 tapi meja makan keluarga selalu punya kursi untuk pulang.\u201D", by: "" } },
+          events: [
+            { title: "Halal Bihalal &amp; Silaturahmi", day: "Minggu", big: "21", my: "Maret 2027", time: "Pukul 10.00 WIB \u2013 selesai", venue: "Pendopo Keluarga H. Abdullah", addr: "Jl. Kenanga Raya No. 1, Yogyakarta" } ],
+          rundown: [ ["10.00", "Kedatangan &amp; sungkeman"], ["10.45", "Tausiyah singkat"], ["11.15", "Makan bersama"], ["12.30", "Doorprize &amp; foto keluarga besar"] ],
+          galLabel: "Galeri Keluarga", gallery: [ { src: IVG + "reuni-1.webp" }, { src: IVG + "rumah-1.webp" }, { src: IVG + "reuni-1.webp", pos: "right center" } ],
+          rsvpIntro: "Konfirmasi jumlah keluarga yang hadir membantu panitia menyiapkan ketupat yang cukup untuk semua.",
+          ampIntro: "Berhalangan hadir tapi ingin ikut berkontribusi untuk acara keluarga:",
+          amplop: [ { bank: "BCA", num: "1950 0321 27", name: "Panitia Halal Bihalal" }, { bank: "DANA", num: "0812 2103 2027", name: "Bendahara Keluarga" } ],
+          wishes: [ ["Keluarga dari Jakarta", "Hadir", "Mohon maaf lahir batin! Kami berangkat rombongan, sampai jumpa di pendopo."], ["Cucu-cucu", "Hadir", "Siap sungkem dan berburu doorprize!"] ],
+          closing: "Tidak ada Idulfitri yang lengkap tanpa maaf dan tawa keluarga. Sampai jumpa di pendopo \u2014 kami tunggu dengan ketupat hangat." },
+        j196: { design: "Nikah Elegan Maroon Emas", flavor: "fv-serif", arabic: true,
+          c: { bg: "#2b0a12", bg2: "#1a060c", panel: "#3a1220", ink: "#f7ead9", soft: "#d8c3a5", acc: "#d9b26a", btn: "#d9b26a", btnink: "#2b0a12", line: "rgba(217,178,106,.45)", head1: "#7a2233", head2: "#2b0a12" },
+          cover: { kicker: "Undangan Pernikahan", mono: "Y & N", title: "Yanes <span class=\"amp\">&amp;</span><br />Najwa Sevana Tauhid" },
+          guest: "Bapak/Ibu/Saudara/i yang Terhormat", dateLine: "Sabtu, 14 Februari 2026", metaLine: "Akad Nikah 08.00 WIB \u2022 Resepsi 11.00\u201313.00 WIB<br />Gedung Serbaguna Melati, Kota Bogor",
+          iso: "2026-02-14T08:00:00+07:00", plain: "Yanes & Najwa Sevana Tauhid", salam: IV_SALAM, intro: IV_INTRO_NIKAH, namesHTML: "Yanes <span class=\"amp\">&amp;</span><br />Najwa Sevana Tauhid",
+          hero: IVG + "pasangan-3.webp",
+          person: { kicker: "Mempelai", photo: IVG + "pasangan-3.webp", blocks: [
+            { name: "Yanes", lines: ["Mempelai pria"] },
+            { name: "Najwa Sevana Tauhid", lines: ["Mempelai wanita"] } ], quote: IV_QUOTE_RUM },
+          events: [
+            { title: "Akad Nikah", day: "Sabtu", big: "14", my: "Februari 2026", time: "Pukul 08.00 WIB \u2013 selesai", venue: "Gedung Serbaguna Melati", addr: "Kota Bogor" },
+            { title: "Resepsi", day: "Sabtu", big: "14", my: "Februari 2026", time: "Pukul 11.00 \u2013 13.00 WIB", venue: "Gedung Serbaguna Melati", addr: "Kota Bogor" } ],
+          gallery: [ { src: IVG + "pasangan-3.webp" }, { src: IVG + "pasangan-2.webp" }, { src: IVG + "pasangan-3.webp", pos: "top center" } ],
+          amplop: [ { bank: "BCA", num: "8720 1402 26", name: "Yanes" }, { bank: "DANA", num: "0812 1402 2026", name: "Najwa Sevana Tauhid" } ],
+          wishes: [ ["Keluarga Besar", "Hadir", "Barakallahu lakuma wa baraka \u2019alaikuma wa jama\u2019a bainakuma fii khair. Selamat, Yanes & Najwa!"], ["Sahabat Bogor", "Hadir", "Happy wedding! Semoga sakinah, mawaddah, warahmah sampai ke Jannah."] ],
+          closing: IV_CLOSE_NIKAH }
       };
       function ivVars(t) {
         var c = t.c;
@@ -7427,7 +8164,7 @@
         return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.title.replace(/&amp;/g, "&") + " \u2014 " + t.plain) + "&dates=" + f(d) + "/" + f(e) + "&location=" + encodeURIComponent(ev.venue + ", " + ev.addr);
       }
       function ivCoverHTML(t, mode) {
-        var h = '<div class="iv-cover">';
+        var h = '<div class="iv-cover' + (t.cov ? " cov-" + t.cov : "") + '">';
         if (t.balloons) h += '<div class="iv-balloons"><i style="background:#e84393"></i><i style="background:#f39c12"></i><i style="background:#1d7fd1"></i><i style="background:#27ae60"></i></div>';
         h += '<p class="iv-kicker">' + t.cover.kicker + '</p>';
         if (t.arabic) h += '<p class="iv-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>';
@@ -7444,58 +8181,74 @@
         return h;
       }
       function ivMainHTML(t, mode) {
-        var h = '<div class="iv-main">';
+        /* Ornamen pemisah per tema (tema lama tetap ❦ / ◆ seperti semula) */
+        var orn = t.orn || "\u2766", orn2 = t.orn2 || "\u25C6";
         /* hero + salam (hitung mundur undangan dimatikan atas permintaan pemilik) */
-        h += '<section class="iv-sec"><div class="iv-hero"><img src="' + t.hero + '" alt="" loading="lazy" /></div>';
-        if (t.batikBand) h += '<div class="iv-batik" style="margin:-20px -26px 16px"></div>';
-        if (t.arabic) h += '<p class="iv-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>';
-        h += '<p class="iv-salam">' + t.salam + '</p><p>' + t.intro + '</p>';
-        h += '<h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>\u2766</span></div></section>';
+        var sIntro = '<section class="iv-sec"><div class="iv-hero"><img src="' + t.hero + '" alt="" loading="lazy" /></div>';
+        if (t.batikBand) sIntro += '<div class="iv-batik" style="margin:-20px -26px 16px"></div>';
+        if (t.arabic) sIntro += '<p class="iv-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>';
+        sIntro += '<p class="iv-salam">' + t.salam + '</p><p>' + t.intro + '</p>';
+        sIntro += '<h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>' + orn + '</span></div></section>';
         /* yang merayakan / mempelai */
         var ps = t.person;
-        h += '<section class="iv-sec"><p class="iv-kicker">' + ps.kicker + '</p><div class="iv-div"><span>\u2766</span></div>';
-        if (ps.photo) h += ps.round
+        var sPerson = '<section class="iv-sec"><p class="iv-kicker">' + ps.kicker + '</p><div class="iv-div"><span>' + orn + '</span></div>';
+        if (ps.photo) sPerson += ps.round
           ? '<img class="iv-photo-round" src="' + ps.photo + '" alt="" loading="lazy" />'
           : '<div class="iv-photo-arch"><img src="' + ps.photo + '" alt="" loading="lazy" /></div>';
+        sPerson += '<div class="iv-persons">';
         ps.blocks.forEach(function (b, i) {
-          if (i > 0) h += '<div class="iv-amp-big">&amp;</div>';
-          h += '<div class="iv-person"><h4>' + b.name + '</h4>' + b.lines.map(function (l) { return '<p>' + l + '</p>'; }).join("") + '</div>';
+          if (i > 0) sPerson += '<div class="iv-amp-big">&amp;</div>';
+          sPerson += '<div class="iv-person"><h4>' + b.name + '</h4>' + b.lines.map(function (l) { return '<p>' + l + '</p>'; }).join("") + '</div>';
         });
-        if (ps.chips) h += '<div class="iv-chips">' + ps.chips.map(function (c) { return '<span class="iv-chip">' + c + '</span>'; }).join("") + '</div>';
-        if (ps.quote) h += '<p class="iv-quote">' + ps.quote.q + (ps.quote.by ? '<br /><span>\u2014 ' + ps.quote.by + ' \u2014</span>' : '') + '</p>';
-        h += '</section>';
+        sPerson += '</div>';
+        if (ps.chips) sPerson += '<div class="iv-chips">' + ps.chips.map(function (c) { return '<span class="iv-chip">' + c + '</span>'; }).join("") + '</div>';
+        if (ps.quote) sPerson += '<p class="iv-quote">' + ps.quote.q + (ps.quote.by ? '<br /><span>\u2014 ' + ps.quote.by + ' \u2014</span>' : '') + '</p>';
+        sPerson += '</section>';
         /* acara */
-        h += '<section class="iv-sec"><p class="iv-kicker">' + (t.evKicker || "Rangkaian Acara") + '</p><div class="iv-div"><span>\u25C6</span></div>';
+        var sEvents = '<section class="iv-sec"><p class="iv-kicker">' + (t.evKicker || "Rangkaian Acara") + '</p><div class="iv-div"><span>' + orn2 + '</span></div><div class="iv-evs">';
         t.events.forEach(function (ev) {
-          h += '<div class="iv-ev"><h4>' + ev.title + '</h4><p class="iv-day">' + ev.day.toUpperCase() + '</p><p class="iv-bigdate">' + ev.big + '</p><p class="iv-day">' + ev.my.toUpperCase() + '</p><p>' + ev.time + '</p><div class="iv-div"><span>\u2766</span></div><p class="iv-venue">' + ev.venue + '</p><p>' + ev.addr + '</p>' +
+          sEvents += '<div class="iv-ev"><h4>' + ev.title + '</h4><p class="iv-day">' + ev.day.toUpperCase() + '</p><p class="iv-bigdate">' + ev.big + '</p><p class="iv-day">' + ev.my.toUpperCase() + '</p><p>' + ev.time + '</p><div class="iv-div"><span>' + orn + '</span></div><p class="iv-venue">' + ev.venue + '</p><p>' + ev.addr + '</p>' +
             '<div class="iv-evbtns"><a class="iv-btn2" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(ev.venue + ", " + ev.addr) + '" target="_blank" rel="noopener">Lihat Lokasi</a>' +
             '<a class="iv-btn2 solid" href="' + ivCalLink(t, ev) + '" target="_blank" rel="noopener">Simpan Tanggal</a></div></div>';
         });
-        if (t.rundown) h += '<ul class="iv-rundown">' + t.rundown.map(function (r) { return '<li><b>' + r[0] + '</b> \u2014 ' + r[1] + '</li>'; }).join("") + '</ul>';
-        if (t.eventNote) h += '<p style="color:var(--iv-soft);max-width:350px;margin:12px auto 0">' + t.eventNote + '</p>';
-        h += '</section>';
+        sEvents += '</div>';
+        if (t.rundown) sEvents += '<ul class="iv-rundown">' + t.rundown.map(function (r) { return '<li><b>' + r[0] + '</b> \u2014 ' + r[1] + '</li>'; }).join("") + '</ul>';
+        if (t.eventNote) sEvents += '<p style="color:var(--iv-soft);max-width:350px;margin:12px auto 0">' + t.eventNote + '</p>';
+        sEvents += '</section>';
         /* galeri */
-        h += '<section class="iv-sec"><p class="iv-kicker">' + (t.galLabel || "Galeri Foto") + '</p><div class="iv-div"><span>\u2766</span></div><div class="iv-gal">';
+        var sGallery = '<section class="iv-sec"><p class="iv-kicker">' + (t.galLabel || "Galeri Foto") + '</p><div class="iv-div"><span>' + orn + '</span></div><div class="iv-gal">';
         t.gallery.forEach(function (g, i) {
-          h += '<figure' + (i === 0 ? ' class="wide"' : '') + '><img src="' + g.src + '" alt="" loading="lazy" style="object-position:' + (g.pos || "center") + '" /></figure>';
+          sGallery += '<figure' + (i === 0 ? ' class="wide"' : '') + '><img src="' + g.src + '" alt="" loading="lazy" style="object-position:' + (g.pos || "center") + '" /></figure>';
         });
-        h += '</div></section>';
+        sGallery += '</div></section>';
         /* rsvp & ucapan */
-        h += '<section class="iv-sec"><p class="iv-kicker">RSVP &amp; Ucapan</p><div class="iv-div"><span>\u25C6</span></div><p>' + (t.rsvpIntro || "Kehadiran serta doa restu Bapak/Ibu/Saudara/i sangat berarti bagi kami.") + '</p>';
-        h += '<form class="iv-form"><label>Nama</label><input type="text" class="iv-f-name" placeholder="Nama kamu" autocomplete="name" /><label>Kehadiran</label><div class="iv-radio"><label><input type="radio" name="ivatt" value="Hadir" checked /> ' + (t.attLabel || "Insya Allah hadir") + '</label><label><input type="radio" name="ivatt" value="Berhalangan" /> Berhalangan</label></div><label>Ucapan &amp; doa</label><textarea class="iv-f-msg" placeholder="Tulis ucapan terbaikmu\u2026"></textarea><button class="iv-openbtn" type="submit">Kirim Ucapan</button></form>';
-        h += '<div class="iv-wishes">' + t.wishes.map(function (w) {
+        var sRsvp = '<section class="iv-sec"><p class="iv-kicker">RSVP &amp; Ucapan</p><div class="iv-div"><span>' + orn2 + '</span></div><p>' + (t.rsvpIntro || "Kehadiran serta doa restu Bapak/Ibu/Saudara/i sangat berarti bagi kami.") + '</p>';
+        sRsvp += '<form class="iv-form"><label>Nama</label><input type="text" class="iv-f-name" placeholder="Nama kamu" autocomplete="name" /><label>Kehadiran</label><div class="iv-radio"><label><input type="radio" name="ivatt" value="Hadir" checked /> ' + (t.attLabel || "Insya Allah hadir") + '</label><label><input type="radio" name="ivatt" value="Berhalangan" /> Berhalangan</label></div><label>Ucapan &amp; doa</label><textarea class="iv-f-msg" placeholder="Tulis ucapan terbaikmu\u2026"></textarea><button class="iv-openbtn" type="submit">Kirim Ucapan</button></form>';
+        sRsvp += '<div class="iv-wishes">' + t.wishes.map(function (w) {
           return '<div class="iv-wish"><b>' + w[0] + '</b><span class="tag">\u00B7 ' + w[1] + '</span><p>' + w[2] + '</p></div>';
         }).join("") + '</div></section>';
         /* amplop digital */
-        h += '<section class="iv-sec"><p class="iv-kicker">' + (t.ampLabel || "Amplop Digital") + '</p><div class="iv-div"><span>\u2766</span></div><p>' + (t.ampIntro || "Doa restu adalah hadiah terindah. Namun bila berkenan memberi tanda kasih, kami sediakan amplop digital:") + '</p>';
+        var sAmplop = '<section class="iv-sec"><p class="iv-kicker">' + (t.ampLabel || "Amplop Digital") + '</p><div class="iv-div"><span>' + orn + '</span></div><p>' + (t.ampIntro || "Doa restu adalah hadiah terindah. Namun bila berkenan memberi tanda kasih, kami sediakan amplop digital:") + '</p>';
         t.amplop.forEach(function (a) {
-          h += '<div class="iv-amp-card"><div class="bank">' + a.bank + '</div><div class="num">' + a.num + '</div><p>a.n. ' + a.name + '</p>' +
+          sAmplop += '<div class="iv-amp-card"><div class="bank">' + a.bank + '</div><div class="num">' + a.num + '</div><p>a.n. ' + a.name + '</p>' +
             (mode === "full" ? '<button class="iv-btn2 iv-copy" type="button" data-copy="' + a.num.replace(/\s/g, "") + '">Salin Nomor</button>' : '<span class="iv-btn2">Salin Nomor</span>') + '</div>';
         });
-        h += '</section>';
+        sAmplop += '</section>';
         /* penutup */
-        h += '<section class="iv-sec iv-closing"><p>' + t.closing + '</p><h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>\u2766</span></div><p class="iv-note">Contoh undangan online \u2014 nama, tanggal, tempat &amp; foto dapat diganti sesuai acaramu.</p></section>';
-        h += '</div>';
+        var sClosing = '<section class="iv-sec iv-closing"><p>' + t.closing + '</p><h3 class="iv-names2">' + t.namesHTML + '</h3><div class="iv-div"><span>' + orn + '</span></div><p class="iv-note">Contoh undangan online \u2014 nama, tanggal, tempat &amp; foto dapat diganti sesuai acaramu.</p></section>';
+        /* Susunan bagian DALAM per tema (t.lay) — tema lama tanpa t.lay
+           memakai susunan baku yang sama persis seperti sebelumnya. */
+        var order = ["person", "events", "gallery", "rsvp", "amplop"];
+        if (t.lay === "floral") order = ["person", "gallery", "events", "rsvp", "amplop"];
+        else if (t.lay === "frame") order = ["person", "events", "amplop", "gallery", "rsvp"];
+        else if (t.lay === "geo") order = ["events", "person", "gallery", "amplop", "rsvp"];
+        else if (t.lay === "photo") order = ["gallery", "person", "events", "rsvp", "amplop"];
+        else if (t.lay === "minimal") order = ["person", "events", "rsvp", "gallery", "amplop"];
+        else if (t.lay === "ribbon") order = ["person", "gallery", "rsvp", "events", "amplop"];
+        var secs = { person: sPerson, events: sEvents, gallery: sGallery, rsvp: sRsvp, amplop: sAmplop };
+        var h = '<div class="iv-main">' + sIntro;
+        order.forEach(function (k) { h += secs[k]; });
+        h += sClosing + '</div>';
         return h;
       }
       /* Isi miniatur kartu: hitung mundur undangan DIMATIKAN atas permintaan
@@ -7506,7 +8259,7 @@
       }
       function invHTML(t, mode) {
         var inner = mode === "full" ? ivMainHTML(t, mode) + ivCoverHTML(t, mode) + '<div class="iv-toast" role="status"></div>' : ivCoverHTML(t, mode) + ivThumbMainHTML(t);
-        return '<div class="iv ' + t.flavor + (mode === "full" ? ' iv-full' : ' iv-thumbmode') + '" data-iso="' + t.iso + '" style="' + ivVars(t) + '">' + inner + '</div>';
+        return '<div class="iv ' + t.flavor + (t.lay ? ' ivl-' + t.lay : '') + (mode === "full" ? ' iv-full' : ' iv-thumbmode') + '" data-iso="' + t.iso + '" style="' + ivVars(t) + '">' + inner + '</div>';
       }
       /* Hitung mundur undangan DIMATIKAN PERMANEN atas permintaan pemilik:
          tidak ada blok hitung mundur di kartu maupun di dialog, dan tidak
@@ -7658,6 +8411,273 @@
       $("invOrderBtn").addEventListener("click", function () {
         var pid = invPid; closeInvPreview(); if (pid) openDetail(pid);
       });
+      /* ================= CONTOH CV JADI (tema baru j136–j155) =================
+         Tiap template CV dirender sebagai CV lengkap betulan — nama,
+         ringkasan, pengalaman, pendidikan, keahlian — dengan layout
+         (L1–L7), font, dan warna sendiri-sendiri sesuai template-nya,
+         supaya pembeli melihat hasil jadi yang sebenarnya. */
+      var CV_TEMPLATES = {
+        j136: { label: "Perawat & Tenaga Medis", layout: "L1", fontH: "\"Nunito Sans\", sans-serif", fontB: "\"Nunito Sans\", sans-serif", main: "#2e8b74", soft: "#e6f4ef", acc: "#f2b705",
+          person: "Siti Rahma, S.Kep., Ns.", role: "Perawat Pelaksana", loc: "Bogor, Jawa Barat", email: "siti.rahma@email.com", phone: "0812-3456-7801",
+          summary: "Perawat berlisensi dengan pengalaman 5 tahun di ruang rawat inap dan IGD. Terbiasa menangani 20+ pasien per shift, teliti dalam dokumentasi asuhan keperawatan, dan dikenal sabar berkomunikasi dengan pasien serta keluarga.",
+          exp: [ { t: "Perawat Pelaksana — RSUD Kota Bogor", p: "2021 — Sekarang", pts: ["Memberikan asuhan keperawatan pada 20–25 pasien rawat inap per shift", "Melakukan triase awal dan pemantauan tanda vital pasien IGD", "Mendampingi visite dokter dan edukasi pulang untuk keluarga pasien"] },
+                 { t: "Perawat IGD — RS Swasta Melati", p: "2019 — 2021", pts: ["Menangani kasus gawat darurat bersama tim code blue", "Memasang infus, kateter, dan NGT sesuai SOP rumah sakit"] } ],
+          edu: [ { t: "Profesi Ners — Universitas Indonesia", p: "2018 — 2019" }, { t: "S1 Keperawatan — Universitas Indonesia", p: "2014 — 2018" } ],
+          skills: [["Asuhan Keperawatan", 95], ["Komunikasi Terapeutik", 90], ["Dokumentasi Rekam Medis", 88], ["Bantuan Hidup Dasar", 92]],
+          chips: ["STR Aktif s.d. 2028", "Sertifikat BTCLS", "Pelatihan PPI Dasar", "Bahasa Inggris Medis"] },
+        j137: { label: "Guru & Pengajar", layout: "L3", fontH: "\"Playfair Display\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#d98e1f", soft: "#fdf3e0", acc: "#2e5a88",
+          person: "Budi Santoso, S.Pd.", role: "Guru Matematika SMP", loc: "Yogyakarta", email: "budi.santoso@email.com", phone: "0813-2234-7812",
+          summary: "Guru matematika berpengalaman 8 tahun dengan pendekatan belajar yang hangat dan terstruktur. Membimbing tim olimpiade sekolah hingga juara tingkat kota dan aktif mengembangkan media pembelajaran digital.",
+          exp: [ { t: "Guru Matematika — SMP Negeri 5 Yogyakarta", p: "2018 — Sekarang", pts: ["Mengajar kelas 7–9 dengan rata-rata nilai kelas naik 15% dalam 2 tahun", "Pembina tim Olimpiade Matematika — juara 2 tingkat kota 2025", "Menyusun modul ajar Kurikulum Merdeka untuk MGMP kota"] },
+                 { t: "Guru Matematika — Bimbel Cerdas Bangsa", p: "2015 — 2018", pts: ["Mengajar kelas intensif UTBK dan ujian sekolah, 40 siswa per angkatan"] } ],
+          edu: [ { t: "S1 Pendidikan Matematika — Universitas Negeri Yogyakarta", p: "2011 — 2015" } ],
+          skills: [["Penguasaan Materi Matematika", 96], ["Media Pembelajaran Digital", 88], ["Manajemen Kelas", 92], ["Penyusunan Asesmen", 90]],
+          chips: ["Sertifikat Pendidik (Sergur)", "Google Certified Educator L1", "Pelatihan Kurikulum Merdeka", "Microsoft Office & GeoGebra"] },
+        j138: { label: "Desainer Grafis Portofolio", layout: "L6", fontH: "\"Plus Jakarta Sans\", sans-serif", fontB: "\"Plus Jakarta Sans\", sans-serif", main: "#7b4ba6", soft: "#f3eafb", acc: "#ff6b9d",
+          person: "Rani Wijaya", role: "Desainer Grafis & Brand Designer", loc: "Jakarta", email: "rani.wijaya@email.com", phone: "0821-5567-7823",
+          summary: "Desainer grafis 6 tahun yang fokus pada identitas merek dan konten media sosial. Sudah menangani 80+ proyek untuk UMKM sampai perusahaan nasional, dari logo, kemasan, hingga kampanye digital.",
+          exp: [ { t: "Senior Graphic Designer — Agensi Kreatif Tandem", p: "2022 — Sekarang", pts: ["Memimpin tim 3 desainer untuk 12 klien retainer", "Rebranding 5 merek F&B — engagement media sosial naik rata-rata 60%"] },
+                 { t: "Graphic Designer — Studio Lokal", p: "2019 — 2022", pts: ["Desain kemasan, katalog, dan materi promosi cetak & digital"] } ],
+          edu: [ { t: "S1 Desain Komunikasi Visual — Institut Kesenian Jakarta", p: "2015 — 2019" } ],
+          skills: [["Adobe Illustrator", 95], ["Adobe Photoshop", 92], ["Figma", 88], ["Branding & Logo", 93]],
+          works: [["Identitas Kopi Senja", "Logo & kemasan kedai kopi — dipakai di 4 cabang"], ["Kemasan Keripik Mak Icih", "Redesain kemasan, penjualan naik 40%"], ["Kampanye #BelanjaLokal", "Seri konten Instagram 30 hari, 1,2 jt tayang"], ["Buku Menu Resto Padang", "Desain menu 24 halaman + foto produk"]],
+          chips: ["Portofolio lengkap di Behance", "Motion dasar After Effects", "Ilustrasi digital Procreate", "Tipografi & layout majalah"] },
+        j139: { label: "Programmer & IT", layout: "L5", fontH: "\"IBM Plex Mono\", monospace", fontB: "\"IBM Plex Mono\", monospace", main: "#1f2a44", soft: "#eaf6ec", acc: "#3ddc84",
+          person: "Andi Pratama", role: "Software Engineer", loc: "Bandung, Jawa Barat", email: "andi.pratama@email.com", phone: "0857-6678-7834",
+          summary: "Software engineer 5 tahun dengan spesialisasi aplikasi web. Terbiasa membangun API, dashboard internal, dan sistem antrean online yang dipakai ribuan pengguna setiap hari.",
+          exp: [ { t: "Software Engineer — PT Teknologi Nusantara", p: "2022 — Sekarang", pts: ["Membangun ulang API pembayaran — waktu respons turun dari 900ms ke 180ms", "Memimpin migrasi sistem ke arsitektur microservice untuk 3 layanan inti", "Mentoring 4 junior developer melalui code review rutin"] },
+                 { t: "Web Developer — Startup Logistik Kilat", p: "2020 — 2022", pts: ["Mengembangkan dashboard pelacakan paket real-time untuk 200+ kurir"] } ],
+          edu: [ { t: "S1 Teknik Informatika — Institut Teknologi Bandung", p: "2016 — 2020" } ],
+          skills: [["JavaScript / TypeScript", 93], ["React & Node.js", 90], ["PostgreSQL & Redis", 85], ["Docker & CI/CD", 82]],
+          chips: ["Git & GitHub", "REST API & GraphQL", "Sertifikasi AWS Cloud Practitioner", "Bahasa Inggris teknis"] },
+        j140: { label: "Akuntan & Keuangan", layout: "L4", fontH: "\"Cormorant Garamond\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#1f3a5f", soft: "#edf1f7", acc: "#c9a227",
+          person: "Dewi Lestari, S.E.", role: "Akuntan / Staf Keuangan", loc: "Jakarta", email: "dewi.lestari@email.com", phone: "0812-7789-7845",
+          summary: "Akuntan dengan pengalaman 6 tahun di perusahaan distribusi. Ahli menyusun laporan keuangan bulanan, rekonsiliasi bank, dan perpajakan badan — selalu tepat waktu dan lolos audit tanpa temuan material.",
+          exp: [ { t: "Staf Akuntansi Senior — PT Distribusi Makmur", p: "2021 — Sekarang", pts: ["Menyusun laporan keuangan bulanan & tahunan untuk 3 cabang", "Rekonsiliasi 15 rekening bank dan 200+ akun piutang setiap bulan", "Menyiapkan data audit eksternal — nihil temuan material 3 tahun berturut-turut"] },
+                 { t: "Staf Keuangan — CV Aneka Niaga", p: "2019 — 2021", pts: ["Mengelola kas kecil, invoice penjualan, dan jadwal pembayaran vendor"] } ],
+          edu: [ { t: "S1 Akuntansi — Universitas Gadjah Mada", p: "2015 — 2019" } ],
+          skills: [["Laporan Keuangan (PSAK)", 94], ["Perpajakan (PPh & PPN)", 88], ["Accurate & SAP", 90], ["Microsoft Excel Lanjutan", 95]],
+          chips: ["Brevet Pajak A & B", "Sertifikasi Accurate Professional", "E-Faktur & e-SPT", "Analisis arus kas"] },
+        j141: { label: "Marketing Digital", layout: "L2", fontH: "\"Nunito Sans\", sans-serif", fontB: "\"Nunito Sans\", sans-serif", main: "#e86a1c", soft: "#fdefe3", acc: "#1f2a44",
+          person: "Rizky Ramadhan", role: "Digital Marketer", loc: "Tangerang, Banten", email: "rizky.ramadhan@email.com", phone: "0819-8890-7856",
+          summary: "Digital marketer 4 tahun yang berorientasi angka. Mengelola anggaran iklan Rp150 jt/bulan untuk e-commerce fashion dengan ROAS rata-rata 6,2x dan menurunkan biaya akuisisi pelanggan sebesar 32%.",
+          exp: [ { t: "Digital Marketing Specialist — E-commerce Fashion Lokal", p: "2022 — Sekarang", pts: ["Mengelola Meta Ads & Google Ads — ROAS rata-rata 6,2x", "Kampanye 11.11 menghasilkan 4.800 pesanan dalam 3 hari", "Membangun funnel email & WhatsApp — repeat order naik 27%"] },
+                 { t: "Social Media Officer — Agensi Digital", p: "2020 — 2022", pts: ["Mengelola 6 akun merek, pertumbuhan follower rata-rata 18%/bulan"] } ],
+          edu: [ { t: "S1 Ilmu Komunikasi — Universitas Multimedia Nusantara", p: "2016 — 2020" } ],
+          skills: [["Meta Ads & Google Ads", 92], ["SEO & Content Marketing", 86], ["Google Analytics", 88], ["Copywriting Iklan", 90]],
+          chips: ["Sertifikasi Meta Blueprint", "Google Analytics Certified", "TikTok Ads", "Canva & CapCut"] },
+        j142: { label: "Koki & Kuliner", layout: "L7", fontH: "\"Playfair Display\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#a63a2e", soft: "#fbeeea", acc: "#d98e1f",
+          person: "Agus Setiawan", role: "Koki / Chef de Partie", loc: "Surabaya, Jawa Timur", email: "agus.setiawan@email.com", phone: "0856-9901-7867",
+          summary: "Koki berpengalaman 7 tahun di dapur hotel dan restoran. Kuat di masakan Nusantara dan Western, terbiasa memimpin stasiun panas dengan volume 150+ porsi per layanan, dengan standar hygiene yang ketat.",
+          exp: [ { t: "Chef de Partie — Hotel Bintang 4 Surabaya", p: "2021 — Sekarang", pts: ["Memimpin stasiun masakan Nusantara untuk buffet 200 tamu", "Menu musiman rancangannya menaikkan rating rasa restoran ke 4,8/5", "Melatih 5 commis baru hingga lolos uji kompetensi dapur"] },
+                 { t: "Commis Chef — Restoran Keluarga", p: "2018 — 2021", pts: ["Menyiapkan mise en place dan hidangan pembuka untuk 120 porsi/hari"] } ],
+          edu: [ { t: "D3 Tata Boga — Politeknik Negeri Surabaya", p: "2015 — 2018" } ],
+          skills: [["Masakan Nusantara", 95], ["Masakan Western", 88], ["Food Plating", 90], ["Manajemen Stok Dapur", 85]],
+          chips: ["Sertifikat Kompetensi BNSP — Koki", "Sertifikat Food Handler / Hygiene", "HACCP Dasar", "Menu Engineering"] },
+        j143: { label: "Arsitek", layout: "L4", fontH: "\"Jost\", sans-serif", fontB: "\"Jost\", sans-serif", main: "#5a6470", soft: "#eef1f4", acc: "#2e8b74",
+          person: "Nadia Putri, S.Ars.", role: "Arsitek", loc: "Jakarta", email: "nadia.putri@email.com", phone: "0822-1012-7878",
+          summary: "Arsitek 5 tahun dengan portofolio rumah tinggal dan kafe komersial. Terbiasa membawa proyek dari konsep, gambar kerja, hingga pengawasan berkala, dengan perhatian khusus pada pencahayaan alami dan sirkulasi udara.",
+          exp: [ { t: "Arsitek — Studio Arsitektur RuangKita", p: "2021 — Sekarang", pts: ["Merancang 18 rumah tinggal dan 6 kafe di Jabodetabek", "Gambar kerja dan RAB untuk proyek renovasi senilai s.d. Rp1,8 M", "Koordinasi dengan struktur, MEP, dan kontraktor di lapangan"] },
+                 { t: "Asisten Arsitek — Konsultan Bangunan", p: "2019 — 2021", pts: ["Membuat model 3D dan presentasi konsep untuk klien korporat"] } ],
+          edu: [ { t: "S1 Arsitektur — Universitas Indonesia", p: "2015 — 2019" } ],
+          skills: [["AutoCAD", 94], ["SketchUp & V-Ray", 92], ["Revit / BIM Dasar", 80], ["Lumion Rendering", 88]],
+          chips: ["Anggota IAI", "Gambar IMB / PBG", "Desain interior dasar", "Bahasa Inggris presentasi"] },
+        j144: { label: "Jurnalis & Penulis", layout: "L3", fontH: "\"Cormorant Garamond\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#222222", soft: "#f5f2ec", acc: "#a63a2e",
+          person: "Fajar Nugroho", role: "Jurnalis / Penulis", loc: "Semarang, Jawa Tengah", email: "fajar.nugroho@email.com", phone: "0813-2123-7889",
+          summary: "Jurnalis 6 tahun di desk daerah dan ekonomi. Menulis 1.200+ berita — dari liputan bencana sampai laporan mendalam UMKM — dengan prinsip verifikasi berlapis dan bahasa yang jernih untuk pembaca umum.",
+          exp: [ { t: "Reporter Senior — Harian Kota Semarang", p: "2021 — Sekarang", pts: ["Liputan mendalam UMKM terpilih sebagai karya jurnalistik terbaik internal 2024", "Rata-rata 4 berita terbit per hari, termasuk breaking news", "Meliput 3 operasi SAR dan bencana sebagai reporter lapangan"] },
+                 { t: "Reporter — Portal Berita Online", p: "2019 — 2021", pts: ["Desk pemerintahan kota dan layanan publik, 600+ berita terbit"] } ],
+          edu: [ { t: "S1 Ilmu Komunikasi — Universitas Diponegoro", p: "2015 — 2019" } ],
+          skills: [["Penulisan Berita", 95], ["Wawancara & Investigasi", 90], ["Editing Naskah", 88], ["Fotografi Jurnalistik", 82]],
+          chips: ["Kartu Pers & Kode Etik Jurnalistik", "Uji Kompetensi Wartawan Muda", "SEO untuk berita", "Penulisan feature & opini"] },
+        j145: { label: "Sales & Bisnis", layout: "L2", fontH: "\"Plus Jakarta Sans\", sans-serif", fontB: "\"Plus Jakarta Sans\", sans-serif", main: "#b8860b", soft: "#fbf6e3", acc: "#1a1a1a",
+          person: "Putri Ayu", role: "Sales Executive B2B", loc: "Jakarta", email: "putri.ayu@email.com", phone: "0857-3234-7890",
+          summary: "Sales executive B2B dengan rekam jejak melampaui target 3 tahun berturut-turut (rata-rata 118%). Membina 60+ akun perusahaan untuk produk bahan kemasan, dari prospek dingin hingga negosiasi kontrak tahunan.",
+          exp: [ { t: "Sales Executive — PT Kemasan Prima", p: "2021 — Sekarang", pts: ["Pencapaian 124% dari target 2025 — peringkat 1 dari 14 sales", "Membuka 22 akun perusahaan baru, termasuk 3 kontrak tahunan", "Retensi pelanggan 94% melalui kunjungan & after-sales rutin"] },
+                 { t: "Sales Representative — Distributor FMCG", p: "2019 — 2021", pts: ["Mengelola 120 outlet ritel, pertumbuhan wilayah 21% per tahun"] } ],
+          edu: [ { t: "S1 Manajemen — Universitas Bina Nusantara", p: "2015 — 2019" } ],
+          skills: [["Negosiasi B2B", 93], ["Presentasi Produk", 90], ["CRM & Pipeline", 87], ["Riset Pasar", 84]],
+          chips: ["Sertifikasi Sales Professional", "SIM A & C aktif", "Bahasa Inggris bisnis", "Microsoft Excel & PowerPoint"] },
+        j146: { label: "Lulusan SMK & Magang", layout: "L5", fontH: "\"Nunito Sans\", sans-serif", fontB: "\"Nunito Sans\", sans-serif", main: "#4a90d9", soft: "#eaf2fb", acc: "#f2b705",
+          person: "Dimas Prasetyo", role: "Lulusan SMK — Teknik Komputer & Jaringan", loc: "Bekasi, Jawa Barat", email: "dimas.prasetyo@email.com", phone: "0812-4345-7901",
+          summary: "Lulusan SMK jurusan TKJ yang rajin dan cepat belajar. Berpengalaman praktik kerja lapangan 6 bulan di perusahaan jasa IT: merakit PC, instalasi jaringan, dan membantu helpdesk untuk 80+ pengguna.",
+          exp: [ { t: "Praktik Kerja Lapangan (PKL) — PT Jaringan Cepat", p: "2025 (6 bulan)", pts: ["Merakit dan memperbaiki 50+ unit PC kantor", "Membantu instalasi kabel LAN dan setting router di 8 lokasi klien", "Mencatat tiket helpdesk dan menindaklanjuti gangguan ringan"] },
+                 { t: "Teknisi Magang — Toko Komputer Berkah", p: "2024 (3 bulan)", pts: ["Servis laptop: ganti SSD, RAM, dan instal ulang sistem operasi"] } ],
+          edu: [ { t: "SMK Negeri 2 Bekasi — Teknik Komputer & Jaringan", p: "2023 — 2026" } ],
+          skills: [["Perakitan & Servis PC", 90], ["Instalasi Jaringan LAN", 85], ["Microsoft Office", 88], ["Instalasi Windows & Linux Dasar", 86]],
+          chips: ["Sertifikat Kompetensi TKJ", "Nilai PKL: A (Sangat Baik)", "Siap magang / kerja full-time", "SIM C aktif"] },
+        j147: { label: "Supervisor & Manajer", layout: "L1", fontH: "\"IBM Plex Mono\", monospace", fontB: "\"Nunito Sans\", sans-serif", main: "#0f766e", soft: "#e6f4f2", acc: "#e86a1c",
+          person: "Hendra Gunawan", role: "Supervisor Operasional", loc: "Cikarang, Jawa Barat", email: "hendra.gunawan@email.com", phone: "0813-5456-7912",
+          summary: "Supervisor operasional 8 tahun di manufaktur dan logistik. Memimpin tim 25 orang dalam 3 shift, menurunkan tingkat cacat produk dari 3,1% ke 0,9% dan menjaga ketepatan pengiriman di atas 98%.",
+          exp: [ { t: "Supervisor Produksi — PT Manufaktur Sejahtera", p: "2020 — Sekarang", pts: ["Memimpin 25 operator dalam 3 shift produksi", "Program kaizen menurunkan cacat produk dari 3,1% menjadi 0,9%", "Menyusun SOP baru yang memangkas waktu changeover 35%"] },
+                 { t: "Leader Shift — PT Logistik Antar", p: "2017 — 2020", pts: ["Mengatur jadwal dan target picking 12 staf gudang per shift"] } ],
+          edu: [ { t: "S1 Teknik Industri — Universitas Pelita Bangsa", p: "2013 — 2017" } ],
+          skills: [["Kepemimpinan Tim", 94], ["Penyusunan SOP & KPI", 91], ["Problem Solving (PDCA)", 90], ["Keselamatan Kerja (K3)", 88]],
+          chips: ["Sertifikat K3 Umum", "Pelatihan Lean Manufacturing", "Microsoft Excel & ERP SAP", "Presentasi laporan manajemen"] },
+        j148: { label: "Fotografer", layout: "L7", fontH: "\"Jost\", sans-serif", fontB: "\"Jost\", sans-serif", main: "#1a1a1a", soft: "#f2f2f2", acc: "#e91e63",
+          person: "Kevin Hartono", role: "Fotografer Wedding & Event", loc: "Jakarta", email: "kevin.hartono@email.com", phone: "0821-6567-7923",
+          summary: "Fotografer 6 tahun dengan 120+ acara pernikahan dan event perusahaan terdokumentasi. Gaya candid yang hangat, penguasaan cahaya alami, dan serah terima galeri rapi maksimal 7 hari setelah acara.",
+          exp: [ { t: "Fotografer Utama — Studio Lensa Kita", p: "2021 — Sekarang", pts: ["Fotografer utama 70+ pernikahan di Jabodetabek & Bandung", "Foto produk untuk 25 merek UMKM — dipakai katalog e-commerce", "Mengelola tim 2 fotografer kedua dan 1 editor"] },
+                 { t: "Fotografer Freelance", p: "2019 — 2021", pts: ["Dokumentasi wisuda, ulang tahun, dan event komunitas"] } ],
+          edu: [ { t: "D3 Desain Komunikasi Visual — Politeknik Negeri Jakarta", p: "2016 — 2019" } ],
+          skills: [["Fotografi Wedding", 95], ["Adobe Lightroom", 93], ["Adobe Photoshop", 88], ["Videografi Dasar", 80]],
+          works: [["Pernikahan di Bali", "Dokumentasi outdoor 2 hari, 1.400 foto terpilih"], ["Katalog UMKM Kopi", "Foto produk untuk 3 merek kopi lokal"], ["Konser Amal Kota", "Dokumentasi panggung & backstage"], ["Wisuda 500 Mahasiswa", "Tim foto resmi universitas swasta"]],
+          chips: ["Kamera full-frame + lensa prime set", "Drone bersertifikat dasar", "Galeri online privat klien", "Siap perjalanan luar kota"] },
+        j149: { label: "HRD & Rekrutmen", layout: "L2", fontH: "\"Cormorant Garamond\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#8e7cc3", soft: "#f1eefa", acc: "#2e8b74",
+          person: "Maya Kusuma, S.Psi.", role: "Staf HRD / Rekrutmen", loc: "Jakarta", email: "maya.kusuma@email.com", phone: "0856-7678-7934",
+          summary: "Praktisi HR 5 tahun dengan kekuatan di rekrutmen end-to-end dan administrasi personalia. Berhasil mengisi 150+ posisi per tahun dengan time-to-fill rata-rata 21 hari dan tingkat retensi karyawan baru 90%.",
+          exp: [ { t: "HR Recruitment — PT Ritel Nusantara", p: "2021 — Sekarang", pts: ["Rekrutmen massal 300 karyawan toko untuk 12 cabang baru", "Menyusun bank soal psikotes dan panduan wawancara terstruktur", "Onboarding digital menurunkan waktu administrasi 40%"] },
+                 { t: "Staf Personalia — PT Jasa Konsultan", p: "2019 — 2021", pts: ["Mengelola data 250 karyawan: kontrak, cuti, dan BPJS"] } ],
+          edu: [ { t: "S1 Psikologi — Universitas Padjadjaran", p: "2015 — 2019" } ],
+          skills: [["Rekrutmen End-to-End", 93], ["Administrasi Psikotes", 89], ["HRIS & Data Karyawan", 90], ["Training & Onboarding", 86]],
+          chips: ["Sertifikasi HR Staff BNSP", "Pelatihan Alat Tes Psikologi", "Undang-undang Ketenagakerjaan", "Microsoft Excel lanjutan"] },
+        j150: { label: "Teknisi & Operator", layout: "L3", fontH: "\"Plus Jakarta Sans\", sans-serif", fontB: "\"Plus Jakarta Sans\", sans-serif", main: "#4e342e", soft: "#efebe9", acc: "#f2b705",
+          person: "Joko Susilo", role: "Teknisi Mesin Produksi", loc: "Karawang, Jawa Barat", email: "joko.susilo@email.com", phone: "0812-8789-7945",
+          summary: "Teknisi mesin dengan pengalaman 7 tahun di pabrik makanan dan minuman. Terampil perawatan preventif, troubleshooting mesin pengemasan, dan membaca gambar teknik — downtime mesin di areanya turun 28%.",
+          exp: [ { t: "Teknisi Senior — PT Pangan Olahan", p: "2020 — Sekarang", pts: ["Perawatan preventif 14 mesin pengemasan sesuai jadwal tahunan", "Troubleshooting kerusakan — rata-rata selesai di bawah 45 menit", "Membuat checklist harian yang menurunkan downtime 28%"] },
+                 { t: "Operator Mesin — PT Plastik Kemas", p: "2018 — 2020", pts: ["Mengoperasikan mesin injection molding, target produksi tercapai 98%"] } ],
+          edu: [ { t: "SMK Negeri 1 Karawang — Teknik Mesin", p: "2014 — 2017" } ],
+          skills: [["Perawatan Mesin Produksi", 93], ["Kelistrikan Dasar", 85], ["Pengelasan SMAW", 82], ["Baca Gambar Teknik", 88]],
+          chips: ["Sertifikat K3 Teknisi", "Sertifikat Kompetensi BNSP — Teknisi Mesin", "Forklift SIO (proses perpanjangan)", "Siap kerja shift"] },
+        j151: { label: "Perbankan", layout: "L4", fontH: "\"Playfair Display\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#00796b", soft: "#e6f4f1", acc: "#c9a227",
+          person: "Sari Wulandari, S.E.", role: "Customer Service Bank", loc: "Depok, Jawa Barat", email: "sari.wulandari@email.com", phone: "0857-9890-7956",
+          summary: "Customer service bank berpengalaman 4 tahun dengan indeks kepuasan nasabah 4,9/5. Melayani pembukaan rekening, penanganan keluhan, dan edukasi mobile banking untuk 60+ nasabah per hari dengan rapi dan ramah.",
+          exp: [ { t: "Customer Service — Bank Swasta Nasional, KCP Depok", p: "2021 — Sekarang", pts: ["Melayani 60+ nasabah per hari: rekening, kartu, dan keluhan", "Aktivasi mobile banking 1.800+ nasabah, target cabang terlampaui", "Nihil temuan pada audit layanan mister shopper 2024 & 2025"] },
+                 { t: "Teller — Bank Perkreditan Rakyat", p: "2019 — 2021", pts: ["Transaksi tunai harian rata-rata Rp800 jt dengan selisih kas nihil"] } ],
+          edu: [ { t: "S1 Ekonomi — Universitas Gunadarma", p: "2015 — 2019" } ],
+          skills: [["Layanan Nasabah", 95], ["Produk & Layanan Bank", 92], ["Penanganan Keluhan", 90], ["Kepatuhan & Anti Fraud", 88]],
+          chips: ["Sertifikasi Customer Service Perbankan", "Pelatihan APU-PPT", "Bahasa Inggris layanan", "Microsoft Office & core banking system"] },
+        j152: { label: "Startup Founder", layout: "L6", fontH: "\"Nunito Sans\", sans-serif", fontB: "\"Nunito Sans\", sans-serif", main: "#6d28d9", soft: "#f1eafe", acc: "#3ddc84",
+          person: "Raka Aditya", role: "Founder & CEO — Startup Logistik", loc: "Jakarta", email: "raka.aditya@email.com", phone: "0812-1090-7967",
+          summary: "Founder startup logistik same-day yang melayani 400+ UMKM di Jabodetabek. Membangun produk dari nol hingga 25 ribu pengiriman per bulan dan memimpin tim 18 orang lintas produk, teknologi, dan operasional.",
+          exp: [ { t: "Founder & CEO — KirimKilat (Startup Logistik)", p: "2021 — Sekarang", pts: ["Tumbuh dari 0 ke 25.000 pengiriman/bulan dalam 3 tahun", "Meraih pendanaan pre-seed dan hibah inkubator nasional", "Kemitraan dengan 3 marketplace dan 40 komunitas UMKM"] },
+                 { t: "Product Manager — E-commerce", p: "2018 — 2021", pts: ["Memimpin pengembangan fitur checkout — konversi naik 14%"] } ],
+          edu: [ { t: "S1 Manajemen — Universitas Indonesia", p: "2014 — 2018" } ],
+          skills: [["Product Management", 92], ["Strategi Pertumbuhan", 90], ["Fundraising & Pitching", 88], ["Analisis Data Bisnis", 86]],
+          works: [["KirimKilat App", "Aplikasi kurir same-day, 50 rb+ unduhan"], ["Program UMKM Naik Kelas", "Pelatihan logistik untuk 400 UMKM"], ["Dashboard Mitra", "Panel pelacakan untuk penjual marketplace"], ["Komunitas Seller Jakarta", "Komunitas 3.000 anggota aktif"]],
+          chips: ["Pembicara seminar kewirausahaan", "Mentor inkubator kampus", "Bahasa Inggris bisnis fasih", "Investor relawan komunitas startup"] },
+        j153: { label: "Penerjemah & Bahasa", layout: "L5", fontH: "\"Cormorant Garamond\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#039be5", soft: "#e8f4fd", acc: "#e86a1c",
+          person: "Lina Marlina, S.S.", role: "Penerjemah Inggris–Indonesia–Jepang", loc: "Bandung, Jawa Barat", email: "lina.marlina@email.com", phone: "0813-2101-7978",
+          summary: "Penerjemah profesional 6 tahun untuk dokumen hukum, teknis, dan pemasaran. Telah menerjemahkan 900+ dokumen dan menjadi interpreter pendamping untuk kunjungan bisnis delegasi Jepang di Indonesia.",
+          exp: [ { t: "Penerjemah Senior — Biro Jasa Bahasa Global", p: "2021 — Sekarang", pts: ["Menerjemahkan kontrak & dokumen perusahaan dengan akurasi terverifikasi", "Interpreter konsekutif untuk 20+ pertemuan bisnis Indonesia–Jepang", "Editor bahasa untuk 5 buku terjemahan terbitan nasional"] },
+                 { t: "Penerjemah Lepas", p: "2019 — 2021", pts: ["Subtitel dan lokalisasi konten untuk kanal edukasi, 300+ video"] } ],
+          edu: [ { t: "S1 Sastra Inggris — Universitas Pendidikan Indonesia", p: "2015 — 2019" } ],
+          skills: [["Penerjemahan Inggris–Indonesia", 98], ["Penerjemahan Jepang–Indonesia", 85], ["Editing & Proofreading", 93], ["CAT Tools (Trados/MemoQ)", 87]],
+          chips: ["TOEFL ITP 580", "JLPT N3", "Anggota Himpunan Penerjemah Indonesia", "Penerjemah tersumpah (dalam proses)"] },
+        j154: { label: "Atlet & Pelatih", layout: "L1", fontH: "\"Jost\", sans-serif", fontB: "\"Jost\", sans-serif", main: "#c0392b", soft: "#fdecea", acc: "#1f2a44",
+          person: "Bagas Wijaya", role: "Pelatih Kebugaran / Personal Trainer", loc: "Jakarta", email: "bagas.wijaya@email.com", phone: "0856-3212-7989",
+          summary: "Mantan atlet pencak silat daerah yang kini menjadi pelatih kebugaran bersertifikat. Melatih 80+ klien personal dengan program latihan dan nutrisi terukur — rata-rata klien turun 6 kg dalam 3 bulan.",
+          exp: [ { t: "Personal Trainer — Gym Fitness First Class", p: "2021 — Sekarang", pts: ["Melatih 80+ klien personal: fat loss, muscle gain, dan persiapan lomba", "Menyusun program 12 minggu dengan evaluasi komposisi tubuh berkala", "Retensi klien 92% — tertinggi di antara trainer cabang"] },
+                 { t: "Atlet Pencak Silat — Kontingen Daerah", p: "2016 — 2020", pts: ["Medali emas kejuaraan daerah 2018, perak 2019"] } ],
+          edu: [ { t: "S1 Ilmu Keolahragaan — Universitas Negeri Jakarta", p: "2016 — 2020" } ],
+          skills: [["Strength & Conditioning", 94], ["Program Latihan Personal", 92], ["Konsultasi Nutrisi Dasar", 85], ["Functional Training", 90]],
+          chips: ["Sertifikasi Personal Trainer (APKI)", "Sertifikat First Aid & CPR", "Medali emas pencak silat daerah", "Pelatih kelas HIIT & mobility"] },
+        j155: { label: "Seniman & Musisi", layout: "L5", fontH: "\"Playfair Display\", Georgia, serif", fontB: "\"Nunito Sans\", sans-serif", main: "#c2185b", soft: "#fceaf1", acc: "#7b4ba6",
+          person: "Alya Nabila", role: "Musisi & Seniman Pertunjukan", loc: "Yogyakarta", email: "alya.nabila@email.com", phone: "0822-4323-7900",
+          summary: "Penyanyi dan pemain piano dengan pengalaman panggung 7 tahun: 150+ penampilan di pernikahan, acara perusahaan, dan festival kota. Juga melukis dan telah berpameran bersama di 4 galeri seni di Yogyakarta dan Jakarta.",
+          exp: [ { t: "Musisi Panggung — Band Akustik Senja", p: "2020 — Sekarang", pts: ["Vokalis & pianis untuk 120+ acara pernikahan dan gathering", "Aransemen ulang lagu permintaan klien dalam 3 genre", "Tampil sebagai pembuka festival musik kampus 2024"] },
+                 { t: "Pengajar Les Privat Piano & Vokal", p: "2018 — Sekarang", pts: ["Mengajar 25 murid anak & dewasa, 8 murid lulus ujian grade ABRSM"] } ],
+          edu: [ { t: "S1 Seni Musik — Institut Seni Indonesia Yogyakarta", p: "2015 — 2019" } ],
+          skills: [["Vokal", 95], ["Piano Klasik & Pop", 92], ["Gitar Akustik", 84], ["Aransemen Musik", 87]],
+          works: [["Pameran Bersama 'Warna Pulang'", "Galeri seni Yogyakarta, 2023"], ["Festival Musik Kota", "Penampil utama panggung akustik, 2024"], ["Album Indie 'Senja di Utara'", "Vokal & piano, rilis digital 2024"], ["Kelas Melukis Anak", "Pengajar tamu sanggar seni komunitas"]],
+          chips: ["ABRSM Piano Grade 8", "Portofolio panggung & lukisan (PDF)", "Siap tampil luar kota", "Bahasa Inggris panggung"] }
+      };
+      var cvPid = null;
+      function cvInitials(name) {
+        return name.replace(/,.*$/, "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+      }
+      function cvSecHTML(t, title, inner, light) {
+        return '<div class="cvp-sec"><h4 class="cvp-sec-t" style="color:' + (light ? "#ffffff" : t.main) + ';border-bottom:2px solid ' + (light ? "rgba(255,255,255,.35)" : t.acc) + ';padding-bottom:5px">' + title + '</h4>' + inner + '</div>';
+      }
+      function cvJobsHTML(t) {
+        return t.exp.map(function (e) {
+          return '<div class="cvp-job"><h4>' + esc(e.t) + '</h4><div class="cvp-jm" style="color:' + t.main + '">' + esc(e.p) + '</div><ul>' + e.pts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+        }).join("");
+      }
+      function cvEduHTML(t) {
+        return t.edu.map(function (e) {
+          return '<div class="cvp-job"><h4>' + esc(e.t) + '</h4><div class="cvp-jm" style="color:' + t.main + '">' + esc(e.p) + '</div></div>';
+        }).join("");
+      }
+      function cvSkillsHTML(t, light) {
+        return t.skills.map(function (s) {
+          return '<div class="cvp-skill" style="' + (light ? 'color:#fff' : '') + '">' + esc(s[0]) + '<div class="cvp-bar" style="' + (light ? 'background:rgba(255,255,255,.25)' : '') + '"><i style="width:' + s[1] + '%;background:' + (light ? t.acc : t.main) + '"></i></div></div>';
+        }).join("");
+      }
+      function cvChipsHTML(t, light) {
+        return '<div class="cvp-chips">' + t.chips.map(function (c) {
+          return '<span style="background:' + (light ? "rgba(255,255,255,.16)" : t.soft) + ';color:' + (light ? "#ffffff" : t.main) + ';border:1px solid ' + (light ? "rgba(255,255,255,.3)" : t.acc) + '">' + esc(c) + '</span>';
+        }).join("") + '</div>';
+      }
+      function cvWorksHTML(t) {
+        if (!t.works) return "";
+        return '<div class="cvp-cards">' + t.works.map(function (w) {
+          return '<div class="cvp-card" style="background:' + t.soft + ';border-top:3px solid ' + t.acc + '"><h4 style="color:' + t.main + '">' + esc(w[0]) + '</h4><p>' + esc(w[1]) + '</p></div>';
+        }).join("") + '</div>';
+      }
+      function cvContactHTML(t, light) {
+        var col = light ? ' style="color:rgba(255,255,255,.88)"' : '';
+        return '<div class="cvp-contact"' + col + '>' + esc(t.phone) + '<br />' + esc(t.email) + '<br />' + esc(t.loc) + '</div>';
+      }
+      function cvPaperHTML(t) {
+        var head = '<h3 class="cvp-name" style="font-family:' + t.fontH + '">' + esc(t.person) + '</h3><div class="cvp-role" style="color:' + t.main + '">' + esc(t.role) + '</div>';
+        var sum = cvSecHTML(t, "Ringkasan", '<p>' + esc(t.summary) + '</p>');
+        var expS = cvSecHTML(t, "Pengalaman", cvJobsHTML(t));
+        var eduS = cvSecHTML(t, "Pendidikan", cvEduHTML(t));
+        var sklS = cvSecHTML(t, "Keahlian", cvSkillsHTML(t, false));
+        var chipS = cvSecHTML(t, "Sertifikat & Lainnya", cvChipsHTML(t, false));
+        var workS = t.works ? cvSecHTML(t, t.layout === "L6" && t.works[0] && t.person.indexOf("Raka") === 0 ? "Ventures & Proyek" : "Portofolio Pilihan", cvWorksHTML(t)) : "";
+        var note = '<p class="cvp-note">Contoh CV jadi — nama, foto, dan seluruh isi dapat diganti dengan datamu saat pemesanan.</p>';
+        var photo = '<div class="cvp-photo" style="background:' + t.main + '">' + cvInitials(t.person) + '</div>';
+        var body = "";
+        if (t.layout === "L1" || t.layout === "L2") {
+          var side = '<aside style="flex:none;width:34%;background:' + t.main + ';color:#fff;padding:24px 18px;box-sizing:border-box">' + photo +
+            '<div class="cvp-sec" style="margin-top:6px"><h4 class="cvp-sec-t" style="color:#fff;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:5px">Kontak</h4>' + cvContactHTML(t, true) + '</div>' +
+            '<div class="cvp-sec"><h4 class="cvp-sec-t" style="color:#fff;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:5px">Keahlian</h4>' + cvSkillsHTML(t, true) + '</div>' +
+            '<div class="cvp-sec"><h4 class="cvp-sec-t" style="color:#fff;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:5px">Sertifikat</h4>' + cvChipsHTML(t, true) + '</div></aside>';
+          var main = '<div style="padding:24px 22px;flex:1;min-width:0">' + head + sum + expS + eduS + (workS || "") + '</div>';
+          body = '<div style="display:flex;flex-direction:' + (t.layout === "L2" ? "row-reverse" : "row") + '">' + side + main + '</div>';
+        } else if (t.layout === "L3") {
+          body = '<header style="background:' + t.main + ';color:#fff;padding:24px 26px"><h3 class="cvp-name" style="font-family:' + t.fontH + ';color:#fff">' + esc(t.person) + '</h3><div class="cvp-role" style="color:' + t.acc + '">' + esc(t.role) + '</div><div class="cvp-contact" style="color:rgba(255,255,255,.9);margin-top:6px">' + esc(t.phone) + ' • ' + esc(t.email) + ' • ' + esc(t.loc) + '</div></header>' +
+            '<div style="display:flex;gap:0"><div style="flex:1.5;padding:6px 22px 22px">' + sum + expS + (workS || "") + '</div><div style="flex:1;padding:6px 22px 22px;background:' + t.soft + '">' + eduS + sklS + chipS + '</div></div>';
+        } else if (t.layout === "L4") {
+          body = '<div style="padding:24px 26px 4px">' + head + '<div class="cvp-contact">' + esc(t.phone) + ' • ' + esc(t.email) + ' • ' + esc(t.loc) + '</div></div>' +
+            '<div style="display:flex;gap:0"><div style="flex:1;padding:2px 22px 22px">' + sum + expS + '</div><div style="flex:1;padding:2px 22px 22px">' + eduS + sklS + chipS + (workS || "") + '</div></div>';
+        } else if (t.layout === "L6") {
+          body = '<header style="background:linear-gradient(120deg,' + t.main + ',' + t.acc + ');color:#fff;padding:24px 26px"><h3 class="cvp-name" style="font-family:' + t.fontH + ';color:#fff">' + esc(t.person) + '</h3><div class="cvp-role" style="color:rgba(255,255,255,.92)">' + esc(t.role) + '</div><div class="cvp-contact" style="color:rgba(255,255,255,.85);margin-top:6px">' + esc(t.phone) + ' • ' + esc(t.email) + ' • ' + esc(t.loc) + '</div></header>' +
+            '<div style="padding:6px 22px 22px">' + sum + '<div class="cvp-cards" style="margin-top:18px"><div class="cvp-card" style="background:' + t.soft + '"><h4 style="color:' + t.main + '">Pengalaman</h4>' + cvJobsHTML(t) + '</div><div class="cvp-card" style="background:' + t.soft + '"><h4 style="color:' + t.main + '">Keahlian</h4>' + cvSkillsHTML(t, false) + '</div></div>' + (workS || "") + '<div class="cvp-cards" style="margin-top:10px"><div class="cvp-card" style="background:' + t.soft + '"><h4 style="color:' + t.main + '">Pendidikan</h4>' + cvEduHTML(t) + '</div><div class="cvp-card" style="background:' + t.soft + '"><h4 style="color:' + t.main + '">Sertifikat & Lainnya</h4>' + cvChipsHTML(t, false) + '</div></div></div>';
+        } else if (t.layout === "L7") {
+          body = '<div style="padding:26px 26px 4px;text-align:center">' + photo + head + '<div class="cvp-contact">' + esc(t.phone) + ' • ' + esc(t.email) + ' • ' + esc(t.loc) + '</div></div>' +
+            '<div style="padding:2px 26px 24px">' + sum + expS + (workS || "") + '<div style="display:flex;gap:22px;flex-wrap:wrap"><div style="flex:1;min-width:220px">' + eduS + '</div><div style="flex:1;min-width:220px">' + sklS + '</div></div>' + chipS + '</div>';
+        } else { /* L5 satu kolom */
+          body = '<div style="padding:26px 28px 24px;text-align:center">' + head + '<div class="cvp-contact">' + esc(t.phone) + ' • ' + esc(t.email) + ' • ' + esc(t.loc) + '</div><div style="text-align:left">' + sum + expS + eduS + sklS + (workS || "") + chipS + '</div></div>';
+        }
+        return '<div class="cvp" style="font-family:' + t.fontB + '"><div class="cvp-paper">' + body + '</div>' + note + '</div>';
+      }
+      function openCvPreview(pid) {
+        var t = CV_TEMPLATES[pid]; if (!t) return;
+        if (typeof closeDetail === "function") closeDetail();
+        cvPid = pid;
+        var p = prod(pid);
+        $("cvTitle").textContent = "Contoh CV " + t.label;
+        $("cvTag").textContent = p ? p.name : "";
+        $("cvHead").style.background = "linear-gradient(120deg," + t.main + "," + t.acc + ")";
+        $("cvRoot").innerHTML = cvPaperHTML(t);
+        $("cvScroll").scrollTop = 0;
+        $("cvOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeCvPreview() {
+        $("cvOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+        $("cvRoot").innerHTML = "";
+        cvPid = null;
+      }
+      $("cvClose").addEventListener("click", closeCvPreview);
+      $("cvOverlay").addEventListener("click", function (e) { if (e.target === this) closeCvPreview(); });
+      $("cvOrderBtn").addEventListener("click", function () {
+        var pid = cvPid; closeCvPreview(); if (pid) openDetail(pid);
+      });
       function renderChips() {
         var box = $("catChips"); box.innerHTML = "";
         chipCategories().forEach(function (c) {
@@ -7759,6 +8779,7 @@
               '<div class="add-btn"><button type="button" ' + (out ? "disabled" : "") + '>' + (out ? "Habis" : "+ Keranjang") + '</button></div>' +
               (EXAMPLE_STORES[p.id] ? '<button class="ex-btn" type="button">Lihat Toko Jadinya — ' + esc(EXAMPLE_STORES[p.id].name) + ' \u2192</button>' : '') +
               (invT ? '<button class="ex-btn inv-ex-btn" type="button">Lihat Undangan Jadinya — ' + esc(invT.design) + ' \u2192</button>' : '') +
+              (CV_TEMPLATES[p.id] ? '<button class="ex-btn cv-ex-btn" type="button">Lihat Contoh CV — ' + esc(CV_TEMPLATES[p.id].label) + ' \u2192</button>' : '') +
             '</div>';
           card.querySelector(".ph").addEventListener("click", function () { openDetail(p.id); });
           card.querySelector(".name").addEventListener("click", function () { openDetail(p.id); });
@@ -7769,6 +8790,8 @@
           if (exb) exb.addEventListener("click", function () { openStorePreview(p.id); });
           var ivb = card.querySelector(".inv-ex-btn");
           if (ivb) ivb.addEventListener("click", function () { openInvPreview(p.id); });
+          var cvb = card.querySelector(".cv-ex-btn");
+          if (cvb) cvb.addEventListener("click", function () { openCvPreview(p.id); });
           catGrid.appendChild(card);
           });
         });
@@ -7880,7 +8903,11 @@
       var DEMO_LAYOUT = {
         j17: "banner", j18: "flash", j19: "darkhero", j84: "look", j85: "lux",
         j86: "spec", j87: "landscape", j88: "menu", j89: "cafe", j90: "chat",
-        j131: "grosir", j132: "minimal", j133: "sidebar", j134: "story", j135: "klasik"
+        j131: "grosir", j132: "minimal", j133: "sidebar", j134: "story", j135: "klasik",
+        j156: "lux", j157: "landscape", j158: "look", j159: "sidebar", j160: "menu",
+        j161: "banner", j162: "flash", j163: "spec", j164: "minimal", j165: "chat",
+        j166: "klasik", j167: "story", j168: "cafe", j169: "darkhero", j170: "menu",
+        j171: "flash", j172: "spec", j173: "landscape", j174: "banner", j175: "lux"
       };
       var TM_CAT = {
         kopi: "Kopi & Minuman", keripik: "Camilan", sambal: "Bumbu & Sambal",
@@ -7902,10 +8929,65 @@
         j132: { headline: "Kulit sehat mulai dari yang simpel", rating: "4,9 dari 5", ratingSub: "21.000 ulasan pembeli", perk: "100% BPOM", perkSub: "Konsultasi shade gratis via chat" },
         j133: { headline: "Aksesoris HP lengkap & bergaransi", rating: "4,8 dari 5", ratingSub: "15.700 ulasan pembeli", perk: "Garansi 7 Hari", perkSub: "Tukar baru bila barang bermasalah" },
         j134: { headline: "Lembut & aman untuk si kecil", rating: "5,0 dari 5", ratingSub: "6.200 ulasan pembeli", perk: "Bahan Aman Bayi", perkSub: "Katun lembut, aman untuk kulit bayi" },
-        j135: { headline: "Batik asli Solo, motif tak pasaran", rating: "4,9 dari 5", ratingSub: "8.900 ulasan pembeli", perk: "Bisa Jahit Ukuran", perkSub: "Jahit sesuai ukuran badanmu" }
+        j135: { headline: "Batik asli Solo, motif tak pasaran", rating: "4,9 dari 5", ratingSub: "8.900 ulasan pembeli", perk: "Bisa Jahit Ukuran", perkSub: "Jahit sesuai ukuran badanmu" },
+        j156: { headline: "Emas asli bersertifikat, berkilau selamanya", rating: "4,9 dari 5", ratingSub: "3.800 ulasan pembeli", perk: "Bisa Buyback", perkSub: "Jual kembali kapan pun, harga mengikuti pasar" },
+        j157: { headline: "Dari perahu nelayan langsung ke dapurmu", rating: "4,8 dari 5", ratingSub: "5.100 ulasan pembeli", perk: "Dikirim Pakai Es", perkSub: "Kesegaran terjaga sampai rumah" },
+        j158: { headline: "Glow up tanpa drama, semua BPOM", rating: "4,9 dari 5", ratingSub: "18.200 ulasan pembeli", perk: "100% Original", perkSub: "Garansi uang kembali bila terbukti palsu" },
+        j159: { headline: "Dari kebun kami, untuk meja makanmu", rating: "4,8 dari 5", ratingSub: "2.400 ulasan pembeli", perk: "Harga Petani", perkSub: "Tanpa perantara, lebih segar & murah" },
+        j160: { headline: "Aroma roti hangat setiap pagi", rating: "4,9 dari 5", ratingSub: "6.700 ulasan pembeli", perk: "Fresh Oven", perkSub: "Dipanggang ulang tiap pagi jam 5" },
+        j161: { headline: "Katakan dengan bunga segar hari ini", rating: "4,9 dari 5", ratingSub: "4.300 ulasan pembeli", perk: "Antar 3 Jam", perkSub: "Se-Jakarta untuk pemesanan sebelum 15.00" },
+        j162: { headline: "Mainan seru, aman, dan mendidik", rating: "4,8 dari 5", ratingSub: "9.900 ulasan pembeli", perk: "Berlabel SNI", perkSub: "Aman untuk anak segala usia" },
+        j163: { headline: "Sparepart original, motor sehat lagi", rating: "4,8 dari 5", ratingSub: "7.600 ulasan pembeli", perk: "Garansi 30 Hari", perkSub: "Tukar baru bila part bermasalah" },
+        j164: { headline: "Perawatan dokter, hasil yang terlihat", rating: "4,9 dari 5", ratingSub: "11.300 ulasan pasien", perk: "Konsultasi Gratis", perkSub: "Dengan dokter kulit, bulan ini" },
+        j165: { headline: "Cucian beres, kamu santai", rating: "4,8 dari 5", ratingSub: "3.200 ulasan pelanggan", perk: "Antar-Jemput", perkSub: "Gratis radius 3 km, order via chat" },
+        j166: { headline: "Buku bagus membuka dunia", rating: "4,9 dari 5", ratingSub: "8.400 ulasan pembeli", perk: "100% Original", perkSub: "Dibungkus anti air & bubble wrap" },
+        j167: { headline: "Anabul sehat, pemilik bahagia", rating: "4,9 dari 5", ratingSub: "6.100 ulasan pembeli", perk: "Konsultasi Dokter", perkSub: "Gratis tiap Sabtu di toko" },
+        j168: { headline: "Senja, kopi, dan cerita yang sama", rating: "4,9 dari 5", ratingSub: "2.900 ulasan pengunjung", perk: "Beli 1 Gratis 1", perkSub: "Es kopi susu, jam 15.00–18.00" },
+        j169: { headline: "Keluar barber langsung ganteng", rating: "4,9 dari 5", ratingSub: "5.500 ulasan pelanggan", perk: "Booking Online", perkSub: "Datang langsung duduk, tanpa antre" },
+        j170: { headline: "Manisnya pas, lembutnya juara", rating: "4,9 dari 5", ratingSub: "7.800 ulasan pembeli", perk: "Pesan H-1 Bisa", perkSub: "Kue ultah dadakan tetap kami layani" },
+        j171: { headline: "Gerak lebih jauh, capai lebih tinggi", rating: "4,8 dari 5", ratingSub: "10.400 ulasan pembeli", perk: "Tukar Ukuran", perkSub: "Sepatu kekecilan? Tukar gratis" },
+        j172: { headline: "Sehatmu prioritas kami, 24 jam", rating: "4,9 dari 5", ratingSub: "13.600 ulasan pembeli", perk: "Apoteker 24 Jam", perkSub: "Konsultasi obat gratis kapan pun" },
+        j173: { headline: "Rumah nyaman dimulai dari sini", rating: "4,8 dari 5", ratingSub: "1.900 ulasan pembeli", perk: "Garansi Rangka 5 Tahun", perkSub: "Kayu jati & mahoni pilihan Jepara" },
+        j174: { headline: "Manis alami, segar setiap hari", rating: "4,9 dari 5", ratingSub: "4.700 ulasan pembeli", perk: "Garansi Ganti Baru", perkSub: "Buah busuk kami ganti, tanpa ribet" },
+        j175: { headline: "Waktu terasa lebih berharga", rating: "4,9 dari 5", ratingSub: "2.600 ulasan pembeli", perk: "Garansi Resmi 2 Tahun", perkSub: "+ box eksklusif tiap pembelian" }
+      };
+      /* Kategori chip per toko baru — label kategori mengikuti jenis
+         tokonya (bukan kategori generik dari kunci gambar) */
+      var DEMO_CATS = {
+        j156: { jam: "Perhiasan Emas" },
+        j157: { keripik: "Ikan Segar", sambal: "Seafood", kopi: "Ikan Premium" },
+        j158: { tas: "Makeup", topi: "Skincare", jam: "Parfum & Body" },
+        j159: { keripik: "Hasil Tani", kopi: "Bibit & Kopi", sambal: "Pupuk & Perawatan" },
+        j160: { keripik: "Roti & Kue", kopi: "Donat & Kue Manis" },
+        j161: { batik: "Buket Bunga", topi: "Tanaman Pot", tas: "Buket Spesial" },
+        j162: { topi: "Mainan Anak", tas: "Boneka", kaos: "Mainan Edukasi", hoodie: "Puzzle & Blok" },
+        j163: { jam: "Mesin & Ban", tas: "Rem & Busi", topi: "Kelistrikan" },
+        j164: { tas: "Perawatan Wajah", topi: "Perawatan Klinik", jam: "Produk Dokter" },
+        j165: { kaos: "Cuci Kiloan", hoodie: "Cuci Kiloan", tas: "Cuci Satuan" },
+        j166: { batik: "Buku Bacaan", tas: "Buku Laris", topi: "Buku Anak" },
+        j167: { tas: "Makanan Hewan", topi: "Perawatan Hewan", kaos: "Kandang & Rumah" },
+        j169: { topi: "Layanan Potong", kaos: "Paket Grooming", jam: "Coloring", tas: "Produk Rambut" },
+        j170: { keripik: "Kue & Tart", kopi: "Kue Kering & Brownies" },
+        j171: { kaos: "Sepatu & Jersey", tas: "Fitness", jam: "Fitness", topi: "Raket & Bola" },
+        j172: { sambal: "Obat & Vitamin", kopi: "Herbal & Madu", tas: "Alat Kesehatan", jam: "Alat Kesehatan" },
+        j173: { tas: "Sofa & Lemari", batik: "Meja & Rak", topi: "Kursi" },
+        j174: { keripik: "Buah Segar", sambal: "Buah Segar" },
+        j175: { jam: "Jam Tangan" }
       };
       /* Papan menu Kopi Senja — persis papan menu di toko contohnya */
       var DEMO_MENU = {
+        j168: [
+          { title: "Kopi & Minuman", items: [
+            ["kopi", "Es Kopi Susu Senja", "Rp18.000", "Favorit pengunjung"],
+            ["kopi", "Kopi Tubruk Robusta Bogor", "Rp12.000", "Hot / iced"],
+            ["kopi", "Matcha Latte Premium", "Rp22.000", "Susu segar & matcha asli"]
+          ] },
+          { title: "Camilan & Makanan", items: [
+            ["keripik", "Singkong Goreng Keju", "Rp15.000", "Renyah di luar, lembut di dalam"],
+            ["keripik", "Roti Bakar Cokelat Lumer", "Rp16.000", "Favorit pengunjung"],
+            ["keripik", "Nasi Ayam Geprek Sambal Bawang", "Rp25.000", "Pedasnya bisa diatur"]
+          ] }
+        ],
         j89: [
           { title: "Kopi & Minuman", items: [
             ["kopi", "Es Kopi Susu Senja", "Rp18.000", "Favorit pengunjung"],
@@ -7933,7 +9015,7 @@
           return out;
         }
         return (ex.items || []).map(function (it, i) {
-          return { i: i, key: it[0], name: it[1], priceStr: it[2], oldStr: it[3] || "", meta: it[4] || "", disc: it[5] || "", img: TM_ITEMS[it[0]][0], cat: TM_CAT[it[0]] || "Lainnya", group: "" };
+          return { i: i, key: it[0], name: it[1], priceStr: it[2], oldStr: it[3] || "", meta: it[4] || "", disc: it[5] || "", img: TM_ITEMS[it[0]][0], cat: ((typeof DEMO_CATS !== "undefined" && DEMO_CATS[demo.pid] && DEMO_CATS[demo.pid][it[0]]) || TM_CAT[it[0]] || "Lainnya"), group: "" };
         });
       }
       function demoRating(it) {
@@ -8271,6 +9353,7 @@
         sheet.className = "sheet ds-sheet real";
         sheet.style.setProperty("--dm", ex.main);
         sheet.style.setProperty("--dd", ex.dark);
+        sheet.style.fontFamily = "";
         $("demoHead").style.background = "";
         $("demoStoreName").textContent = "Contoh Toko " + ex.name;
         $("demoStoreName").style.color = "";
@@ -8299,6 +9382,9 @@
         sheet.className = "sheet ds-sheet lay-" + lay;
         sheet.style.setProperty("--dm", ex.main);
         sheet.style.setProperty("--dd", ex.dark);
+        /* Font khas tiap toko (tema baru) — toko lama tanpa field font
+           tetap memakai font bawaan aplikasi seperti sebelumnya. */
+        sheet.style.fontFamily = ex.font || "";
         $("demoHead").style.background = "linear-gradient(120deg," + ex.dark + "," + ex.main + ")";
         $("demoStoreName").textContent = ex.name;
         $("demoStoreName").style.color = (ex.gold || lay === "lux") ? "#c9a45c" : "#fff";
@@ -8316,6 +9402,7 @@
       $("detailExampleBtn").addEventListener("click", function () {
         if (typeof detailPid !== "undefined" && detailPid) {
           if (INV_THEMES[detailPid]) openInvPreview(detailPid);
+          else if (CV_TEMPLATES[detailPid]) openCvPreview(detailPid);
           else openStorePreview(detailPid);
         }
       });
@@ -8470,9 +9557,11 @@
         }
         $("detailStock").textContent = isFisikProd(p) ? "THRIFTING — KONDISI BAIK: ini barang thrifting pilihan yang sudah diseleksi, kondisinya Kondisi Baik. Tanyakan dulu detail kondisi & foto aslinya lewat WhatsApp sebelum memesan. Barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, pengiriman bisa ke mana saja di seluruh Indonesia. " + (isAsk(p) ? "Harga barang ini masih Tanya Harga: masukkan ke keranjang lalu checkout — ongkir paket kiriman tampil di keranjang/checkout, harga barang dikonfirmasi penjual sebelum kamu membayar." : "Harga barang ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — masukkan ke keranjang lalu checkout, totalnya langsung terhitung otomatis bersama ongkir paket kiriman di keranjang/checkout.") + " Nomor resi muncul di Riwayat Pesanan setelah paketmu dikirim." : (isAsk(p) ? "Jasa ini bisa dipesan kapan saja. Masukkan ke keranjang, lalu checkout untuk kirim bahan (data/foto/file) — harganya masih Tanya Harga, dikonfirmasi penjual." : "Harga jasa ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — totalnya langsung terhitung otomatis di keranjang & checkout. Stok: " + (p.stock > 0 ? "tersedia" : "sedang habis") + ".");
         var exd = EXAMPLE_STORES[p.id];
-        $("detailExample").classList.toggle("hidden", !(exd || invT2));
+        var cvT2 = CV_TEMPLATES[p.id];
+        $("detailExample").classList.toggle("hidden", !(exd || invT2 || cvT2));
         if (exd) $("detailExampleBtn").textContent = "Lihat Toko Jadinya — " + exd.name + " \u2192";
         else if (invT2) $("detailExampleBtn").textContent = "Lihat Undangan Jadinya — " + invT2.design + " \u2192";
+        else if (cvT2) $("detailExampleBtn").textContent = "Lihat Contoh CV — " + cvT2.label + " \u2192";
         $("qtyVal").textContent = "1";
         $("detailAdd").disabled = p.stock <= 0;
         $("detailAdd").textContent = p.stock <= 0 ? "Stok Habis" : "+ Keranjang";
