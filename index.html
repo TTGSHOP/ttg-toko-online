@@ -2856,6 +2856,14 @@
       .sheet .price { font-size: 1.2rem; font-weight: 800; color: var(--brand-dark); }
       @media (prefers-color-scheme: dark) { .sheet .price { color: var(--brand); } }
       .sheet .desc { color: var(--ink-soft); margin: 10px 0 4px; font-size: .95rem; line-height: 1.65; }
+      /* Baris Waktu Pengerjaan di detail produk: hanya tampil bila produk
+         punya nilai waktu_pengerjaan yang terisi. */
+      .sheet .worktime-line {
+        margin: 10px 0 2px; padding: 9px 12px; border-radius: 10px;
+        background: var(--brand-soft); border: 1px solid var(--line);
+        color: var(--ink); font-size: .95rem; line-height: 1.5; font-weight: 600;
+      }
+      .sheet .worktime-line b { color: var(--brand-dark); font-weight: 800; }
       /* Deskripsi terstruktur (jasa Toko Online): subjudul + jarak antar bagian */
       .sheet .desc .dlead { margin: 0 0 2px; }
       .sheet .desc .dsec { margin-top: 20px; }
@@ -3787,6 +3795,7 @@
         <div id="detailLayout" style="margin-top:6px"></div>
         <div class="price" id="detailPrice"></div>
         <div class="desc" id="detailDesc"></div>
+        <p class="worktime-line hidden" id="detailWorkTime"></p>
         <p class="hint" id="detailStock"></p>
         <div id="detailExample" class="hidden" style="margin-top:12px">
           <button class="ex-btn" id="detailExampleBtn" type="button"></button>
@@ -5004,7 +5013,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "197";
+      var APP_VERSION = "198";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
@@ -9949,6 +9958,20 @@
         } else {
           $("detailDesc").textContent = (tinfo2 ? tinfo2.blurb + " " : "") + rawDescText;
         }
+        /* Waktu Pengerjaan (kolom waktu_pengerjaan produk): tampil HANYA
+           bila nilainya terisi; produk lama yang kosong tidak menampilkan
+           baris ini sama sekali. */
+        var wtDetailEl = $("detailWorkTime");
+        var wtDetailVal = (typeof p.waktu_pengerjaan === "string") ? p.waktu_pengerjaan.trim() : "";
+        if (wtDetailEl) {
+          if (wtDetailVal) {
+            wtDetailEl.innerHTML = "<b>Waktu pengerjaan:</b> " + esc(wtDetailVal);
+            wtDetailEl.classList.remove("hidden");
+          } else {
+            wtDetailEl.textContent = "";
+            wtDetailEl.classList.add("hidden");
+          }
+        }
         $("detailStock").textContent = isFisikProd(p) ? "THRIFTING — KONDISI BAIK: ini barang thrifting pilihan yang sudah diseleksi, kondisinya Kondisi Baik. Tanyakan dulu detail kondisi & foto aslinya lewat WhatsApp sebelum memesan. Barang dikemas rapi dan dikirim langsung dari toko kami ke alamatmu, pengiriman bisa ke mana saja di seluruh Indonesia. " + (isAsk(p) ? "Harga barang ini masih Tanya Harga: masukkan ke keranjang lalu checkout — ongkir paket kiriman tampil di keranjang/checkout, harga barang dikonfirmasi penjual sebelum kamu membayar." : "Harga barang ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — masukkan ke keranjang lalu checkout, totalnya langsung terhitung otomatis bersama ongkir paket kiriman di keranjang/checkout.") + " Nomor resi muncul di Riwayat Pesanan setelah paketmu dikirim." : (isAsk(p) ? "Jasa ini bisa dipesan kapan saja. Masukkan ke keranjang, lalu checkout untuk kirim bahan (data/foto/file) — harganya masih Tanya Harga, dikonfirmasi penjual." : "Harga jasa ini " + rp(p.price) + " (harga contoh yang terpasang di toko) — totalnya langsung terhitung otomatis di keranjang & checkout. Stok: " + (p.stock > 0 ? "tersedia" : "sedang habis") + ".");
         var exd = EXAMPLE_STORES[p.id];
         var cvT2 = CV_TEMPLATES[p.id];
@@ -13671,6 +13694,7 @@
           id: String(p.id), name: p.name || "", category: p.cat || "", sub: p.sub || null,
           price: (typeof p.price === "number" && isFinite(p.price)) ? p.price : 0,
           description: p.desc || "", img: p.img || "", stock: (typeof p.stock === "number" ? p.stock : 999),
+          waktu_pengerjaan: (typeof p.waktu_pengerjaan === "string" ? p.waktu_pengerjaan.trim() : ""),
           weight: fisik ? (parseFloat(p.weight) > 0 ? parseFloat(p.weight) : 1) : (parseFloat(p.weight) || 0),
           kind: fisik ? "thrifting" : "jasa", sort: (typeof idx === "number" ? idx : 0)
         };
@@ -13694,6 +13718,12 @@
         /* Waktu pengerjaan khusus produk ini (diisi pemilik lewat aplikasi
            pemilik bila kolomnya tersedia) — menimpa waktu per kategori. */
         if (typeof r.work_time === "string" && r.work_time) p.workTime = r.work_time;
+        /* Kolom baru store_products.waktu_pengerjaan (text, boleh kosong):
+           dibawa apa adanya (dipotong spasi pinggirnya) supaya detail
+           produk bisa menampilkannya; kosong = tidak ada baris waktu
+           pengerjaan untuk produk itu. */
+        if (typeof r.waktu_pengerjaan === "string" && r.waktu_pengerjaan.trim()) p.waktu_pengerjaan = r.waktu_pengerjaan.trim();
+        else p.waktu_pengerjaan = "";
         if (fisik) { p.fisik = true; p.thrift = true; p.weight = Number(r.weight) > 0 ? Number(r.weight) : 1; }
         return p;
       }
