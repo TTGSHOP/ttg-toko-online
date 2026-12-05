@@ -337,6 +337,11 @@
         background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
         box-shadow: var(--shadow); padding: 6px; min-width: 248px;
       }
+      /* Layar sempit: tombol ⋮ bisa jatuh ke baris kiri header (wrap) —
+         popup dipatok ke kiri tombol supaya tidak keluar layar. */
+      @media (max-width: 430px) {
+        .menu-pop { left: 0; right: auto; max-width: calc(100vw - 16px); }
+      }
       .menu-item {
         display: flex; align-items: center; gap: 11px; width: 100%;
         background: none; border: none; border-radius: 10px; padding: 10px 12px;
@@ -5013,7 +5018,7 @@
          (nama file, sandi, hitungan revisi, dan semua status tetap
          tersimpan), penjual diperingatkan sekali, dan file aslinya tetap
          bisa diamankan lewat file Cadangan JSON. */
-      var APP_VERSION = "199";
+      var APP_VERSION = "200";
       var STORE_LS_PREFIX = "ttg:v1:";
       var STORE_LS_KEYS = {
         settings: STORE_LS_PREFIX + "pengaturan",
